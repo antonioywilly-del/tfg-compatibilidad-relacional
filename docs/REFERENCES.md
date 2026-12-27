@@ -1,6 +1,8 @@
 # Fuentes y alcance de revisión
 
-**Vigencia — 07-12-2026:** el catálogo contiene75 fichas, tras las9 adiciones SEM/PLS de F1.10. Se conservan las66 anteriores y sus notas/estados, junto con el corpus histórico de42. [Síntesis y límites](bibliography/SEM_PLS_UPDATE_2026-12-07.md), [lecturas focales](bibliography/f1_10_sem_20261207/READING_NOTES.md) y [verificación local/Notion](bibliography/f1_10_sem_20261207/NOTION_VERIFICATION.json). Biblioteca actual: `MANUAL/Bibliografía`; las rutas raíz antiguas se resuelven sin mover ni modificar sus originales.
+**Vigencia — 27-12-2026:** el catálogo contiene **76 fichas** en Notion tras añadir **Moral de la Rubia (2008)** (RAS-7 española/mexicana, `DEC-066`) sobre las 75 fichas previas (66 anteriores + 9 adiciones SEM/PLS de F1.10 del 07-12). [Síntesis SEM/PLS](bibliography/SEM_PLS_UPDATE_2026-12-07.md) y [lecturas focales](bibliography/f1_10_sem_20261207/READING_NOTES.md). Biblioteca actual: `MANUAL/Bibliografía` (local, excluida de Git).
+
+- **Adición 27-12-2026 (`DEC-066`):** José Moral de la Rubia (2008). *Validación de la Escala de Valoración de la Relación en una muestra mexicana*. Revista Electrónica de Metodología Aplicada, 13(1), 1–12. [Dialnet](https://dialnet.unirioja.es/descarga/articulo/2585639.pdf) (Tabla 1, p. 6: ítems y anclajes RAS-7 adaptados al piloto del Estudio A; diferencias de redacción en ítems 3 y 5 pendientes de cierre con el tutor).
 
 ## Revisión bibliográfica vigente — 15-10-2026
 

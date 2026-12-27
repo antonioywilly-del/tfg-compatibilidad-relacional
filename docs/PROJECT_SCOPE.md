@@ -1,5 +1,7 @@
 # Alcance del anteproyecto presentado
 
+**27-12-2026 · DEC-070 (`F4.01`).** Consolidado historial Git limpio en `main` con copia en repositorio privado de GitHub (`antonioywilly-del/tfg-compatibilidad-relacional`, excluyendo `MANUAL/`, `output/`, `outputs/`, `*.pdf`, `*.xlsx` y datos sensibles), aislada la CLI sintética legada `v0.1` dentro de `--output` e integrado el contrato real `v0.2-hm` desde `v043` en `src/tfg/` (`107 passed, 15 subtests passed`). Siguen `0` participantes reales, `q_sem` sin ratificar y sin alterar los siete objetivos, cuatro entregables, diez fases ni 296 horas previstas.
+
 **19-12-2026 · DEC-069.** El investigador concreta OBJ-05 en un estudio independiente de 40–80 personas, con una fotografía por participante, escala de 1 a 5 y eliminación de imágenes al terminar el tratamiento, como máximo al cierre del estudio visual. Se prepara [una solicitud con dos protocolos](ETHICS.md). Se mantienen las 250–400 relaciones de A, los siete objetivos, los cuatro entregables, las diez fases y las 296 horas. Es una decisión posterior al anteproyecto.
 
 **18-12-2026 · DEC-068.** Se omite S18 dentro del cuestionario por decisión del investigador. Se conserva el piloto previsto, con los mismos objetivos, entregables, fases y horas.
@@ -10,19 +12,19 @@
 
 **17-12-2026. DEC-065.** [Entrega 6](PILOT_S15_S16_20261217.md). El paso de T0 a T1 aplica el periodo de 30 días elegido el 1 de diciembre. Se conserva la declaración individual de fechas de S04. Sin cambios de objetivos, entregables, fases ni horas.
 
-**17-12-2026. DEC-064.** [Entrega 5](PILOT_S12_S14_20261217.md). Se concretan las preferencias y los horarios del piloto sin alterar objetivos, entregables, fases ni horas. La preferencia sin límite queda diferenciada del tramo de 150 km o más. Se mantiene la separación T0/T1.
+**17-12-2026. DEC-064.** [Entrega 5](archive/pilot_deliveries/PILOT_S12_S14_20261217.md). Se concretan las preferencias y los horarios del piloto sin alterar objetivos, entregables, fases ni horas. La preferencia sin límite queda diferenciada del tramo de 150 km o más. Se mantiene la separación T0/T1.
 
-**17-12-2026. DEC-063.** El investigador solicita [la entrega 4](PILOT_S09_S11_20261216.md) y precisa que el deseo futuro de hijos incluye tener más si ya se tenían. Se conservan las 17 variables T0 de las filas 9–25 del inventario, los objetivos, entregables, fases y horas previstos.
+**17-12-2026. DEC-063.** El investigador solicita [la entrega 4](archive/pilot_deliveries/PILOT_S09_S11_20261216.md) y precisa que el deseo futuro de hijos incluye tener más si ya se tenían. Se conservan las 17 variables T0 de las filas 9–25 del inventario, los objetivos, entregables, fases y horas previstos.
 
-**16-12-2026. DEC-062.** Se solicita [la entrega 3](PILOT_SCALES_20261216.md). S08 se refiere en general a las relaciones anteriores a la estudiada. En S07 y S08 las omisiones quedan en blanco. Son acuerdos operativos posteriores al anteproyecto. Se conservan T0/T1, las variables, los objetivos, las fases y las horas previstas.
+**16-12-2026. DEC-062.** Se solicita [la entrega 3](archive/pilot_deliveries/PILOT_SCALES_20261216.md). S08 se refiere en general a las relaciones anteriores a la estudiada. En S07 y S08 las omisiones quedan en blanco. Son acuerdos operativos posteriores al anteproyecto. Se conservan T0/T1, las variables, los objetivos, las fases y las horas previstas.
 
-**15-12-2026. DEC-061.** El investigador solicita [S05 y S06](PILOT_CONTEXT_20261214.md), elige cinco tramos de distancia previa y conserva seis niveles educativos con Bachillerato y FP agrupados. La copia de recogida restringe a 0–4 los códigos de distancia de S06. Se mantienen los objetivos, las fases, los entregables, las horas y la separación T0/T1.
+**15-12-2026. DEC-061.** El investigador solicita [S05 y S06](archive/pilot_deliveries/PILOT_CONTEXT_20261214.md), elige cinco tramos de distancia previa y conserva seis niveles educativos con Bachillerato y FP agrupados. La copia de recogida restringe a 0–4 los códigos de distancia de S06. Se mantienen los objetivos, las fases, los entregables, las horas y la separación T0/T1.
 
 **14-12-2026. DEC-060.** Se solicita el [esquema de custodia](CUSTODIA_CODIGOS.md) de los códigos de DEC-059. El ensayo local utiliza la biblioteca estándar de Python y no modifica las variables del análisis, los objetivos, las fases ni las horas previstas.
 
 **14-12-2026. DEC-059.** El investigador elige un código personal permanente para participaciones sucesivas sin registro por correo. Se conserva una invitación individual por relación en el formulario. Esta precisión operativa de DEC-034 y DEC-058 mantiene el alcance, los entregables y las horas previstos.
 
-**14-12-2026. DEC-058.** El investigador amplía DEC-054 para preparar la [estructura de recogida y la entrega S00–S04](PILOT_ENTRY_20261214.md). Confirma un código individual por relación, declaración independiente de fechas, contraste posterior y recepción pausada. La continuación desde S05 requiere revisión manual. No se modifica la población, la separación T0/T1, los objetivos, los entregables, las fases ni las 296 horas.
+**14-12-2026. DEC-058.** El investigador amplía DEC-054 para preparar la [estructura de recogida y la entrega S00–S04](archive/pilot_deliveries/PILOT_ENTRY_20261214.md). Confirma un código individual por relación, declaración independiente de fechas, contraste posterior y recepción pausada. La continuación desde S05 requiere revisión manual. No se modifica la población, la separación T0/T1, los objetivos, los entregables, las fases ni las 296 horas.
 
 **Desarrollo posterior explícito — 12-12-2026:** DEC-055 registra la dirección solicitada de estudiar Q compuesto y su predicción mediante PLS-SEM. El [plan](PLS_Q_PREDICTION_PLAN.md) distingue construcción T1 del resultado y predictor T0; pesos fijos/estimados y jerarquía son propuestas, no una fórmula aprobada. Se amplía la restricción de no diseño de DEC-051 solo para este desarrollo solicitado. Se conservan el componente común SEM/APIM como antecedentes, las decisiones compatibles, baselines, stack, siete objetivos, cuatro entregables, diez fases y296horas; sin resultados humanos ni software impuesto.
 
@@ -36,7 +38,7 @@
 
 **Desarrollo posterior explícito — 05-12-2026:** DEC-050 registra la arquitectura [AFC diádico/APIM/DRSA H/M](SEM_DYADIC_HM.md) solicitada para Ωnyx y R/lavaan. Es un prototipo complementario de la vía SEM posterior, sin sustituir el stack ni los objetivos presentados. Cargas/invarianza/efectos/Q y potencia científica siguen pendientes; se conserva el historial simétrico. No cambia siete objetivos, cuatro entregables, diez fases/296 horas ni habilita recogida real.
 
-**Desarrollo posterior explícito — 05-12-2026:** [DEC-049 y estructura H/M](DATASET_HM_DESIGN.md) registran la plantilla pedida desde `Variables.xlsx`: una instancia por relación con `relationship_id` único y miembros distinguibles H=hombre/M=mujer; datos personales con sufijos y campos compartidos una sola vez. Es una nueva representación solicitada, no una cláusula del PDF. Se conserva el historial A/B y queda pendiente adaptar importación/modelado; no cambia siete objetivos, cuatro entregables, diez fases o 296 horas ni habilita recogida real.
+**Desarrollo posterior explícito — 05-12-2026:** [DEC-049 y estructura H/M](archive/dataset_legacy/DATASET_HM_DESIGN.md) registran la plantilla pedida desde `Variables.xlsx`: una instancia por relación con `relationship_id` único y miembros distinguibles H=hombre/M=mujer; datos personales con sufijos y campos compartidos una sola vez. Es una nueva representación solicitada, no una cláusula del PDF. Se conserva el historial A/B y queda pendiente adaptar importación/modelado; no cambia siete objetivos, cuatro entregables, diez fases o 296 horas ni habilita recogida real.
 
 Referencia vigente incorporada el **2026-10-15** por indicación explícita del usuario: mantener todo el proyecto bajo esta propuesta. Este registro extrae sus compromisos, sin cerrar por inferencia las decisiones que deja abiertas.
 
@@ -85,7 +87,7 @@ La introducción fija aproximadamente **250–400 relaciones reales** (p. 2). At
 | ID | Entregable presentado (p. 3) | Criterio de seguimiento |
 |---|---|---|
 | ENT-01 | Dataset experimental anonimizado y herramientas: formulario, variables, features y validación | Datos reales y preparación documentada de versión de entrega; los sintéticos no lo completan |
-| ENT-02 | Repositorio con compatibilidad, atracción visual, matching, Hopfield, evaluación y demo | Código y configuraciones reproducibles; Git local existente, remoto GitHub pendiente de confirmar |
+| ENT-02 | Repositorio con compatibilidad, atracción visual, matching, Hopfield, evaluación y demo | Código y configuraciones reproducibles; repo privado GitHub activo (`antonioywilly-del/tfg-compatibilidad-relacional`, `DEC-070`), módulos F4 (XGBoost real) y F6–F9 pendientes |
 | ENT-03 | Demo funcional que reciba perfil y obtenga emparejamientos | Implementación Streamlit pendiente |
 | ENT-04 | Memoria con estado del arte, método, experimentos, resultados, sesgos, limitaciones y conclusiones | Redacción y evidencias pendientes |
 
@@ -154,11 +156,11 @@ Por respuesta explícita del investigador:18+al inicio y al responder, recogida 
 
 ## Calendario confirmado en la revisión del 2 de diciembre de 2026
 
-DEC-046 distingue **entrega/solicitud del 8 al 19 de febrero de 2027**, informe del tutor hasta el 23 de febrero y **defensa del 8 al 18 de marzo** (día individual pendiente). Es una aclaración posterior del investigador, contrastada con el calendario oficial, no contenido literal del PDF. No altera los siete objetivos, cuatro entregables, diez fases o 296 horas previstas. El plan hasta entrega es condicionado a cierre metodológico, cauce institucional, captación y capacidad disponible; [revisión integral](PROJECT_REVIEW_2026-12-02.md).
+DEC-046 distingue **entrega/solicitud del 8 al 19 de febrero de 2027**, informe del tutor hasta el 23 de febrero y **defensa del 8 al 18 de marzo** (día individual pendiente). Es una aclaración posterior del investigador, contrastada con el calendario oficial, no contenido literal del PDF. No altera los siete objetivos, cuatro entregables, diez fases o 296 horas previstas. El plan hasta entrega es condicionado a cierre metodológico, cauce institucional, captación y capacidad disponible; [revisión integral](archive/snapshots/PROJECT_REVIEW_2026-12-02.md).
 
 ## Diseño del dataset solicitado — 3 de diciembre de 2026
 
-DEC-047 registra la dirección ECR12 pedida explícitamente por el investigador para el [dataset MVP](DATASET_MVP_DESIGN.md), junto con TIPI10 y RAS7. Es desarrollo posterior, no una escala impuesta por el anteproyecto. Se precisan estructura, núcleo/reserva propuestos, deseos/preferencias/conducta y ajustes T0 separados de resultados T1; copia/referente/omisiones/Q y aplicación siguen pendientes. No cambia objetivos, entregables, fases o las 296 horas ni habilita recogida real; se conserva el pool necesario para el estudio de reducción y el contrato legado sin migrar.
+DEC-047 registra la dirección ECR12 pedida explícitamente por el investigador para el [dataset MVP](archive/dataset_legacy/DATASET_MVP_DESIGN.md), junto con TIPI10 y RAS7. Es desarrollo posterior, no una escala impuesta por el anteproyecto. Se precisan estructura, núcleo/reserva propuestos, deseos/preferencias/conducta y ajustes T0 separados de resultados T1; copia/referente/omisiones/Q y aplicación siguen pendientes. No cambia objetivos, entregables, fases o las 296 horas ni habilita recogida real; se conserva el pool necesario para el estudio de reducción y el contrato legado sin migrar.
 
 ## Desarrollo SEM solicitado — 3 de diciembre de 2026
 

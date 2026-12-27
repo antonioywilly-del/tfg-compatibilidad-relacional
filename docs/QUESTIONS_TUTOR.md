@@ -1,85 +1,40 @@
 # Cuestiones abiertas para el tutor
 
-**18-12-2026 · DEC-067.** [S15 y S16](PILOT_S15_S16_20261217.md). Cada persona valora la relación en su conjunto desde el inicio hasta su respuesta si sigue vigente o hasta la ruptura si terminó. Se retiran la ventana fija y la tarjeta común. Se conserva T0 anterior al inicio. Las propuestas temporales anteriores quedan como historial. [Reglas de elegibilidad](F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md).
+**Corte vigente: 27-12-2026.** Usar junto con la [agenda vigente en Notion](https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca) y el [corte del 27 de diciembre](https://app.notion.com/p/443512f7b51281fb80e4c59257934372).
 
-**Vigencia: revisión del 2 de diciembre, consolidada el 3 de diciembre.** No se reabren bilateralidad, TIPI10/persona, selección empírica, filtros3/12meses, España o18+ en ambos momentos. F1.18–20 completan preparación documental. Priorizar: (1) copia RAS íntegra y referente/copia de apego; (2) ratificación de constructo/restricciones, estimador y puntuación Q; (3) formalización de la propuesta T1 de30días elegida por el investigador; (4) estado institucional real, privacidad y expediente; (5) viabilidad, horas disponibles y captación para entrega8–19febrero/defensa8–18marzo. [Revisión integral](PROJECT_REVIEW_2026-12-02.md) y [agenda vigente](https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca). Las tablas y adendas siguientes conservan la evolución histórica; no equivalen a decisiones reabiertas.
+---
 
-Cuestiones iniciales del 2026-09-27, revisadas el 2026-10-15 frente al [anteproyecto presentado](PROJECT_SCOPE.md). Su estado histórico se conserva; los acuerdos posteriores se indican en las filas y en la adenda final. Título, diez fases/296 horas, Google Forms, XGBoost, PyTorch/Torchvision y Streamlit ya están definidos como marco; no se vuelven a plantear como alternativas sin motivo de cambio.
+## 1. Cuatro cierres prioritarios para la próxima reunión
 
-Preparación del 2026-10-21: [documento de decisiones para el tutor](TUTOR_DECISION_BRIEF.md), [copia PDF](../output/pdf/Decisiones_metodologicas_tutor_TFG.pdf) y [versión editable en Notion](https://app.notion.com/p/400512f7b51281e0a572e698667e2227). Agrupa todas las preguntas en DT01–DT08 con alternativas y recomendaciones provisionales. No hay respuestas del tutor nuevas ni preguntas cerradas por crear el documento.
+A ~6 semanas de la ventana oficial de entrega (**8–19 de febrero de 2027**; informe del tutor hasta el 23 feb; defensa **8–18 de marzo**) con **0 participantes reales**, estos son los cuatro puntos que desbloquean la recogida y la recta final:
 
-| ID | Pregunta | Recomendación provisional | Qué bloquea |
-|---|---|---|---|
-| Q01 | ¿Qué escala breve definitiva para Big Five y qué versión española? | Dirección respondida23-11: TIPI-SPA10/persona,20/díada, DEC-036. F1.19 identifica fuente/clave y propone omisiones/selección; etiquetas e instrucciones retrospectivas y copia final por cotejar | Implementación/scoring y reducción experimental |
-| Q02 | ¿Qué instrumento breve de apego? | F1.03 (24-10-2026): priorizar documentalmente Spanish ECR-12 para apego romántico previo; ECR-RS general9 como alternativa más amplia. Acordar constructo/instrucciones y no confundir bloque general con global compuesto. Elección abierta | Ítems y scoring |
-| Q03 | ¿CSI-4, RAS u otra satisfacción? | Respondida en dirección: RAS7 española mantenida porR02/DEC-037. Copia, clave, anclajes, omisiones y ventana aún pendientes; reducción empírica ySEM no se consideran implementados | Target real/versionado |
-| Q04 | ¿Solo satisfacción o compromiso/confianza también? | Empezar solo satisfacción; si se amplía, definir escalas independientes | Definición del estimando |
-| Q05 | ¿Son defendibles .70/.20/.10 o se comparan/aprenden? | No declararlos validados; preregistrar sensibilidad; no aprender contra una etiqueta circular | Experimento de target |
-| Q06 | ¿Longitud máxima razonable? | Duración aún no medida; pool condicionado de29ítems/persona más el resto de Forms. Medir carga individual y pérdidas bilaterales en piloto autorizado | Formulario final |
-| Q07 | ¿Qué requisitos éticos/formales exige UMA para este TFG? | Expediente preparado24-11; cerrar preguntas/proveedor/custodia/retirada y cotejoF1.18–20. Comprobar estado externo y cauce/respuesta; no consta resolución favorable | Reclutamiento |
-| Q08 | ¿Arquitectura concreta Modern Hopfield? | Fijar primero tarea de recuperación, relevancia y baseline | Fase final |
-| Q09 | ¿Cómo evaluar la comparabilidad de la satisfacción global en relaciones vigentes y finalizadas? | DEC-067 fija la relación completa. Revisar la adaptación de Moral y el efecto del recuerdo, duración y estado. | Recogida T1 |
-| Q10 | ¿Adultos al inicio y al responder? ¿Población y canales de captación? | España y18+ al inicio y al responder confirmados24-11. Canales y captación por concretar; no heredar restricción heterosexual del DOCX antiguo | Elegibilidad |
-| Q11 | ¿Cómo enlazar personas repetidas sin nombres en ML? | Diseño aceptadoR10/DEC-034: token estable/custodia separada. Emisión, recuperación y controles reales pendientes | Implementación de person-disjoint |
-| Q12 | ¿Qué referencia externa permite evaluar rankings de desconocidos? | Preferencias/aceptaciones mutuas independientes, sin llamar calidad futura a intención | EXP-008/009 |
-| Q13 | ¿Se permiten respuestas incompletas de un miembro? | Sin ambas satisfacciones no hay target principal; no imputar T1 | Inclusión final |
-| Q14 | ¿Una relación por par o episodios repetidos? | RespondidaR08/DEC-033: una observación por par no ordenado. Precedencia de duplicados/reconciliaciones aún requiere regla de importación | Regla de precedencia, no unidad de registro |
-| Q15 | ¿Cómo contrastar generalización prospectiva? | Describir despliegue en desconocidos como hipótesis no validada; seguimiento futuro si viable | Alcance de conclusiones |
+| # | Tema | Qué falta concretar / aprobar | Referencia |
+| --- | --- | --- | --- |
+| 1 | **Copia única de instrumentos** | Resolver las diferencias de redacción en RAS-7 ítems 3 y 5 (copia del 18-12 vs. CSV del 19-12), revisar «Comprensiva, calido/a» en TIPI 7 y fijar la regla definitiva de incompletos. | [PILOT_QA_20261219.md](PILOT_QA_20261219.md) · [SCALES_AND_SCORING_GUIDE.md](SCALES_AND_SCORING_GUIDE.md) |
+| 2 | **Regla principal de $Q$ y PLS-SEM** | Ratificar el estimando principal de $Q$ apoyándose en la sensibilidad sintética `v043` (`M00`–`M10` y AFC ordinal `lavaan`) y definir si PLS-SEM (`DEC-055`) actúa como predictor principal o comparador junto a los baselines supervisados (incl. XGBoost). | [PLS_Q_PREDICTION_PLAN.md](PLS_Q_PREDICTION_PLAN.md) · [target_candidates.py](../src/tfg/data/target_candidates.py) |
+| 3 | **Ética A+B y apertura de Forms A** | Revisar y firmar la solicitud ética conjunta A+B (`DEC-069`), validar EIPD/RAT y exposición/borrado de fotos con DPD/CEUMA, sustituir `TAB-2026-12-13-DRAFT` y definir cómo gestionar el botón «Enviar» en salidas/negativa de Forms A. | [ETHICS.md](ETHICS.md) · [PILOT_QA_20261219.md](PILOT_QA_20261219.md) |
+| 4 | **Viabilidad febrero 2027 y F6–F9** | Confirmar el estado real del trámite UMA y evaluar con realismo si se alcanza muestra real + Estudio B + memoria para febrero 2027 (o acordar ajustes explícitos de alcance/convocatoria). Aterrizar el problema objetivo del comparador genético (`F7.01`) y alcance de F6–F9. | [ROADMAP.md](ROADMAP.md) · [PROJECT_SCOPE.md](PROJECT_SCOPE.md) |
 
-Tras cada reunión: registrar respuesta literal o resumen acordado, fecha, DEC/PROV sustituida y archivos/experimentos que cambian. No hay decisiones del tutor inventadas en este registro.
+---
 
-Evidencia posterior para Q02/DT03: [F1.03, comparación de apego](bibliography/ATTACHMENT_INSTRUMENT_COMPARISON.md), 24-10-2026. Se documentan versiones, poblaciones, condiciones, puntuación, inversiones y límites. La recomendación inicial de ECR-RS global queda matizada por la prioridad documental de ECR-12 para un constructo romántico; no se ha acordado escala ni validado T0 retrospectivo.
+## 2. Estado consolidado del registro histórico `Q01`–`Q15`
 
-Evidencia posterior para DT03: [comparación F1.02](bibliography/PERSONALITY_INSTRUMENT_COMPARISON.md), 24-10-2026. La revisión de personalidad está terminada como comparación; no resuelve Q01 ni inicia la revisión de apego de F1.03. Se mantienen instrucciones y versión definitivas pendientes de acuerdo.
+No se reabren decisiones ya confirmadas (bilateralidad, TIPI-SPA v2, Spanish ECR-12 orden 2023, RAS-7 Moral 2008 global, filtros 3/12 meses, España, 18+ inicio/respuesta, código permanente sin correo).
 
-Evidencia posterior a la preparación de DT01: [comparación F1.04](bibliography/SATISFACTION_INSTRUMENT_COMPARISON.md), 23-10-2026. La preferencia documental actual por RAS matiza la candidatura inicial de CSI-4, sin cerrar Q03/Q04, la ventana Q09, los faltantes Q13 ni la agregación de F1.05. El capítulo Estado del arte conserva su síntesis original de 42 referencias y enlaza esta ampliación focalizada.
-
-## Trazabilidad de los constructos — F1.01, 24-10-2026
-
-[F1.01](https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736) entrega la [matriz de 33 filas](CONSTRUCT_TIME_MATRIX.md), con A01–A14 enlazados a este registro Q y a las PROV pertinentes. El [informe](https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665) y el [anexo de 225 variables](https://app.notion.com/p/403512f7b512818d992cd3856fa9bc53) permiten revisar significado, autorrespuesta, referencia/recogida y uso por bloque. La matriz hace visibles las decisiones pendientes; no añade respuestas del tutor ni cierra Q01–Q15. F1.06/F1.09 quedan disponibles para preparar instrucciones y auditoría de contenido, conservando sus criterios pendientes.
-
-## Evidencia para Q03–Q05 y Q09 — F1.05, 26-10-2026
-
-[F1.05](TARGET_AGGREGATION_COMPARISON.md), [informe en Notion](https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66), prepara las cuatro alternativas y propone priorizar A si se acuerda satisfacción media bilateral, sin selección confirmada. H/G/mínimo conservan sensibilidad y H sigue operativa. La propuesta y su historia están en [PROV-001](https://app.notion.com/p/405512f7b51281e7b49dca345f305814). Q03–Q05, Q09/Q13 y PROV-004/005 no se cierran: falta fijar constructo, copia, clave, omisiones, límites, ventana y regla principal. No se elige por menor MAE/R² ni se imputan satisfacciones. No hay nueva respuesta o fecha de reunión del tutor.
-
-## Evidencia temporal F1.06 — 02-11-2026
-
-[Informe F1.06](TEMPORAL_PROTOCOL_PROPOSAL.md) y su [Notion](https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e) entregan instrucciones T0, no recuerdo, cuatro alternativas T1, metadatos y casos. Para DT02/R05/R06 usar la [ficha breve](meetings/F1_06_TUTOR_BRIEF_2026-11-02.md), también en [Notion](https://app.notion.com/p/40c512f7b512817fadace39fcfbf9e4a). Q09/Q15 siguen abiertas; no se ha recibido una nueva respuesta del tutor. Acordar inicio, periodo por estado, adaptación de copia instrumental, precisión y referencia A/B, ventanas incompletas y límites de agrupación. No se exige nuevo seguimiento prospectivo. Sin ambas satisfacciones válidas y referencia temporal compatible no hay Q principal; conexiones Q03/Q13/Q14 conservan su condición abierta.
-
-## Revisión comunicada y decisión bilateral — 23-11-2026 — corte histórico previo al acta completada
-
-El usuario comunicó haber revisado con el tutor el 20-11 y ratifica ambos informantes el 23-11. El [acta consultada](https://app.notion.com/p/405512f7b5128167891acd7db4a12746) contiene anotaciones pendientes de precisar. Deben fijarse versión/carga de personalidad (TIPI tiene 10 ítems por persona; la anotación20 puede referirse a la pareja), alcance de seleccionar ítems, indicadores/resultado de ecuaciones estructurales, ventana T1/duración mínima, muestreo y condiciones del piloto. «Correcto» en satisfacción no identifica por sí solo copia/clave. No se cierran Q01–Q15 por inferencia. Se preparará la consulta institucional indicada; no se ha enviado ningún mensaje. [Orden de trabajo actualizado](https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca).
-
-## Evidencias preparadas y aclaraciones pendientes — 23-11-2026 — corte histórico previo al acta completada
-
-La entrega autónoma amplía los materiales que permiten resolver las preguntas existentes; **no cierra Q01–Q15 ni añade respuestas del tutor**. En este corte previo, la única ratificación incorporada como vigente era ambos informantes, por mensaje del investigador. [Consolidación parcial del acta](ACTA_CONSOLIDATION_DRAFT.md) preserva las notas incompletas y su procedencia.
-
-| Cuestiones/tema existente | Material preparado | Qué falta acordar o confirmar |
+| ID | Pregunta original | Estado actual (27-12-2026) |
 | --- | --- | --- |
-| Q01–Q04/Q06; instrumentos y carga | F1.02–04 y [auditoría F1.09](VARIABLE_PAIR_FEATURE_AUDIT.md) | Copias/clave/omisiones; sentido de TIPI-SPA20, selección de ítems y «Correcto» en satisfacción; comprensión/carga y condiciones del piloto |
-| Q03–Q05/Q09/Q15; resultado/temporalidad | F1.05/F1.06, [F1.11](RESEARCH_EXPERIMENT_MATRIX.md) y [F1.12](EVALUATION_AND_FREEZE_PLAN.md) | Estimando/Q/ventanas compatibles y posible SEM identificado/justificado; K real, métrica ratificada e incertidumbre antes de congelar |
-| Q10/Q13/Q14; población y episodios | [F1.07](INCLUSION_AND_RECRUITMENT_PROPOSAL.md), [F1.13](BIAS_AND_GENERALIZATION_PLAN.md) | Edades/duración/canales/episodios, incompletos, significado de muestreo estratificado y límites de cobertura |
-| Q11; identidad | [F1.08](IDENTITY_AND_SPLIT_PROTOCOL.md) | Circuito real de emisión/custodia/recuperación, identidades inciertas y viabilidad de componentes |
-| Q07; institución/privacidad | [F1.15](DATA_MANAGEMENT_PROTOCOL_DRAFT.md) | Destinatario/cauce, responsables/base, cuenta/accesos/plazos/retirada y entrega; consulta preparada sin envío |
-| Q08/Q12; complementarios | [F1.14](VISUAL_RANKING_HOPFIELD_QUESTIONS.md) | Rating visual, relevancia externa, catálogo/consulta/memoria y tarea del genético anotado, cuando corresponda a sus fases |
-
-El [checklist de congelación](ANALYSIS_FREEZE_CHECKLIST.json) conserva nulls y execution_ready=false. [F1.16](ACTA_CONSOLIDATION_DRAFT.md)/[F1.17](F2_HANDOFF_DRAFT.md) son borradores preparatorios bloqueados por los cierres; no se concluye F1 por reunir las evidencias. No se inventan fechas/asistentes de reunión o horas trabajadas.
-
-
-## Estado posterior al acta y respuestas del investigador — 23-11-2026
-
-La dirección TIPI10/persona, duración3meses y ruptura12meses ya está contestada. El encargo de reducción es estadístico con datosTFG, no solo búsqueda de formas existentes. RAS7 se mantiene como línea; SEM se acepta como vía a desarrollar, sin fórmula aprobada. Las siete fichas existentes de PreguntasTutor se actualizan: satisfección y operacionalización inicial respondidas a su nivel; longitud, apego, fórmulaSEM y requisitos formales conservan trabajo pendiente. ArquitecturaHopfield diferida. [Informe y orden de pasos](POST_TUTOR_PROJECT_UPDATE_2026-11-23.md) distingue decisiones de parámetros y acciones; no se vuelven a preguntar3/12o20.
-
-
-
-## Estado del cierre institucional — 24-11-2026
-
-Q10queda resuelta enedad18+inicio/respuesta y territorioEspaña porDEC044/045; canales/cobertura siguen por definir. Q07continúaPendiente: se verifica cauce/interlocutor/modelos, pero faltan condiciones particulares, campos, firmas/trámite/respuesta. No se vuelven a preguntar los datos ya confirmados. [Preparación del expediente](ethics/UMA_APPLICATION_PREPARATION_2026-11-24.md) identifica consulta y registroP01–P22. No hace falta estimar cargasSEMfinales para una consulta preliminar; antes de presentar debe constar qué preguntas/datos se recogerán y qué procedimiento se solicita evaluar.
-
-## Material para resolver Q/SEM — 01-12-2026
-
-[Informe F1.18](F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md) y [ficha breve](f1_18/TUTOR_BRIEF_2026-12-01.md) concretan estimando compartido frente a media, restricciones identificables, escala/ancla, estimación y calibración. No se repreguntan18+,España,TIPI10,bilateralidad o3/12. Falta ratificar el estimando/supuestos, copia/anclaRAS y T1/F1.20. La ficha de cierre de instrumentos está eliminada enNotion; se mantienen pendientes aquí y en cierre target/T1 sin recrearla.
-
-## Preferencia T1 contestada y detalles por formalizar — 01-12-2026 (F1.20)
-
-El investigador selecciona explícitamente el01-12 como propuesta de trabajo los últimos30 días comunes, hastaR0si vigente o rupturaEsi terminó. PROV-005 se precisa y conservaProvisional para el protocolo global; reglas de calendario/extremos/episodios, copia/adaptaciónRAS/Q y comparabilidad deben formalizarse. No se vuelve a preguntar qué ventana desarrollar. [Informe F1.20](F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md) distingue elección de dirección, calendario/extremos/R0/fechas aproximadas y reglas de episodios propuestos; copiaRAS/Q, comparabilidad e institución quedan pendientes. Los3/12,18+,España,bilateralidad yTIPI10 permanecen contestados.
+| Q01 | Escala breve de Big Five | **Decidida (`DEC-036`, `DEC-062`):** TIPI-SPA v2 (10 ítems/persona), scoring en `scoring.py`. Pendiente revisar errata menor en TIPI 7 y regla de incompletos. |
+| Q02 | Instrumento breve de apego | **Decidida (`DEC-047`, `DEC-062`):** Spanish ECR-12 (orden 2023), referente general a relaciones anteriores, scoring en `scoring.py`. Pendiente regla de incompletos. |
+| Q03 | Escala de satisfacción | **Decidida (`DEC-066`, `DEC-067`):** RAS-7 de Moral (2008) adaptada a toda la relación (1–5, inversión `6 − x` en ítems 4 y 7). Pendiente conciliar redacción ítems 3 y 5. |
+| Q04 | ¿Solo satisfacción o compromiso/confianza? | **Decidida (`DEC-035`, `DEC-037`):** solo satisfacción bilateral; compromiso y confianza quedan inactivos. |
+| Q05 | Fórmula/pesos de $Q$ | **Abierta (Cierre #2):** `M00`–`M10` y PLS-SEM (`DEC-055`) preparados; falta ratificar estimando principal y sensibilidad. |
+| Q06 | Longitud máxima razonable | **Parcial:** Forms A montado (80 preguntas, 27 pantallas, 29 ítems psicométricos/persona); falta medir tiempo real y fatiga móvil en piloto humano. |
+| Q07 | Requisitos éticos/formales UMA | **Abierta (Cierre #3):** expediente conjunto A+B + EIPD/RAT preparados (`DEC-056`, `DEC-069`), pendientes de firmas, presentación y resolución. |
+| Q08 | Arquitectura concreta Modern Hopfield | **Diferida a F8 (`DEC-042`):** fijar antes catálogo, relevancia externa y baseline común. |
+| Q09 | Referencia temporal T1 vigentes/finalizadas | **Decidida (`DEC-067`):** valoración global de la relación completa (retirada la ventana de 30 días y tarjeta común). Falta evaluar efecto de estado/duración/recuerdo en análisis. |
+| Q10 | Población y elegibilidad | **Decidida (`DEC-039`, `DEC-044`, `DEC-045`):** España, 18+ al inicio y al responder, mín. 3 meses, ruptura ≤ 12 meses. Falta concretar canales de captación. |
+| Q11 | Enlazar personas repetidas sin nombres | **Decidida (`DEC-034`, `DEC-059`, `DEC-060`):** código personal permanente sin correo + invitación por relación en custodia separada. Falta despliegue en entorno autorizado (`F2.07`). |
+| Q12 | Referencia externa para rankings | **Diferida a F7 (`DEC-042`):** definir relevancia bilateral independiente antes de evaluar `EXP-008`/`EXP-009`. |
+| Q13 | Respuestas incompletas de un miembro | **Abierta en detalle (Cierre #1/#2):** sin ambas satisfacciones no hay target principal ni imputación T1; falta ratificar regla formal de parciales. |
+| Q14 | Una relación por par / episodios repetidos | **Decidida (`DEC-033`):** una observación por par no ordenado; detección implementada en `contract_hm.py` y `forms_hm.py`. |
+| Q15 | Generalización prospectiva a desconocidos | **Acotada:** se reportará como hipótesis no validada en memoria y limitaciones (`F1.13`). |

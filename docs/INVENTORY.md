@@ -1,14 +1,18 @@
 # Inventario inicial y precedencia
 
-**Auditoría bibliográfica del 15-10-2026:** se encontraron 15 PDF, sin duplicados exactos. Se reorganizaron bajo las siete carpetas numeradas, con hash conservado; se añadieron 19 PDF y ocho enlaces oficiales. [Inventario actual de 42 referencias](bibliography/AUDIT.md), [movimientos y hashes](bibliography/movements.json) y [verificación](bibliography/verification.json). Los nombres/rutas de la tabla histórica siguiente ya no representan la ubicación actual.
+**Actualización de estado y precedencia — 27-12-2026 (`DEC-069`, `DEC-070`):** el marco vigente es el [anteproyecto presentado V2.1](PROJECT_SCOPE.md) junto con las decisiones registradas hasta `DEC-070`. El repositorio Git/GitHub privado (`antonioywilly-del/tfg-compatibilidad-relacional`) ya está inicializado, endurecido (`.gitignore` excluye `MANUAL/`, PDFs, Excels y datos sensibles) y contiene tanto el prototipo sintético aislado `v0.1` como el contrato real `v0.2-hm` (`107 passed, 15 subtests passed`). El Estudio B visual independiente queda concretado en **40–80 personas**, 1 fotografía por participante y borrado al cierre (`DEC-069`, sustituyendo las 20–40 personas iniciales de `DEC-020`).
 
-**Actualización de precedencia, 2026-10-15:** el inventario siguiente es histórico. El marco vigente es el anteproyecto presentado V2.1 firmado de [PROJECT_SCOPE](PROJECT_SCOPE.md). Los PDF V1/V2/V2_1 sin firma existentes en Entregables son antecedentes; el DOCX y los acuerdos iniciales se interpretan bajo el marco presentado.
+**Auditoría bibliográfica (15-10-2026 → 27-12-2026):** los 15 PDF originales se reorganizaron bajo `MANUAL/Bibliografía` (fuera de Git); el catálogo creció de 42 a **76 referencias** en Notion (incluyendo Moral de la Rubia, 2008). [Inventario base](bibliography/AUDIT.md), [referencias vigentes](REFERENCES.md) y [movimientos/hashes](bibliography/movements.json).
 
-Inspección del 27 de septiembre de 2026. Antes de esta iteración existían exactamente un DOCX y ocho PDF en `Bibliografía/`. No había `.git`, código, entorno Python, tests, datos, notebooks ni archivos AGENTS.md en el proyecto. Se ha leído todo el texto del DOCX y la primera página/resumen de cada PDF; no se afirma haber revisado íntegramente los 207 folios de artículos (7 + 6 + 13 + 94 + 10 + 27 + 42 + 8).
+---
+
+## Registro histórico del inventario inicial (27-09-2026)
+
+Antes de la primera iteración existían únicamente un DOCX y ocho PDF en `Bibliografía/`, sin `.git`, código, entorno Python, tests ni `AGENTS.md`. Este listado se conserva como antecedente histórico:
 
 | Material preexistente | Aporte para fases futuras | Estado |
 |---|---|---|
-| Contexto_y_Plan_TFG_IA_Compatibilidad.docx | Plan histórico y estructura posible de memoria | Leído; conservado sin cambios |
+| Contexto_y_Plan_TFG_IA_Compatibilidad.docx | Plan histórico y estructura posible de memoria | Leído; conservado sin cambios (excluido de Git) |
 | Attribute-Aware Convolutional Neural Networks for Facial Beauty Prediction.pdf | CNN de atractivo agregado | Resumen revisado; no equivale a atracción individual |
 | CCR_A_Content-Collaborative_Reciprocal_Recommender.pdf | Recomendación recíproca y cold start | Resumen revisado |
 | DCRS a deep contrast reciprocal recommender system.pdf | Interés y atractivo en espacio latente | Resumen revisado |
@@ -18,8 +22,6 @@ Inspección del 27 de septiembre de 2026. Antes de esta iteración existían exa
 | Recommending people to people the nature of reciprocal recommenders with a case study in online dating.pdf | Naturaleza recíproca de recomendar personas | Resumen revisado |
 | RECON A Reciprocal Recommender for Online Dating.pdf | Baseline conceptual recíproco | Resumen revisado |
 
-## Conflictos resueltos por las instrucciones actuales
+## Conflictos resueltos frente al DOCX inicial
 
-El DOCX propone 50–100 personas, restricciones heterosexuales, compatibilidad 0–1 artificial y fotografía en el predictor. El encargo actual establece 250–400 **relaciones**, calidad observada T1 0–100, predictor tabular T0 y atracción independiente con 20–40 participantes. Prevalece el encargo actual. No se trasladan restricciones de género/orientación ni dos CNN por género del plan antiguo. La población de reclutamiento definitiva queda pendiente, sin inferir restricciones nuevas.
-
-La revisión bibliográfica actual sirve para orientar diseño, no constituye una revisión sistemática ni confirma aplicabilidad de los resultados publicados a este dataset.
+El DOCX antiguo proponía 50–100 personas, restricciones heterosexuales, compatibilidad 0–1 artificial y fotografía dentro del predictor tabular. El marco vigente establece **250–400 relaciones reales** en el Estudio A (`PROJECT_SCOPE`), predictores tabulares T0, satisfacción global T1 con RAS-7 Moral 2008 (`DEC-066`/`DEC-067`) y un **Estudio B visual independiente de 40–80 personas** (`DEC-069`). Prevalece el marco vigente.

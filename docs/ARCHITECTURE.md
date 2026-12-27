@@ -1,44 +1,57 @@
 # Arquitectura experimental
 
-**Nueva estructura de datos — 05-12-2026:** [DEC-049 y plantilla H/M](DATASET_HM_DESIGN.md) definen una fila por relación, IDs sin repetición de columnas, campos personales con sufijo y control/relación/derivados únicos. La importación y el modelado distinguible requieren adaptación posterior; el backend SEM y la CLI históricos no se han migrado. Se conserva T0/T1 y person-disjoint.
+**Corte vigente: 27-12-2026 (`DEC-049`–`DEC-070`, `F4.01`).** Marco de referencia: [anteproyecto presentado V2.1](PROJECT_SCOPE.md). Todo el código probado hasta la fecha emplea **datos exclusivamente sintéticos** (`0` participantes reales).
 
-**Desarrollo SEM — 03-12-2026:** [especificación](SEM_MODEL.md). `tfg.sem` añade un backend experimental de probit ordinal con cuadratura y EAP, aislado de `data/target` y de la CLI legado. Una calibración sin X obtiene el proxy Q exclusivamente desde T1; otro SEM estima asociaciones T0→satisfacción. El segundo no puede construir el target. No hay migración de datos reales o integración de evaluación científica; WLSMV/robustez y cierre del protocolo siguen pendientes.
-
-Marco vigente: [anteproyecto presentado V2.1](PROJECT_SCOPE.md), incorporado el 2026-10-15. El flujo conserva predictor tabular, atracción, ranking/matching, Modern Hopfield y demo. Stack pendiente: XGBoost junto a scikit-learn, PyTorch/Torchvision para visión, Streamlit para aplicación y Google Forms para recogida. FastAPI/LightGBM no son requisitos de esta propuesta.
-
-La primera iteración termina en evaluación tabular. El siguiente flujo distingue componentes implementados de extensiones previstas:
+## 1. Mapa de componentes implementados vs. pendientes
 
 ```mermaid
 flowchart TD
-  G[Generador sintético implementado] --> V[Contrato y elegibilidad]
-  F[Formulario real pendiente] -.-> I[Importador y scoring pendientes]
-  I -.-> V
-  V --> S[Componentes por identidad y folds]
-  S --> X[T0 y features del par con linaje]
-  X --> P[Imputación y encoding solo train]
-  P --> M[Dummy Ridge RF Gradient Boosting]
-  M --> E[Predicciones OOF y EDA de errores]
-  M -.-> C[Compatibilidad estimada]
-  A[Atracción independiente y CNN pendientes] -.-> R[Ranking y combinación pendientes]
-  C -.-> R
-  R -.-> H[Comparación Hopfield pendiente]
-  H -.-> D[Demo pendiente]
+  F["Google Forms A (S00–S19 sin S18, QA 19-12, pausado)"] --> I["Ingesta y custodia H/M: src/tfg/data/forms_hm.py"]
+  I --> T["Reglas temporales DEC-039/067: src/tfg/data/temporal.py"]
+  I --> SC["Scoring TIPI/ECR-12/RAS-7: src/tfg/data/scoring.py"]
+  T --> C["Contrato fail-closed v0.2-hm: src/tfg/data/contract_hm.py"]
+  SC --> C
+  C --> D["Derivados T0 y linaje: src/tfg/features/hm_derived.py"]
+  C --> Q["Candidatos T1/Q M00–M10: src/tfg/data/target_candidates.py"]
+  C --> SEM["SEM ordinal experimental: src/tfg/sem/ordinal.py"]
+  D --> S["Componentes conexas y splits person-disjoint"]
+  S --> M["Modelos F4: baselines v0.1 + XGBoost/PLS-SEM pendientes"]
+  M -.-> R["Integración, ranking y matching (F7, pendiente)"]
+  V["Estudio B visual 40–80 personas + CNN PyTorch (F6, pendiente)"] -.-> R
+  R -.-> H["Modern Hopfield vs. baselines (F8, pendiente)"]
+  H -.-> APP["Demo Streamlit en app/ (F9, pendiente)"]
 ```
 
-`data/schema` mantiene tipos, roles y validación. `features/pairs` define transformaciones puras T0, linaje y eliminación de dependencias de bloques. `evaluation/splits` controla independencia de identidades. `compatibility/models` encapsula ajuste, preprocesado y simetría. `evaluation/eda` y `metrics` generan diagnósticos. `cli` orquesta únicamente datos sintéticos; no acepta rutas de dataset real por accidente.
+## 2. Módulos activos en `src/tfg/`
 
-En inferencia bastarán las columnas RAW T0, incluidas claves nullable; no se requerirán satisfacción, duración, consentimiento ni IDs como inputs. La validación de consentimiento/permisos de uso pertenece a ingestión/servicio, fuera del estimador. El consumidor no puede añadir T1 a la selección de features sin violar el contrato y los tests.
+### A. Contrato real `v0.2-hm` (integrado desde `v043` en `F4.01` / `DEC-070`)
+Desacoplado del prototipo legado `v0.1.1`. Sin dependencias externas adicionales y verificado con casos sintéticos en memoria (`tests/test_contract_hm.py`):
 
-## Diseño de evaluación
+- `src/tfg/data/forms_consent.py`: validación de consentimiento por capas a partir de lotes versionados.
+- `src/tfg/data/forms_hm.py`: parser CSV de Forms A (81 cabeceras únicas de `docs/PILOT_CSV_20261219.json`), resolución privada de invitaciones `codigo → (person_id, relationship_id, role_hm)` sin inferir roles por posición ni exponer códigos, doble consentimiento (bloquea `DRAFT` por defecto), cribado `18+`/España/3–12m, detección `Q14` y avisos de distancia discordante.
+- `src/tfg/data/temporal.py`: calendario civil exacto (`DEC-039`: mín. 3 meses, máx. 12 meses desde ruptura; `DEC-067`: valoración global `relacion_completa`, sin ventana fija de 30 días).
+- `src/tfg/data/scoring.py`: puntuación exacta sin imputación ni redondeo previo de TIPI-SPA v2 (5 rasgos), Spanish ECR-12 orden 2023 (ansiedad/evitación) y RAS-7 Moral 2008 (inversión única `6 − x` en ítems 4 y 7; 7/7 exigidos).
+- `src/tfg/data/contract_hm.py` + `configs/relationship_hm_v02.schema.json`: contrato formal `0.2.0-hm-draft` (JSON Schema Draft 2020-12), validador *fail-closed* sobre las 6 tablas (rechazo de PII, edades `<18`, rangos invertidos, sector residual, duplicados `Q14` y `q_sem` no ratificado) y cálculo de componentes conexas (`compute_hm_components`).
+- `src/tfg/features/hm_derived.py`: derivados de pareja estrictamente T0 (`dif_abs_*`, `coincide_*`, Jaccard sobre 13 intereses incluyendo mascotas con unión vacía → `None`, ajustes de edad/distancia/ocio/mascotas/rutina/valor familia/ritmo, catálogo simétrico de 15 conflictos) y guardián anti-fugas `assert_hm_t0_contract`.
+- `src/tfg/data/target_candidates.py`: catálogo de especificaciones candidatas `M00`–`M10` (todas `ratified=False`), evaluadores descriptivos `M01`–`M05`, compuesto prefijado `M10` y métricas de concordancia de orden (Spearman y Kendall $\tau_b$).
 
-Grafo no dirigido de personas → componentes → GroupKFold. No es un grafo de compatibilidad ni se usa para predecir. Una componente nunca se divide entre train y test. Cinco folds con semilla explícita; el número viable dependerá de la estructura real. La prueba técnica actual no reserva un test final para no fingir evaluación científica con datos artificiales. En datos reales: seleccionar hiperparámetros en CV interna disjunta y estimar fuera, o reservar un test final sin tocar, según N/componentes.
+### B. Backend SEM experimental (`src/tfg/sem/ordinal.py`)
+Modelo probit ordinal intercambiable por máxima verosimilitud marginal aproximada y puntuación EAP ([SEM_MODEL.md](SEM_MODEL.md)). La calibración sin `X` produce proxy latente solo desde T1; el SEM estructural con `X` no puede construir el target. WLSMV/robustez (`lavaan`) y la vía compuesta PLS-SEM ([PLS_Q_PREDICTION_PLAN.md](PLS_Q_PREDICTION_PLAN.md), `DEC-055`) siguen pendientes de cierre con el tutor.
 
-## Extensiones sin implementación actual
+### C. Prototipo tabular sintético legado `v0.1.1` (aislado)
+- `src/tfg/data/{schema,synthetic,target}.py`, `src/tfg/features/pairs.py`, `src/tfg/compatibility/models.py` (Dummy, Ridge, Random Forest, Gradient Boosting), `src/tfg/evaluation/{splits,metrics,eda}.py`.
+- `src/tfg/cli.py` está aislada desde `F4.01`: escribe todos sus artefactos dentro de `--output`, rechaza rutas o configuraciones no sintéticas y solo modifica rutas fijas legadas (`data/synthetic/`, `configs/relationship.schema.json`, `experiments/synthetic_summary.md`) si se indica `--update-legacy-artifacts`. Auditable con `scripts/verify_run.py --output <dir>`.
 
-Visión: extractor preentrenado y baseline de valoraciones; identidad de observador y fotografiado disjuntas según tarea, no splits aleatorios de ratings. Una CNN que predice atractivo medio no estima directamente atracción A→B; requiere condicionamiento al observador o ratings personalizados y evaluación específica.
+## 3. Diseño de evaluación y prevención de fugas
 
-Matching: filtrar elegibilidad consensuada antes de ranking. La normalización histórica Q/100 solo correspondía al target legado; un Q SEM latente requiere definir una transformación/combinación en entrenamiento, todavía pendiente. Pesos α+β=1 elegidos en validación. Ranking por candidato y optimización global son tareas distintas. Matching bipartito solo si la partición tiene sentido en el protocolo; no imponer sexos/géneros binarios como arquitectura universal. Permitir no emparejar cuando corresponda.
+- **Separación temporal estricta:** ninguna variable T1, control, fecha, duración, estado de ruptura ni identificador entra en `X`. En inferencia bastan columnas T0.
+- **Particiones sin personas compartidas (`person-disjoint`):** grafo no dirigido persona–persona → componentes conexas → `GroupKFold`. Una componente nunca se divide entre *train* y *test*.
+- **Ajuste exclusivamente en *train*:** imputación, codificación, escalado, selección estadística de ítems ([F1_19_ITEM_SELECTION_PROTOCOL.md](F1_19_ITEM_SELECTION_PROTOCOL.md)) y cualquier calibración aprendida de $Q$ se ajustan dentro de cada pliegue de entrenamiento.
 
-Hopfield: comparar recuperación asociativa con ranking directo sobre el mismo conjunto de candidatos y etiquetas independientes. La similitud de embeddings no es automáticamente compatibilidad. La red no reemplaza sin justificación a un solver de máximo peso. Memorias entrenadas y ajuste de representación no deben contener etiquetas del test. Cerrar relevancia y evaluación antes de seleccionar arquitectura.
+## 4. Módulos pendientes de implementación (`F4` y `F6`–`F9`)
 
-Aplicación: demo Streamlit después de resultados experimentales, según el entorno presentado. No hay servidor ni publicación web en esta iteración. Un servicio API independiente requeriría una necesidad justificada y un cambio de diseño documentado.
+- **Compatibilidad (`F4`, `src/tfg/compatibility/`):** incorporar **XGBoost** y conectar el entrenamiento/CV al contrato real `v0.2-hm` (y PLS-SEM si se ratifica con el tutor en `DEC-055`).
+- **Atracción visual (`F6`, `src/tfg/vision/`):** Estudio B independiente (`DEC-069`: 40–80 personas, 1 fotografía por participante, escala 1–5, borrado seguro al cierre), extractor CNN con *transfer learning* en PyTorch/Torchvision y splits disjuntos por observador/fotografiado.
+- **Integración y matching (`F7`, `src/tfg/recommender/`):** fusión multimodal, ranking directo, matching bipartito y comparador genético (`F7.01` debe precisar antes qué optimiza el genético), evaluados con relevancia independiente.
+- **Modern Hopfield (`F8`, `src/tfg/hopfield/`):** recuperación asociativa acotada comparada en igualdad de condiciones frente a ranking directo sobre el mismo catálogo y etiquetas externas.
+- **Aplicación demostradora (`F9`, `app/`):** interfaz en **Streamlit** que reciba un perfil de entrada y devuelva candidatos ordenados con datos autorizados/sintéticos por defecto y explicación explícita de incertidumbre y límites. FastAPI y LightGBM no forman parte del alcance presentado.

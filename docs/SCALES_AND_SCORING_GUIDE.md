@@ -1,12 +1,8 @@
 # Guía de las escalas del cuestionario: TIPI10, ECR12 y RAS7
 
-**18-12-2026 · DEC-067.** [S15 y S16](PILOT_S15_S16_20261217.md). Según DEC-066 se utiliza Moral (México, 2008), siete ítems de 1 a 5, ahora sobre toda la relación. Mantener el valor bruto y orientar 4 y 7 como 6 − x para el análisis. Ver el [diccionario de opciones](PILOT_S16_20261218.json). El cotejo anterior y los escenarios 1–7 quedan como antecedentes.
+**27-12-2026 · DEC-066, DEC-067 y DEC-070 (`F4.01`).** El scoring determinista de las tres escalas está implementado y verificado en [src/tfg/data/scoring.py](../src/tfg/data/scoring.py) (sin imputación ni redondeo previo). Se utiliza **TIPI-SPA v2** (10 ítems, 1–7), **Spanish ECR-12** orden 2023 (12 ítems, 1–7, referente general a relaciones anteriores) y **RAS-7 de Moral (2008) adaptada** a toda la relación (7 ítems, 1–5, inversión única `6 − x` en ítems 4 y 7; ver [PILOT_S16_20261218.json](PILOT_S16_20261218.json)). **Pendiente antes de abrir recogida** ([PILOT_QA_20261219.md](PILOT_QA_20261219.md)): conciliar con el tutor las diferencias de redacción en RAS ítems 3 y 5 (copia del 18-12 vs. CSV del 19-12), revisar «Comprensiva, calido/a» en TIPI 7 y fijar la regla definitiva de incompletos.
 
-**Histórico del 17-12-2026. DEC-065, sustituida por DEC-067.** [Entrega 6](PILOT_S15_S16_20261217.md). La guía de revisión distingue las versiones de RAS para decidir su uso en S16. La aplicación retrospectiva a los 30 días de S15 requiere evaluación propia.
-
-**Actualización del 16-12-2026.** [DEC-062 y copia piloto de S07–S08](PILOT_SCALES_20261216.md) concretan para revisión el referente previo, las siete etiquetas y la omisión en blanco. Se mantienen las claves de esta guía. La puntuación de escalas incompletas sigue abierta. El cuerpo inferior conserva el estado del 7 de diciembre.
-
-**Documento de trabajo · 7 de diciembre de 2026.** Guía para comprender qué mide cada escala, qué variables genera y cómo calcular sus puntuaciones. Recoge la línea de instrumentos elegida para el TFG y los detalles de aplicación que todavía deben cerrarse. No cambia el protocolo ni diseña un modelo SEM o PLS-SEM.
+**Documento base · 7 de diciembre de 2026.** Guía para comprender qué mide cada escala, qué variables genera y cómo calcular sus puntuaciones. No sustituye el cierre del protocolo ni valida psicométricamente la adaptación retrospectiva.
 
 [Versión en Notion](https://app.notion.com/p/42f512f7b512818da6acf09f23ba93e1) · [Comprobación de los ejemplos ficticios](f1_19/SCALES_GUIDE_CHECK_2026-12-07.json).
 
@@ -324,7 +320,7 @@ Estos cálculos producen puntuaciones observadas. Su fiabilidad, contenido, comp
 | González-Rivera (2020), método p. 14 | Referencia de la variante RAS 1–5 e inversión 4/7; fuente GONZALEZ2020 del anexo. [Artículo](https://revistas.upb.edu.co/index.php/informespsicologicos/es/article/view/132) |
 | Molero et al. (2016) y Bretaña et al. (2019/2022) | Antecedentes españoles y discrepancia documental de rango; detalle en el anexo, sin sustituir sus formularios por el antecedente mexicano |
 | [F1.19](F1_19_ITEM_SELECTION_PROTOCOL.md), [fuente TIPI](f1_19/TIPI_SOURCE_SPEC_2026-11-25.md) y [pool de apego/satisfacción](f1_19/ATTACHMENT_SATISFACTION_POOL_2026-11-25.md) | Procedencia, claves cotejadas, propuestas de omisiones y pendientes |
-| [Marco de constructos](ITEM_SELECTION_PLS_THEORY.md), [relaciones candidatas](CANDIDATE_CAUSAL_RELATIONS.md) y [dataset H/M](DATASET_HM_DESIGN.md) | Relación entre contenido, hipótesis y nombres de columnas |
+| [Marco de constructos](ITEM_SELECTION_PLS_THEORY.md), [relaciones candidatas](CANDIDATE_CAUSAL_RELATIONS.md) y [dataset H/M](archive/dataset_legacy/DATASET_HM_DESIGN.md) | Relación entre contenido, hipótesis y nombres de columnas |
 | [PROJECT_SCOPE](PROJECT_SCOPE.md), [DECISIONS](DECISIONS.md) y [catálogo](bibliography/catalog.json) | Alcance presentado, acuerdos posteriores e identificadores bibliográficos |
 
 Se reutilizan fuentes ya documentadas en el catálogo o en el anexo F1.19, sin presentar ese anexo como nuevas altas del catálogo ni modificar estados de lectura. Las tablas ECR y RAS son resúmenes explicativos; sus fuentes completas conservan las condiciones de uso propias. La selección de TIPI10/ECR12/RAS7 procede de las decisiones existentes, no de una nueva aprobación del tutor. Esta entrega no altera el anteproyecto, las diez fases o las 296 horas, ni cierra el formulario, el target Q o la recogida.

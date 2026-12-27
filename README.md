@@ -2,7 +2,7 @@
 
 Este proyecto se desarrolla bajo el **anteproyecto presentado V2.1**, incorporado como referencia principal el 2026-10-15. [Alcance, objetivos, entregables, tecnologías y 296 horas previstas](docs/PROJECT_SCOPE.md). Los materiales anteriores son antecedentes; las decisiones no especificadas en la propuesta siguen sujetas a su registro metodológico.
 
-La [revisión integral vigente](docs/PROJECT_REVIEW_2026-12-02.md) distingue acuerdos, especificaciones y ejecución. Hay infraestructura tabular con **300 relaciones totalmente sintéticas**; no hay resultados científicos con personas reales. Se estudian características anteriores al inicio, recordadas retrospectivamente. H0–100 pertenece al prototipo legado; la dirección actual de Q es desarrollar y evaluar un modelo de medida SEM, todavía sin target operativo ratificado.
+La [revisión histórica del 2 de diciembre](docs/archive/snapshots/PROJECT_REVIEW_2026-12-02.md) y el [corte vigente del 27 de diciembre](https://app.notion.com/p/443512f7b51281fb80e4c59257934372) distinguen acuerdos, especificaciones y ejecución. Hay infraestructura tabular con **300 relaciones totalmente sintéticas** (`v0.1` aislada) y contrato real `v0.2-hm` verificado con casos sintéticos; no hay resultados científicos con personas reales. Se estudian características anteriores al inicio, recordadas retrospectivamente. H0–100 pertenece al prototipo legado; la definición definitiva de $Q$ sigue pendiente de ratificación con el tutor.
 
 **SEM — 03-12-2026:** [modelo de medida y estructural del MVP](docs/SEM_MODEL.md), [backend ordinal experimental](src/tfg/sem/ordinal.py) y [demo sintética aislada](tools/run_sem_synthetic.py). RAS T1 mide satisfacción bilateral; cinco candidatos T0 estudian su asociación. La demo no utiliza participantes, no modifica la CLI anterior y no cierra copia RAS, target, validación o protocolo real.
 
@@ -58,16 +58,13 @@ tests/                Integridad científica y pruebas de integración
 docs/                 Protocolo, decisiones y planificación
 ```
 
-El paquete `tfg` evita colisiones con nombres genéricos como `data`. No se ha creado un remoto ni publicado archivos. Los originales Word/PDF permanecen intactos y excluidos de Git por defecto.
+El paquete `tfg` evita colisiones con nombres genéricos como `data`. El repositorio cuenta con copia remota privada en GitHub (`antonioywilly-del/tfg-compatibilidad-relacional`, `DEC-070`). Los originales Word/PDF, expedientes éticos y datos reales permanecen locales y excluidos de Git por `.gitignore`.
 
 ## Leer primero
 
-Para el estado actual: [revisión integral](docs/PROJECT_REVIEW_2026-12-02.md) y [agenda vigente del tutor](https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca). Como antecedente histórico se conserva el [documento de decisiones para el tutor](docs/TUTOR_DECISION_BRIEF.md), con [PDF de reunión](output/pdf/Decisiones_metodologicas_tutor_TFG.pdf) y [versión editable en Notion](https://app.notion.com/p/400512f7b51281e0a572e698667e2227). Ese documento conserva las propuestas de octubre; los acuerdos posteriores se registran en DECISIONS y la revisión vigente.
+- **Estado vigente (27-12-2026):** [Estado en Notion (corte 27-12-2026)](https://app.notion.com/p/443512f7b51281fb80e4c59257934372) · [Agenda vigente del tutor](https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca) · [Plan de trabajo](docs/ROADMAP.md) · [Decisiones (`DEC-001`–`DEC-070`)](docs/DECISIONS.md) · [Cuestiones abiertas al tutor](docs/QUESTIONS_TUTOR.md).
+- **Alcance, datos y formulario:** [Alcance del anteproyecto](docs/PROJECT_SCOPE.md) · [Contrato del dataset (`v0.2-hm`)](docs/DATASET.md) · [Diseño del formulario A](docs/FORM_DESIGN.md) · [QA técnico del 19-12](docs/PILOT_QA_20261219.md) · [Guía de escalas y scoring](docs/SCALES_AND_SCORING_GUIDE.md) · [Ética A+B](docs/ETHICS.md) · [Tareas F2](docs/F2_TASKS.md).
+- **Arquitectura, modelado y bibliografía:** [Arquitectura](docs/ARCHITECTURE.md) · [Plan experimental](docs/EXPERIMENTS.md) · [SEM MVP](docs/SEM_MODEL.md) · [Plan PLS-SEM](docs/PLS_Q_PREDICTION_PLAN.md) · [Fuentes (76 fichas)](docs/REFERENCES.md) · [Estado del arte](docs/bibliography/STATE_OF_THE_ART.md) · [Inventario y precedencia](docs/INVENTORY.md).
+- **Archivo histórico:** borradores sustituidos y cortes anteriores en [docs/archive/](docs/archive/README.md).
 
-Nueva entrega: [auditoría de 42 referencias](docs/bibliography/AUDIT.md), [fichas críticas](docs/bibliography/CRITICAL_REVIEWS.md) y [recomendaciones y prioridades](docs/bibliography/METHODOLOGY_AND_PRIORITIES.md). Los 15 PDF aportados conservan su contenido y están reorganizados; se añadieron 19 PDF y ocho enlaces oficiales pendientes de descarga.
-
-[Estado e inventario](docs/INVENTORY.md), [plan](docs/ROADMAP.md), [decisiones](docs/DECISIONS.md), [preguntas al tutor](docs/QUESTIONS_TUTOR.md), [dataset](docs/DATASET.md), [diccionario completo](docs/DATA_DICTIONARY.md), [formulario](docs/FORM_DESIGN.md), [ética](docs/ETHICS.md), [arquitectura](docs/ARCHITECTURE.md), [experimentos](docs/EXPERIMENTS.md), [fuentes](docs/REFERENCES.md).
-
-[Informe de la primera iteración](docs/ITERATION_001.md). Para regenerar las tablas de diseño tras cambiar el contrato: `python scripts/build_design_tables.py`.
-
-**El formulario es un borrador de diseño, no está listo para reclutar.** [DEC-067 y S15–S16](docs/PILOT_S15_S16_20261217.md) establecen la valoración global del episodio con la RAS de Moral adaptada. Quedan pendientes la revisión de los instrumentos, la importación y los requisitos institucionales. El contrato sintético v0.1.1 almacena puntuaciones normalizadas; aún no transforma respuestas reales de escalas. No se entrenan CNN ni Hopfield y no se construye la aplicación en esta iteración.
+**El formulario del Estudio A sigue pausado y no está autorizado para reclutar.** Antes de abrir piloto humano quedan pendientes los cierres de copia RAS/TIPI, aviso legal definitivo, gestión del botón «Enviar» en salidas y resolución ética UMA ([PILOT_QA_20261219.md](docs/PILOT_QA_20261219.md), [ETHICS.md](docs/ETHICS.md)). Todas las pruebas ejecutadas (`107 passed, 15 subtests passed`) usan únicamente casos sintéticos (`0` participantes reales).
