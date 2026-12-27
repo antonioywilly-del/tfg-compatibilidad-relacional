@@ -114,7 +114,7 @@ def run_checks():
 if __name__=='__main__':
     result=run_checks()
     result['script_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    out=ROOT/'docs/f1_18/IDENTIFICATION_ENGINEERING_CHECK_2026-12-01.json'
+    out=ROOT/'docs/06_modelos_y_variable_objetivo/estudio_sem_q/IDENTIFICATION_ENGINEERING_CHECK_2026-12-01.json'
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'checks_passed':result['checks_passed'],'model_ranks':{k:[v['free_covariance_parameters'],v['jacobian_rank_at_generic_fixture'],v['continuous_covariance_df_if_identified']] for k,v in result['models'].items()}},ensure_ascii=False))

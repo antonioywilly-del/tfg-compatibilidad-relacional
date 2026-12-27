@@ -1,7 +1,7 @@
 """Ingesta y vinculación H/M para exportaciones CSV de Google Forms A (contrato v0.2-hm).
 
 Unifica la lógica de tools/qa_forms_pilot.py, tools/check_pilot_entry.py y v043:
-- Valida las 81 cabeceras únicas de Forms A (docs/PILOT_CSV_20261219.json).
+- Valida las 81 cabeceras únicas de Forms A (docs/04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261219.json).
 - Resuelve invitaciones mediante un registro privado externo `codigo -> (person_id, relationship_id, role_hm)`
   sin inferir jamás el rol H/M a partir del orden en el CSV y eliminando el código bruto de toda salida.
 - Aplica doble evidencia de consentimiento (forms_consent.YES + CONSENT_TEXT), autorrespuesta individual,
@@ -98,7 +98,7 @@ class IngestionBundle:
 
 
 def _default_docs_dir() -> Path:
-    return Path(__file__).resolve().parents[3] / "docs"
+    return Path(__file__).resolve().parents[3] / "docs" / "04_formulario_y_custodia" / "esquemas_piloto"
 
 
 def load_forms_spec(docs_dir: str | Path | None = None) -> FormsSpec:

@@ -39,7 +39,7 @@ def test_referente_global_fuera_de_predictores():
 
 def test_diccionario_de_s16():
     root = Path(__file__).resolve().parents[1]
-    spec = json.loads((root / "docs/PILOT_S16_20261218.json").read_text(encoding="utf-8"))
+    spec = json.loads((root / "docs/04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json").read_text(encoding="utf-8"))
     assert spec["referente_satisfaccion"] == "relacion_completa"
     assert spec["blanco"] is None and spec["predictor"] is False
     items = spec["items"]

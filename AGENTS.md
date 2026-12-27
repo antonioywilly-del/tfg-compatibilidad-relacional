@@ -1,6 +1,6 @@
 # Marco de trabajo del TFG
 
-El usuario indicó el 2026-10-15 que todo el trabajo debe mantenerse bajo el anteproyecto presentado. Consultar `docs/PROJECT_SCOPE.md` antes de cambiar metodología, arquitectura o planificación.
+El usuario indicó el 2026-10-15 que todo el trabajo debe mantenerse bajo el anteproyecto presentado. Consultar `docs/01_gestion_y_alcance/PROJECT_SCOPE.md` antes de cambiar metodología, arquitectura o planificación.
 
 - Fuente de alcance: `Entregables/Anteproyecto_AntonioVera_V2_1_signed.pdf`, copia íntegra cuyo SHA-256 figura en PROJECT_SCOPE. Mantener el PDF sin modificar y excluido de Git.
 - Título presentado: **Predicción de Compatibilidad Relacional y Recomendación de Emparejamientos mediante Aprendizaje Automático Multimodal**.

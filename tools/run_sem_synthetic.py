@@ -51,7 +51,7 @@ def main():
     parser.add_argument("--n", type=int, default=300)
     parser.add_argument("--nodes", type=int, default=41)
     parser.add_argument("--maxiter", type=int, default=250)
-    parser.add_argument("--output", type=Path, default=ROOT / "docs/sem/SYNTHETIC_CHECK.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "docs/06_modelos_y_variable_objetivo/estudio_sem_q/SYNTHETIC_CHECK.json")
     args = parser.parse_args()
     frame, x, y = synthetic(args.n)
     tr, te = next(person_disjoint_folds(frame, n_splits=3, seed=20261203))

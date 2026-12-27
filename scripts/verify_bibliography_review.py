@@ -10,9 +10,9 @@ def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8',errors='replace')
-    records=json.loads((ROOT/'docs/bibliography/catalog.json').read_text(encoding='utf-8'))['records']
-    candidates=json.loads((ROOT/'docs/bibliography/search_screening.json').read_text(encoding='utf-8'))
-    manifest=json.loads((ROOT/'docs/bibliography/movements.json').read_text(encoding='utf-8'))
+    records=json.loads((ROOT/'docs/02_bibliografia_y_estado_del_arte/catalog.json').read_text(encoding='utf-8'))['records']
+    candidates=json.loads((ROOT/'docs/02_bibliografia_y_estado_del_arte/search_screening.json').read_text(encoding='utf-8'))
+    manifest=json.loads((ROOT/'docs/02_bibliografia_y_estado_del_arte/movements.json').read_text(encoding='utf-8'))
     assert len(records)==42 and len({r['id'] for r in records})==42
     assert len(candidates)==35 and Counter(c['area'] for c in candidates)==Counter({i:5 for i in range(1,8)})
     assert sum(c['selected'] for c in candidates)==27
@@ -38,7 +38,7 @@ def main():
     assert not (ROOT/'Bibliografía'/'Principal').exists()
     assert not (ROOT/'Bibliografía'/'Secundario').exists()
     result={'originals_preserved':15,'new_pdfs':19,'total_pdfs':34,'pending_pdf_official_links':8,'references':42,'screened_candidates':35,'doi_duplicates':0,'byte_duplicates':0,'coverage':{str(i):dict(references=sum(r['area']==i for r in records),pdfs=sum(r['area']==i and r['path'].endswith('.pdf') for r in records)) for i in range(1,8)},'source_code_unchanged':'No se modificaron src, configs ni tests en esta revisión.'}
-    (ROOT/'docs/bibliography/verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    (ROOT/'docs/02_bibliografia_y_estado_del_arte/verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':main()

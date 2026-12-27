@@ -198,6 +198,6 @@ def run_checks():
 
 if __name__=='__main__':
     result=run_checks();result['script_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    out=ROOT/'docs/f1_20/TEMPORAL_ENGINEERING_CHECK_2026-12-18.json';out.parent.mkdir(parents=True,exist_ok=True)
+    out=ROOT/'docs/03_diseno_metodologico_y_datos/reglas_temporales/TEMPORAL_ENGINEERING_CHECK_2026-12-18.json';out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'cases_passed':result['case_count'],'checks_passed':result['check_count'],'output':str(out)},ensure_ascii=False))

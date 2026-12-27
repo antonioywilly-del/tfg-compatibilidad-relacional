@@ -13,7 +13,7 @@ from pathlib import Path
 from tfg.data.forms_consent import CONSENT_TEXT, YES
 from tools.check_pilot_entry import resolve, review_entries
 
-DOCS = Path(__file__).resolve().parents[1] / "docs"
+DOCS = Path(__file__).resolve().parents[1] / "docs" / "04_formulario_y_custodia" / "esquemas_piloto"
 
 
 def load(name):
