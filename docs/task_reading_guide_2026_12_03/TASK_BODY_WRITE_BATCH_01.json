@@ -1,0 +1,114 @@
+[
+  {
+    "id": "3ea512f7b51281449b04fe4926e8b855",
+    "title": "Cerrar target y ventana T1 de relaciones finalizadas",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"3ea512f7-b512-8144-9b04-fe4926e8b855\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "3ea512f7b51281459d0cc8185a1ed6cc",
+    "title": "Confirmar requisitos éticos y protocolo UMA",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"3ea512f7-b512-8145-9d0c-c8185a1ed6cc\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "400512f7b51281368fa4dbbe887fc736",
+    "title": "F1.01 — Preparar la matriz de constructos y momentos T0/T1",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"400512f7-b512-8136-8fa4-dbbe887fc736\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "400512f7b51281ad9c9ed27073310107",
+    "title": "F1.02 — Comparar instrumentos españoles de personalidad",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"400512f7-b512-81ad-9c9e-d27073310107\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "400512f7b5128187b94fc67bc7f47507",
+    "title": "F1.03 — Comparar instrumentos españoles de apego",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"400512f7-b512-8187-b94f-c67bc7f47507\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "400512f7b5128192a8e3e3a69047aaf4",
+    "title": "F1.04 — Comparar instrumentos españoles de satisfacción",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"400512f7-b512-8192-a8e3-e3a69047aaf4\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "400512f7b5128169ba2bd0ff71b9c25c",
+    "title": "F1.05 — Preparar alternativas para calcular el target Q",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"400512f7-b512-8169-ba2b-d0ff71b9c25c\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "400512f7b51281bfa3cedcdd94aac43f",
+    "title": "F1.06 — Proponer instrucciones T0 y ventanas T1 comparables",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"400512f7-b512-81bf-a3ce-dcdd94aac43f\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+]

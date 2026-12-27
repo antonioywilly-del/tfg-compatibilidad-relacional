@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "task": "F1.18",
+  "date": "2026-12-01",
+  "status": "documentary_proposal_not_executed_not_ratified",
+  "source_markdown": "D:\\TFG\\docs\\f1_18\\MEASUREMENT_CALIBRATION_REVIEW_2026-12-01.md",
+  "source_markdown_sha256": "a28c1abd679643f6f70333eb58102187ae5fe1513df780f260c5458dc8777641",
+  "ras_copy": {
+    "source": "docs/f1_19/ATTACHMENT_SATISFACTION_POOL_2026-11-25.json",
+    "slots_per_member": 7,
+    "bilateral_indicators": 14,
+    "exact_wording": null,
+    "category_count": null,
+    "item_order": null,
+    "reverse_item_ids": null,
+    "collection_ready": false
+  },
+  "construct": {
+    "individual_factors": [
+      "satisfaction_A",
+      "satisfaction_B"
+    ],
+    "shared_Q_definition": null,
+    "T0_allowed_in_measurement_Q": false,
+    "target_test_own_T1_allowed": true,
+    "T1_window": null,
+    "Q_probability_interpretation": false
+  },
+  "models": [
+    {
+      "id": "M1",
+      "description": "Dos factores individuales correlacionados con siete indicadores ordinales cada uno",
+      "recommendation": "Punto de partida propuesto para medición bilateral; no Q único automático",
+      "restrictions": "Cargas cruzadas inicialmente cero; umbrales/escala/orientación y residualidad explícitos",
+      "adopted": false
+    },
+    {
+      "id": "M2",
+      "description": "Un factor diádico directo con catorce indicadores y estructura residual justificada",
+      "recommendation": "Hipótesis adicional a comparar por significado/medida, no MAE propio",
+      "restrictions": "Revisar contenido individual/específico, dependencia e identificación",
+      "adopted": false
+    },
+    {
+      "id": "M3",
+      "description": "Segundo orden o común/específico",
+      "recommendation": "Requiere restricciones e identificación adicionales; dos primeros factores no bastan libremente",
+      "restrictions": null,
+      "adopted": false
+    }
+  ],
+  "estimators": [
+    {
+      "id": "ordinal_WLSMV",
+      "candidate_priority": "Principal propuesta si categorías/soporte lo permiten",
+      "parameter_estimation": "DWLS",
+      "inference": "Corrección robusta/test mean-variance; no resta ordinaria de chi-cuadrados",
+      "missing_FIML_available_for_ordered_lavaan": false,
+      "adopted": false
+    },
+    {
+      "id": "continuous_MLR",
+      "candidate_priority": "Sensibilidad condicionada a copia/distribución/categorías",
+      "assumption": "Aproximación continua, no mismo modelo ordinal",
+      "missing_FIML": "Solo herramienta/modelo compatible bajo supuestos; no MAR garantizado",
+      "adopted": false
+    }
+  ],
+  "method_effects": {
+    "negative_item_ids": null,
+    "factor_proved_for_RAS": false,
+    "limited_candidate": "Dependencia residual preespecificada entre negativos por miembro si contenido justifica",
+    "two_indicator_method_factor_unrestricted": false,
+    "modification_index_fishing_allowed": false,
+    "item_deletion_adopted": false
+  },
+  "invariance": {
+    "A_B": "Bloques dependientes dentro de díada; etiquetas administrativas, no grupos2N independientes",
+    "current_ended": "Solo con referencia T1/copia/soporte pertinentes; no equivalencia garantizada por idioma",
+    "ordinal_identification": "Secuencia compatible con parametrización; Wu/Estabrook y semTools umbrales primero como referencia, restricciones que se liberan explícitas",
+    "partial_invariance": "Posible revisión con anclas justificadas, no liberar hasta alcanzar índice",
+    "universal_fit_or_delta_cutoff": null,
+    "swap_test": "Prueba de simetría propuesta, no prueba de invariancia",
+    "adopted": false
+  },
+  "ordinal_anchor_candidate": {
+    "status": "Own_algebraic_derivation_for_simple_probit_CFA_not_global_identification_proof",
+    "anchor_item_id": null,
+    "anchor_threshold_index": null,
+    "same_anchor_and_semantic_boundary_across_folds_members_groups_reductions": true,
+    "response_intercepts_all_fixed": 0,
+    "response_residual_variances_each_indicator_fixed": 1,
+    "anchor_loading_fixed": 1,
+    "anchor_threshold_fixed": 0,
+    "factor_mean": "estimated_in_train_not_zeroed_per_fold",
+    "factor_variance": "estimated_in_train",
+    "affine_argument": "Sprime=a+bS implies lambdaPrime=lambda/b and tauPrime=tau+lambda*a/b; lambdaAnchor=1 fixes b=1, tauAnchor=0 fixes a=0 with response scales/locations fixed",
+    "limitations": [
+      "Ancla y frontera null hasta copia verificada",
+      "No garantiza identificación de segundo orden/bifactor o residuales arbitrarios",
+      "No prueba invariancia o precisión",
+      "No z por fold para agrupar MAE"
+    ],
+    "adopted": false
+  },
+  "scoring": {
+    "theta_fitted_only_in_training": true,
+    "formula": "Qref_test=g(YT1_A_test,YT1_B_test;theta_train)",
+    "T0_indicators_covariates_auxiliaries_in_Q_allowed": false,
+    "test_for_recalibration_or_rescaling_allowed": false,
+    "candidate_EAP": "Media posterior de Q por integración con likelihood/prior aprendidos en train",
+    "EAP_implementation_verified": false,
+    "EBM_equals_EAP": false,
+    "lavPredict_categorical_methods": [
+      "EBM_modal",
+      "ML"
+    ],
+    "batch_transform_warning": "transform=TRUE categórico usa covarianza empírica de scores; candidato sin transformación de test o mapa congelado en train",
+    "pooling_fold_z_scores_as_common_unit_allowed": false,
+    "common_anchor_or_equating_finalised": false
+  },
+  "missingness": {
+    "prorating_rule": null,
+    "complete_both_scales": "Propuesta conservadora pendiente",
+    "no_T1_imputation_or_proxy": true,
+    "partial_score_software_capability_is_not_target_authorisation": true,
+    "MAR_assumed_without_evidence": false,
+    "calibration_missing_policy": null
+  },
+  "dependence": {
+    "rows": "Una relación por par no ordenado",
+    "within_pair": "Factores/residuales especificados, no2N independientes",
+    "repeated_person": "Componentes personales disjuntos; filas distintas pueden depender",
+    "robust_estimator_automatically_resolves_graph": false,
+    "resampling": "Por componentes propuesto si soporte; procedimiento/repeticiones pendientes",
+    "bootstrap_repetitions": null
+  },
+  "validation": {
+    "fit_review": [
+      "Convergencia",
+      "Umbrales/cargas/varianzas y correlaciones admisibles",
+      "Errores estándar",
+      "Residuales y probabilidades",
+      "Varios índices con supuestos",
+      "Estabilidad de scores/signo",
+      "Swap A/B",
+      "Soporte por estado/categorías",
+      "Evaluación reservada e incertidumbre de medida/calibración"
+    ],
+    "universal_N": null,
+    "universal_fit_margin": null,
+    "prespecified_failure_policy": null,
+    "scientific_approval": false
+  },
+  "training_protocol": [
+    "Split por componentes antes del desarrollo",
+    "En cada inner-train aprender theta con YT1; aplicar a inner-val sin reajuste",
+    "Seleccionar X_T0 y ajustar predictor contra referencia correspondiente, sin T0 en g",
+    "Cerrar elección interna; recalibrar theta en outer-train y congelar",
+    "Puntuar outer-test con sus propios YT1 y theta congelado",
+    "Mismo Qref/sujetos para comparar predictores; Q reducido no se elige por MAE contra sí mismo",
+    "Verificar coordenadas entre folds; sin anclas defendibles reportar separado en lugar de pooling falso"
+  ],
+  "sources": [
+    {
+      "id": "LAVAAN_ORDINAL",
+      "doi": null,
+      "url": "https://lavaan.ugent.be/tutorial/cat.html",
+      "accessed_on": "2026-12-01",
+      "reading_scope": "Documentación oficial leída directamente, indicadores ordered, WLSMV/DWLS y falta de soporte FIML ordinal.",
+      "limits": "Capacidad de software; no valida RAS o implementación Python.",
+      "primary_or_official": true
+    },
+    {
+      "id": "LAVAAN_ESTIMATION",
+      "doi": null,
+      "url": "https://lavaan.ugent.be/tutorial/est.html",
+      "accessed_on": "2026-12-01",
+      "reading_scope": "Documentación oficial leída, MLR y faltantes/ML MCAR-MAR.",
+      "limits": "FIML continuo no equivale a WLSMV; robustez no garantiza MAR o independencia.",
+      "primary_or_official": true
+    },
+    {
+      "id": "RHEMTULLA2012",
+      "doi": "10.1037/a0029315",
+      "url": "https://psychmodels.ucdavis.edu/sites/g/files/dgvnsk12156/files/inline-files/rhemtullabrosseauliardsavalei_pm.pdf",
+      "accessed_on": "2026-12-01",
+      "reading_scope": "PDF primario de autora: resumen, diseño y discusión pp370–371; no lectura lineal íntegra.",
+      "limits": "Simulación de métodos robustos; categorías/umbrales/cargas/distribución influyen. No N/corte universal ni RAS bilateral.",
+      "primary_or_official": true
+    },
+    {
+      "id": "WU_ESTABROOK2016",
+      "doi": "10.1007/s11336-016-9506-0",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27402166/",
+      "accessed_on": "2026-12-01",
+      "reading_scope": "Resumen primario completo leído; PMC requirió verificación, sin lectura íntegra actual.",
+      "limits": "Fundamenta revisar identificación de comparaciones ordinales; no valida el anclaje específico propuesto.",
+      "primary_or_official": true
+    },
+    {
+      "id": "SEMTOOLS_INVARIANCE",
+      "doi": null,
+      "url": "https://cran.r-project.org/web/packages/semTools/refman/semTools.html#measEq.syntax",
+      "accessed_on": "2026-12-01",
+      "reading_scope": "Manual oficial: ID.cat, Wu.Estabrook.2016, umbrales primero, restricciones liberadas y ejemplos.",
+      "limits": "No ejecutar sintaxis sin auditar parametrización/independencia. Paquete no instalado ni adoptado.",
+      "primary_or_official": true
+    },
+    {
+      "id": "PUTNICK_BORNSTEIN2016",
+      "doi": "10.1016/j.dr.2016.06.004",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5145197/",
+      "accessed_on": "2026-12-01",
+      "reading_scope": "Texto primario indexado recuperado: resumen/introducción y secuencia; apertura directa con verificación, DOI403. No lectura íntegra actual.",
+      "limits": "Marco conceptual y reporte de invariancia; sin umbrales universales trasladados ni prueba en TFG.",
+      "primary_or_official": true
+    },
+    {
+      "id": "SUAREZ_ALVAREZ2018",
+      "doi": "10.7334/psicothema2018.33",
+      "url": "https://www.psicothema.com/pdf/4463.pdf",
+      "accessed_on": "2026-12-01",
+      "reading_scope": "PDF editorial: resumen, método y discusión pp149–156, lectura focal.",
+      "limits": "Autoeficacia/redacción inversa, no RAS; motiva hipótesis de método, no eliminación ni factor probado.",
+      "primary_or_official": true
+    },
+    {
+      "id": "LAVAAN_FACTOR_SCORES",
+      "doi": null,
+      "url": "https://cran.r-project.org/web/packages/lavaan/refman/lavaan.html#lavPredict",
+      "accessed_on": "2026-12-01",
+      "reading_scope": "Manual oficial actual: newdata, EBM modal/ML, transform y cálculo empírico con categóricos; consulta directa focal.",
+      "limits": "No ofrece EAP ordinal por renombrar EBM; transform puede depender del lote. No ejecución ni versión local verificada.",
+      "primary_or_official": true
+    }
+  ],
+  "execution": {
+    "notion_written": false,
+    "catalog_changed": false,
+    "active_code_changed": false,
+    "models_fitted": false,
+    "scoring_executed": false,
+    "data_collected": false,
+    "scientific_decisions_adopted": false
+  }
+}

@@ -1,0 +1,652 @@
+{
+  "date": "2026-12-02",
+  "verified_on": "2026-12-03",
+  "assignment": "Memoria/Hitos/Preguntas/Recursos existing properties",
+  "assigned_total": 39,
+  "completed": 39,
+  "pending": 0,
+  "mutations_after_resume": 0,
+  "records": [
+    {
+      "id": "3ea512f7b512810ca4eac053acdcb4fc",
+      "db": "Memoria",
+      "title": "Diseño del dataset",
+      "properties_changed": [
+        "Notas",
+        "Tareas relacionadas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos",
+        "Reparar relación a tarea eliminada, con destino activo y deduplicación"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-810c-a4ea-c053acdcb4fc"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512811bae73d0e031cbf0be",
+      "db": "Memoria",
+      "title": "Matching y Hopfield",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-811b-ae73-d0e031cbf0be"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512812bbb8bcbd898948911",
+      "db": "Memoria",
+      "title": "Limitaciones",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-812b-bb8b-cbd898948911"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512813e88ddcebd10b66db4",
+      "db": "Memoria",
+      "title": "Modelos de compatibilidad",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-813e-88dd-cebd10b66db4"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b5128155a51cea74e94172cf",
+      "db": "Memoria",
+      "title": "Experimento visual",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8155-a51c-ea74e94172cf"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b5128173a085f1d02a860265",
+      "db": "Memoria",
+      "title": "Aplicación",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8173-a085-f1d02a860265"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b5128180904be28afae5a5c7",
+      "db": "Memoria",
+      "title": "Estado del arte",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8180-904b-e28afae5a5c7"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281898df4cec9f2025cae",
+      "db": "Memoria",
+      "title": "Discusión",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8189-8df4-cec9f2025cae"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281c49f7ff38daaa405d4",
+      "db": "Memoria",
+      "title": "Conclusiones",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81c4-9f7f-f38daaa405d4"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281c8afe1fede8b5b64f0",
+      "db": "Memoria",
+      "title": "Metodología",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81c8-afe1-fede8b5b64f0"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281ef95c7df9867638d60",
+      "db": "Memoria",
+      "title": "Introducción",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81ef-95c7-df9867638d60"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281fe872cf29ef6b5b7d1",
+      "db": "Memoria",
+      "title": "Experimentos y resultados",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81fe-872c-f29ef6b5b7d1"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512812197b3e69d7504baf0",
+      "db": "Hitos",
+      "title": "Experimentos de compatibilidad completados",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8121-97b3-e69d7504baf0"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512812e93f5c86a2fc7b34e",
+      "db": "Hitos",
+      "title": "Integración multimodal completada",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-812e-93f5-c86a2fc7b34e"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512813fb6b6d808e0816ac6",
+      "db": "Hitos",
+      "title": "Anteproyecto entregado",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-813f-b6b6-d808e0816ac6"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281529ae7ea439ecf5f59",
+      "db": "Hitos",
+      "title": "100 relaciones recopiladas",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8152-9ae7-ea439ecf5f59"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281718ba8fa20ff7c85cb",
+      "db": "Hitos",
+      "title": "Piloto completado",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8171-8ba8-fa20ff7c85cb"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b5128173b141ccf0fd182e09",
+      "db": "Hitos",
+      "title": "Formulario validado",
+      "properties_changed": [
+        "Notas",
+        "Tareas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos",
+        "Reparar relación a tarea eliminada, con destino activo y deduplicación"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8173-b141-ccf0fd182e09"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512817faf88ceaf5c83b331",
+      "db": "Hitos",
+      "title": "Aplicación funcional",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-817f-af88-ceaf5c83b331"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b5128189a43ac6f08f0f29d8",
+      "db": "Hitos",
+      "title": "Hopfield evaluado",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8189-a43a-c6f08f0f29d8"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512819f9362c91bec992d09",
+      "db": "Hitos",
+      "title": "Dataset definitivo",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-819f-9362-c91bec992d09"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281cf9e85ff1622e7a4bc",
+      "db": "Hitos",
+      "title": "Baseline completado",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81cf-9e85-ff1622e7a4bc"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281d7ab26de0d826b9322",
+      "db": "Hitos",
+      "title": "250 relaciones recopiladas",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81d7-ab26-de0d826b9322"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281da8389e687dae34974",
+      "db": "Hitos",
+      "title": "Experimento visual completado",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81da-8389-e687dae34974"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281dfadb6c111f0dfee9d",
+      "db": "Hitos",
+      "title": "Memoria final",
+      "properties_changed": [
+        "Notas",
+        "date:Fecha objetivo:start",
+        "date:Fecha objetivo:end",
+        "date:Fecha objetivo:is_datetime"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos",
+        "Fechas solicitadas: ventana oficial o meta interna expresamente diferenciada"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81df-adb6-c111f0dfee9d"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281e685a5d70ea0343e5d",
+      "db": "Hitos",
+      "title": "Defensa",
+      "properties_changed": [
+        "Notas",
+        "date:Fecha objetivo:start",
+        "date:Fecha objetivo:end",
+        "date:Fecha objetivo:is_datetime"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos",
+        "Fechas solicitadas: ventana oficial o meta interna expresamente diferenciada"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81e6-85a5-d70ea0343e5d"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281eaabe5f6b24de07774",
+      "db": "Hitos",
+      "title": "Primer borrador de memoria",
+      "properties_changed": [
+        "Notas",
+        "date:Fecha objetivo:start",
+        "date:Fecha objetivo:end",
+        "date:Fecha objetivo:is_datetime"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos",
+        "Fechas solicitadas: ventana oficial o meta interna expresamente diferenciada"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81ea-abe5-f6b24de07774"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512811eab2cd126d3246f1c",
+      "db": "Preguntas",
+      "title": "¿Cuál debería ser la longitud máxima razonable del formulario?",
+      "properties_changed": [
+        "Respuesta"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-811e-ab2c-d126d3246f1c"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281518cd4f3659a108ff4",
+      "db": "Preguntas",
+      "title": "¿Qué requisitos éticos/formales exige la UMA?",
+      "properties_changed": [
+        "Respuesta"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8151-8cd4-f3659a108ff4"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b5128180b16ce6fcaf7ed235",
+      "db": "Preguntas",
+      "title": "¿Utilizar solo satisfacción como target o también compromiso y confianza?",
+      "properties_changed": [
+        "Respuesta"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8180-b16c-e6fcaf7ed235"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512819e9dcdef245229c016",
+      "db": "Preguntas",
+      "title": "¿Qué instrumento breve utilizar para apego?",
+      "properties_changed": [
+        "Respuesta"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-819e-9dcd-ef245229c016"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281a18e5eddd2667b135d",
+      "db": "Preguntas",
+      "title": "¿Qué escala usar para satisfacción relacional?",
+      "properties_changed": [
+        "Respuesta"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81a1-8e5e-ddd2667b135d"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281e89f69de6fc5d83f7f",
+      "db": "Preguntas",
+      "title": "¿Cómo construir exactamente la variable objetivo?",
+      "properties_changed": [
+        "Respuesta"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81e8-9f69-de6fc5d83f7f"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281fa9c74f773c22bb287",
+      "db": "Preguntas",
+      "title": "¿Qué arquitectura concreta de Modern Hopfield utilizar?",
+      "properties_changed": [
+        "Respuesta"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81fa-9c74-f773c22bb287"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3fa512f7b51281e0a007c2300af7dc89",
+      "db": "Recursos",
+      "title": "Anteproyecto presentado V2.1 — marco del proyecto",
+      "properties_changed": [
+        "Descripción"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3fa512f7-b512-81e0-a007-c2300af7dc89"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b512813c8e14fd5dab62b845",
+      "db": "Recursos",
+      "title": "Repositorio local del TFG",
+      "properties_changed": [
+        "Descripción"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-813c-8e14-fd5dab62b845"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281aaaf85e58362abdf60",
+      "db": "Recursos",
+      "title": "Contrato y linaje de variables v0.1",
+      "properties_changed": [
+        "Descripción"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81aa-af85-e58362abdf60"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281b8969ed0f4379e34dc",
+      "db": "Recursos",
+      "title": "Bibliografía local aportada",
+      "properties_changed": [
+        "Descripción"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81b8-969e-d0f4379e34dc"
+      },
+      "isError": false,
+      "verified": true
+    },
+    {
+      "id": "3ea512f7b51281fdbb68def9e99aef28",
+      "db": "Recursos",
+      "title": "Documentación metodológica local",
+      "properties_changed": [
+        "Descripción",
+        "userDefined:URL"
+      ],
+      "reason": [
+        "Sustituir nota/respuesta por vigencia concisa; conservar estado y hechos"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81fd-bb68-def9e99aef28"
+      },
+      "isError": false,
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-23",
+  "scientific_code_configs_and_AGENTS_unchanged": [
+    "AGENTS.md",
+    "src/tfg/data/schema.py",
+    "src/tfg/data/target.py",
+    "src/tfg/data/synthetic.py",
+    "src/tfg/evaluation/splits.py",
+    "configs/relationship.schema.json",
+    "configs/feature_registry.json",
+    "configs/baseline.json"
+  ],
+  "scientific_code_changed": [],
+  "proposal_path": "D:\\TFG\\Entregables\\Anteproyecto\\Anteproyecto_AntonioVera_V2_1_signed.pdf",
+  "proposal_sha256": "6e297d924ac44980a77a92ea409a418ba64205fa3fd83711d1fafc640ec2ee1b",
+  "local_links_checked": 219,
+  "broken_links": [],
+  "json_files_valid": 14,
+  "library_count": 63,
+  "analysis_ready": false,
+  "verification_scope": "Documental y hashes; no reentrenamiento ni batería de tests científicos.",
+  "signed_pdf_excluded_from_git": true,
+  "signed_pdf_tracked": false
+}

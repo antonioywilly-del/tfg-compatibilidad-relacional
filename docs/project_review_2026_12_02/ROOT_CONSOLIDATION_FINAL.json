@@ -1,0 +1,1205 @@
+{
+  "cut_date": "2026-12-02",
+  "consolidation_date": "2026-12-03",
+  "scope": "Limpieza y vigencia de páginas centrales, propiedades de decisiones y riesgos; sin cambio científico o de datos",
+  "main_report": {
+    "id": "42a512f7-b512-8130-b8f3-f71511d758dc",
+    "url": "https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc?pvs=204"
+  },
+  "created": {
+    "tasks": [
+      {
+        "id": "42a512f7-b512-81e0-b8d1-fa610badb280",
+        "url": "https://app.notion.com/p/42a512f7b51281e0b8d1fa610badb280?pvs=204",
+        "properties": {
+          "Tarea": "F4.01 — Consolidar Git y aislar la CLI sintética antes de migrar",
+          "Estado": "Siguiente",
+          "Área": "Documentación",
+          "Prioridad": "Alta",
+          "Qué hay que hacer": "Revisar exclusiones de datos privados, crear una versión local recuperable y evitar que ejecutar la CLI antigua sobrescriba el esquema o las evidencias del protocolo nuevo.",
+          "Notas": "Plan de ejecución derivado de revisión integral2-12. Trabajo pendiente; no se asignan horas realizadas ni se amplían las296previstas. Hallazgos técnicosGit/CLI documentados.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281c69f49f6fa3f2856b2"
+          ]
+        }
+      },
+      {
+        "id": "42a512f7-b512-81b4-b1f8-e5a2ef8d098d",
+        "url": "https://app.notion.com/p/42a512f7b51281b4b1f8e5a2ef8d098d?pvs=204",
+        "properties": {
+          "Tarea": "F6.01 — Implementar y evaluar el experimento visual acotado",
+          "Estado": "Bloqueado",
+          "Área": "CNN",
+          "Prioridad": "Alta",
+          "Qué hay que hacer": "Implementar extracción o transferencia visual y compararla con un baseline, usando protocolo, imágenes y etiquetas autorizados; informar incertidumbre y límites.",
+          "Notas": "Plan de ejecución derivado de revisión integral2-12. Trabajo pendiente; no se asignan horas realizadas ni se amplían las296previstas. Los criterios se comprobarán mediante implementación/evaluación, no por crear la tarea.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281ea9037c569b1973f25"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc"
+          ]
+        }
+      },
+      {
+        "id": "42a512f7-b512-814f-a4b5-e8da551c0b68",
+        "url": "https://app.notion.com/p/42a512f7b512814fa4b5e8da551c0b68?pvs=204",
+        "properties": {
+          "Tarea": "F7.02 — Comparar ranking, asignación e integración con el genético",
+          "Estado": "Bloqueado",
+          "Área": "Matching",
+          "Prioridad": "Alta",
+          "Qué hay que hacer": "Construir los comparadores de recomendación/asignación con los mismos candidatos, señales, restricciones y presupuesto. Evaluar solo con relevancia independiente cuando exista.",
+          "Notas": "Plan de ejecución derivado de revisión integral2-12. Trabajo pendiente; no se asignan horas realizadas ni se amplían las296previstas. Los criterios se comprobarán mediante implementación/evaluación, no por crear la tarea.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281eca883c7cc1a8a7fd5"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/421512f7b51281acb472d8062a57055f",
+            "https://app.notion.com/p/3ea512f7b5128107b4c1ee1d8b68aa0e"
+          ]
+        }
+      },
+      {
+        "id": "42a512f7-b512-814e-aa3b-f55c650c56a2",
+        "url": "https://app.notion.com/p/42a512f7b512814eaa3bf55c650c56a2?pvs=204",
+        "properties": {
+          "Tarea": "F8.01 — Implementar y evaluar Modern Hopfield frente a ranking directo",
+          "Estado": "Bloqueado",
+          "Área": "Hopfield",
+          "Prioridad": "Alta",
+          "Qué hay que hacer": "Implementar una variante acotada de Modern Hopfield y contrastarla con recuperación o ranking directo, reutilizando candidatos, señales y evaluación justificadas.",
+          "Notas": "Plan de ejecución derivado de revisión integral2-12. Trabajo pendiente; no se asignan horas realizadas ni se amplían las296previstas. Los criterios se comprobarán mediante implementación/evaluación, no por crear la tarea.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281559101ead1a97cbe9c"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/421512f7b51281acb472d8062a57055f"
+          ]
+        }
+      },
+      {
+        "id": "42a512f7-b512-812a-96b3-c0d7e415aeb4",
+        "url": "https://app.notion.com/p/42a512f7b512812a96b3c0d7e415aeb4?pvs=204",
+        "properties": {
+          "Tarea": "F9.01 — Construir la demo Streamlit y verificar el recorrido completo",
+          "Estado": "Bloqueado",
+          "Área": "Aplicación",
+          "Prioridad": "Alta",
+          "Qué hay que hacer": "Crear una demo que reciba perfiles y muestre candidatos ordenados con el método evaluado, usando ejemplos autorizados y explicando el alcance de sus resultados.",
+          "Notas": "Plan de ejecución derivado de revisión integral2-12. Trabajo pendiente; no se asignan horas realizadas ni se amplían las296previstas. Los criterios se comprobarán mediante implementación/evaluación, no por crear la tarea.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b5128145b8b4e0e91f950ed6"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/3ea512f7b5128107b4c1ee1d8b68aa0e"
+          ]
+        }
+      },
+      {
+        "id": "42a512f7-b512-8140-8791-df68fe411745",
+        "url": "https://app.notion.com/p/42a512f7b51281408791df68fe411745?pvs=204",
+        "properties": {
+          "Tarea": "F10.01 — Integrar memoria, resultados y reproducibilidad para depósito",
+          "Estado": "Siguiente",
+          "Área": "Memoria",
+          "Prioridad": "Alta",
+          "Qué hay que hacer": "Aprovechar los borradores existentes, redactar capítulos pendientes e integrar resultados, limitaciones, anexos y reproducción. Meta interna propuesta: borrador completo el31 de enero.",
+          "Notas": "Plan de ejecución derivado de revisión integral2-12. Trabajo pendiente; no se asignan horas realizadas ni se amplían las296previstas. Los criterios se comprobarán mediante implementación/evaluación, no por crear la tarea.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b512810a91cbed9408429ab9"
+          ]
+        }
+      },
+      {
+        "id": "42a512f7-b512-81e9-92e4-cfffa7f83914",
+        "url": "https://app.notion.com/p/42a512f7b51281e992e4cfffa7f83914?pvs=204",
+        "properties": {
+          "Tarea": "F10.02 — Confirmar trámites de convocatoria y preparar la defensa",
+          "Estado": "Siguiente",
+          "Área": "Documentación",
+          "Prioridad": "Alta",
+          "Qué hay que hacer": "Confirmar requisitos personales de convocatoria y preparar exposición, demo y preguntas. Entrega8–19febrero2027, informeTutor23febrero y defensa8–18marzo; día individual por asignar.",
+          "Notas": "Plan de ejecución derivado de revisión integral2-12. Trabajo pendiente; no se asignan horas realizadas ni se amplían las296previstas. Los criterios se comprobarán mediante implementación/evaluación, no por crear la tarea.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b512810a91cbed9408429ab9"
+          ]
+        }
+      }
+    ],
+    "decision": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"pages\":[{\"id\":\"42a512f7-b512-81d5-8cb2-eb2046a85aa8\",\"url\":\"https://app.notion.com/p/42a512f7b51281d58cb2eb2046a85aa8?pvs=204\",\"properties\":{\"DEC-ID\":\"DEC-046\",\"ID repositorio\":\"DEC-046\",\"Decisión\":\"Planificar la entrega en el segundo llamamiento febrero/marzo2027: solicitud y memoria8–19febrero; informeTutor23febrero; defensa8–18marzo. El día individual sigue por asignar.\",\"Estado\":\"Confirmado\",\"Área\":\"Documentación\",\"Fuente\":\"Aclaración explícita del investigador2-12-2026: «Febrero es la entrega; la defensa será en marzo». Calendario oficial ETSIInformática2026–27.\",\"Justificación\":\"Corrige la referencia inicial a presentación en febrero y permite planificar depósito/defensa por separado. Borrador31enero es meta interna propuesta; no son horas restantes o autorización institucional.\",\"date:Fecha:start\":\"2026-12-02\",\"date:Fecha:is_datetime\":0}}]}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "risk": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"pages\":[{\"id\":\"42a512f7-b512-8195-90e4-f7505f91d8b6\",\"url\":\"https://app.notion.com/p/42a512f7b512819590e4f7505f91d8b6?pvs=204\",\"properties\":{\"Riesgo\":\"Plazo de entrega frente a tramitación, captación y alcance\",\"Estado\":\"En seguimiento\",\"Categoría\":\"Planificación\",\"Impacto\":\"Alto\",\"Probabilidad\":\"Por evaluar\",\"Mitigación\":\"Cerrar versión mínima con tutor y estado institucional, medir captación y capacidad, revisar viabilidad en diciembre y preservar margen de escritura/revisión. Cambios de alcance o convocatoria requieren acuerdo.\",\"Notas\":\"Valoración cualitativa de revisión2-12; no probabilidad estimada. Entrega8–19febrero2027. Horas disponibles, aprobación y rendimiento de captación no acreditados.\",\"Fase\":[\"https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa\",\"https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59\",\"https://app.notion.com/p/3ea512f7b512811ba7add307aec42dd7\",\"https://app.notion.com/p/3ea512f7b512810a91cbed9408429ab9\"]}}]}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "weekly": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"pages\":[{\"id\":\"42a512f7-b512-8175-a684-f55379d91688\",\"url\":\"https://app.notion.com/p/42a512f7b5128175a684f55379d91688?pvs=204\",\"properties\":{\"Semana\":\"30 de noviembre–6 de diciembre de 2026 — revisión integral (corte 2-12)\",\"Estado general\":\"Revisión integral de15bases y536metadatos iniciales; calendario de entrega/defensa aclarado. F1.18–20 son entregas documentales; ingeniería sintética comprobada, recogida y ciencia real pendientes.\",\"Problemas\":\"Copia RAS/referente de apego, ratificación y ejecución SEM/Q, reglas finales T1, privacidad e institución; contrato legado, CLI que sobrescribe artefactos y Git sin historial. Captación y horas disponibles no acreditadas.\",\"Próximo objetivo\":\"Cerrar decisiones operativas y estado institucional, ejecutar F2.01 con ficticios/F2.02 y consolidar Git/CLI; después migración, piloto autorizado y captación. Redactar memoria en paralelo.\",\"date:Fecha inicio:start\":\"2026-11-30\",\"date:Fecha inicio:is_datetime\":0,\"date:Fecha fin:start\":\"2026-12-06\",\"date:Fecha fin:is_datetime\":0}}]}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    },
+    "resources": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"pages\":[{\"id\":\"42a512f7-b512-8150-b627-ede9d6dac971\",\"url\":\"https://app.notion.com/p/42a512f7b5128150b627ede9d6dac971?pvs=204\",\"properties\":{\"Recurso\":\"Estado vigente y revisión integral — 2 de diciembre de 2026\",\"Tipo\":\"Documentación\",\"Estado\":\"Disponible\",\"Área\":\"Documentación\",\"Descripción\":\"Resumen actual de alcance, decisiones, trabajo realizado y pendiente, auditoría técnica y plan condicionado hasta la entrega. Sustituye la repetición de cortes de avance en las páginas.\",\"userDefined:URL\":\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\"}},{\"id\":\"42a512f7-b512-8123-9671-d55e64f9a860\",\"url\":\"https://app.notion.com/p/42a512f7b51281239671d55e64f9a860?pvs=204\",\"properties\":{\"Recurso\":\"Calendario oficial TFG ETSI Informática 2026–27\",\"Tipo\":\"Documentación\",\"Estado\":\"Disponible\",\"Área\":\"Anteproyecto\",\"Descripción\":\"Segundo llamamiento: solicitud y memoria del 8 al 19 de febrero de 2027; informe del tutor hasta el 23 de febrero; defensa del 8 al 18 de marzo. Ventanas confirmadas por el investigador; día individual y requisitos personales por comprobar.\",\"userDefined:URL\":\"https://www.uma.es/etsi-informatica/info/162386/calendario-tfg-2026-27/\"}}],\"warnings\":[{\"index\":0,\"code\":\"create_warning\",\"message\":\"Wrote property \\\"URL\\\" using its data-source key \\\"userDefined:URL\\\". Use \\\"userDefined:URL\\\" in future calls.\"},{\"index\":1,\"code\":\"create_warning\",\"message\":\"Wrote property \\\"URL\\\" using its data-source key \\\"userDefined:URL\\\". Use \\\"userDefined:URL\\\" in future calls.\"}]}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "body_plans": [
+    {
+      "id": "3ea512f7b512818abba0c0a348247703",
+      "reason": "Portada única vigente, elimina acumulación de cortes obsoletos; preserva26bases/vistas y5hijas.",
+      "before_chars": 20800,
+      "after_chars": 8473
+    },
+    {
+      "id": "405512f7b5128106bba2ea2193ed5dca",
+      "reason": "Agenda actual única, preserva guion, dos recursos visuales y3hijas; elimina repetición de avances y ambigüedades ya contestadas.",
+      "before_chars": 21300,
+      "after_chars": 5978
+    },
+    {
+      "id": "3ea512f7b51281449b04fe4926e8b855",
+      "reason": "Unifica cierres pendientes de instrumentos/Q/T1 y conserva criterios sin aprobar.",
+      "before_chars": 5011,
+      "after_chars": 2460
+    },
+    {
+      "id": "3ea512f7b51281459d0cc8185a1ed6cc",
+      "reason": "Elimina duplicación de listas, mantiene preparación y cierre institucional sin resolver.",
+      "before_chars": 2267,
+      "after_chars": 1704
+    },
+    {
+      "id": "400512f7b512810fababfc88d1a6f259",
+      "reason": "Precisa bloqueos reales tras F1.18–20 sin completar el traspaso.",
+      "before_chars": 1759,
+      "after_chars": 2008
+    },
+    {
+      "id": "422512f7b51281b68116cc0f83d26aed",
+      "reason": "Unifica3suplementos sin tocar contactos, consulta, modelos, fuentes o4hijas; fecha el estado externo.",
+      "before_chars": 20136,
+      "after_chars": 17949
+    },
+    {
+      "id": "400512f7b51281e0a572e698667e2227",
+      "reason": "Retira dos anuncios repetidos y etiqueta propuestas históricas conservando DT01–08, fuentes y adendas únicas.",
+      "before_chars": 23166,
+      "after_chars": 22521
+    },
+    {
+      "id": "421512f7b51281e08dabfa92c2eb467a",
+      "reason": "Elimina cierre administrativo con recuentos obsoletos, preserva análisis postacta y3hijas.",
+      "before_chars": 18289,
+      "after_chars": 18113
+    },
+    {
+      "id": "3ea512f7b5128130a6c5ead120c9b352",
+      "reason": "Guía de mantenimiento única; conserva18equivalencias y3plantillas, elimina inventarios/recuentos iniciales repetidos.",
+      "before_chars": 8525,
+      "after_chars": 4022
+    }
+  ],
+  "mutations": [
+    {
+      "id": "3ea512f7b512818abba0c0a348247703",
+      "reason": "Portada única vigente, elimina acumulación de cortes obsoletos; preserva26bases/vistas y5hijas.",
+      "before_chars": 20800,
+      "after_chars": 8473,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"name\":\"APIResponseError\",\"code\":\"validation_error\",\"status\":400,\"headers\":{},\"body\":\"{\\\"object\\\":\\\"error\\\",\\\"status\\\":400,\\\"code\\\":\\\"validation_error\\\",\\\"message\\\":\\\"The \\\\\\\"replace_content\\\\\\\" command requires a \\\\\\\"new_str\\\\\\\" parameter.\\\",\\\"request_id\\\":\\\"6874b942-8c74-469d-bf99-9121816f7987\\\"}\",\"request_id\":\"6874b942-8c74-469d-bf99-9121816f7987\",\"message\":\"The \\\"replace_content\\\" command requires a \\\"new_str\\\" parameter.\"}"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "id": "405512f7b5128106bba2ea2193ed5dca",
+      "reason": "Agenda actual única, preserva guion, dos recursos visuales y3hijas; elimina repetición de avances y ambigüedades ya contestadas.",
+      "before_chars": 21300,
+      "after_chars": 5978,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"name\":\"APIResponseError\",\"code\":\"validation_error\",\"status\":400,\"headers\":{},\"body\":\"{\\\"object\\\":\\\"error\\\",\\\"status\\\":400,\\\"code\\\":\\\"validation_error\\\",\\\"message\\\":\\\"The \\\\\\\"replace_content\\\\\\\" command requires a \\\\\\\"new_str\\\\\\\" parameter.\\\",\\\"request_id\\\":\\\"e6bd6799-3fbb-4a90-b987-9c58103cce67\\\"}\",\"request_id\":\"e6bd6799-3fbb-4a90-b987-9c58103cce67\",\"message\":\"The \\\"replace_content\\\" command requires a \\\"new_str\\\" parameter.\"}"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "id": "3ea512f7b512818abba0c0a348247703",
+      "reason": "Portada única vigente, elimina acumulación de cortes obsoletos; preserva26bases/vistas y5hijas.",
+      "before_chars": 20800,
+      "after_chars": 8473,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-818a-bba0-c0a348247703\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "405512f7b5128106bba2ea2193ed5dca",
+      "reason": "Agenda actual única, preserva guion, dos recursos visuales y3hijas; elimina repetición de avances y ambigüedades ya contestadas.",
+      "before_chars": 21300,
+      "after_chars": 5978,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"405512f7-b512-8106-bba2-ea2193ed5dca\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281449b04fe4926e8b855",
+      "reason": "Unifica cierres pendientes de instrumentos/Q/T1 y conserva criterios sin aprobar.",
+      "before_chars": 5011,
+      "after_chars": 2460,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8144-9b04-fe4926e8b855\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281459d0cc8185a1ed6cc",
+      "reason": "Elimina duplicación de listas, mantiene preparación y cierre institucional sin resolver.",
+      "before_chars": 2267,
+      "after_chars": 1704,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8145-9d0c-c8185a1ed6cc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512810fababfc88d1a6f259",
+      "reason": "Precisa bloqueos reales tras F1.18–20 sin completar el traspaso.",
+      "before_chars": 1759,
+      "after_chars": 2008,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-810f-abab-fc88d1a6f259\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "422512f7b51281b68116cc0f83d26aed",
+      "reason": "Unifica3suplementos sin tocar contactos, consulta, modelos, fuentes o4hijas; fecha el estado externo.",
+      "before_chars": 20136,
+      "after_chars": 17949,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"422512f7-b512-81b6-8116-cc0f83d26aed\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281e0a572e698667e2227",
+      "reason": "Retira dos anuncios repetidos y etiqueta propuestas históricas conservando DT01–08, fuentes y adendas únicas.",
+      "before_chars": 23166,
+      "after_chars": 22521,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81e0-a572-e698667e2227\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281e08dabfa92c2eb467a",
+      "reason": "Elimina cierre administrativo con recuentos obsoletos, preserva análisis postacta y3hijas.",
+      "before_chars": 18289,
+      "after_chars": 18113,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81e0-8dab-fa92c2eb467a\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b5128130a6c5ead120c9b352",
+      "reason": "Guía de trazabilidad y mantenimiento consolidada",
+      "before_chars": 8525,
+      "after_chars": 4022,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8130-a6c5-ead120c9b352\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b512811dbd18eee9ebcd88aa",
+      "kind": "decision_properties",
+      "decision": "DEC-036",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-811d-bd18-eee9ebcd88aa\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b5128158a8b0ddbed1bfc1b3",
+      "kind": "decision_properties",
+      "decision": "DEC-035",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8158-a8b0-ddbed1bfc1b3\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b5128162b73cf7e5df544e01",
+      "kind": "decision_properties",
+      "decision": "DEC-038",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8162-b73c-f7e5df544e01\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b5128186bcf7e9ced740ee08",
+      "kind": "decision_properties",
+      "decision": "DEC-037",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8186-bcf7-e9ced740ee08\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b512819f86a0c674f2bed011",
+      "kind": "decision_properties",
+      "decision": "DEC-042",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-819f-86a0-c674f2bed011\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281ca91d9ebe9db5a5b89",
+      "kind": "decision_properties",
+      "decision": "DEC-041",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81ca-91d9-ebe9db5a5b89\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281e0801fdcb73a841c7c",
+      "kind": "decision_properties",
+      "decision": "DEC-039",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81e0-801f-dcb73a841c7c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "40c512f7b512816080a5fc5a72fef883",
+      "kind": "decision_properties",
+      "decision": "PROV-005",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"40c512f7-b512-8160-80a5-fc5a72fef883\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "405512f7b51281e7b49dca345f305814",
+      "kind": "decision_properties",
+      "decision": "PROV-001",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"405512f7-b512-81e7-b49d-ca345f305814\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "403512f7b5128138b2dec3350b9bca0c",
+      "kind": "decision_properties",
+      "decision": "PROV-004",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"403512f7-b512-8138-b2de-c3350b9bca0c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "403512f7b512815bbea1e460f7f6b31e",
+      "kind": "decision_properties",
+      "decision": "PROV-003",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"403512f7-b512-815b-bea1-e460f7f6b31e\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "403512f7b51281c58b38c3bec835b7db",
+      "kind": "decision_properties",
+      "decision": "PROV-002",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"403512f7-b512-81c5-8b38-c3bec835b7db\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281ad9c9ed27073310107",
+      "kind": "repair_deleted_task_mention",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81ad-9c9e-d27073310107\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128187b94fc67bc7f47507",
+      "kind": "repair_deleted_task_mention",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8187-b94f-c67bc7f47507\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7-b512-8113-aa9d-dcc1be16aeb6",
+      "kind": "risk_properties",
+      "risk": "Muestra no representativa",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8113-aa9d-dcc1be16aeb6\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7-b512-8165-8e41-e6f50d923633",
+      "kind": "risk_properties",
+      "risk": "Abandono del formulario",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8165-8e41-e6f50d923633\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7-b512-81a0-9159-e5bc0a4ce6ae",
+      "kind": "risk_properties",
+      "risk": "Hindsight bias",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81a0-9159-e5bc0a4ce6ae\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7-b512-81b3-8b5f-e88e3dea2495",
+      "kind": "risk_properties",
+      "risk": "Recall bias",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81b3-8b5f-e88e3dea2495\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7-b512-81f3-9714-e0fbe38f0674",
+      "kind": "risk_properties",
+      "risk": "Muestra pequeña",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81f3-9714-e0fbe38f0674\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "405512f7b5128106bba2ea2193ed5dca",
+      "kind": "spacing_readability",
+      "operations": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"405512f7-b512-8106-bba2-ea2193ed5dca\",\"warnings\":[{\"code\":\"no_match\",\"message\":\"No matches found for Registrar decisión, procedencia, condiciones y responsable; enlazar el informe correspondiente y actualizar la tarea existente. No marcar aprobación institucional o resultado científico por leer la agenda. El <mention url=\\\"https://app.notion.com/p/405512f7b51281eeb7d4e3285c49b4b7\\\">registro de23temas</mention> conserva trazabilidad histórica; esta página concentra los cierres actuales..\"}]}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281449b04fe4926e8b855",
+      "kind": "spacing_readability",
+      "operations": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"name\":\"APIResponseError\",\"code\":\"validation_error\",\"status\":400,\"headers\":{},\"body\":\"{\\\"object\\\":\\\"error\\\",\\\"status\\\":400,\\\"code\\\":\\\"validation_error\\\",\\\"message\\\":\\\"No matches found for - <mention url=\\\\\\\"https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f\\\\\\\">F1.18 — Especificación SEM</mention>: dos satisfacciones correlacionadas; Q compartido exige restricciones e identificación. El segundo orden libre no se identifica. La versión restringida no se valida por reproducir el mismo ajuste.\\\\n- <mention url=\\\\\\\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\\\\\\\">F1.19 — TIPI y pool</mention>: TIPI10/persona, apego ECR12 candidato y línea RAS7; copias/clave/anclajes y referente de apego por cerrar. El pool condicionado es29ítems/persona, no el formulario completo. La reducción con datos TFG está acordada, no ejecutada.\\\\n- <mention url=\\\\\\\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\\\\\\\">F1.20 — T1 y reglas temporales</mention>: últimos30días hasta R0/E elegidos por el investigador como propuesta. Formalizar extremos/calendario3/12meses, fechas aproximadas/episodios e instrucciones compatibles con RAS.\\\\n- <mention url=\\\\\\\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\\\\\\\">F1.05 — Alternativas de agregación</mention> y <mention url=\\\\\\\"https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e\\\\\\\">F1.06 — Comparación temporal</mention> conservan el razonamiento histórico. H0–100 es legado operativo, no el target SEM adoptado ni una contingencia automática..\\\\n\\\\nFetch the page again and base old_str on the current page text.\\\",\\\"additional_data\\\":{\\\"tool_error_code\\\":\\\"invalid_input\\\",\\\"tool_error_class\\\":\\\"validation\\\",\\\"tool_error_retryable\\\":\\\"false\\\",\\\"tool_error_message_template\\\":\\\"No matches found for {normalizedOldStrs}.\\\\n\\\\nFetch the page again and base old_str on the current page text.\\\"},\\\"request_id\\\":\\\"5702123f-10bb-4b83-bb24-c9e5894b6aab\\\"}\",\"additional_data\":{\"tool_error_code\":\"invalid_input\",\"tool_error_class\":\"validation\",\"tool_error_retryable\":\"false\",\"tool_error_message_template\":\"No matches found for {normalizedOldStrs}.\\n\\nFetch the page again and base old_str on the current page text.\"},\"request_id\":\"5702123f-10bb-4b83-bb24-c9e5894b6aab\",\"message\":\"No matches found for - <mention url=\\\"https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f\\\">F1.18 — Especificación SEM</mention>: dos satisfacciones correlacionadas; Q compartido exige restricciones e identificación. El segundo orden libre no se identifica. La versión restringida no se valida por reproducir el mismo ajuste.\\n- <mention url=\\\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\\\">F1.19 — TIPI y pool</mention>: TIPI10/persona, apego ECR12 candidato y línea RAS7; copias/clave/anclajes y referente de apego por cerrar. El pool condicionado es29ítems/persona, no el formulario completo. La reducción con datos TFG está acordada, no ejecutada.\\n- <mention url=\\\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\\\">F1.20 — T1 y reglas temporales</mention>: últimos30días hasta R0/E elegidos por el investigador como propuesta. Formalizar extremos/calendario3/12meses, fechas aproximadas/episodios e instrucciones compatibles con RAS.\\n- <mention url=\\\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\\\">F1.05 — Alternativas de agregación</mention> y <mention url=\\\"https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e\\\">F1.06 — Comparación temporal</mention> conservan el razonamiento histórico. H0–100 es legado operativo, no el target SEM adoptado ni una contingencia automática..\\n\\nFetch the page again and base old_str on the current page text.\"}"
+          }
+        ],
+        "structuredContent": {
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "id": "3ea512f7b51281449b04fe4926e8b855",
+      "kind": "spacing_recovery",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8144-9b04-fe4926e8b855\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b512811dbd18eee9ebcd88aa",
+      "kind": "decision_body",
+      "decision": "DEC-036",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-811d-bd18-eee9ebcd88aa\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b5128158a8b0ddbed1bfc1b3",
+      "kind": "decision_body",
+      "decision": "DEC-035",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8158-a8b0-ddbed1bfc1b3\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b5128162b73cf7e5df544e01",
+      "kind": "decision_body",
+      "decision": "DEC-038",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8162-b73c-f7e5df544e01\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b5128186bcf7e9ced740ee08",
+      "kind": "decision_body",
+      "decision": "DEC-037",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8186-bcf7-e9ced740ee08\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b512819f86a0c674f2bed011",
+      "kind": "decision_body",
+      "decision": "DEC-042",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-819f-86a0-c674f2bed011\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281ca91d9ebe9db5a5b89",
+      "kind": "decision_body",
+      "decision": "DEC-041",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81ca-91d9-ebe9db5a5b89\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281e0801fdcb73a841c7c",
+      "kind": "decision_body",
+      "decision": "DEC-039",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81e0-801f-dcb73a841c7c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "40c512f7b512816080a5fc5a72fef883",
+      "kind": "decision_body",
+      "decision": "PROV-005",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"40c512f7-b512-8160-80a5-fc5a72fef883\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "405512f7b51281e7b49dca345f305814",
+      "kind": "decision_body",
+      "decision": "PROV-001",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"405512f7-b512-81e7-b49d-ca345f305814\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "403512f7b5128138b2dec3350b9bca0c",
+      "kind": "decision_body",
+      "decision": "PROV-004",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"403512f7-b512-8138-b2de-c3350b9bca0c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "403512f7b512815bbea1e460f7f6b31e",
+      "kind": "decision_body",
+      "decision": "PROV-003",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"403512f7-b512-815b-bea1-e460f7f6b31e\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "403512f7b51281c58b38c3bec835b7db",
+      "kind": "decision_body",
+      "decision": "PROV-002",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"403512f7-b512-81c5-8b38-c3bec835b7db\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ],
+  "source_descriptions": [
+    [
+      "6cff3aba-d233-454a-8875-87333f23da32",
+      "Acciones y dependencias del TFG. Qué hay que hacer explica la ejecución sencilla; Completado requiere evidencia del criterio. Entregas documentales y pruebas sintéticas no cierran ciencia, ética o recogida."
+    ],
+    [
+      "c296ee00-834c-48b3-9588-0ec52ce4f209",
+      "Diez fases y296horas previstas del anteproyecto. Se conserva el presupuesto original; no son horas restantes o realizadas. Estado y criterios distinguen preparación de ejecución científica."
+    ],
+    [
+      "2f26bcbc-a81a-4841-b09e-6bf6f8f7fca8",
+      "Acuerdos, propuestas y antecedentes con procedencia. ID repositorio conserva equivalencias históricas. Confirmar una dirección no acredita su implementación o validación. DEC-046 recoge la convocatoria2027."
+    ],
+    [
+      "6a0a879d-7599-4bd3-a765-007cacbbe633",
+      "Hitos verificables. Entrega/solicitud8–19febrero2027, informeTutor23febrero y defensa8–18marzo; día individual pendiente. Fechas internas propuestas se indican en Notas."
+    ],
+    [
+      "862a096c-e4a0-4e0f-86ab-c19416127371",
+      "Planes y resultados de experimentos. La evidencia disponible es de ingeniería sintética; no demuestra rendimiento con personas. Conservar versión, split, etiquetas y evaluación independiente."
+    ],
+    [
+      "b1c8b0cb-5e08-4213-aa00-3d668e56e9fc",
+      "Cierres que requieren tutor o institución, con respuesta, fuente y estado real. Las decisiones ya confirmadas no se reabren por defecto; especificar lo que falta para aplicarlas."
+    ],
+    [
+      "c7a77309-ddcb-49ae-8998-8811154067c0",
+      "Capítulos y evidencia para la memoria. Los borradores son aportes parciales; Palabras y Revisión tutor solo se cumplimentan con información real. Resultados y limitaciones deben corresponder a estudios ejecutados."
+    ],
+    [
+      "dbf16d1a-466e-4029-bb97-e9d497ec8f88",
+      "Registro de reuniones cuando existan datos de sesión. El acta ya cumplimentada se conserva como página vinculada desde la guía; no se inventan fecha, asistentes ni reuniones al actualizar el proyecto."
+    ],
+    [
+      "d44f5c44-dda3-4870-a4a9-1b31a12af59c",
+      "Bibliografía del TFG: aportación, límites y lectura efectiva por fuente. Se conserva clasificación y notas revisadas; Citada en memoria distingue cita incorporada de sección prevista. Prioridad responde a decisiones y experimentos pendientes."
+    ],
+    [
+      "472e14bc-5807-4ffd-a27e-455095be5641",
+      "Diccionario de ingeniería legado:153campos y72derivados. Sus199predictoras candidatas no son banco final. H0–100, mínimo1mes y escalas agregadas requieren migraciónF2.03 al protocolo TIPI/RAS/SEM/T1; no usar con participantes sin cierre y validación."
+    ],
+    [
+      "8a5b8015-e9fc-43ad-8961-d3fffadf4d55",
+      "Inventario de89preguntas/bloques del diseño legado, con precisiones metodológicas actuales. No es GoogleForms publicado ni instrumento cerrado. Pool, copias, omisiones, privacidad y migración siguen pendientes; T0 se refiere a antes del inicio."
+    ],
+    [
+      "1f877eda-55b0-4442-b183-60c96777d2c6",
+      "Modelos y métricas de ingeniería con datos sintéticos. Probado no significa validado con personas. XGBoost, visión, Hopfield y aplicación conservan trabajo pendiente según anteproyecto."
+    ],
+    [
+      "aff7528e-b164-456d-8a83-6b365336bb9b",
+      "Riesgos metodológicos, técnicos y de planificación, con mitigación y evidencia. Evitar probabilidades o impacto cuantificados sin datos. La entrega2027 depende del cauce institucional, captación bilateral y capacidad."
+    ],
+    [
+      "1c9b9f58-bff8-4ed9-a96d-509c87d333dd",
+      "Cortes históricos de avance y bloqueos, sin repetirlos en cada página técnica. El estado vigente se concentra en la revisión integral. Horas trabajadas solo si se comunican; la semana en curso no acredita trabajo futuro."
+    ],
+    [
+      "d7e17d96-8666-42a8-b3a0-4f832d953186",
+      "Accesos a fuentes, documentación y recursos operativos existentes. Distinguir repositorio local de publicaciónGit, contrato legado de protocolo real y calendario oficial de metas internas."
+    ]
+  ],
+  "schema_checks": [
+    {
+      "id": "6cff3aba-d233-454a-8875-87333f23da32",
+      "schema_unchanged": true
+    },
+    {
+      "id": "c296ee00-834c-48b3-9588-0ec52ce4f209",
+      "schema_unchanged": true
+    },
+    {
+      "id": "2f26bcbc-a81a-4841-b09e-6bf6f8f7fca8",
+      "schema_unchanged": true
+    },
+    {
+      "id": "6a0a879d-7599-4bd3-a765-007cacbbe633",
+      "schema_unchanged": true
+    },
+    {
+      "id": "862a096c-e4a0-4e0f-86ab-c19416127371",
+      "schema_unchanged": true
+    },
+    {
+      "id": "b1c8b0cb-5e08-4213-aa00-3d668e56e9fc",
+      "schema_unchanged": true
+    },
+    {
+      "id": "c7a77309-ddcb-49ae-8998-8811154067c0",
+      "schema_unchanged": true
+    },
+    {
+      "id": "dbf16d1a-466e-4029-bb97-e9d497ec8f88",
+      "schema_unchanged": true
+    },
+    {
+      "id": "d44f5c44-dda3-4870-a4a9-1b31a12af59c",
+      "schema_unchanged": true
+    },
+    {
+      "id": "472e14bc-5807-4ffd-a27e-455095be5641",
+      "schema_unchanged": true
+    },
+    {
+      "id": "8a5b8015-e9fc-43ad-8961-d3fffadf4d55",
+      "schema_unchanged": true
+    },
+    {
+      "id": "1f877eda-55b0-4442-b183-60c96777d2c6",
+      "schema_unchanged": true
+    },
+    {
+      "id": "aff7528e-b164-456d-8a83-6b365336bb9b",
+      "schema_unchanged": true
+    },
+    {
+      "id": "1c9b9f58-bff8-4ed9-a96d-509c87d333dd",
+      "schema_unchanged": true
+    },
+    {
+      "id": "d7e17d96-8666-42a8-b3a0-4f832d953186",
+      "schema_unchanged": true
+    }
+  ],
+  "initial_inventory": [
+    {
+      "source": "collection://c296ee00-834c-48b3-9588-0ec52ce4f209",
+      "title": "Roadmap TFG",
+      "count": 10
+    },
+    {
+      "source": "collection://6cff3aba-d233-454a-8875-87333f23da32",
+      "title": "Tareas TFG",
+      "count": 36
+    },
+    {
+      "source": "collection://2f26bcbc-a81a-4841-b09e-6bf6f8f7fca8",
+      "title": "Decisiones TFG",
+      "count": 40
+    },
+    {
+      "source": "collection://6a0a879d-7599-4bd3-a765-007cacbbe633",
+      "title": "Hitos TFG",
+      "count": 15
+    },
+    {
+      "source": "collection://862a096c-e4a0-4e0f-86ab-c19416127371",
+      "title": "Experimentos TFG",
+      "count": 9
+    },
+    {
+      "source": "collection://b1c8b0cb-5e08-4213-aa00-3d668e56e9fc",
+      "title": "Preguntas Tutor",
+      "count": 7
+    },
+    {
+      "source": "collection://c7a77309-ddcb-49ae-8998-8811154067c0",
+      "title": "Memoria TFG",
+      "count": 12
+    },
+    {
+      "source": "collection://dbf16d1a-466e-4029-bb97-e9d497ec8f88",
+      "title": "Reuniones Tutor",
+      "count": 0
+    },
+    {
+      "source": "collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c",
+      "title": "Bibliografía TFG",
+      "count": 66
+    },
+    {
+      "source": "collection://472e14bc-5807-4ffd-a27e-455095be5641",
+      "title": "Variables Dataset",
+      "count": 225
+    },
+    {
+      "source": "collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55",
+      "title": "Formulario TFG",
+      "count": 89
+    },
+    {
+      "source": "collection://1f877eda-55b0-4442-b183-60c96777d2c6",
+      "title": "Modelos TFG",
+      "count": 4
+    },
+    {
+      "source": "collection://aff7528e-b164-456d-8a83-6b365336bb9b",
+      "title": "Riesgos TFG",
+      "count": 13
+    },
+    {
+      "source": "collection://1c9b9f58-bff8-4ed9-a96d-509c87d333dd",
+      "title": "Registro Semanal TFG",
+      "count": 5
+    },
+    {
+      "source": "collection://d7e17d96-8666-42a8-b3a0-4f832d953186",
+      "title": "Recursos TFG",
+      "count": 5
+    }
+  ],
+  "schemas_unchanged": true,
+  "allow_deleting_content_used": false,
+  "participants_written": false,
+  "acta_original_modified": false,
+  "notices": {
+    "invalid_argument_two_initial_calls": "Se exigía new_str; ambas llamadas iniciales fallaron sin mutar y se corrigieron",
+    "resources_url_normalization": "Notion guardó URL como userDefined:URL; ambos enlaces correctos. Avisado al usuario en commentary."
+  },
+  "spacing_warning_resolution": {
+    "guide": "Las tres operaciones de texto sin menciones se aplicaron. El cambio restante solo concernía etiqueta de una mención; Notion usa el título nativo Registro completo — 23 temas pendientes para revisar. No queda texto operativo pendiente.",
+    "target": "Refetch y sustituciones pequeñas sobre texto actual corrigen la operación rechazada."
+  },
+  "decision_bodies": [
+    {
+      "id": "421512f7b512811dbd18eee9ebcd88aa",
+      "decision": "DEC-036",
+      "before_chars": 621,
+      "after_chars": 683
+    },
+    {
+      "id": "421512f7b5128158a8b0ddbed1bfc1b3",
+      "decision": "DEC-035",
+      "before_chars": 1312,
+      "after_chars": 1500
+    },
+    {
+      "id": "421512f7b5128162b73cf7e5df544e01",
+      "decision": "DEC-038",
+      "before_chars": 706,
+      "after_chars": 788
+    },
+    {
+      "id": "421512f7b5128186bcf7e9ced740ee08",
+      "decision": "DEC-037",
+      "before_chars": 642,
+      "after_chars": 727
+    },
+    {
+      "id": "421512f7b512819f86a0c674f2bed011",
+      "decision": "DEC-042",
+      "before_chars": 565,
+      "after_chars": 735
+    },
+    {
+      "id": "421512f7b51281ca91d9ebe9db5a5b89",
+      "decision": "DEC-041",
+      "before_chars": 1096,
+      "after_chars": 1216
+    },
+    {
+      "id": "421512f7b51281e0801fdcb73a841c7c",
+      "decision": "DEC-039",
+      "before_chars": 650,
+      "after_chars": 744
+    },
+    {
+      "id": "40c512f7b512816080a5fc5a72fef883",
+      "decision": "PROV-005",
+      "before_chars": 2771,
+      "after_chars": 2881
+    },
+    {
+      "id": "405512f7b51281e7b49dca345f305814",
+      "decision": "PROV-001",
+      "before_chars": 3441,
+      "after_chars": 3570
+    },
+    {
+      "id": "403512f7b5128138b2dec3350b9bca0c",
+      "decision": "PROV-004",
+      "before_chars": 3443,
+      "after_chars": 3153
+    },
+    {
+      "id": "403512f7b512815bbea1e460f7f6b31e",
+      "decision": "PROV-003",
+      "before_chars": 3313,
+      "after_chars": 2876
+    },
+    {
+      "id": "403512f7b51281c58b38c3bec835b7db",
+      "decision": "PROV-002",
+      "before_chars": 2892,
+      "after_chars": 2524
+    }
+  ]
+}

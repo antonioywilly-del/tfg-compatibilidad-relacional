@@ -1,0 +1,117 @@
+{
+  "task": "F1.18",
+  "date": "2026-12-01",
+  "state": "Completado",
+  "completion_kind": "documentary_specification_and_structural_engineering",
+  "criteria_satisfied": 3,
+  "task_url": "https://app.notion.com/p/421512f7b512810e8e18dc89bb45581a",
+  "report_url": "https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f?pvs=204",
+  "tutor_brief_url": "https://app.notion.com/p/429512f7b51281f6aeecde6d9adb84e0?pvs=204",
+  "diagram_upload_source": "file-upload://429512f7-b512-8193-ba98-00b2572b9c8b",
+  "new_task_records": 0,
+  "new_databases": 0,
+  "new_scientific_decisions": 0,
+  "new_bibliography_records": [
+    {
+      "id": "F118-01",
+      "url": "https://app.notion.com/p/429512f7b5128126998fd45960a8a712?pvs=204",
+      "doi": "10.1007/s11336-016-9506-0"
+    },
+    {
+      "id": "F118-02",
+      "url": "https://app.notion.com/p/429512f7b5128123bce6d56b10b6ca3c?pvs=204",
+      "doi": "10.1037/a0029315"
+    },
+    {
+      "id": "F118-03",
+      "url": "https://app.notion.com/p/429512f7b51281aeb2e4c12a48981f73?pvs=204",
+      "doi": "10.1207/S15328007SEM0904_8"
+    }
+  ],
+  "bibliography_count": 66,
+  "active_counts": {
+    "total_tasks": 36,
+    "F1_total": 25,
+    "F1_states": {
+      "Pendiente tutor": 2,
+      "En progreso": 1,
+      "Completado": 21,
+      "Bloqueado": 1
+    },
+    "has_more": false
+  },
+  "count_reconciliation": {
+    "prior_2026_11_25": {
+      "total_tasks": 37,
+      "F1_total": 26,
+      "F1_completed": 20
+    },
+    "initial_active_query": {
+      "total_tasks": 36,
+      "F1_total": 25
+    },
+    "deleted_task_url": "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+    "deleted_task_title": "Cerrar instrumentos y longitud del formulario con el tutor",
+    "deletion_was_already_present_in_initial_active_query": true,
+    "deletion_by_this_delivery": false,
+    "deleted_record_recreated": false,
+    "deletion_is_not_a_scientific_resolution": true
+  },
+  "only_active_state_change": [
+    {
+      "task": "F1.18 — Especificar y comprobar la viabilidad del modelo de medida SEM",
+      "state": "Completado"
+    }
+  ],
+  "F1": "En progreso",
+  "F2": "En progreso",
+  "F1_20": "Pendiente tutor",
+  "target_closure": "Pendiente tutor",
+  "ethics_task": "En progreso",
+  "F1_17": "Bloqueado",
+  "management_pages_updated": [
+    {
+      "url": "https://app.notion.com/p/3ea512f7b512818abba0c0a348247703",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/421512f7b5128158a8b0ddbed1bfc1b3",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25",
+      "success": true
+    }
+  ],
+  "warnings_resolved": [
+    {
+      "warning": "Notion normalized URL property to userDefined:URL on3new bibliography records",
+      "resolution": "Schema-backed query confirmed all3original direct source URLs correctly saved."
+    }
+  ],
+  "safe_metadata_only": true,
+  "real_SEM_fitted": false,
+  "real_training": false,
+  "scientific_target_adopted": false,
+  "execution_ready": false
+}

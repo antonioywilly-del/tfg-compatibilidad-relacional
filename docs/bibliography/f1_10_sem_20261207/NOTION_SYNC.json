@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-07",
+  "task_url": "https://app.notion.com/p/400512f7b512810c90fcc4b9d68be37f",
+  "chapter_url": "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7",
+  "references": [
+    {
+      "id": "F110SEM-01",
+      "doi": "10.1037/0033-2909.103.3.411",
+      "notion_id": "42e512f7-b512-815a-90a8-d62061d9e786",
+      "notion_url": "https://app.notion.com/p/42e512f7b512815a90a8d62061d9e786?pvs=204"
+    },
+    {
+      "id": "F110SEM-02",
+      "doi": "10.1002/per.2169",
+      "notion_id": "42e512f7-b512-819c-8e9c-fb04cc698c22",
+      "notion_url": "https://app.notion.com/p/42e512f7b512819c8e9cfb04cc698c22?pvs=204"
+    },
+    {
+      "id": "F110SEM-03",
+      "doi": "10.1007/978-3-030-80519-7_1",
+      "notion_id": "42e512f7-b512-81dd-8dcb-fa728b510499",
+      "notion_url": "https://app.notion.com/p/42e512f7b51281dd8dcbfa728b510499?pvs=204"
+    },
+    {
+      "id": "F110SEM-04",
+      "doi": "10.25300/MISQ/2015/39.2.02",
+      "notion_id": "42e512f7-b512-8194-9783-ff88e7281246",
+      "notion_url": "https://app.notion.com/p/42e512f7b51281949783ff88e7281246?pvs=204"
+    },
+    {
+      "id": "F110SEM-05",
+      "doi": "10.1007/s11747-014-0403-8",
+      "notion_id": "42e512f7-b512-8169-b812-e8362c30cd24",
+      "notion_url": "https://app.notion.com/p/42e512f7b5128169b812e8362c30cd24?pvs=204"
+    },
+    {
+      "id": "F110SEM-06",
+      "doi": "10.3389/fpubh.2018.00149",
+      "notion_id": "42e512f7-b512-8120-89f5-fe7337bf894d",
+      "notion_url": "https://app.notion.com/p/42e512f7b512812089f5fe7337bf894d?pvs=204"
+    },
+    {
+      "id": "F110SEM-07",
+      "doi": "10.18637/jss.v048.i02",
+      "notion_id": "42e512f7-b512-81dd-9b3d-d3429494784d",
+      "notion_url": "https://app.notion.com/p/42e512f7b51281dd9b3dd3429494784d?pvs=204"
+    },
+    {
+      "id": "F110SEM-08",
+      "doi": "10.1177/1094428112474693",
+      "notion_id": "42e512f7-b512-8170-b65d-f60fa9170d3c",
+      "notion_url": "https://app.notion.com/p/42e512f7b5128170b65df60fa9170d3c?pvs=204"
+    },
+    {
+      "id": "F110SEM-09",
+      "doi": "10.1007/s11135-016-0401-7",
+      "notion_id": "42e512f7-b512-810c-a47d-e5d1db6f91d6",
+      "notion_url": "https://app.notion.com/p/42e512f7b512810ca47de5d1db6f91d6?pvs=204"
+    }
+  ],
+  "decisions": [
+    {
+      "repo": "DEC-048",
+      "notion_id": "42e512f7-b512-8101-9034-c43c694d5de3",
+      "notion_url": "https://app.notion.com/p/42e512f7b51281019034c43c694d5de3?pvs=204",
+      "notion_title": "DEC-031 — Prototipo SEM del dataset propuesto"
+    },
+    {
+      "repo": "DEC-050",
+      "notion_id": "42e512f7-b512-8105-8892-cbddcd016ce5",
+      "notion_url": "https://app.notion.com/p/42e512f7b51281058892cbddcd016ce5?pvs=204",
+      "notion_title": "DEC-032 — AFC diádico separado, APIM distinguible y DRSA selectiva"
+    },
+    {
+      "repo": "DEC-051",
+      "notion_id": "42e512f7-b512-815f-90ef-cf5e5de63a57",
+      "notion_url": "https://app.notion.com/p/42e512f7b512815f90efcf5e5de63a57?pvs=204",
+      "notion_title": "DEC-033 — Selección de ítems y candidatos PLS-SEM sin diseñar el modelo"
+    }
+  ],
+  "warnings": [
+    {
+      "index": 0,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    },
+    {
+      "index": 1,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    },
+    {
+      "index": 2,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    },
+    {
+      "index": 3,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    },
+    {
+      "index": 4,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    },
+    {
+      "index": 5,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    },
+    {
+      "index": 6,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    },
+    {
+      "index": 7,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    },
+    {
+      "index": 8,
+      "code": "create_warning",
+      "message": "Wrote property \"URL\" using its data-source key \"userDefined:URL\". Use \"userDefined:URL\" in future calls."
+    }
+  ],
+  "expected_bibliography_count": 75,
+  "expected_decision_count": 33,
+  "model_pls_designed": false,
+  "new_tasks": 0,
+  "new_databases": 0
+}

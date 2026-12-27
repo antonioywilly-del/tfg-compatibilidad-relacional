@@ -1,0 +1,93 @@
+{
+  "review_cut": "2026-12-02",
+  "execution_date": "2026-12-03",
+  "completed_through": 15,
+  "total": 69,
+  "records": [
+    {
+      "id": "3ea512f7b512816b8d67e3670ec232c8",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué objetivo describía mejor lo que buscabas? Estable sin horizonte definido; largo plazo con intención de continuidad; sin definir; otro.",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-816b-8d67-e3670ec232c8"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512816f8e81caa3e19dad9a",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Con qué frecuencia salías por ocio nocturno? (1 nunca; 2 menos de mensual; 3 mensual; 4 semanal; 5 varias veces/semana)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-816f-8e81-caa3e19dad9a"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281728461dcd2e953b8b8",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué objetivo describía mejor lo que buscabas? Estable sin horizonte definido; largo plazo con intención de continuidad; sin definir; otro.",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8172-8461-dcd2e953b8b8"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128178858ad2ded45a750b",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿En qué sector desarrollabas tu actividad principal?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8178-858a-d2ded45a750b"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512817bb449e6cd822c2312",
+      "db": "Formulario TFG",
+      "title": "Persona B — En general, ¿cuánta necesidad tenías de tomar tus propias decisiones? (1 muy poca; 3 intermedia; 5 mucha)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-817b-b449-e6cd822c2312"
+      },
+      "isError": false
+    }
+  ]
+}

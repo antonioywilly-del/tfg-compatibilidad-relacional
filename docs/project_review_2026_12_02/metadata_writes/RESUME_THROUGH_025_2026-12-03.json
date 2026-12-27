@@ -1,0 +1,101 @@
+{
+  "review_cut": "2026-12-02",
+  "execution_date": "2026-12-03",
+  "completed_through": 25,
+  "total": 69,
+  "records": [
+    {
+      "id": "3ea512f7b5128184bda3e0af51d779b3",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Con qué frecuencia salías por ocio nocturno? (1 nunca; 2 menos de mensual; 3 mensual; 4 semanal; 5 varias veces/semana)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8184-bda3-e0af51d779b3"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281859c5cf934a1721c8d",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Cuánta independencia deseabas mantener dentro de la pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8185-9c5c-f934a1721c8d"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128185be68cc28e73198c3",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué modelo de relación deseabas al inicio? Abierta es una categoría específica; otra no monogamia consensuada evita doble selección.",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8185-be68-cc28e73198c3"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128186875ceff5e2c19738",
+      "db": "Formulario TFG",
+      "title": "Persona A — Satisfacción relacional individual",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Fuente",
+        "Escala",
+        "Notas"
+      ],
+      "reason": [
+        "Vigencia y condición de diseño legado",
+        "RAS7 como línea vigente y treinta días como propuesta elegida"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8186-875c-eff5e2c19738"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512818a9962db7a0690b77f",
+      "db": "Formulario TFG",
+      "title": "Persona A — Bloque de apego global: ansiedad y evitación anteriores a esta relación",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas",
+        "Fuente",
+        "Pregunta",
+        "Escala"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas",
+        "Vigencia y condición de diseño legado",
+        "Candidatura de apego y referente no definitivo"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-818a-9962-db7a0690b77f"
+      },
+      "isError": false
+    }
+  ]
+}

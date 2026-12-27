@@ -1,0 +1,73 @@
+Comprobacion ficticia 2026-12-05
+CSV de origen: encabezados solamente
+lavaan 0.7.4 semTools 0.5.10 
+AFC continuo MLR y ordinal WLSMV convergen y son admisibles.
+Comprobando identificacion ordinal, paso 1 
+Comprobando identificacion ordinal, paso 2 
+Comprobando identificacion ordinal, paso 3 
+Comprobando identificacion ordinal, paso 4 
+Secuencia ordinal de invarianza DWLS: convergencia; no se contrasta invarianza humana.
+Estimando APIM con WLSMV robusto.
+$stat
+[1] 3.482603
+
+$df
+[1] 4
+
+$p.value
+[1] 0.4805285
+
+$se
+[1] "robust.sem"
+
+$stat.standard
+[1] 27.7939
+
+$stat.scaled
+[1] 3.347886
+
+$p.value.scaled
+[1] 0.5013811
+
+$scaling.factor
+[1] 8.301925
+
+$stat.adjusted
+[1] 3.028124
+
+$df.adjusted
+[1] 3.617954
+
+$p.value.adjusted
+[1] 0.4916118
+
+$stat.robust
+[1] 3.482603
+
+$p.value.robust
+[1] 0.4805285
+
+APIM conserva medida y admite contraste conjunto por rol.
+Scoring, bloqueo de copia sin confirmar, rangos, centro comun y DRSA: PASS.
+No se ha hecho potencia, recuperacion Monte Carlo, validacion ni ajuste con personas.
+R version 4.6.2 (2026-10-29 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] C
+system code page: 65001
+
+time zone: Europe/Madrid
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+ [1] MASS_7.3-66     compiler_4.6.2  parallel_4.6.2  lavaan_0.7-4   
+ [5] mnormt_2.1.2    pbivnorm_0.6.0  jsonlite_2.0.0  stats4_4.6.2   
+ [9] semTools_0.5-10 quadprog_1.5-8 

@@ -1,0 +1,1506 @@
+{
+  "source": "https://app.notion.com/p/403512f7b512818d992cd3856fa9bc53",
+  "consulted": "2026-12-03",
+  "observed_rows": 214,
+  "declared_rows": 225,
+  "variables": [
+    {
+      "legacy_name": "a_edad",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_edad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281ebb29accc275cce5a9"
+    },
+    {
+      "legacy_name": "a_estudios",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_estudios",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a49aebc01d28f6ab7d"
+    },
+    {
+      "legacy_name": "a_sector_profesional",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_sector_profesional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281ac8fd3eade03863e6a"
+    },
+    {
+      "legacy_name": "a_situacion_laboral",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_situacion_laboral",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281959ee6f6324d048b78"
+    },
+    {
+      "legacy_name": "a_zona",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_zona",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281979b7ff0a1e27d9400"
+    },
+    {
+      "legacy_name": "b_edad",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_edad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281c397f0d985d628507e"
+    },
+    {
+      "legacy_name": "b_estudios",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_estudios",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a288d5ff28837606e4"
+    },
+    {
+      "legacy_name": "b_sector_profesional",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_sector_profesional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e68ee4d918946fddb0"
+    },
+    {
+      "legacy_name": "b_situacion_laboral",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_situacion_laboral",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f89fbfd6296503fa29"
+    },
+    {
+      "legacy_name": "b_zona",
+      "construct": "T01 — Contexto personal previo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_zona",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512814790d8d27efa056bba"
+    },
+    {
+      "legacy_name": "distancia_aproximada_km",
+      "construct": "T02 — Distancia inicial del par",
+      "legacy_role": "T0_RAW",
+      "sources": "distancia_aproximada_km",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f88120da7c5adcef82"
+    },
+    {
+      "legacy_name": "a_apego_evitacion",
+      "construct": "T04 — Ansiedad y evitación de apego",
+      "legacy_role": "T0_RAW",
+      "sources": "a_apego_evitacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512816d857bda5e195a9304"
+    },
+    {
+      "legacy_name": "b_apego_ansiedad",
+      "construct": "T04 — Ansiedad y evitación de apego",
+      "legacy_role": "T0_RAW",
+      "sources": "b_apego_ansiedad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128192b47dfbe6087a89a0"
+    },
+    {
+      "legacy_name": "b_apego_evitacion",
+      "construct": "T04 — Ansiedad y evitación de apego",
+      "legacy_role": "T0_RAW",
+      "sources": "b_apego_evitacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512815c936feb89d9396a63"
+    },
+    {
+      "legacy_name": "a_necesidad_autonomia",
+      "construct": "T05 — Necesidad de autonomía personal",
+      "legacy_role": "T0_RAW",
+      "sources": "a_necesidad_autonomia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512817b9415f0d34532e844"
+    },
+    {
+      "legacy_name": "b_necesidad_autonomia",
+      "construct": "T05 — Necesidad de autonomía personal",
+      "legacy_role": "T0_RAW",
+      "sources": "b_necesidad_autonomia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512815f9717fb0b500dbe7d"
+    },
+    {
+      "legacy_name": "a_flexibilidad",
+      "construct": "T06 — Flexibilidad ante cambios",
+      "legacy_role": "T0_RAW",
+      "sources": "a_flexibilidad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281ad9caff47f1333751f"
+    },
+    {
+      "legacy_name": "b_flexibilidad",
+      "construct": "T06 — Flexibilidad ante cambios",
+      "legacy_role": "T0_RAW",
+      "sources": "b_flexibilidad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281799fe8ee6e615403f0"
+    },
+    {
+      "legacy_name": "a_estilo_conflicto",
+      "construct": "T07 — Tendencia previa ante desacuerdos",
+      "legacy_role": "T0_RAW",
+      "sources": "a_estilo_conflicto",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512813c8b69e2c60cc17bb0"
+    },
+    {
+      "legacy_name": "b_estilo_conflicto",
+      "construct": "T07 — Tendencia previa ante desacuerdos",
+      "legacy_role": "T0_RAW",
+      "sources": "b_estilo_conflicto",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818ba041dcd9c68ab831"
+    },
+    {
+      "legacy_name": "a_interes_actividades_sociales",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_actividades_sociales",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128130b9e2df6aff21625b"
+    },
+    {
+      "legacy_name": "a_interes_cine",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_cine",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512815ba8dfc3f61b847a6a"
+    },
+    {
+      "legacy_name": "a_interes_cultura",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_cultura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512812793b9f6d7bae8ee31"
+    },
+    {
+      "legacy_name": "a_interes_deporte",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_deporte",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128151961edf8c3350d607"
+    },
+    {
+      "legacy_name": "a_interes_gastronomia",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_gastronomia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128191a6fbf357ca792a10"
+    },
+    {
+      "legacy_name": "a_interes_lectura",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_lectura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f9bdc5de4eb79febeb"
+    },
+    {
+      "legacy_name": "a_interes_musica",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_musica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281aa855fc109ecb5becc"
+    },
+    {
+      "legacy_name": "a_interes_naturaleza",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_naturaleza",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a2b672ee72157b9347"
+    },
+    {
+      "legacy_name": "a_interes_ocio_nocturno",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_ocio_nocturno",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281dc8febf12d2e54868e"
+    },
+    {
+      "legacy_name": "a_interes_tecnologia",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_tecnologia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512813d801ee436846ada1f"
+    },
+    {
+      "legacy_name": "a_interes_viajes",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_viajes",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512814d9d2aed614141fea6"
+    },
+    {
+      "legacy_name": "a_interes_videojuegos",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_interes_videojuegos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128193bab1da588d66c3e9"
+    },
+    {
+      "legacy_name": "b_interes_actividades_sociales",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_actividades_sociales",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512810eb660f7cdb61e51de"
+    },
+    {
+      "legacy_name": "b_interes_cine",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_cine",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281cda638f3999cd5a0e0"
+    },
+    {
+      "legacy_name": "b_interes_cultura",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_cultura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281629d9ff94c7d5fb789"
+    },
+    {
+      "legacy_name": "b_interes_deporte",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_deporte",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e7b7deea92644e1c2a"
+    },
+    {
+      "legacy_name": "b_interes_gastronomia",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_gastronomia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512814f9a6ad6e1becf5a27"
+    },
+    {
+      "legacy_name": "b_interes_lectura",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_lectura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512814aa35dcb1d297695cf"
+    },
+    {
+      "legacy_name": "b_interes_musica",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_musica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811cb5d7f7cd782b76c2"
+    },
+    {
+      "legacy_name": "b_interes_naturaleza",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_naturaleza",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d09037d1bc45b50795"
+    },
+    {
+      "legacy_name": "b_interes_ocio_nocturno",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_ocio_nocturno",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281b2a206df5d985657e7"
+    },
+    {
+      "legacy_name": "b_interes_tecnologia",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_tecnologia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818e88fbd04139580877"
+    },
+    {
+      "legacy_name": "b_interes_viajes",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_viajes",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811c9bcac94df31bc4bd"
+    },
+    {
+      "legacy_name": "b_interes_videojuegos",
+      "construct": "T08 — Intereses personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_interes_videojuegos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512812b8d49fac4113cf52d"
+    },
+    {
+      "legacy_name": "a_valor_aventura",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_aventura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512810eb46cc05f79965ba9"
+    },
+    {
+      "legacy_name": "a_valor_carrera",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_carrera",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818488f3f8e6b5a23d80"
+    },
+    {
+      "legacy_name": "a_valor_crecimiento_personal",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_crecimiento_personal",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128174b5eef63963d32cce"
+    },
+    {
+      "legacy_name": "a_valor_estabilidad",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_estabilidad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128132bac6fa53c1493cfa"
+    },
+    {
+      "legacy_name": "a_valor_familia",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_familia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128108ad8bc43538b1ca62"
+    },
+    {
+      "legacy_name": "a_valor_independencia",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_independencia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281cbbf30c5b7e70c2c2f"
+    },
+    {
+      "legacy_name": "a_valor_salud",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_salud",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811ebf24f52b446f0ee6"
+    },
+    {
+      "legacy_name": "a_valor_situacion_economica",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_situacion_economica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811fb0a0d182844378d6"
+    },
+    {
+      "legacy_name": "a_valor_vida_social",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "a_valor_vida_social",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512813489cddfb4f64331c5"
+    },
+    {
+      "legacy_name": "b_valor_aventura",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_aventura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281bf9ce2d67a3d014be1"
+    },
+    {
+      "legacy_name": "b_valor_carrera",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_carrera",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512813988c4fce6a1db56dc"
+    },
+    {
+      "legacy_name": "b_valor_crecimiento_personal",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_crecimiento_personal",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281288ed1e248f9344d39"
+    },
+    {
+      "legacy_name": "b_valor_estabilidad",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_estabilidad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281929033f34a9275f4bc"
+    },
+    {
+      "legacy_name": "b_valor_familia",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_familia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281aca9b4db62c139c461"
+    },
+    {
+      "legacy_name": "b_valor_independencia",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_independencia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f48147d5f405fb4641"
+    },
+    {
+      "legacy_name": "b_valor_salud",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_salud",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d48753dcb9b44cc6e3"
+    },
+    {
+      "legacy_name": "b_valor_situacion_economica",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_situacion_economica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128166835bcd49e2f37ab6"
+    },
+    {
+      "legacy_name": "b_valor_vida_social",
+      "construct": "T09 — Importancia de valores personales",
+      "legacy_role": "T0_RAW",
+      "sources": "b_valor_vida_social",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128106b941f8ad1f03b282"
+    },
+    {
+      "legacy_name": "a_actitud_matrimonio",
+      "construct": "T10 — Proyecto relacional y familiar",
+      "legacy_role": "T0_RAW",
+      "sources": "a_actitud_matrimonio",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512816d836fe3a1e8e8ec74"
+    },
+    {
+      "legacy_name": "a_deseo_hijos",
+      "construct": "T10 — Proyecto relacional y familiar",
+      "legacy_role": "T0_RAW",
+      "sources": "a_deseo_hijos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512816d88e9cdf05228befe"
+    },
+    {
+      "legacy_name": "a_modelo_relacion",
+      "construct": "T10 — Proyecto relacional y familiar",
+      "legacy_role": "T0_RAW",
+      "sources": "a_modelo_relacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128159a2c3d41bed925510"
+    },
+    {
+      "legacy_name": "a_objetivo_relacional",
+      "construct": "T10 — Proyecto relacional y familiar",
+      "legacy_role": "T0_RAW",
+      "sources": "a_objetivo_relacional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a6b3daead80d1ad814"
+    },
+    {
+      "legacy_name": "b_actitud_matrimonio",
+      "construct": "T10 — Proyecto relacional y familiar",
+      "legacy_role": "T0_RAW",
+      "sources": "b_actitud_matrimonio",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d093b1e7946e82f096"
+    },
+    {
+      "legacy_name": "b_deseo_hijos",
+      "construct": "T10 — Proyecto relacional y familiar",
+      "legacy_role": "T0_RAW",
+      "sources": "b_deseo_hijos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128124a175cc8efa05bada"
+    },
+    {
+      "legacy_name": "b_modelo_relacion",
+      "construct": "T10 — Proyecto relacional y familiar",
+      "legacy_role": "T0_RAW",
+      "sources": "b_modelo_relacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a78753d2bf56894366"
+    },
+    {
+      "legacy_name": "b_objetivo_relacional",
+      "construct": "T10 — Proyecto relacional y familiar",
+      "legacy_role": "T0_RAW",
+      "sources": "b_objetivo_relacional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128131abe2edaa9f194a3d"
+    },
+    {
+      "legacy_name": "a_contacto_deseado",
+      "construct": "T11 — Expectativas de cercanía y ritmo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_contacto_deseado",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512810a9e28c9d15a970238"
+    },
+    {
+      "legacy_name": "a_encuentros_deseados",
+      "construct": "T11 — Expectativas de cercanía y ritmo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_encuentros_deseados",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d0b3a9d5227ac73de2"
+    },
+    {
+      "legacy_name": "a_independencia_deseada",
+      "construct": "T11 — Expectativas de cercanía y ritmo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_independencia_deseada",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281aaac2ec02cc572a21c"
+    },
+    {
+      "legacy_name": "a_ritmo_relacion",
+      "construct": "T11 — Expectativas de cercanía y ritmo",
+      "legacy_role": "T0_RAW",
+      "sources": "a_ritmo_relacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128121ad5ad777b7875fe3"
+    },
+    {
+      "legacy_name": "b_contacto_deseado",
+      "construct": "T11 — Expectativas de cercanía y ritmo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_contacto_deseado",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d48e98c50a84460a9b"
+    },
+    {
+      "legacy_name": "b_encuentros_deseados",
+      "construct": "T11 — Expectativas de cercanía y ritmo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_encuentros_deseados",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512813ca399e9b8efbaf16b"
+    },
+    {
+      "legacy_name": "b_independencia_deseada",
+      "construct": "T11 — Expectativas de cercanía y ritmo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_independencia_deseada",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281b28993efb5fb385997"
+    },
+    {
+      "legacy_name": "b_ritmo_relacion",
+      "construct": "T11 — Expectativas de cercanía y ritmo",
+      "legacy_role": "T0_RAW",
+      "sources": "b_ritmo_relacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128173be03e367af9ce560"
+    },
+    {
+      "legacy_name": "a_espacio_personal",
+      "construct": "T12 — Límites personales deseados",
+      "legacy_role": "T0_RAW",
+      "sources": "a_espacio_personal",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d6ad43e910c246b31c"
+    },
+    {
+      "legacy_name": "a_limites_amistades",
+      "construct": "T12 — Límites personales deseados",
+      "legacy_role": "T0_RAW",
+      "sources": "a_limites_amistades",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512817ba387c854a1370034"
+    },
+    {
+      "legacy_name": "a_limites_tiempo_individual",
+      "construct": "T12 — Límites personales deseados",
+      "legacy_role": "T0_RAW",
+      "sources": "a_limites_tiempo_individual",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128146b3b3fcb9d09df587"
+    },
+    {
+      "legacy_name": "a_privacidad_deseada",
+      "construct": "T12 — Límites personales deseados",
+      "legacy_role": "T0_RAW",
+      "sources": "a_privacidad_deseada",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281619e68c65eca87d572"
+    },
+    {
+      "legacy_name": "b_espacio_personal",
+      "construct": "T12 — Límites personales deseados",
+      "legacy_role": "T0_RAW",
+      "sources": "b_espacio_personal",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811fbc92e6b30f737679"
+    },
+    {
+      "legacy_name": "b_limites_amistades",
+      "construct": "T12 — Límites personales deseados",
+      "legacy_role": "T0_RAW",
+      "sources": "b_limites_amistades",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512810fbe84d781d618cb1f"
+    },
+    {
+      "legacy_name": "b_limites_tiempo_individual",
+      "construct": "T12 — Límites personales deseados",
+      "legacy_role": "T0_RAW",
+      "sources": "b_limites_tiempo_individual",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128176a8c4f59455beb412"
+    },
+    {
+      "legacy_name": "b_privacidad_deseada",
+      "construct": "T12 — Límites personales deseados",
+      "legacy_role": "T0_RAW",
+      "sources": "b_privacidad_deseada",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f487f7d68c49da912e"
+    },
+    {
+      "legacy_name": "a_centralidad_trabajo",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "a_centralidad_trabajo",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512814a8961e6ecfa3caa43"
+    },
+    {
+      "legacy_name": "a_frecuencia_ocio_nocturno",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "a_frecuencia_ocio_nocturno",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281df8e84c4b46a59772c"
+    },
+    {
+      "legacy_name": "a_horario_vital",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "a_horario_vital",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281b891cccad70ea37296"
+    },
+    {
+      "legacy_name": "a_integracion_familiar",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "a_integracion_familiar",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f3b60bf87290d78969"
+    },
+    {
+      "legacy_name": "a_movilidad_geografica",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "a_movilidad_geografica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f8a072e81a750ec073"
+    },
+    {
+      "legacy_name": "a_preferencia_mascotas",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_mascotas",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281fba09ce388a3d6704d"
+    },
+    {
+      "legacy_name": "a_preferencia_rutina",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_rutina",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d2a8dac5d992d7b844"
+    },
+    {
+      "legacy_name": "b_centralidad_trabajo",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "b_centralidad_trabajo",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f3a8bacebd48c372e6"
+    },
+    {
+      "legacy_name": "b_frecuencia_ocio_nocturno",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "b_frecuencia_ocio_nocturno",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818ea1c5c6027897b1d4"
+    },
+    {
+      "legacy_name": "b_horario_vital",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "b_horario_vital",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811bbbd0ec8ae75d1417"
+    },
+    {
+      "legacy_name": "b_integracion_familiar",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "b_integracion_familiar",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f18115eeb14434eeff"
+    },
+    {
+      "legacy_name": "b_movilidad_geografica",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "b_movilidad_geografica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281fa8405c4cee6ebd1d4"
+    },
+    {
+      "legacy_name": "b_preferencia_mascotas",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_mascotas",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281eeba41c4ae85d52614"
+    },
+    {
+      "legacy_name": "b_preferencia_rutina",
+      "construct": "T13 — Hábitos y disposición de vida",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_rutina",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281bd8135ec19260df5b8"
+    },
+    {
+      "legacy_name": "a_distancia_maxima_km",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "a_distancia_maxima_km",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281b981f8cad26b5215ac"
+    },
+    {
+      "legacy_name": "a_preferencia_edad_max",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_edad_max",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281799cc8cb6e02bc48c2"
+    },
+    {
+      "legacy_name": "a_preferencia_edad_min",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_edad_min",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281efa7e4fb19d12a5ecc"
+    },
+    {
+      "legacy_name": "a_preferencia_hijos",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_hijos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281fab2ffcc70b51716bb"
+    },
+    {
+      "legacy_name": "a_preferencia_objetivo_relacional",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_objetivo_relacional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281dd8e84f600e5419a14"
+    },
+    {
+      "legacy_name": "a_preferencia_ocio_nocturno_pareja",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_ocio_nocturno_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281139841de46d9ff2fd1"
+    },
+    {
+      "legacy_name": "a_preferencia_rutina_pareja",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_rutina_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128138957fd34feb914d92"
+    },
+    {
+      "legacy_name": "a_preferencia_valor_familia_pareja",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "a_preferencia_valor_familia_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512814db444dce4eb64dae1"
+    },
+    {
+      "legacy_name": "b_distancia_maxima_km",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "b_distancia_maxima_km",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e2b651c10af25d844d"
+    },
+    {
+      "legacy_name": "b_preferencia_edad_max",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_edad_max",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281bfbbbfc373de8f7ddc"
+    },
+    {
+      "legacy_name": "b_preferencia_edad_min",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_edad_min",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512813c8256ed9611a75d92"
+    },
+    {
+      "legacy_name": "b_preferencia_hijos",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_hijos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e195accaf03c06e709"
+    },
+    {
+      "legacy_name": "b_preferencia_objetivo_relacional",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_objetivo_relacional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128115b033c82c3e2464cf"
+    },
+    {
+      "legacy_name": "b_preferencia_ocio_nocturno_pareja",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_ocio_nocturno_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512810d9edae223c3c87dc8"
+    },
+    {
+      "legacy_name": "b_preferencia_rutina_pareja",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_rutina_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281c0bd41d6ffb1e3417c"
+    },
+    {
+      "legacy_name": "b_preferencia_valor_familia_pareja",
+      "construct": "T14 — Preferencias declaradas sobre posibles parejas",
+      "legacy_role": "T0_RAW",
+      "sources": "b_preferencia_valor_familia_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512817cba32cfc8dec03e20"
+    },
+    {
+      "legacy_name": "person_a_id",
+      "construct": "C01 — Identificación de relación y personas",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512812bb1a3e606e23a44d2"
+    },
+    {
+      "legacy_name": "person_b_id",
+      "construct": "C01 — Identificación de relación y personas",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811d9e16e82233f84af0"
+    },
+    {
+      "legacy_name": "relationship_id",
+      "construct": "C01 — Identificación de relación y personas",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128185bc68f981054804a1"
+    },
+    {
+      "legacy_name": "fecha_medicion",
+      "construct": "C02 — Administración y procedencia",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128140a589df5d5161c14e"
+    },
+    {
+      "legacy_name": "is_synthetic",
+      "construct": "C02 — Administración y procedencia",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281398d53cfbecc5dd422"
+    },
+    {
+      "legacy_name": "schema_version",
+      "construct": "C02 — Administración y procedencia",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281c6a580ccd3fcfb84cf"
+    },
+    {
+      "legacy_name": "consentimiento_a",
+      "construct": "C03 — Consentimiento y autorrespuesta",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281c7b238f89e67e343a8"
+    },
+    {
+      "legacy_name": "consentimiento_b",
+      "construct": "C03 — Consentimiento y autorrespuesta",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a385a6cee4351cc896"
+    },
+    {
+      "legacy_name": "respuesta_propia_a",
+      "construct": "C03 — Consentimiento y autorrespuesta",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128159adf8e499f2df86ed"
+    },
+    {
+      "legacy_name": "respuesta_propia_b",
+      "construct": "C03 — Consentimiento y autorrespuesta",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128111adffe63ac83e098d"
+    },
+    {
+      "legacy_name": "mayor_edad_actual_a",
+      "construct": "C04 — Mayoría de edad actual",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f0addfc6000ec94017"
+    },
+    {
+      "legacy_name": "mayor_edad_actual_b",
+      "construct": "C04 — Mayoría de edad actual",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281769738de7d89e274f3"
+    },
+    {
+      "legacy_name": "datos_completos",
+      "construct": "C05 — Completitud e integridad",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e18decc20bcb56d776"
+    },
+    {
+      "legacy_name": "respuesta_valida",
+      "construct": "C05 — Completitud e integridad",
+      "legacy_role": "CONTROL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e19975c9ba191acb31"
+    },
+    {
+      "legacy_name": "par_coincidencia_actitud_matrimonio",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_actitud_matrimonio, b_actitud_matrimonio",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d0a073ec08cc1ea315"
+    },
+    {
+      "legacy_name": "par_coincidencia_deseo_hijos",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_deseo_hijos, b_deseo_hijos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512815dbba0c6b7d6beb8de"
+    },
+    {
+      "legacy_name": "par_coincidencia_estilo_conflicto",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_estilo_conflicto, b_estilo_conflicto",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128102b102e912c9e19a13"
+    },
+    {
+      "legacy_name": "par_coincidencia_estudios",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_estudios, b_estudios",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818f892bd968c2f4ace3"
+    },
+    {
+      "legacy_name": "par_coincidencia_horario_vital",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_horario_vital, b_horario_vital",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512810ab82df8c889e4870b"
+    },
+    {
+      "legacy_name": "par_coincidencia_modelo_relacion",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_modelo_relacion, b_modelo_relacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512816e8ef3c2f139d8ec0c"
+    },
+    {
+      "legacy_name": "par_coincidencia_objetivo_relacional",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_objetivo_relacional, b_objetivo_relacional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281ebb275fc5df2ac1e5c"
+    },
+    {
+      "legacy_name": "par_coincidencia_preferencia_hijos",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_hijos, b_preferencia_hijos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128140a35cedf46d124c0c"
+    },
+    {
+      "legacy_name": "par_coincidencia_preferencia_mascotas",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_mascotas, b_preferencia_mascotas",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e6b970d0b0c30d56f5"
+    },
+    {
+      "legacy_name": "par_coincidencia_preferencia_objetivo_relacional",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_objetivo_relacional, b_preferencia_objetivo_relacional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d0a0e9f52557f662f8"
+    },
+    {
+      "legacy_name": "par_coincidencia_sector_profesional",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_sector_profesional, b_sector_profesional",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128131b709cebb7cfb92dd"
+    },
+    {
+      "legacy_name": "par_coincidencia_situacion_laboral",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_situacion_laboral, b_situacion_laboral",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818da2eafad49d3823ec"
+    },
+    {
+      "legacy_name": "par_coincidencia_zona",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_zona, b_zona",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281448b1ef0c20b7f3ef0"
+    },
+    {
+      "legacy_name": "par_diferencia_apego_ansiedad",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_apego_ansiedad, b_apego_ansiedad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512813e87e0ca438901b850"
+    },
+    {
+      "legacy_name": "par_diferencia_apego_evitacion",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_apego_evitacion, b_apego_evitacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128191b7f0edc074ef1a2b"
+    },
+    {
+      "legacy_name": "par_diferencia_big_five_a",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_big_five_a, b_big_five_a",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512816a9ee4e787e25cf06a"
+    },
+    {
+      "legacy_name": "par_diferencia_big_five_c",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_big_five_c, b_big_five_c",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811c9265fc77006bfc4b"
+    },
+    {
+      "legacy_name": "par_diferencia_big_five_e",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_big_five_e, b_big_five_e",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281929abeeb514f2c4f8d"
+    },
+    {
+      "legacy_name": "par_diferencia_big_five_n",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_big_five_n, b_big_five_n",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281759409e46053a2c2c8"
+    },
+    {
+      "legacy_name": "par_diferencia_big_five_o",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_big_five_o, b_big_five_o",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128112831cfb18fd3fb41a"
+    },
+    {
+      "legacy_name": "par_diferencia_centralidad_trabajo",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_centralidad_trabajo, b_centralidad_trabajo",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281ca9fb9f14252fe376e"
+    },
+    {
+      "legacy_name": "par_diferencia_contacto_deseado",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_contacto_deseado, b_contacto_deseado",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128101a12ac507bfcd8737"
+    },
+    {
+      "legacy_name": "par_diferencia_distancia_maxima_km",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_distancia_maxima_km, b_distancia_maxima_km",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281ae9470c8da47d4de7f"
+    },
+    {
+      "legacy_name": "par_diferencia_edad",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_edad, b_edad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f2a02cc679523965db"
+    },
+    {
+      "legacy_name": "par_diferencia_encuentros_deseados",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_encuentros_deseados, b_encuentros_deseados",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128180b458e85906eab044"
+    },
+    {
+      "legacy_name": "par_diferencia_espacio_personal",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_espacio_personal, b_espacio_personal",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281228bc6f8aca5be20d6"
+    },
+    {
+      "legacy_name": "par_diferencia_flexibilidad",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_flexibilidad, b_flexibilidad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128108a153f27492d94333"
+    },
+    {
+      "legacy_name": "par_diferencia_frecuencia_ocio_nocturno",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_frecuencia_ocio_nocturno, b_frecuencia_ocio_nocturno",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512819c840dc51e8b6e6920"
+    },
+    {
+      "legacy_name": "par_diferencia_independencia_deseada",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_independencia_deseada, b_independencia_deseada",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512811492caf0bfd08683fb"
+    },
+    {
+      "legacy_name": "par_diferencia_integracion_familiar",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_integracion_familiar, b_integracion_familiar",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281249bd0c10340fc4264"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_actividades_sociales",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_actividades_sociales, b_interes_actividades_sociales",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512819eb27dea6c7736579e"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_cine",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_cine, b_interes_cine",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818bb945e388a3e1e504"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_cultura",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_cultura, b_interes_cultura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128104870ddb6bc289b248"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_deporte",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_deporte, b_interes_deporte",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512812a8f97edf5e09712f1"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_gastronomia",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_gastronomia, b_interes_gastronomia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281699dfedd0746322c09"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_lectura",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_lectura, b_interes_lectura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128103ba8dc48da3d10081"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_musica",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_musica, b_interes_musica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512814fa85dcc8f9fef3392"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_naturaleza",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_naturaleza, b_interes_naturaleza",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a789e4c9d97a88ceb3"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_ocio_nocturno",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_ocio_nocturno, b_interes_ocio_nocturno",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128168ad27d2d68715be63"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_tecnologia",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_tecnologia, b_interes_tecnologia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512817b96f4c6daf6575ac3"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_viajes",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_viajes, b_interes_viajes",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281ad8681fe547ce6c050"
+    },
+    {
+      "legacy_name": "par_diferencia_interes_videojuegos",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_videojuegos, b_interes_videojuegos",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281d691d9eed5de0b4e98"
+    },
+    {
+      "legacy_name": "par_diferencia_limites_amistades",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_limites_amistades, b_limites_amistades",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512816bb001d8d9017c3400"
+    },
+    {
+      "legacy_name": "par_diferencia_limites_tiempo_individual",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_limites_tiempo_individual, b_limites_tiempo_individual",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512819b9165c9e4f95681aa"
+    },
+    {
+      "legacy_name": "par_diferencia_movilidad_geografica",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_movilidad_geografica, b_movilidad_geografica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128182bd66d0c05fba828d"
+    },
+    {
+      "legacy_name": "par_diferencia_necesidad_autonomia",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_necesidad_autonomia, b_necesidad_autonomia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128123992ede2a7c34e336"
+    },
+    {
+      "legacy_name": "par_diferencia_preferencia_edad_max",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_edad_max, b_preferencia_edad_max",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128141a4e4f6b53c5a5e2a"
+    },
+    {
+      "legacy_name": "par_diferencia_preferencia_edad_min",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_edad_min, b_preferencia_edad_min",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281768742eae769c2031e"
+    },
+    {
+      "legacy_name": "par_diferencia_preferencia_ocio_nocturno_pareja",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_ocio_nocturno_pareja, b_preferencia_ocio_nocturno_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512816eb8e8e6165739fbfa"
+    },
+    {
+      "legacy_name": "par_diferencia_preferencia_rutina",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_rutina, b_preferencia_rutina",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512816dbd65cd805bc0c909"
+    },
+    {
+      "legacy_name": "par_diferencia_preferencia_rutina_pareja",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_rutina_pareja, b_preferencia_rutina_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512815ba6dfd0a45c81da42"
+    },
+    {
+      "legacy_name": "par_diferencia_preferencia_valor_familia_pareja",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_valor_familia_pareja, b_preferencia_valor_familia_pareja",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512817e8f0dca96e78741fd"
+    },
+    {
+      "legacy_name": "par_diferencia_privacidad_deseada",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_privacidad_deseada, b_privacidad_deseada",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281709281daca8e9021ba"
+    },
+    {
+      "legacy_name": "par_diferencia_ritmo_relacion",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_ritmo_relacion, b_ritmo_relacion",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128119abc5c5c700a8c1ed"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_aventura",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_aventura, b_valor_aventura",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f7abf2c061190c344d"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_carrera",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_carrera, b_valor_carrera",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128197bc7ff9880eab8eec"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_crecimiento_personal",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_crecimiento_personal, b_valor_crecimiento_personal",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512817590d9d4bec5aeb11e"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_estabilidad",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_estabilidad, b_valor_estabilidad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f59a1eef97910e933f"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_familia",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_familia, b_valor_familia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818ea969c8631b11012a"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_independencia",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_independencia, b_valor_independencia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128154806eee58fd554ea1"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_salud",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_salud, b_valor_salud",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281829158d830322d6c07"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_situacion_economica",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_situacion_economica, b_valor_situacion_economica",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512818b9515c5c578a170ea"
+    },
+    {
+      "legacy_name": "par_diferencia_valor_vida_social",
+      "construct": "D01 — Contrastes univariados del par",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_vida_social, b_valor_vida_social",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281db94cee7105b036115"
+    },
+    {
+      "legacy_name": "par_distancia_personalidad",
+      "construct": "D02 — Resúmenes multivariados y edad media",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_big_five_o, a_big_five_c, a_big_five_e, a_big_five_a, a_big_five_n, b_big_five_o, b_big_five_c, b_big_five_e, b_big_five_a, b_big_five_n",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f6aa6dd03f04364b35"
+    },
+    {
+      "legacy_name": "par_distancia_valores",
+      "construct": "D02 — Resúmenes multivariados y edad media",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_familia, a_valor_carrera, a_valor_estabilidad, a_valor_aventura, a_valor_independencia, a_valor_crecimiento_personal, a_valor_situacion_economica, a_valor_vida_social, a_valor_salud, b_valor_familia, b_valor_carrera, b_valor_estabilidad, b_valor_aventura, b_valor_independencia, b_valor_crecimiento_personal, b_valor_situacion_economica, b_valor_vida_social, b_valor_salud",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512817fb336d10449756455"
+    },
+    {
+      "legacy_name": "par_edad_media",
+      "construct": "D02 — Resúmenes multivariados y edad media",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_edad, b_edad",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281578e72ff06965b9c09"
+    },
+    {
+      "legacy_name": "par_jaccard_intereses",
+      "construct": "D02 — Resúmenes multivariados y edad media",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_interes_deporte, a_interes_viajes, a_interes_naturaleza, a_interes_videojuegos, a_interes_cine, a_interes_musica, a_interes_lectura, a_interes_tecnologia, a_interes_cultura, a_interes_gastronomia, a_interes_ocio_nocturno, a_interes_actividades_sociales, b_interes_deporte, b_interes_viajes, b_interes_naturaleza, b_interes_videojuegos, b_interes_cine, b_interes_musica, b_interes_lectura, b_interes_tecnologia, b_interes_cultura, b_interes_gastronomia, b_interes_ocio_nocturno, b_interes_actividades_sociales",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128116ba48dfb911cb62f6"
+    },
+    {
+      "legacy_name": "par_similitud_personalidad",
+      "construct": "D02 — Resúmenes multivariados y edad media",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_big_five_o, a_big_five_c, a_big_five_e, a_big_five_a, a_big_five_n, b_big_five_o, b_big_five_c, b_big_five_e, b_big_five_a, b_big_five_n",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128146ae89e6bcbe42187c"
+    },
+    {
+      "legacy_name": "par_similitud_valores",
+      "construct": "D02 — Resúmenes multivariados y edad media",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_valor_familia, a_valor_carrera, a_valor_estabilidad, a_valor_aventura, a_valor_independencia, a_valor_crecimiento_personal, a_valor_situacion_economica, a_valor_vida_social, a_valor_salud, b_valor_familia, b_valor_carrera, b_valor_estabilidad, b_valor_aventura, b_valor_independencia, b_valor_crecimiento_personal, b_valor_situacion_economica, b_valor_vida_social, b_valor_salud",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e290dff68c6f263017"
+    },
+    {
+      "legacy_name": "par_ajuste_a_b",
+      "construct": "D03 — Ajuste dirigido de preferencias",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_edad_min, a_preferencia_edad_max, b_edad, a_distancia_maxima_km, distancia_aproximada_km, a_preferencia_hijos, b_deseo_hijos, a_preferencia_objetivo_relacional, b_objetivo_relacional, a_preferencia_rutina_pareja, b_preferencia_rutina, a_preferencia_ocio_nocturno_pareja, b_frecuencia_ocio_nocturno, a_preferencia_valor_familia_pareja, b_valor_familia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512814dbf73c07c071cec42"
+    },
+    {
+      "legacy_name": "par_ajuste_b_a",
+      "construct": "D03 — Ajuste dirigido de preferencias",
+      "legacy_role": "T0_DERIVED",
+      "sources": "b_preferencia_edad_min, b_preferencia_edad_max, a_edad, b_distancia_maxima_km, distancia_aproximada_km, b_preferencia_hijos, a_deseo_hijos, b_preferencia_objetivo_relacional, a_objetivo_relacional, b_preferencia_rutina_pareja, a_preferencia_rutina, b_preferencia_ocio_nocturno_pareja, a_frecuencia_ocio_nocturno, b_preferencia_valor_familia_pareja, a_valor_familia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281989ff9db59982f313f"
+    },
+    {
+      "legacy_name": "par_ajuste_reciproco",
+      "construct": "D04 — Resumen recíproco de ajuste",
+      "legacy_role": "T0_DERIVED",
+      "sources": "a_preferencia_edad_min, a_preferencia_edad_max, b_edad, a_distancia_maxima_km, distancia_aproximada_km, a_preferencia_hijos, b_deseo_hijos, a_preferencia_objetivo_relacional, b_objetivo_relacional, a_preferencia_rutina_pareja, b_preferencia_rutina, a_preferencia_ocio_nocturno_pareja, b_frecuencia_ocio_nocturno, a_preferencia_valor_familia_pareja, b_valor_familia, b_preferencia_edad_min, b_preferencia_edad_max, a_edad, b_distancia_maxima_km, distancia_aproximada_km, b_preferencia_hijos, a_deseo_hijos, b_preferencia_objetivo_relacional, a_objetivo_relacional, b_preferencia_rutina_pareja, a_preferencia_rutina, b_preferencia_ocio_nocturno_pareja, a_frecuencia_ocio_nocturno, b_preferencia_valor_familia_pareja, a_valor_familia",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128160a556d9b6727b1bf9"
+    },
+    {
+      "legacy_name": "satisfaccion_a",
+      "construct": "R01 — Satisfacción individual",
+      "legacy_role": "T1_TARGET",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281f486cae5a741cf0ab9"
+    },
+    {
+      "legacy_name": "satisfaccion_b",
+      "construct": "R01 — Satisfacción individual",
+      "legacy_role": "T1_TARGET",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281fe96d5d49ba28d1786"
+    },
+    {
+      "legacy_name": "calidad_relacion_0_100",
+      "construct": "R02 — Q bilateral operacional",
+      "legacy_role": "T1_TARGET",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e992b5fc1ae034cf89"
+    },
+    {
+      "legacy_name": "compromiso_a",
+      "construct": "R03 — Compromiso desarrollado",
+      "legacy_role": "T1_TARGET",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512813dbbbde87ea01b5a34"
+    },
+    {
+      "legacy_name": "compromiso_b",
+      "construct": "R03 — Compromiso desarrollado",
+      "legacy_role": "T1_TARGET",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a79c21fca6330e0a92"
+    },
+    {
+      "legacy_name": "confianza_a",
+      "construct": "R04 — Confianza desarrollada",
+      "legacy_role": "T1_TARGET",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e4a801f5c1bbe44a85"
+    },
+    {
+      "legacy_name": "confianza_b",
+      "construct": "R04 — Confianza desarrollada",
+      "legacy_role": "T1_TARGET",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281e0a8a3d310ff5a832a"
+    },
+    {
+      "legacy_name": "estado_relacion",
+      "construct": "R05 — Continuidad o finalización",
+      "legacy_role": "T1_VALIDATION",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128170929dc0c2ad368482"
+    },
+    {
+      "legacy_name": "duracion_relacion_meses",
+      "construct": "R06 — Duración observada",
+      "legacy_role": "T1_VALIDATION",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512812e9c15f9ed8e4aa906"
+    },
+    {
+      "legacy_name": "ventana_t1",
+      "construct": "R07 — Ventana de referencia del resultado",
+      "legacy_role": "T1_VALIDATION",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281c48b4ceb005f6c946e"
+    },
+    {
+      "legacy_name": "atraccion_a_b",
+      "construct": "V01 — Atracción dirigida complementaria",
+      "legacy_role": "EXPERIMENTAL_VISUAL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281b5acffd5f574c88db4"
+    },
+    {
+      "legacy_name": "atraccion_b_a",
+      "construct": "V01 — Atracción dirigida complementaria",
+      "legacy_role": "EXPERIMENTAL_VISUAL",
+      "sources": "Registro propio; no derivado de T0.",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281388649c08090d4488d"
+    }
+  ]
+}

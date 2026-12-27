@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-24",
+  "task": "F1.02",
+  "status": "completed_and_verified",
+  "report_path": "D:\\TFG\\docs\\bibliography\\PERSONALITY_INSTRUMENT_COMPARISON.md",
+  "report_sha256": "a09bb78a4b6d91ec1c66255298fff63edfd99e0e7c66845d37323f5af0f25ff5",
+  "report_notion_url": "https://app.notion.com/p/403512f7b51281168a3ce1e7542d03d9",
+  "task_url": "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+  "method": "Revisión instrumental focalizada; no revisión sistemática exhaustiva",
+  "resources": [
+    {
+      "id": "P1",
+      "source": "Soto y John 2017, N06 del proyecto",
+      "url": "https://doi.org/10.1016/j.jrp.2017.02.004",
+      "access": "Texto completo de autores, lectura focalizada",
+      "role": "Comparación de longitudes/dominos/facetas",
+      "limit": "No valida español ni recuerdo retrospectivo"
+    },
+    {
+      "id": "P2",
+      "source": "Gallardo-Pujol et al. 2022",
+      "url": "https://doi.org/10.1027/2698-1866/a000020",
+      "access": "Texto completo, métodos, tablas9/apéndiceB",
+      "role": "Adaptación española y contraste S/XS",
+      "limit": "Formas breves preliminares; jóvenes/mujeres predominantes; límites de invariancia; omega se cita de tabla9"
+    },
+    {
+      "id": "P3",
+      "source": "Formulario español BFI-2-S, Colby",
+      "url": "https://www.colby.edu/wp-content/uploads/2022/07/bfi2s-form-spanish.pdf",
+      "access": "Tres páginas",
+      "role": "Edición, ítems y clave de dominios",
+      "limit": "Posible inconsistencia de clave de facetas:18R repetido y15 ausente; no corregida"
+    },
+    {
+      "id": "P4",
+      "source": "Formulario español BFI-2-XS, Colby",
+      "url": "https://www.colby.edu/wp-content/uploads/2022/07/bfi2xs-form-spanish.pdf",
+      "access": "Dos páginas",
+      "role": "Versión y clave de dominios en orden español",
+      "limit": "No facetas; no importar clave inglesa"
+    },
+    {
+      "id": "P5",
+      "source": "Berkeley Personality Lab",
+      "url": "https://www.ocf.berkeley.edu/~johnlab/bfi.html",
+      "access": "Condiciones de uso",
+      "role": "Investigación no comercial y copyright",
+      "limit": "No se toma como prueba de cualquier traducción o versión ni de retrospectividad"
+    },
+    {
+      "id": "P6",
+      "source": "Renau et al.2013, TIPI-SPA v2",
+      "url": "https://gosling.psy.utexas.edu/wp-content/uploads/2014/09/TIPI-SPA-CAT.pdf",
+      "access": "Texto completo focalizado, métodos/límites/apéndice",
+      "role": "Validación española y clave v2",
+      "limit": "Distintas versiones, dificultades en afabilidad; no es traducción de Romero"
+    },
+    {
+      "id": "P7",
+      "source": "Romero et al.2012",
+      "url": "https://doi.org/10.1016/j.paid.2012.03.035",
+      "access": "Resumen editorial indexado; apertura directa403",
+      "role": "Evidencia TIPI en1181 adultos españoles",
+      "limit": "No lectura íntegra ni atribución de sus resultados a Renau"
+    },
+    {
+      "id": "P8",
+      "source": "Gosling, página TIPI y nota sobre alfa",
+      "url": "https://gosling.psy.utexas.edu/scales-weve-developed/ten-item-personality-measure-tipi/",
+      "access": "Materiales del autor y nota enlazada",
+      "role": "Uso, cálculo y límites de alfa en dos ítems",
+      "limit": "Traducciones de terceros se contrastan por separado; no se contactó autores"
+    },
+    {
+      "id": "P9",
+      "source": "Agree or agree a little? (2025)",
+      "url": "https://doi.org/10.1016/j.paid.2025.113323",
+      "access": "Resumen y secciones iniciales editoriales indexados; apertura directa403",
+      "role": "Cautela sobre anclajes y puntuaciones extremas",
+      "limit": "No lectura completa ni validación de cambio de anclajes en español"
+    }
+  ],
+  "resource_groups": 9,
+  "spanish_omega_validation_table9": {
+    "n": 210,
+    "S": {
+      "E": 0.85,
+      "A": 0.77,
+      "C": 0.86,
+      "N": 0.85,
+      "O": 0.86
+    },
+    "XS": {
+      "E": 0.55,
+      "A": 0.48,
+      "C": 0.68,
+      "N": 0.71,
+      "O": 0.6
+    }
+  },
+  "recommendation": "Mantener BFI-2-S español30/cinco dominios como candidato; XS/TIPI por carga y completo si cabe",
+  "unverified": [
+    "Sintaxis OSF no recuperable",
+    "Resolver posible inconsistencia de facetas antes de usarlas",
+    "Regla específica de prorrateo española",
+    "Validez de reconstrucción retrospectiva",
+    "Carga real y selección definitiva"
+  ],
+  "criteria_satisfied": 3,
+  "scientific_decisions_closed": false,
+  "scope_changed": false,
+  "verified_external_links": 14,
+  "notion_verification": "docs\\bibliography\\PERSONALITY_NOTION_VERIFICATION_2026-10-24.json",
+  "historical_reports_unchanged": [
+    "F1.10",
+    "F1.04"
+  ],
+  "open_f1_tasks_snapshot": 17,
+  "view_note": "Respecto al23-10, F1.02 y la revisión bibliográfica general dejaron de figurar; solo se cambió F1.02 en esta ejecución. No se infiere quién cambió la otra tarea ni se altera su estado.",
+  "comparison_only": true,
+  "scientific_code_changed": false,
+  "personal_reading_states_changed": false
+}

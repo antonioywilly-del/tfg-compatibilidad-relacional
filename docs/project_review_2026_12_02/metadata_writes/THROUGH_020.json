@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-02",
+  "completed_through": 20,
+  "total": 106,
+  "records": [
+    {
+      "id": "3ea512f7b51281608a79d58b901199df",
+      "db": "Experimentos TFG",
+      "title": "EXP-005",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8160-8a79-d58b901199df"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281a0ab2dd1ced7bc9a3c",
+      "db": "Experimentos TFG",
+      "title": "EXP-006",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81a0-ab2d-d1ced7bc9a3c"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281a89a2efdcddb83f087",
+      "db": "Experimentos TFG",
+      "title": "EXP-001",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81a8-9a2e-fdcddb83f087"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281a9b43cd63bdf4ff354",
+      "db": "Experimentos TFG",
+      "title": "EXP-004",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81a9-b43c-d63bdf4ff354"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281c0829af4cccdf57b23",
+      "db": "Experimentos TFG",
+      "title": "EXP-002",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81c0-829a-f4cccdf57b23"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281d8869fec01bfcecb93",
+      "db": "Experimentos TFG",
+      "title": "EXP-009",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81d8-869f-ec01bfcecb93"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281e783d1d2dc1543744a",
+      "db": "Experimentos TFG",
+      "title": "EXP-003",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81e7-83d1-d2dc1543744a"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281ee8078cbe4f61f6fac",
+      "db": "Experimentos TFG",
+      "title": "EXP-007",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81ee-8078-cbe4f61f6fac"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128101a227e9fcf8ccd7d9",
+      "db": "Formulario TFG",
+      "title": "Persona A — Consentimiento informado individual",
+      "properties_changed": [
+        "Fuente",
+        "Notas"
+      ],
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8101-a227-e9fcf8ccd7d9"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128105ad50fac0f6891ce3",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Cuánta independencia deseabas mantener dentro de la pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8105-ad50-fac0f6891ce3"
+      },
+      "isError": false
+    }
+  ]
+}

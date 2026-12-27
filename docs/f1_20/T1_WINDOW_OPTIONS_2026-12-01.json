@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "task": "F1.20",
+  "date": "2026-12-01",
+  "status": "research_and_selected_working_proposal_not_final_protocol",
+  "source_markdown": "D:\\TFG\\docs\\f1_20\\T1_WINDOW_OPTIONS_2026-12-01.md",
+  "source_markdown_sha256": "ff07e59c3c7c6b79a8cd35e4b1ab5d2edd246b98179aa3994f697b2ab0bf5233",
+  "user_selection": {
+    "date": "2026-12-01",
+    "source": "Respuesta explícita del investigador comunicada en esta sesión por agente principal",
+    "selected_option": "A",
+    "wording": "Últimos30 días de relación: hasta fecha común vigente o ruptura final",
+    "record_as": "Precisión de PROV-005, propuesta de trabajo seleccionada",
+    "window_preference_pending_from_zero": false,
+    "new_confirmed_scientific_DEC_inferred": false
+  },
+  "fixed_context": {
+    "design": "Retrospectivo histórico, no conversión a prospectivo",
+    "target_relationships": [
+      250,
+      400
+    ],
+    "both_self_report": true,
+    "T0": "Anterior al inicio de la relación, recordado",
+    "minimum_duration_months": 3,
+    "maximum_months_since_breakup_at_response": 12,
+    "each_response_eligibility_checked": true,
+    "months_are_automatically_90_or365_days": false
+  },
+  "options": [
+    {
+      "id": "A",
+      "label": "Últimos30 días por estado",
+      "current": "Hasta fecha común D",
+      "ended": "Hasta ruptura final del mismo episodio E/e",
+      "length_days_proposed": 30,
+      "same_horizon_since_start": false,
+      "same_stage": false,
+      "benefit": "Periodo acotado y cotejable; evita imponer memoria temprana remota a toda vigente larga",
+      "limits": [
+        "Reciente versus terminal",
+        "Recuerdo/desfase y supervivencia distintos",
+        "RAS temporal adaptada no validada",
+        "Agrupación requiere justificación/soporte"
+      ],
+      "selected_as_working_proposal_by_user": true,
+      "scientifically_or_institutionally_approved": false
+    },
+    {
+      "id": "B",
+      "label": "Horizonte común a tres meses",
+      "current": "Tramo de30 días hasta H=inicio+3 meses según cómputo a cerrar",
+      "ended": "Mismo H si alcanzado",
+      "length_days_proposed": 30,
+      "same_horizon_since_start": true,
+      "same_stage": "Nominal, no experiencia equivalente garantizada",
+      "benefit": "Misma etapa nominal",
+      "limits": [
+        "Recuerdo potencialmente remoto en vigentes largas",
+        "Inicio/cómputo exacto por fijar",
+        "Ventana centrada puede superar mínimo3 meses",
+        "Estimando temprano distinto"
+      ],
+      "selected_as_working_proposal_by_user": false,
+      "scientifically_or_institutionally_approved": false
+    },
+    {
+      "id": "C",
+      "label": "Global de la relación",
+      "current": "Trayectoria hasta D, en curso",
+      "ended": "Episodio terminado recordado hoy",
+      "length_days_proposed": null,
+      "same_horizon_since_start": false,
+      "same_stage": false,
+      "benefit": "Evaluación global intuitiva, sujeta a copia",
+      "limits": [
+        "Duración/etapas diferentes",
+        "Trayectoria incompleta frente a completa",
+        "Global no es media observada ni periodo30",
+        "Estado presente puede contaminar juicio"
+      ],
+      "selected_as_working_proposal_by_user": false,
+      "scientifically_or_institutionally_approved": false
+    }
+  ],
+  "recommendation": {
+    "working_option": "A",
+    "rationale": "Referencia acotada y viable para historias de duración variable; no exige a todas las vigentes largas recordar una etapa temprana remota",
+    "evidence_of_optimal_30_days": false,
+    "validated_for_RAS30": false,
+    "current_ended_equivalence_established": false,
+    "pooling_current_ended_adopted": false,
+    "T1_is_fixed_horizon_forecast": false
+  },
+  "candidate_formalisation": {
+    "current": "Hasta D común preestablecida, no hoy por persona",
+    "ended": "Hasta final E o evento e compartido",
+    "endpoint_convention": null,
+    "illustrative_complete_day_intervals": [
+      "[D-30,D)",
+      "[E-30,E) o [e-30,e) relativo al evento"
+    ],
+    "illustration_adopted_as_exact_boundary": false,
+    "anchor_selection_rule": null,
+    "response_lag_tolerance": null,
+    "date_disagreement_tolerance": null,
+    "episode_definition": null,
+    "month_computation": null
+  },
+  "event_anchor_proposal": {
+    "status": "proposed_not_psychometrically_validated",
+    "exact_calendar_day_universally_required": false,
+    "end_can_be_interval": true,
+    "interval_symbol": "[E_l,E_u]",
+    "same_episode_event_and_relative_period_confirmed_individually": true,
+    "date_overlap_alone_proves_same_event": false,
+    "agreement_proves_accurate_memory": false,
+    "replace_interval_by_midpoint": false,
+    "robust_eligibility": "Todos los finales/inicios plausibles deben satisfacer3/12 para las dos respuestas; rangos que cruzan frontera quedan en revisión",
+    "unclear_event_or_period": "review_no_primary_Q_until_resolved",
+    "exact_date_sensitivity": "Solo si soporte; reportar denominadores y selección residual"
+  },
+  "metadata_proposed": [
+    {
+      "field": "relationship_episode_and_window_id",
+      "purpose_and_limit": "Privado; una observación por par; no IDs reales en Git/Notion/X",
+      "real_values": null
+    },
+    {
+      "field": "window_family_and_version",
+      "purpose_and_limit": "A de trabajo, instrucciones/copia versión por cerrar",
+      "real_values": null
+    },
+    {
+      "field": "state_at_anchor",
+      "purpose_and_limit": "Distinguir vigente enD, finalizada enE y transición",
+      "real_values": null
+    },
+    {
+      "field": "anchor_D_or_event_e",
+      "purpose_and_limit": "Compartido y confirmado por cada miembro, no redefinido como hoy individual",
+      "real_values": null
+    },
+    {
+      "field": "start_end_anchor_precision_and_ranges",
+      "purpose_and_limit": "Precisión mínima suficiente; E puede ser [E_l,E_u]; no punto medio inventado",
+      "real_values": null
+    },
+    {
+      "field": "window_boundaries",
+      "purpose_and_limit": "Convención exacta de extremos pendiente; mostrar misma referencia",
+      "real_values": null
+    },
+    {
+      "field": "each_member_declared_reference",
+      "purpose_and_limit": "Comprobar mismo periodo/episodio, no satisfacción consensuada",
+      "real_values": null
+    },
+    {
+      "field": "response_dates_A_B_and_state_at_response",
+      "purpose_and_limit": "Desfase individual y ruptura entre respuestas",
+      "real_values": null
+    },
+    {
+      "field": "duration_and_elapsed_since_breakup_for_each_response",
+      "purpose_and_limit": "Tres/doce según regla de meses por cerrar; comprobación robusta candidata sobre intervalos",
+      "real_values": null
+    },
+    {
+      "field": "nonrecall_refusal_notapplicable_technicalfailure",
+      "purpose_and_limit": "Motivos separados y disposición de revisión",
+      "real_values": null
+    },
+    {
+      "field": "exact_approximate_event_flags",
+      "purpose_and_limit": "Sensibilidad exacta con soporte y denominadores, no prueba de ausencia de sesgo",
+      "real_values": null
+    }
+  ],
+  "mixed_status_cases": [
+    {
+      "case": "A vigente al responder; ruptura antes de B",
+      "disposition": "Conservar D/ventana fijada; si B usa mismo periodo, revisar desfase y contexto; no reanclar a E automáticamente"
+    },
+    {
+      "case": "A usa D; B usa E/global",
+      "disposition": "Incompatible pendiente, sin Q principal hasta resolución autorizada"
+    },
+    {
+      "case": "Discrepan en ruptura/inicio/episodio",
+      "disposition": "Registrar incertidumbre y aclaración factual privada, no consenso emocional ni elección por Q"
+    },
+    {
+      "case": "Mismo evento/periodo, calendario aproximado",
+      "disposition": "Candidato por evento bajo propuesta robusta3/12 y flags; no inventar día"
+    },
+    {
+      "case": "Segundo envío supera12 meses o rango cruza límite",
+      "disposition": "Revisar elegibilidad; primer envío no da validez indefinida al otro"
+    },
+    {
+      "case": "Reconciliación/múltiples episodios",
+      "disposition": "Regla previa y una observación por par; sin duplicar/elegir favorable"
+    },
+    {
+      "case": "No recuerda periodo o falta informante",
+      "disposition": "Ausencia/revisión; no proxy ni imputaciónT1"
+    }
+  ],
+  "measurement": {
+    "RAS_copy_text_order_key": null,
+    "RAS_source_negative_positions": null,
+    "window_adaptation_approved": false,
+    "pilot_comprehension_equals_psychometric_validation": false,
+    "individual_SA_SB_retained": true,
+    "compatible_period_is_not_equal_satisfaction": true,
+    "SEM_eliminates_memory_bias": false
+  },
+  "analysis_limits": {
+    "state_duration_window_controls_in_XT0": false,
+    "pick_window_by_lowest_test_MAE": false,
+    "alternative_window_sensitivity_possible_from_A_only": false,
+    "separate_models_or_subgroups_guaranteed": false,
+    "component_disjoint_split_eliminates_recall_bias": false,
+    "additional_prospective_cohort_added": false
+  },
+  "remaining": [
+    "Extremos y anclas operativos",
+    "Cómputo de meses/episodio y rangos elegibilidad",
+    "Reglas de desfase y transición/mixed-status",
+    "Copia/instrucciones/uso RAS",
+    "Pruebas autorizadas de comprensión y recuerdo",
+    "Equivalencia/invariancia y condiciones de agrupación",
+    "Omisiones y muestra analítica"
+  ],
+  "sources": [
+    {
+      "id": "ZYGAR2020",
+      "doi": "10.1525/collabra.278",
+      "url": "https://online.ucpress.edu/collabra/article/6/1/7/113053/Recalling-Experiences-Looking-at-Momentary",
+      "reading": "Lectura primaria actual de métodos, medidas, RQ1–3 y limitaciones, no lectura lineal exhaustiva.",
+      "evidence": "ESM14/28 días, retrospectiva de ítems ESM y global CSI16/PNRQ; sesgo especialmente en molestia y moderación por evaluación concurrente.",
+      "limits": "No RAS, ventana30 óptima, validación de exparejas o recuerdo de años.",
+      "accessed_on": "2026-12-01",
+      "primary": true
+    },
+    {
+      "id": "PEETZ2022",
+      "doi": "10.1177/02654075221084280",
+      "url": "https://journals.sagepub.com/doi/10.1177/02654075221084280",
+      "reading": "Resumen y planteamiento/método focal leídos directamente en artículo primario abierto.",
+      "evidence": "Recuerdo6/12 meses comparado con informes contemporáneos; proyección de sentimientos actuales y manipulación del foco.",
+      "limits": "No corte óptimo de12 meses postruptura ni validación de ventana RAS30.",
+      "accessed_on": "2026-12-01",
+      "primary": true
+    },
+    {
+      "id": "SMYTH2020",
+      "doi": "10.1177/0265407520907150",
+      "url": "https://journals.sagepub.com/doi/10.1177/0265407520907150",
+      "reading": "Resumen editorial primario, acceso restringido; no texto completo.",
+      "evidence": "Diseño longitudinal informa sesgo de evaluación retrospectiva después de ruptura.",
+      "limits": "No transferir magnitudes, correcciones individuales o tasa de captación al TFG.",
+      "accessed_on": "2026-12-01",
+      "primary": true
+    },
+    {
+      "id": "MCFARLAND_ROSS1987",
+      "doi": "10.1177/0146167287132008",
+      "url": "https://journals.sagepub.com/doi/10.1177/0146167287132008",
+      "reading": "Resumen editorial primario leído directamente; no texto completo.",
+      "evidence": "Recuerdo tras dos meses se desplaza hacia impresiones posteriores.",
+      "limits": "No valida ventana ni cuantifica memoriaT0/T1 del TFG.",
+      "accessed_on": "2026-12-01",
+      "primary": true
+    },
+    {
+      "id": "KARNEY_COOMBS2000",
+      "doi": "10.1177/01461672002610006",
+      "url": "https://journals.sagepub.com/doi/10.1177/01461672002610006",
+      "reading": "Resumen editorial primario actual; no texto completo.",
+      "evidence": "Comparación retrospectiva/longitudinal en trayectorias largas de esposas.",
+      "limits": "No universalidad del sesgo ni horizonte temprano óptimo.",
+      "accessed_on": "2026-12-01",
+      "primary": true
+    },
+    {
+      "id": "BRETANA2022",
+      "doi": "10.3389/fpsyg.2021.794942",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.794942/full",
+      "reading": "Instrumentos releídos directamente, consulta focal del artículo primario.",
+      "evidence": "Uso RAS7 en estudio diádico español; no establece ventana30 retrospectiva.",
+      "limits": "No formulario exacto/licencia de adaptación/clave del proyecto ni invariancia actual-finalizada.",
+      "accessed_on": "2026-12-01",
+      "primary": true
+    },
+    {
+      "id": "MOLERO2016",
+      "doi": "10.1111/pere.12117",
+      "url": "https://doi.org/10.1111/pere.12117",
+      "reading": "Ficha editorial reabierta hoy. Manuscrito UNED timeout; la lectura focal de método se conserva del25-11 en F1.19.",
+      "evidence": "Antecedente español de RAS documentado en F1.19.",
+      "limits": "No se finge nueva lectura íntegra actual ni se cierra copia/ventana.",
+      "accessed_on": "2026-12-01",
+      "primary": true
+    }
+  ],
+  "execution": {
+    "notion_written": false,
+    "catalog_changed": false,
+    "active_code_changed": false,
+    "forms_created": false,
+    "participant_data_collected": false,
+    "psychometric_validation_executed": false,
+    "institutional_approval_inferred": false
+  }
+}

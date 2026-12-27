@@ -1,0 +1,249 @@
+[
+  {
+    "bloque": "S12",
+    "pregunta": "¿Te interesaba alguna de las actividades o temas de la lista?",
+    "tipo": "filtro",
+    "opciones": {
+      "Sí, quiero indicar cuáles": "seleccion",
+      "Ninguno de la lista": "ceros",
+      "No lo recuerdo": "sin_recuerdo",
+      "Prefiero no responder": "omision"
+    }
+  },
+  {
+    "bloque": "S12",
+    "pregunta": "¿Qué actividades o temas te interesaban entonces? Marca todos los que correspondan.",
+    "tipo": "casillas_condicionales",
+    "opciones": {
+      "Actividades sociales": {
+        "campo": "interes_actividades_sociales",
+        "fila_excel": 26
+      },
+      "Cine": {
+        "campo": "interes_cine",
+        "fila_excel": 27
+      },
+      "Cultura (teatro o museos)": {
+        "campo": "interes_cultura",
+        "fila_excel": 28
+      },
+      "Deporte": {
+        "campo": "interes_deporte",
+        "fila_excel": 29
+      },
+      "Gastronomía": {
+        "campo": "interes_gastronomia",
+        "fila_excel": 30
+      },
+      "Lectura": {
+        "campo": "interes_lectura",
+        "fila_excel": 31
+      },
+      "Música": {
+        "campo": "interes_musica",
+        "fila_excel": 32
+      },
+      "Naturaleza": {
+        "campo": "interes_naturaleza",
+        "fila_excel": 33
+      },
+      "Ocio nocturno": {
+        "campo": "interes_ocio_nocturno",
+        "fila_excel": 34
+      },
+      "Tecnología": {
+        "campo": "interes_tecnologia",
+        "fila_excel": 35
+      },
+      "Viajes": {
+        "campo": "interes_viajes",
+        "fila_excel": 36
+      },
+      "Videojuegos": {
+        "campo": "interes_videojuegos",
+        "fila_excel": 37
+      },
+      "Mascotas": {
+        "campo": "interes_mascotas",
+        "fila_excel": 38
+      }
+    },
+    "reglas": {
+      "seleccion": {
+        "minimo": 1,
+        "marcada": 1,
+        "no_marcada": 0
+      },
+      "ceros": 0,
+      "sin_recuerdo": null,
+      "omision": null,
+      "contradiccion": "revisar"
+    }
+  },
+  {
+    "bloque": "S13",
+    "pregunta": "Si podías elegir cuándo despertarte y acostarte, ¿qué horario se acercaba más a tu ritmo natural? Las horas son orientativas.",
+    "campo": "horario_vital",
+    "fila_excel": 39,
+    "tipo": "unica",
+    "en_blanco": null,
+    "opciones": {
+      "Muy matutino · Despertar de 05:00 a 06:30 y acostarse de 21:00 a 22:30": "matutino_extremo",
+      "Moderadamente matutino · Despertar de 06:30 a 07:30 y acostarse de 22:30 a 23:30": "matutino_moderado",
+      "Intermedio · Despertar de 07:30 a 08:30 y acostarse de 23:00 a 00:30": "intermedio",
+      "Moderadamente vespertino · Despertar de 08:30 a 10:00 y acostarse de 00:30 a 02:00": "vespertino_moderado",
+      "Muy vespertino · Despertar de 10:00 a 12:00 o más tarde y acostarse de 02:00 a 04:00 o más tarde": "vespertino_extremo"
+    }
+  },
+  {
+    "bloque": "S13",
+    "pregunta": "¿Con qué frecuencia salías de noche por ocio, por ejemplo, a bares, discotecas o fiestas?",
+    "campo": "frecuencia_ocio_nocturno",
+    "fila_excel": 40,
+    "tipo": "unica",
+    "en_blanco": null,
+    "opciones": {
+      "Nunca": "nunca",
+      "Menos de una vez al mes": "menos_una_vez_mes",
+      "De una a tres veces al mes": "una_tres_veces_mes",
+      "Una vez por semana": "una_vez_semana",
+      "Dos o más veces por semana": "dos_o_mas_veces_semana"
+    }
+  },
+  {
+    "bloque": "S13",
+    "pregunta": "En tu vida diaria, ¿cuánta necesidad sentías de tomar tus propias decisiones?",
+    "campo": "necesidad_autonomia",
+    "fila_excel": 41,
+    "tipo": "unica",
+    "en_blanco": null,
+    "opciones": {
+      "1 · Muy poca": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    }
+  },
+  {
+    "bloque": "S13",
+    "pregunta": "Cuando no estabas de acuerdo con alguien cercano, ¿qué solías hacer primero? Elige la opción más habitual.",
+    "campo": "estilo_conflicto",
+    "fila_excel": 42,
+    "tipo": "unica",
+    "en_blanco": null,
+    "opciones": {
+      "Hablar para encontrar una solución que cubriera las necesidades de ambas personas": "colaborador",
+      "Buscar un punto medio en el que cada persona cediera en algo": "comprometido",
+      "Ceder para mantener la armonía, aunque mis preferencias quedaran en segundo plano": "complaciente",
+      "Defender mi postura hasta que se aceptara, sin ceder": "competitivo",
+      "Aplazar la conversación, cambiar de tema o retirarme para evitar el desacuerdo": "evitativo"
+    }
+  },
+  {
+    "bloque": "S14",
+    "pregunta": "¿Cuál era la edad mínima que habrías aceptado en una pareja? Escribe los años cumplidos, a partir de 18. Si no fijabas un mínimo, deja la casilla en blanco.",
+    "campo": "preferencia_edad_min",
+    "fila_excel": 43,
+    "tipo": "entero",
+    "en_blanco": null,
+    "patron": "^(1[89]|[2-9][0-9]|[1-9][0-9]{2})$"
+  },
+  {
+    "bloque": "S14",
+    "pregunta": "¿Cuál era la edad máxima que habrías aceptado en una pareja? Si indicaste un mínimo, escribe una edad igual o mayor. Si no fijabas un máximo, deja la casilla en blanco.",
+    "campo": "preferencia_edad_max",
+    "fila_excel": 44,
+    "tipo": "entero",
+    "en_blanco": null,
+    "patron": "^(1[89]|[2-9][0-9]|[1-9][0-9]{2})$"
+  },
+  {
+    "bloque": "S14",
+    "pregunta": "¿Cuál era la distancia máxima que habrías aceptado entre tu vivienda y la de tu pareja al iniciar una relación? Elige el tramo en el que estaba tu límite.",
+    "campo": "distancia_maxima_km",
+    "fila_excel": 45,
+    "tipo": "unica",
+    "en_blanco": null,
+    "opciones": {
+      "Menos de 5 km": 0,
+      "Desde 5 km hasta menos de 20 km": 1,
+      "Desde 20 km hasta menos de 50 km": 2,
+      "Desde 50 km hasta menos de 150 km": 3,
+      "150 km o más": 4,
+      "No tenía un límite de distancia": 5
+    }
+  },
+  {
+    "bloque": "S14",
+    "pregunta": "¿Qué posturas sobre tener hijos en el futuro habrías aceptado en una pareja? Si esa persona ya tenía hijos, piensa en si quería tener más. Marca todas las que hubieras aceptado.",
+    "campo": "preferencia_hijos",
+    "fila_excel": 46,
+    "tipo": "casillas",
+    "en_blanco": null,
+    "opciones": {
+      "Quería tener hijos": "si",
+      "No quería tener hijos": "no",
+      "Aún no lo había decidido": "no_decidido"
+    }
+  },
+  {
+    "bloque": "S14",
+    "pregunta": "¿Con qué frecuencia preferías que tu pareja saliera de noche por ocio, por ejemplo, a bares, discotecas o fiestas?",
+    "campo": "preferencia_ocio_nocturno_pareja",
+    "fila_excel": 47,
+    "tipo": "unica",
+    "en_blanco": null,
+    "opciones": {
+      "Nunca": "nunca",
+      "Menos de una vez al mes": "menos_una_vez_mes",
+      "De una a tres veces al mes": "una_tres_veces_mes",
+      "Una vez por semana": "una_vez_semana",
+      "Dos o más veces por semana": "dos_o_mas_veces_semana"
+    }
+  },
+  {
+    "bloque": "S14",
+    "pregunta": "Al imaginar una vida en pareja, ¿querías convivir con mascotas?",
+    "campo": "preferencia_mascotas",
+    "fila_excel": 48,
+    "tipo": "unica",
+    "en_blanco": null,
+    "opciones": {
+      "Quería convivir con mascotas": "desea_convivir",
+      "No quería convivir con mascotas": "no_desea_convivir",
+      "Me daba igual convivir con mascotas o no": "indiferente",
+      "Aún no lo había decidido": "no_decidido"
+    }
+  },
+  {
+    "bloque": "S14",
+    "pregunta": "¿Qué horario natural preferías que tuviera tu pareja? Elige el que más se acerque a tu preferencia de entonces. Las horas son orientativas.",
+    "campo": "preferencia_rutina_pareja",
+    "fila_excel": 49,
+    "tipo": "unica",
+    "en_blanco": null,
+    "opciones": {
+      "Muy matutino · Despertar de 05:00 a 06:30 y acostarse de 21:00 a 22:30": "matutino_extremo",
+      "Moderadamente matutino · Despertar de 06:30 a 07:30 y acostarse de 22:30 a 23:30": "matutino_moderado",
+      "Intermedio · Despertar de 07:30 a 08:30 y acostarse de 23:00 a 00:30": "intermedio",
+      "Moderadamente vespertino · Despertar de 08:30 a 10:00 y acostarse de 00:30 a 02:00": "vespertino_moderado",
+      "Muy vespertino · Despertar de 10:00 a 12:00 o más tarde y acostarse de 02:00 a 04:00 o más tarde": "vespertino_extremo"
+    }
+  },
+  {
+    "bloque": "S14",
+    "pregunta": "¿Cuánta importancia te parecía aceptable que tu pareja diera a su propia familia? Marca todos los niveles que hubieras aceptado.",
+    "campo": "preferencia_valor_familia_pareja",
+    "fila_excel": 50,
+    "tipo": "casillas",
+    "en_blanco": null,
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    }
+  }
+]

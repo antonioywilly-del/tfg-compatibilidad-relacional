@@ -1,0 +1,241 @@
+[
+  {
+    "bloque": "S09",
+    "fila_excel": 9,
+    "campo": "modelo_relacion",
+    "pregunta": "¿Qué tipo de relación de pareja querías tener?",
+    "opciones": {
+      "Monogamia (exclusividad afectiva y sexual en la pareja)": "monogamia",
+      "Relación abierta (acuerdo para tener relaciones sexuales con otras personas)": "relacion_abierta",
+      "Poliamor (posibilidad de tener varias relaciones amorosas con el conocimiento y el acuerdo de todas las personas implicadas)": "poliamor",
+      "Otro tipo de relación": "otro_modelo",
+      "Aún no lo había decidido": "no_decidido"
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S09",
+    "fila_excel": 10,
+    "campo": "deseo_hijos",
+    "pregunta": "¿Querías tener hijos en el futuro? Si ya tenías hijos, piensa en si querías tener más.",
+    "opciones": {
+      "Sí": "si",
+      "No": "no",
+      "Aún no lo había decidido": "no_decidido"
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S09",
+    "fila_excel": 11,
+    "campo": "actitud_matrimonio",
+    "pregunta": "En aquel momento, ¿qué pensabas sobre casarte en el futuro?",
+    "opciones": {
+      "Quería casarme": "desea_casarse",
+      "No quería casarme": "no_desea_casarse",
+      "Me daba igual casarme o no": "indiferente",
+      "Aún no lo había decidido": "no_decidido"
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S10",
+    "fila_excel": 12,
+    "campo": "ritmo_relacion",
+    "pregunta": "¿A qué ritmo querías que aumentara el compromiso en una relación de pareja?",
+    "opciones": {
+      "Despacio": "lento",
+      "A un ritmo moderado": "moderado",
+      "Rápido": "rapido"
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S10",
+    "fila_excel": 13,
+    "campo": "contacto_deseado",
+    "pregunta": "¿Con qué frecuencia te habría gustado comunicarte con tu pareja por mensajes o llamadas?",
+    "opciones": {
+      "Menos de una vez por semana": "menos_semanal",
+      "Una vez por semana": "semanal",
+      "Varias veces por semana, sin llegar a diario": "varias_semana",
+      "Una vez al día": "diario",
+      "Varias veces al día": "varias_dia"
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S10",
+    "fila_excel": 14,
+    "campo": "encuentros_deseados",
+    "pregunta": "En una semana normal, ¿cuántos días te habría gustado ver a tu pareja en persona?",
+    "opciones": {
+      "0 días": 0,
+      "1 día": 1,
+      "2 días": 2,
+      "3 días": 3,
+      "4 días": 4,
+      "5 días": 5,
+      "6 días": 6,
+      "7 días": 7
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S10",
+    "fila_excel": 15,
+    "campo": "independencia_deseada",
+    "pregunta": "¿Cuánta independencia querías mantener dentro de la pareja para hacer planes por tu cuenta?",
+    "opciones": {
+      "1 · Muy poca": 1,
+      "2 · Poca": 2,
+      "3 · Intermedia": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S10",
+    "fila_excel": 16,
+    "campo": "contacto_habitual",
+    "pregunta": "Piensa en una persona cercana con la que tenías trato habitual, como una amistad o un familiar. ¿Con qué frecuencia os comunicabais por mensajes o llamadas?",
+    "opciones": {
+      "Menos de una vez por semana": "menos_semanal",
+      "Una vez por semana": "semanal",
+      "Varias veces por semana, sin llegar a diario": "varias_semana",
+      "Una vez al día": "diario",
+      "Varias veces al día": "varias_dia"
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S10",
+    "fila_excel": 17,
+    "campo": "encuentros_disponibles",
+    "pregunta": "Con los horarios y responsabilidades que tenías entonces, ¿cuántos días a la semana podías reservar para ver a tu pareja en persona?",
+    "opciones": {
+      "0 días": 0,
+      "1 día": 1,
+      "2 días": 2,
+      "3 días": 3,
+      "4 días": 4,
+      "5 días": 5,
+      "6 días": 6,
+      "7 días": 7
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S11",
+    "fila_excel": 18,
+    "campo": "valor_familia",
+    "pregunta": "¿Qué importancia tenía para ti tu familia?",
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S11",
+    "fila_excel": 19,
+    "campo": "valor_independencia",
+    "pregunta": "¿Qué importancia tenía para ti tomar tus propias decisiones de forma independiente?",
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S11",
+    "fila_excel": 20,
+    "campo": "valor_aventura",
+    "pregunta": "¿Qué importancia tenía para ti vivir aventuras?",
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S11",
+    "fila_excel": 21,
+    "campo": "valor_crecimiento_personal",
+    "pregunta": "¿Qué importancia tenía para ti crecer como persona?",
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S11",
+    "fila_excel": 22,
+    "campo": "valor_estabilidad",
+    "pregunta": "¿Qué importancia tenía para ti llevar una vida estable?",
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S11",
+    "fila_excel": 23,
+    "campo": "valor_salud",
+    "pregunta": "¿Qué importancia tenía para ti cuidar tu salud?",
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S11",
+    "fila_excel": 24,
+    "campo": "valor_situacion_economica",
+    "pregunta": "¿Qué importancia tenía para ti tener una buena situación económica?",
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  },
+  {
+    "bloque": "S11",
+    "fila_excel": 25,
+    "campo": "valor_vida_social",
+    "pregunta": "¿Qué importancia tenía para ti mantener una vida social activa?",
+    "opciones": {
+      "1 · Ninguna": 1,
+      "2 · Poca": 2,
+      "3 · Moderada": 3,
+      "4 · Bastante": 4,
+      "5 · Mucha": 5
+    },
+    "en_blanco": null
+  }
+]

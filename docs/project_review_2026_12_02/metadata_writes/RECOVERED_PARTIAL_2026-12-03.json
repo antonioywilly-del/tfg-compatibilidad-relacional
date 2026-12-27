@@ -1,0 +1,604 @@
+{
+  "review_cut": "2026-12-02",
+  "recovered_at": "2026-12-03",
+  "method": "Durable batch logs plus persistent runtime results; no successful action repeated",
+  "successful_count": 37,
+  "failed_count": 1,
+  "records": [
+    {
+      "id": "3ea512f7b51281419948d6da92a80e3f",
+      "db": "Modelos TFG",
+      "title": "Ridge — sintético RAW + PAIR",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8141-9948-d6da92a80e3f"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128146871ce660516e2d2d",
+      "db": "Modelos TFG",
+      "title": "Dummy Regressor — sintético RAW + PAIR",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8146-871c-e660516e2d2d"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281499f9acc8f468a7b1f",
+      "db": "Modelos TFG",
+      "title": "Gradient Boosting — sintético RAW + PAIR",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8149-9f9a-cc8f468a7b1f"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281c48b9dcb2bfa02d76a",
+      "db": "Modelos TFG",
+      "title": "Random Forest — sintético RAW + PAIR",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81c4-8b9d-cb2bfa02d76a"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281cfafb8dcc3855e8fc7",
+      "db": "Variables Dataset",
+      "title": "b\\_big\\_five\\_n",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Orientación opuesta ES/N y migración pendiente, sin alterar contrato"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81cf-afb8-dcc3855e8fc7"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512812e9c15f9ed8e4aa906",
+      "db": "Variables Dataset",
+      "title": "duracion\\_relacion\\_meses",
+      "properties_changed": [
+        "Descripción",
+        "Notas"
+      ],
+      "reason": [
+        "Mínimo de 1 legado frente a mínimo de 3 confirmado; plazo de 12 meses por respuesta"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-812e-9c15-f9ed8e4aa906"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281acb7dbd86f5f278e29",
+      "db": "Variables Dataset",
+      "title": "a\\_big\\_five\\_n",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Orientación opuesta ES/N y migración pendiente, sin alterar contrato"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81ac-b7db-d86f5f278e29"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281c48b4ceb005f6c946e",
+      "db": "Variables Dataset",
+      "title": "ventana\\_t1",
+      "properties_changed": [
+        "Descripción",
+        "Notas"
+      ],
+      "reason": [
+        "Enum legado separado de propuesta seleccionada y metadatos pendientes"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81c4-8b4c-eb005f6c946e"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281e992b5fc1ae034cf89",
+      "db": "Variables Dataset",
+      "title": "calidad\\_relacion\\_0\\_100",
+      "properties_changed": [
+        "Descripción",
+        "Notas"
+      ],
+      "reason": [
+        "Target armónico 0–100 identificado como legado; dirección SEM no implementada"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81e9-92b5-fc1ae034cf89"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281088390f47a6c4a07a8",
+      "db": "Experimentos TFG",
+      "title": "EXP-008",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8108-8390-f47a6c4a07a8"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281608a79d58b901199df",
+      "db": "Experimentos TFG",
+      "title": "EXP-005",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8160-8a79-d58b901199df"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281a0ab2dd1ced7bc9a3c",
+      "db": "Experimentos TFG",
+      "title": "EXP-006",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81a0-ab2d-d1ced7bc9a3c"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281a89a2efdcddb83f087",
+      "db": "Experimentos TFG",
+      "title": "EXP-001",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81a8-9a2e-fdcddb83f087"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281a9b43cd63bdf4ff354",
+      "db": "Experimentos TFG",
+      "title": "EXP-004",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81a9-b43c-d63bdf4ff354"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281c0829af4cccdf57b23",
+      "db": "Experimentos TFG",
+      "title": "EXP-002",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81c0-829a-f4cccdf57b23"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281d8869fec01bfcecb93",
+      "db": "Experimentos TFG",
+      "title": "EXP-009",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81d8-869f-ec01bfcecb93"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281e783d1d2dc1543744a",
+      "db": "Experimentos TFG",
+      "title": "EXP-003",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81e7-83d1-d2dc1543744a"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281ee8078cbe4f61f6fac",
+      "db": "Experimentos TFG",
+      "title": "EXP-007",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81ee-8078-cbe4f61f6fac"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128101a227e9fcf8ccd7d9",
+      "db": "Formulario TFG",
+      "title": "Persona A — Consentimiento informado individual",
+      "properties_changed": [
+        "Fuente",
+        "Notas"
+      ],
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8101-a227-e9fcf8ccd7d9"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128105ad50fac0f6891ce3",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Cuánta independencia deseabas mantener dentro de la pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8105-ad50-fac0f6891ce3"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128109a0fad7670772eca1",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué disposición tenías a cambiar de localidad por un proyecto de pareja? (1 ninguna; 3 intermedia; 5 mucha)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8109-a0fa-d7670772eca1"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512810abb4ed24f14a5f426",
+      "db": "Formulario TFG",
+      "title": "¿La relación continúa actualmente o ha finalizado?",
+      "properties_changed": [
+        "Fuente",
+        "Notas"
+      ],
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-810a-bb4e-d24f14a5f426"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281179a13d78c17b80ca6",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Cuál era tu situación laboral principal?",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8117-9a13-d78c17b80ca6"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512811eade4e1c46b50f873",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Vivías en la provincia de referencia del estudio, otra provincia o en el extranjero? (fijar provincia antes del piloto)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-811e-ade4-e1c46b50f873"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512811eb157da3680a8a153",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Deseabas tener hijos en algún momento?",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-811e-b157-da3680a8a153"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512812898ecd628bf93dbec",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Cuánta participación de las familias deseabas en la vida de pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8128-98ec-d628bf93dbec"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512812e8cf8dd56ef646008",
+      "db": "Formulario TFG",
+      "title": "Persona A — Bloque Big Five: instrumento español pendiente de elegir y validar",
+      "properties_changed": [
+        "Notas",
+        "Fuente",
+        "Pregunta",
+        "Escala"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas",
+        "Vigencia y condición de diseño legado",
+        "TIPI10 por persona, sin selección o validación retrospectiva inventadas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-812e-8cf8-dd56ef646008"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128131a4e7fbb703125add",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Cuánta privacidad deseabas mantener en comunicaciones personales? (1 muy poca; 3 intermedia; 5 mucha)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8131-a4e7-fbb703125add"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281359a15efc35f69af72",
+      "db": "Formulario TFG",
+      "title": "Persona B — Antes de esta relación, ante desacuerdos cercanos, ¿cuál solía ser tu primera respuesta? No pienses en conflictos ocurridos con esta pareja.",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8135-9a15-efc35f69af72"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128135ad27d9df0e5a2f63",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Con qué facilidad te adaptabas a cambios de planes? (1 mucha dificultad; 3 intermedia; 5 mucha facilidad)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8135-ad27-d9df0e5a2f63"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128136b514ed3d8512baa3",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué patrón de actividad diaria describía mejor tus horarios habituales?",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8136-b514-ed3d8512baa3"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512813795aee27cc1aeee01",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué edad tenías al empezar la relación? (años cumplidos)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8137-95ae-e27cc1aeee01"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128137bd47d47007378264",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué importancia deseabas que otra persona diera a la familia? (1 ninguna; 3 intermedia; 5 mucha)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8137-bd47-d47007378264"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512813cab83e96d706214d5",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Cuánta preferencia por una rutina previsible deseabas en otra persona? (1 muy poca; 3 intermedia; 5 mucha)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-813c-ab83-e96d706214d5"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128146a783f30b611a250a",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué importancia tenía disponer de tiempo a solas? (1 ninguna; 3 intermedia; 5 mucha)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8146-a783-f30b611a250a"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128149b962f5030518f4cc",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Cuánto contacto remoto deseabas? (1 menos de semanal; 2 semanal; 3 varios días/semana; 4 diario; 5 varias veces/día)",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8149-b962-f5030518f4cc"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512814dbee0e7820a7ab379",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Querías convivir con mascotas?",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-814d-bee0-e7820a7ab379"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512814f85b1ed432d2e8f5a",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Cuál era el nivel más alto de estudios que habías completado?",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Automatic approval review failed: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 3rd, 2026 2:58 AM.\nThe action was not executed because automatic approval review could not be completed. This is a review failure, not a determination that the action is unsafe. Do not bypass the approval check; resolve the error or ask the user for guidance."
+          }
+        ],
+        "isError": true
+      },
+      "isError": true
+    }
+  ]
+}

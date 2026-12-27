@@ -1,0 +1,231 @@
+{
+  "prepared_date": "2026-10-26",
+  "meeting_date": null,
+  "source_hashes_at_preparation": {
+    "AGENTS.md": "9c25f3579f901f9e3f250580f0021f9f8761ba3451aa9afc90859d35ef275322",
+    "docs/PROJECT_SCOPE.md": "6b29114ee3716a7df5f6d79c3a1aa1770f39af6fb797a0b2b8470e2383535c97",
+    "docs/DECISIONS.md": "0230ac0faef868739f818e45f479173fcde44c9ca86ffef2422b23d0d87cd515",
+    "docs/QUESTIONS_TUTOR.md": "7fdff72ef0027d0fbf7db967878afcf80ca9a63888919a93200a6601a091fa4a",
+    "docs/ROADMAP.md": "42aaccd32bbcc4d7702e863070c68a90963f81523045280da42ad3b8dd001020",
+    "docs/TUTOR_DECISION_BRIEF.md": "162960cf04666852ecfc0d91f9af6e96e5966a573789ca5cdf8c88f27fba544f",
+    "docs/ETHICS.md": "5421aaed9f26c097d3376d3218e5dd52745c9cb5038f45c124689a7469dd49fb",
+    "docs/FORM_DESIGN.md": "9a7f0e4e95660d5fd25339dd28987461c3b4b7ef0908d8a67fa09e17f5577188",
+    "docs/DATASET.md": "1078b1b4331b8d9b4db7e4fcb8174696f869e617885999e45589e426ef1e7657",
+    "docs/EXPERIMENTS.md": "8a031e7ac2092a2f1f3cf649f404c1a2b8dffc419bfbb2cecd3cb717700a83cc",
+    "docs/TARGET_AGGREGATION_COMPARISON.md": "13f4e9676f065f57de9cec85505e7875b34facee7a364b0fd300163f25557d35",
+    "src/tfg/data/target.py": "d9093cc87eaec33a582218985cea85e0db8266a7bc444119e60648faa74246c7",
+    "configs/relationship.schema.json": "ff236d71d09c6b57af55bab7984999629cb7b55ce2d6e515c99aa1fa6d5ce52f",
+    "configs/feature_registry.json": "3ab1f8bd0657ffe3956907d8303926bb4773e6424da674fe715f3d9d4c6f212d"
+  },
+  "coverage": {
+    "local_questions": 15,
+    "local_proposals": 9,
+    "meeting_topics": 23,
+    "components": 8
+  },
+  "scientific_decisions_closed": false,
+  "meeting_held": false,
+  "recording_started": false,
+  "invitation_sent": false,
+  "tasks_completed_by_preparing_material": false,
+  "html_size_bytes": 47477,
+  "notion": {
+    "prepared_date": "2026-10-26",
+    "meeting_held": false,
+    "meeting_scheduled": false,
+    "links": {
+      "guide": "https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca",
+      "register": "https://app.notion.com/p/405512f7b51281eeb7d4e3285c49b4b7",
+      "minutes": "https://app.notion.com/p/405512f7b5128167891acd7db4a12746",
+      "existing_tutor_brief": "https://app.notion.com/p/400512f7b51281e0a572e698667e2227",
+      "dashboard": "https://app.notion.com/p/3ea512f7b512818abba0c0a348247703",
+      "weekly": "https://app.notion.com/p/405512f7b512815489fcfb767ab483b0"
+    },
+    "checks": {
+      "registry_topics": 23,
+      "coverage_questions": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15"
+      ],
+      "coverage_proposals": [
+        "PROV-001",
+        "PROV-002",
+        "PROV-003",
+        "PROV-004",
+        "PROV-005",
+        "PROV-006",
+        "PROV-007",
+        "PROV-008",
+        "PROV-009"
+      ],
+      "minutes_rows": 23,
+      "minutes_all_pending_blank": true,
+      "guide_html_embeds": 1,
+      "guide_pdf_embeds": 1,
+      "guide_has_registry_and_minutes": true,
+      "dashboard_database_insertions_before": 26,
+      "dashboard_database_insertions_after": 26,
+      "dashboard_databases_preserved": true,
+      "dashboard_children_preserved": true,
+      "guide_linked_from_brief": true,
+      "guide_linked_from_dashboard": true,
+      "guide_linked_from_weekly": true
+    },
+    "databases": {
+      "tasks": {
+        "before_rows": 29,
+        "after_rows": 29,
+        "has_more": false,
+        "unchanged": true,
+        "changed_urls": []
+      },
+      "decisions": {
+        "before_rows": 25,
+        "after_rows": 25,
+        "has_more": false,
+        "unchanged": true,
+        "changed_urls": []
+      },
+      "questions": {
+        "before_rows": 7,
+        "after_rows": 7,
+        "has_more": false,
+        "unchanged": true,
+        "changed_urls": []
+      }
+    },
+    "file_blocks": [
+      "<embed source=\"notion-file-block://993d70f3-ec87-4c8b-b839-9bceb3c55a8e/cff42217-df15-4048-9766-b70343f42375?space_id=520512f7-b512-81c1-82d3-000305a96ceb&name=Guia_interactiva_reunion_tutor_2026-10-26.html\" />",
+      "<pdf source=\"notion-file-block://7ca9f5a4-6126-4064-b43d-c037637429fb/6bb20daf-9bea-4914-b0ef-bf1227ef5789?space_id=520512f7-b512-81c1-82d3-000305a96ceb&name=Guia_visual_reunion_tutor_2026-10-26.pdf\" />"
+    ],
+    "scientific_decisions_closed": false,
+    "task_states_changed": false,
+    "independent_review": "PASS"
+  },
+  "qa": {
+    "pdf": {
+      "pages": 10,
+      "landscape_all": true,
+      "rendered_pages": 10,
+      "render_dpi": 120,
+      "visual_inspection": "All 10 pages inspected; final updates on pages 3-4 rerendered and inspected. No clipping or overlaps.",
+      "visual_pages_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "out_of_page_characters": [],
+      "annotations": 37,
+      "unique_clickable_urls": 13,
+      "links_match_source": true,
+      "brief_link_each_page": true,
+      "source_sha256": "89778edf50a6537dbbdc637fab18194b0e991d3708c44a8f721d969a42681e98",
+      "pdf_sha256": "8d7878ec4c818269a725cc8b9275f47960934cdbb2d588f9bf7a527be89a0ecf",
+      "bytes": 81485,
+      "marker_successful_invocations": 1,
+      "meeting_and_agreements_unfilled": true,
+      "fictional_examples_labelled": true,
+      "diagram_kind": "Vectorial; sin imágenes de participantes",
+      "status": "PASS",
+      "final_changed_pages": [
+        3,
+        4
+      ],
+      "affected_pages_rerendered_and_inspected": [
+        3,
+        4
+      ],
+      "unchanged_pages_text_verified": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "html": {
+      "component_views": 10,
+      "widths": [
+        1080,
+        736,
+        360,
+        320
+      ],
+      "tested_views": 40,
+      "overflows": [],
+      "script_errors": [],
+      "q_cases": 4
+    },
+    "inline_q": {
+      "widths": [
+        {
+          "width": 736,
+          "overflow": false
+        },
+        {
+          "width": 320,
+          "overflow": false
+        }
+      ],
+      "cases": 4,
+      "errors": []
+    },
+    "independent_scope_review": "PASS"
+  },
+  "artifact_sha256": {
+    "docs/meetings/TUTOR_MEETING_PACK_2026-10-26.json": "89778edf50a6537dbbdc637fab18194b0e991d3708c44a8f721d969a42681e98",
+    "docs/meetings/TUTOR_MEETING_GUIDE_2026-10-26.md": "ebdaad2ba89c424ffa9e3aec2bed0ac23d135cefed7d3de054bcb6bba9e5f77f",
+    "docs/meetings/TUTOR_MEETING_REGISTER_2026-10-26.md": "f8f735322e74628feaa55315d0b1c521d429750c4e2b2faa2944862ddc8a0fa4",
+    "docs/meetings/TUTOR_MEETING_MINUTES_2026-10-26.md": "d690e0f25842c11b719265990d1c41aaf654ac6d2e9a5d82738bd3bbc9c4678f",
+    "docs/meetings/TUTOR_MEETING_NOTION_VERIFICATION_2026-10-26.json": "f67620baa02c9357681cd23595d1a1054dbbe0d2ccc90ab4e457fc2497f4e725",
+    "output/meeting/Guia_interactiva_reunion_tutor_2026-10-26.html": "73625fea5e197d791d05e332e829c1889ad4f234b33ea135ae9e6fec22386746",
+    "output/pdf/Guia_visual_reunion_tutor_2026-10-26.pdf": "8d7878ec4c818269a725cc8b9275f47960934cdbb2d588f9bf7a527be89a0ecf"
+  },
+  "pdf_upload": {
+    "status": "uploaded_and_attached",
+    "bytes": 81485,
+    "credential_persisted_to_disk": false
+  },
+  "html_upload": {
+    "status": "uploaded_and_embedded",
+    "utf8_content_bytes": 47511,
+    "line_endings_may_differ_from_local": true
+  },
+  "scientific_files_unchanged": {
+    "AGENTS.md": true,
+    "docs/PROJECT_SCOPE.md": true,
+    "docs/DECISIONS.md": true,
+    "docs/QUESTIONS_TUTOR.md": true,
+    "docs/ETHICS.md": true,
+    "docs/FORM_DESIGN.md": true,
+    "docs/DATASET.md": true,
+    "docs/EXPERIMENTS.md": true,
+    "docs/TARGET_AGGREGATION_COMPARISON.md": true,
+    "src/tfg/data/target.py": true,
+    "configs/relationship.schema.json": true,
+    "configs/feature_registry.json": true
+  }
+}

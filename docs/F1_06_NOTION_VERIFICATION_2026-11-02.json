@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-02",
+  "task": "F1.06",
+  "checks": {
+    "task_state": "Completado",
+    "task_criteria_checked": 3,
+    "task_criteria_unchecked": 0,
+    "task_rows_before": 29,
+    "task_rows_after": 29,
+    "changed_task_rows": [
+      "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f"
+    ],
+    "other_task_rows_unchanged": true,
+    "old_decisions_unchanged": true,
+    "decision_rows": 26,
+    "provisional_temporal_rows": [
+      {
+        "url": "https://app.notion.com/p/40c512f7b512816080a5fc5a72fef883",
+        "state": "Provisional"
+      }
+    ],
+    "questions_unchanged": true,
+    "questions_count": 7,
+    "questions_all_pending": true,
+    "prior_weekly_rows_preserved": true,
+    "weekly_rows": 4,
+    "closure_state": "Pendiente tutor",
+    "closure_unchecked_criteria_before": 3,
+    "closure_unchecked_criteria_after": 3,
+    "phase_state": "En progreso",
+    "phase_planned_hours": 35,
+    "f2_state": "En progreso",
+    "f2_planned_hours": 30,
+    "method_state": "Borrador",
+    "dataset_state": "Borrador",
+    "guide_html_embeds": 1,
+    "guide_pdf_embeds": 1,
+    "registry_topics": 23,
+    "f1_task_counts": {
+      "Pendiente tutor": 3,
+      "Completado": 10,
+      "Backlog": 4,
+      "Bloqueado": 5,
+      "Siguiente": 1
+    },
+    "dashboard_databases_before": 26,
+    "dashboard_databases_after": 26,
+    "dashboard_databases_preserved": true,
+    "acta_rows": 23,
+    "acta_all_blank_pending": true,
+    "report_linked_in_task": true,
+    "brief_linked_in_guide": true,
+    "report_contains_memory_refs": true,
+    "f111_still_blocked": true,
+    "f109_next": true,
+    "report_xml_table_tags": 0,
+    "report_table_format": "GFM, preservado por Notion",
+    "report_pipe_rows": 61
+  },
+  "links": {
+    "report": "https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e",
+    "brief": "https://app.notion.com/p/40c512f7b512817fadace39fcfbf9e4a",
+    "prov": "https://app.notion.com/p/40c512f7b512816080a5fc5a72fef883",
+    "weekly": "https://app.notion.com/p/40c512f7b51281dc8e44e2f1b1d2b5cf"
+  },
+  "independent_review": "PASS",
+  "meeting_held": false,
+  "new_tutor_agreements": false,
+  "scientific_decisions_closed": false
+}

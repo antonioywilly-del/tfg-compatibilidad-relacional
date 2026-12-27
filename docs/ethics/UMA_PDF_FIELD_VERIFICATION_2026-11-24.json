@@ -1,0 +1,518 @@
+{
+  "date": "2026-11-24",
+  "summary_words": 302,
+  "files": [
+    {
+      "source": "03_CUESTIONARIO_SIH_UMA.pdf",
+      "output": "output\\ethics_uma\\2026-11-24\\expediente\\01_Solicitud_evaluacion_UMA_BORRADOR.pdf",
+      "source_sha256": "69bf119ccde3092da9f4df9df90d89520c2caf40bbb520a1fb738f93005f0a93",
+      "output_sha256": "80710f11004718e97e6749091e598d3e1b0234a25780fc9f5131c328addc71e6",
+      "pages": 9,
+      "canonical_fields": 101,
+      "widgets": 144,
+      "filled_fields": 42,
+      "all_values_and_appearances_valid": true,
+      "interactive": true,
+      "capacity": [
+        {
+          "field": "Text Box 2",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_2",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_3",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_4",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_5",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_6",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_7",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_8",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_11",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_12",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_13",
+          "page": 1,
+          "font_size": 8.0,
+          "estimated_lines": 1,
+          "height": 6.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "studyname",
+          "page": 3,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_2",
+          "page": 3,
+          "font_size": 10.5,
+          "estimated_lines": 26,
+          "height": 459.1,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_4",
+          "page": 5,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_3",
+          "page": 5,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 35.2,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_5",
+          "page": 5,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 35.2,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "studyname_6",
+          "page": 6,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_7",
+          "page": 6,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_8",
+          "page": 6,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_9",
+          "page": 6,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_10",
+          "page": 7,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_11",
+          "page": 7,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_12",
+          "page": 7,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_13",
+          "page": 7,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_14",
+          "page": 7,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_15",
+          "page": 8,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_16",
+          "page": 8,
+          "font_size": 9.5,
+          "estimated_lines": 4,
+          "height": 57.0,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_17",
+          "page": 9,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 35.2,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "Text Box 2_53",
+          "page": 9,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        }
+      ],
+      "render_folder": "tmp\\ethics_uma_2026-11-24\\filled_render\\01_Solicitud_evaluacion_UMA_BORRADOR",
+      "visual_review": "pass_all_pages",
+      "visual_reviewer": "independent_agent"
+    },
+    {
+      "source": "05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+      "output": "output\\ethics_uma\\2026-11-24\\expediente\\02_Hoja_informativa_UMA_BORRADOR.pdf",
+      "source_sha256": "9b95c5e9fa455bc7e46ebfd02ecd18219fd880e809efabb53b33ef02bee8314d",
+      "output_sha256": "dd2fd0f4398e44e577bee22ecae04dff261c568577c4dee915673c19c1a3c564",
+      "pages": 5,
+      "canonical_fields": 22,
+      "widgets": 24,
+      "filled_fields": 19,
+      "all_values_and_appearances_valid": true,
+      "interactive": true,
+      "capacity": [
+        {
+          "field": "studyname",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 38.4,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "Text Box 2",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "studyname_2",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 38.4,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "studyname_3",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 38.4,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 1_2",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 41.7,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 1",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 41.7,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "studyname_7",
+          "page": 2,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 38.4,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_4",
+          "page": 2,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 54.05,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_5",
+          "page": 2,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 54.05,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_6",
+          "page": 2,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 54.05,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_8",
+          "page": 3,
+          "font_size": 9.5,
+          "estimated_lines": 4,
+          "height": 56.5,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_9",
+          "page": 3,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 38.4,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "Text Box 2_2",
+          "page": 3,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "studyname_10",
+          "page": 3,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 63.6,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_11",
+          "page": 3,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 63.6,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_13",
+          "page": 4,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 38.4,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_12",
+          "page": 4,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 38.4,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_14",
+          "page": 5,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 38.4,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "studyname_15",
+          "page": 5,
+          "font_size": 9.5,
+          "estimated_lines": 2,
+          "height": 38.4,
+          "explicit_softwrap": true
+        }
+      ],
+      "render_folder": "tmp\\ethics_uma_2026-11-24\\filled_render\\02_Hoja_informativa_UMA_BORRADOR",
+      "visual_review": "pass_all_pages",
+      "visual_reviewer": "root"
+    },
+    {
+      "source": "06_MODELO_COMPROMISO_CONFIDENCIALIDAD_Y_BUENAS_PRACTICAS_SIH_UMA.pdf",
+      "output": "output\\ethics_uma\\2026-11-24\\expediente\\04_Compromiso_confidencialidad_UMA_BORRADOR.pdf",
+      "source_sha256": "be2e4159d7a199439529b14f70470ae93391fde0306ccbdc527518b5069e50a6",
+      "output_sha256": "44ffaf10d400d71b8b9deec9bb6392d90a0694d15e438eff992e7b32a618d554",
+      "pages": 3,
+      "canonical_fields": 9,
+      "widgets": 9,
+      "filled_fields": 4,
+      "all_values_and_appearances_valid": true,
+      "interactive": true,
+      "capacity": [
+        {
+          "field": "Text Box 2",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_3",
+          "page": 1,
+          "font_size": 9.0,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_8",
+          "page": 3,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_9",
+          "page": 3,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        }
+      ],
+      "render_folder": "tmp\\ethics_uma_2026-11-24\\filled_render\\04_Compromiso_confidencialidad_UMA_BORRADOR",
+      "visual_review": "pass_all_pages",
+      "visual_reviewer": "root"
+    },
+    {
+      "source": "04_MODELO_CONSENTIMIENTO_INFORMADO_SIH_UMA.pdf",
+      "output": "output\\ethics_uma\\2026-11-24\\expediente\\03_Consentimiento_individual_UMA_BORRADOR.pdf",
+      "source_sha256": "df2c16601c6d2220cfc476dc7a563c27f1de0c06e0faff99f80f2130a6a6159e",
+      "output_sha256": "76dd5a9e9205ed90b80f9b9ddd95a11471fc3355100aeb519046e25df679fea0",
+      "pages": 2,
+      "canonical_fields": 3,
+      "widgets": 3,
+      "filled_fields": 3,
+      "all_values_and_appearances_valid": true,
+      "interactive": true,
+      "capacity": [
+        {
+          "field": "studyname",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 3,
+          "height": 38.4,
+          "explicit_softwrap": true
+        },
+        {
+          "field": "Text Box 2",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        },
+        {
+          "field": "Text Box 2_2",
+          "page": 1,
+          "font_size": 9.5,
+          "estimated_lines": 1,
+          "height": 10.35,
+          "explicit_softwrap": false
+        }
+      ],
+      "render_folder": "tmp\\ethics_uma_2026-11-24\\filled_render\\03_Consentimiento_individual_UMA_BORRADOR",
+      "visual_review": "pass_all_pages",
+      "visual_reviewer": "root"
+    }
+  ],
+  "signatures_created": false,
+  "originals_modified": false,
+  "submission_ready": false,
+  "visual_qa_complete": true
+}

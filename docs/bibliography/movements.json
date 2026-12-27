@@ -1,0 +1,254 @@
+[
+  {
+    "id": "LOCAL-01",
+    "original": "Bibliografía\\Principal\\Arquitectura y modelos de IA\\Attribute-Aware Convolutional Neural Networks for Facial Beauty Prediction.pdf",
+    "destination": "Bibliografía/01. Principal/04. Arquitectura y modelos de IA/LOCAL-01_2019_Luojun_Lin_Attribute_Aware_Convolutional_Neural_Networks_for_Facial_Beauty_Prediction.pdf",
+    "sha256": "d4302ff1bd78e57f59f978ff9d8c0be95c1095386323bbce5381b1e6193501f6"
+  },
+  {
+    "id": "LOCAL-02",
+    "original": "Bibliografía\\Principal\\Arquitectura y modelos de IA\\DCRS a deep contrast reciprocal recommender system.pdf",
+    "destination": "Bibliografía/01. Principal/04. Arquitectura y modelos de IA/LOCAL-02_2022_Linhao_Luo_DCRS_a_deep_contrast_reciprocal_recommender_system.pdf",
+    "sha256": "03eace4486baf7122bbc74ab9b8397011e4a76a32f71465517398ee8b3cdb653"
+  },
+  {
+    "id": "LOCAL-03",
+    "original": "Bibliografía\\Principal\\Arquitectura y modelos de IA\\HOPFIELD NETWORKS IS ALL YOU NEED.pdf",
+    "destination": "Bibliografía/01. Principal/04. Arquitectura y modelos de IA/LOCAL-03_2021_Hubert_Ramsauer_Hopfield_Networks_is_All_You_Need.pdf",
+    "sha256": "48cecc1d10cea553538fe8d1e2f1bf7378bed6b1233b2857384f5081ac2f7579"
+  },
+  {
+    "id": "LOCAL-04",
+    "original": "Bibliografía\\Principal\\Arquitectura y modelos de IA\\ImRec Learning Reciprocal Preferences Using Images.pdf",
+    "destination": "Bibliografía/01. Principal/04. Arquitectura y modelos de IA/LOCAL-04_2020_James_Neve_ImRec_Learning_Reciprocal_Preferences_Using_Images.pdf",
+    "sha256": "388276d19f757c4b66b93d495c784e5d11b6f96f88efaf061a2a4e51980eaea5"
+  },
+  {
+    "id": "LOCAL-05",
+    "original": "Bibliografía\\Principal\\Diseño dataset\\41155_2020_Article_145.pdf",
+    "destination": "Bibliografía/01. Principal/02. Diseño del dataset/LOCAL-05_2020_Monica_Guzman_Gonzalez_Measuring_adult_romantic_attachment_psychometric_properties_of_the_brief_Spanish_version_of_the_Experiences_in_Clos.pdf",
+    "sha256": "f878a7f79891a3b770c389043ba8591db81c222a8a568b6246a89de7d0f539aa"
+  },
+  {
+    "id": "LOCAL-06",
+    "original": "Bibliografía\\Principal\\Marco Teorico\\joel-et-al-2020-machine-learning-uncovers-the-most-robust-self-report-predictors-of-relationship-quality-across-43 (1).pdf",
+    "destination": "Bibliografía/01. Principal/01. Marco teórico/LOCAL-06_2020_Samantha_Joel_Machine_learning_uncovers_the_most_robust_self_report_predictors_of_relationship_quality_across_43_longitudinal_cou.pdf",
+    "sha256": "4ca2cd983854b39480c0f6a590ee6c6af29a979180acca8195aa3845753f2dcf"
+  },
+  {
+    "id": "LOCAL-07",
+    "original": "Bibliografía\\Principal\\Modelo de datos y variables\\Machine Learing meets partner matching.pdf",
+    "destination": "Bibliografía/01. Principal/03. Modelo de datos y variables/LOCAL-07_2019_Inga_Gromann_Machine_learning_meets_partner_matching_Predicting_the_future_relationship_quality_based_on_personality_traits.pdf",
+    "sha256": "9d0ad94f3c301c9ad8a62ea8673014c36134787f89c7c63b56f14882560adcc9"
+  },
+  {
+    "id": "LOCAL-08",
+    "original": "Bibliografía\\Principal\\Optimizacion de emparejamientos\\CCR_A_Content-Collaborative_Reciprocal_Recommender.pdf",
+    "destination": "Bibliografía/01. Principal/05. Optimización de emparejamientos/LOCAL-08_2011_Joshua_Akehurst_CCR_A_Content_Collaborative_Reciprocal_Recommender_for_Online_Dating.pdf",
+    "sha256": "5f7c9eb2a9813bfeab87fc944f360ef6d002658ee618474bc61bfd9acec8c006"
+  },
+  {
+    "id": "LOCAL-09",
+    "original": "Bibliografía\\Principal\\Sistemas de recomendacion y emparejamiento\\Reciprocal Recommender Systems Analysis of state-of-art literature.pdf",
+    "destination": "Bibliografía/01. Principal/05. Optimización de emparejamientos/LOCAL-09_2021_Ivan_Palomares_Reciprocal_Recommender_Systems_Analysis_of_state_of_art_literature_challenges_and_opportunities_towards_social_reco.pdf",
+    "sha256": "d2855ce45c09b1fe669499860a4523ded4200c20d3987d020bf2964664083e10"
+  },
+  {
+    "id": "LOCAL-10",
+    "original": "Bibliografía\\Principal\\Sistemas de recomendacion y emparejamiento\\Recommending people to people the nature of reciprocal recommenders with a case study in online dating.pdf",
+    "destination": "Bibliografía/01. Principal/05. Optimización de emparejamientos/LOCAL-10_2013_Luiz_Pizzato_Recommending_people_to_people_the_nature_of_reciprocal_recommenders_with_a_case_study_in_online_dating.pdf",
+    "sha256": "5705ca3e3e08e4ab8a964a772c6964912e571311ec442700072ac2f016b44469"
+  },
+  {
+    "id": "LOCAL-11",
+    "original": "Bibliografía\\Principal\\Sistemas de recomendacion y emparejamiento\\RECON A Reciprocal Recommender for Online Dating.pdf",
+    "destination": "Bibliografía/01. Principal/05. Optimización de emparejamientos/LOCAL-11_2010_Luiz_Pizzato_RECON_A_Reciprocal_Recommender_for_Online_Dating.pdf",
+    "sha256": "7a43b242193268681a9d2abc67e6de909041b10bed8f09876357b7c6df160c25"
+  },
+  {
+    "id": "LOCAL-12",
+    "original": "Bibliografía\\Secundario\\1-s2.0-S0191886919302673-main.pdf",
+    "destination": "Bibliografía/02. Secundario/LOCAL-12_2019_Octav_Sorin_Candel_Insecure_attachment_and_relationship_satisfaction_A_meta_analysis_of_actor_and_partner_associations.pdf",
+    "sha256": "d9fe34479c265b8868b8944add542d637aa2798e2f2ba1b88d7e942006dd740c"
+  },
+  {
+    "id": "LOCAL-13",
+    "original": "Bibliografía\\Secundario\\2007-18728-003.pdf",
+    "destination": "Bibliografía/01. Principal/02. Diseño del dataset/LOCAL-13_2007_Janette_L_Funk_Testing_the_ruler_with_item_response_theory_Increasing_precision_of_measurement_for_relationship_satisfaction_with_.pdf",
+    "sha256": "26f4d610987b3cba98646ad2463c5a41bac43d62b794320e100677094b6362f0"
+  },
+  {
+    "id": "LOCAL-14",
+    "original": "Bibliografía\\Secundario\\Euro J Social Psych - 2012 - Li - How anxious and avoidant attachment affect romantic relationship quality differently  A.pdf",
+    "destination": "Bibliografía/02. Secundario/LOCAL-14_2012_Tianyuan_Li_How_anxious_and_avoidant_attachment_affect_romantic_relationship_quality_differently_A_meta_analytic_review.pdf",
+    "sha256": "2b69712655041dd99829700a11c38aec530b4085102e3e9e2bd3eb4f20e6c670"
+  },
+  {
+    "id": "LOCAL-15",
+    "original": "Bibliografía\\Secundario\\Personal Relationships - 2003 - Le - Commitment and its theorized determinants  A meta analysis of the Investment Model.pdf",
+    "destination": "Bibliografía/02. Secundario/LOCAL-15_2003_Benjamin_Le_Commitment_and_its_theorized_determinants_A_meta_analysis_of_the_Investment_Model.pdf",
+    "sha256": "db10e78e916a3eb4390ea04ebfd9151e6178bc31d2829bb1692eebc89e426e8c"
+  },
+  {
+    "id": "N01",
+    "original": "https://escholarship.org/content/qt1mv7f02n/qt1mv7f02n.pdf",
+    "destination": "Bibliografía/01. Principal/01. Marco teórico/N01_2022_Alexander_Baxter_Initial_impressions_of_compatibility_and_mate_value_predict_later_dating_and_romantic_interest.pdf",
+    "sha256": "2cc276dd6d977bb5bb72ba635ed7a39a652b2a5bd61ada5bc116ad3832a1b5cf"
+  },
+  {
+    "id": "N02",
+    "original": "https://doi.org/10.1177/0956797617714580",
+    "destination": "Bibliografía/01. Principal/01. Marco teórico/N02_2017_Samantha_Joel_Is_Romantic_Desire_Predictable_Machine_Learning_Applied_to_Initial_Romantic_Attraction.url",
+    "sha256": null
+  },
+  {
+    "id": "N03",
+    "original": "https://doi.org/10.1177/1529100612436522",
+    "destination": "Bibliografía/01. Principal/01. Marco teórico/N03_2012_Eli_J_Finkel_Online_Dating_A_Critical_Analysis_From_the_Perspective_of_Psychological_Science.url",
+    "sha256": null
+  },
+  {
+    "id": "N06",
+    "original": "https://www.colby.edu/wp-content/uploads/2013/08/Soto_John_2017b.pdf",
+    "destination": "Bibliografía/01. Principal/02. Diseño del dataset/N06_2017_Christopher_J_Soto_Short_and_extra_short_forms_of_the_Big_Five_Inventory2_The_BFI_2_S_and_BFI_2_XS.pdf",
+    "sha256": "9b7345b88373d00d7eb640a2319a12f49f454a7e4ca5260382a5275db7cb53e4"
+  },
+  {
+    "id": "N07",
+    "original": "https://www.web-research-design.net/PDF/FHV%26B2011.pdf",
+    "destination": "Bibliografía/01. Principal/02. Diseño del dataset/N07_2011_R_Chris_Fraley_The_experiences_in_close_relationshipsRelationship_Structures_Questionnaire_A_method_for_assessing_attachment_orien.pdf",
+    "sha256": "7e27e5b5a2a8c8f22b51a9a1d83c68282bf844eb1b1e370a97beabc8ecc4e8c6"
+  },
+  {
+    "id": "N10",
+    "original": "https://bpb-us-w2.wpmucdn.com/voices.uchicago.edu/dist/f/3051/files/2021/02/TodorovPorter_PS2014.pdf",
+    "destination": "Bibliografía/01. Principal/02. Diseño del dataset/N10_2014_Alexander_Todorov_Misleading_First_Impressions_Different_for_Different_Facial_Images_of_the_Same_Person.pdf",
+    "sha256": "70de5fa7e2743e96cb84003913c6664665b6848ba7a421ac4689e11330194fc8"
+  },
+  {
+    "id": "N11",
+    "original": "https://journal.psych.ac.cn/xlkxjz/CN/article/downloadArticleFile.do?attachType=PDF&id=2121",
+    "destination": "Bibliografía/01. Principal/03. Modelo de datos y variables/N11_2010_Li_Yu_Hui_Actor_Partner_Interdependence_Model_APIM_A_Model_for_Dyadic_Data_Analysis.pdf",
+    "sha256": "532121259985a3cffcb24ed8c098f8c70db0839f7938348acec1c1c565529cb0"
+  },
+  {
+    "id": "N12",
+    "original": "https://doi.org/10.1037/a0019651",
+    "destination": "Bibliografía/01. Principal/03. Modelo de datos y variables/N12_2010_David_A_Kenny_Detecting_measuring_and_testing_dyadic_patterns_in_the_actorpartner_interdependence_model.url",
+    "sha256": null
+  },
+  {
+    "id": "N13",
+    "original": "https://doi.org/10.1111/j.1751-9004.2010.00303.x",
+    "destination": "Bibliografía/01. Principal/03. Modelo de datos y variables/N13_2010_Mitja_D_Back_The_Social_Relations_Model_How_to_Understand_Dyadic_Processes.url",
+    "sha256": null
+  },
+  {
+    "id": "N16",
+    "original": "https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf",
+    "destination": "Bibliografía/01. Principal/04. Arquitectura y modelos de IA/N16_2016_Kaiming_He_Deep_Residual_Learning_for_Image_Recognition.pdf",
+    "sha256": "51b5de45eb0b558b19c3affe49503cff50cb170a32de602983d6e2ec286942a7"
+  },
+  {
+    "id": "N17",
+    "original": "https://arxiv.org/pdf/1411.1792",
+    "destination": "Bibliografía/01. Principal/04. Arquitectura y modelos de IA/N17_2014_Jason_Yosinski_How_transferable_are_features_in_deep_neural_networks.pdf",
+    "sha256": "f8b04d6930698325115e5154c74071aa76a74b73f035d065552108625d2576f7"
+  },
+  {
+    "id": "N18",
+    "original": "https://arxiv.org/pdf/2207.08815",
+    "destination": "Bibliografía/01. Principal/04. Arquitectura y modelos de IA/N18_2022_Leo_Grinsztajn_Why_do_tree_based_models_still_outperform_deep_learning_on_typical_tabular_data.pdf",
+    "sha256": "3baeb241e4f50981deb6e8e81f29192b1a84f1abde990d5fe8df4e594d993d6f"
+  },
+  {
+    "id": "N19",
+    "original": "https://arxiv.org/pdf/1705.09406",
+    "destination": "Bibliografía/01. Principal/04. Arquitectura y modelos de IA/N19_2019_Tadas_Baltrusaitis_Multimodal_Machine_Learning_A_Survey_and_Taxonomy.pdf",
+    "sha256": "457d686fc02d361be4a43a63d9e979d838ab7972d31a241930adc8ea31d00cfd"
+  },
+  {
+    "id": "N21",
+    "original": "https://www.math.utoronto.ca/mccann/1855/KuhnNRL55.pdf",
+    "destination": "Bibliografía/01. Principal/05. Optimización de emparejamientos/N21_1955_H_W_Kuhn_The_Hungarian_method_for_the_assignment_problem.pdf",
+    "sha256": "610e430901473eec47ec0f2fd3bc33306c8a2d55d1c98dc4b9c6be7c2bcbce54"
+  },
+  {
+    "id": "N23",
+    "original": "https://iqua.ece.toronto.edu/baochun/ece1771f/papers/Gale-Shapley-1962.pdf",
+    "destination": "Bibliografía/01. Principal/05. Optimización de emparejamientos/N23_1962_D_Gale_College_Admissions_and_the_Stability_of_Marriage.pdf",
+    "sha256": "3971ec3e3b048b6ace92248fcc8fa8f021808ca76cbc09d439275b8c0a07bb41"
+  },
+  {
+    "id": "N24",
+    "original": "https://doi.org/10.1007/bf00339943",
+    "destination": "Bibliografía/01. Principal/05. Optimización de emparejamientos/N24_1985_J_J_Hopfield_Neural_computation_of_decisions_in_optimization_problems.url",
+    "sha256": null
+  },
+  {
+    "id": "N25",
+    "original": "https://doi.org/10.1007/bf02278710",
+    "destination": "Bibliografía/01. Principal/05. Optimización de emparejamientos/N25_1987_R_Jonker_A_shortest_augmenting_path_algorithm_for_dense_and_sparse_linear_assignment_problems.url",
+    "sha256": null
+  },
+  {
+    "id": "N26",
+    "original": "https://doi.org/10.1111/ecog.02881",
+    "destination": "Bibliografía/01. Principal/06. Evaluación y validación/N26_2017_David_R_Roberts_Crossvalidation_strategies_for_data_with_temporal_spatial_hierarchical_or_phylogenetic_structure.url",
+    "sha256": null
+  },
+  {
+    "id": "N27",
+    "original": "https://arxiv.org/pdf/1706.07581",
+    "destination": "Bibliografía/01. Principal/06. Evaluación y validación/N27_2018_Gael_Varoquaux_Cross_validation_failure_Small_sample_sizes_lead_to_large_error_bars.pdf",
+    "sha256": "762e6014325d48e4e9b622db87f7c08d207d3001552cf22258f7137bc96c9d12"
+  },
+  {
+    "id": "N28",
+    "original": "https://www.jmlr.org/papers/volume11/cawley10a/cawley10a.pdf",
+    "destination": "Bibliografía/01. Principal/06. Evaluación y validación/N28_2010_Gavin_C_Cawley_On_Over_fitting_in_Model_Selection_and_Subsequent_Selection_Bias_in_Performance_Evaluation.pdf",
+    "sha256": "db01ac8fabef3064a0297bfcf64fb9791bf35c4d03be7a51f5862260adfca206"
+  },
+  {
+    "id": "N29",
+    "original": "https://arxiv.org/pdf/2207.07048",
+    "destination": "Bibliografía/01. Principal/06. Evaluación y validación/N29_2023_Sayash_Kapoor_Leakage_and_the_reproducibility_crisis_in_machine_learning_based_science.pdf",
+    "sha256": "c433bceda841ca09fe2fd7ddf857fc0818fdf98553e62e54a37cc394c6f70c42"
+  },
+  {
+    "id": "N30",
+    "original": "https://doi.org/10.1145/3394486.3403226",
+    "destination": "Bibliografía/01. Principal/06. Evaluación y validación/N30_2020_Walid_Krichene_On_Sampled_Metrics_for_Item_Recommendation.url",
+    "sha256": null
+  },
+  {
+    "id": "N31",
+    "original": "https://proceedings.mlr.press/v81/buolamwini18a/buolamwini18a.pdf",
+    "destination": "Bibliografía/01. Principal/07. Ética, privacidad y sesgos/N31_2018_Joy_Buolamwini_Gender_Shades_Intersectional_Accuracy_Disparities_in_Commercial_Gender_Classification.pdf",
+    "sha256": "e9e6d944715d14b03c383b1e1e2f4f7aa7ffaa9bd610708bd06645f03c64e7fa"
+  },
+  {
+    "id": "N32",
+    "original": "https://arxiv.org/pdf/1810.03993",
+    "destination": "Bibliografía/01. Principal/07. Ética, privacidad y sesgos/N32_2019_Margaret_Mitchell_Model_Cards_for_Model_Reporting.pdf",
+    "sha256": "a4049cdc78c3d635bdfb5165e495b0672d85690d66ccd6f149079d6e11e64aa1"
+  },
+  {
+    "id": "N33",
+    "original": "https://arxiv.org/pdf/1803.09010",
+    "destination": "Bibliografía/01. Principal/07. Ética, privacidad y sesgos/N33_2021_Timnit_Gebru_Datasheets_for_datasets.pdf",
+    "sha256": "c7f595988ee2c109631d5173fdae37ff1774c68ec17add51bd012f2a6e8792d0"
+  },
+  {
+    "id": "N34",
+    "original": "https://arxiv.org/pdf/1908.09635",
+    "destination": "Bibliografía/01. Principal/07. Ética, privacidad y sesgos/N34_2021_Ninareh_Mehrabi_A_Survey_on_Bias_and_Fairness_in_Machine_Learning.pdf",
+    "sha256": "fe97bf537ccab8ecc907d16cde6c8b7a385f41a9eeb8020684f95750e179193f"
+  },
+  {
+    "id": "N35",
+    "original": "https://arxiv.org/pdf/2306.00403",
+    "destination": "Bibliografía/01. Principal/07. Ética, privacidad y sesgos/N35_2023_Di_Jin_A_survey_on_fairness_aware_recommender_systems.pdf",
+    "sha256": "d5655f62c93916ad7f26e9f523da7629b4622c5e38d63acdcb938f454e65c68f"
+  }
+]

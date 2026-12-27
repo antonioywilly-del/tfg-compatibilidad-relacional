@@ -1,0 +1,221 @@
+{
+  "date": "2026-10-23",
+  "task": "F1.04",
+  "status": "completed_and_verified",
+  "report_path": "D:\\TFG\\docs\\bibliography\\SATISFACTION_INSTRUMENT_COMPARISON.md",
+  "report_sha256": "f7b93dfc7b8ddd6716b10dea54a6794567f4e69586df26b8adacdff7746a0015",
+  "scope": "Comparación focalizada usando el estado del arte y ampliación primaria; no revisión sistemática exhaustiva",
+  "resources": [
+    {
+      "id": "R1",
+      "year": 2007,
+      "instrument": "CSI",
+      "url": "https://doi.org/10.1037/0893-3200.21.4.572",
+      "access": "Texto completo y apéndice del autor; referencia LOCAL-13 ya presente",
+      "supports": "Desarrollo IRT; forma de cuatro ítems; clave 0–21",
+      "limits": "Inglés, transversal, un miembro; no retrospectivo ni target bilateral"
+    },
+    {
+      "id": "R2",
+      "instrument": "CSI",
+      "url": "https://couples-research.com/measures/",
+      "access": "Página oficial del laboratorio",
+      "supports": "Condiciones generales de uso y recomendación sobre longitud",
+      "limits": "No verifica traducción española ni cambio temporal; enlace a forma breve no recuperado"
+    },
+    {
+      "id": "R3",
+      "year": 2025,
+      "instrument": "CSI-4 español",
+      "url": "https://abct2025.eventscribe.net/fsPopup.asp?PresentationID=1667091&efp=Rk9DRVhGRlgyMTQwMA&mode=presInfo&rnd=0.1628216",
+      "access": "Resumen oficial de congreso indexado; apertura directa intermitente",
+      "supports": "Anuncia evaluación psicométrica de traducción, N603 ambos idiomas",
+      "limits": "No artículo completo ni estimaciones/subgrupos; no se cuenta como réplica independiente de R4"
+    },
+    {
+      "id": "R4",
+      "year": 2026,
+      "instrument": "CSI-4 español como criterio",
+      "url": "https://doi.org/10.1111/pere.70089",
+      "access": "Texto completo, publicado 06-09-2026, sección 4.1.3",
+      "supports": "Uso español con alfa .94; n301 español y n302 inglés en estudio3",
+      "limits": "Artículo valida PRCA/KPSS, no trasladar invariancia a CSI; participantes en relación vigente"
+    },
+    {
+      "id": "R5",
+      "year": 1988,
+      "instrument": "RAS original",
+      "url": "https://doi.org/10.2307/352430",
+      "access": "Resumen/metadatos; ERIC EJ371594; antecedente de reserva N09",
+      "supports": "Origen de RAS de siete ítems",
+      "limits": "Sin lectura íntegra declarada; no sustenta clave española concreta"
+    },
+    {
+      "id": "R6",
+      "year": 2010,
+      "instrument": "RAS México reducida",
+      "url": "https://doi.org/10.48102/pi.v18i2.253",
+      "access": "Resumen de revista y texto depositado por coautora en ResearchGate; revista/Redalyc fallan en apertura directa",
+      "supports": "N204 convivientes, traducción/retraducción, eliminación de ítems4/7, cinco ítems finales y alfa .88",
+      "limits": "No atribuir resultados a RAS7 ni a población española"
+    },
+    {
+      "id": "R7",
+      "year": 2020,
+      "instrument": "RAS7 español Puerto Rico",
+      "url": "https://doi.org/10.18566/infpsic.v20n1a01",
+      "access": "Texto completo editorial, pp14–16",
+      "supports": "Siete ítems, cinco puntos, inversiones4/7, suma7–35/media1–5, alfa .91",
+      "limits": "Mujeres convivientes; N1009 declarado pero tabla3 n350; no prueba de uso retrospectivo"
+    },
+    {
+      "id": "R8",
+      "year": 2016,
+      "instrument": "RAS en parejas españolas",
+      "url": "https://doi.org/10.1111/pere.12117",
+      "access": "Resumen original y metadatos; PDF UNED no recuperado",
+      "supports": "Antecedente diádico de adaptación citada después, 148 parejas heterosexuales",
+      "limits": "No se declara lectura íntegra ni validación instrumental exhaustiva"
+    },
+    {
+      "id": "R9",
+      "year": 2019,
+      "instrument": "RAS uso español/cross-cultural",
+      "url": "https://doi.org/10.22201/fpsi.20074719e.2019.3.323",
+      "access": "Texto completo SciELO",
+      "supports": "Describe siete ítems y cinco puntos, cita Molero2016",
+      "limits": "No mezclar anclajes con R10 ni afirmar superioridad frente CSI"
+    },
+    {
+      "id": "R10",
+      "year": 2022,
+      "instrument": "RAS uso español diádico",
+      "url": "https://doi.org/10.3389/fpsyg.2021.794942",
+      "access": "Texto completo editorial",
+      "supports": "175 parejas; RAS7 de siete puntos y alfa .92",
+      "limits": "Estudio sustantivo de apego/conflicto, no comparación instrumental directa ni retrospección"
+    }
+  ],
+  "resource_count": 10,
+  "scholarly_references": 9,
+  "prior_corpus_changed": false,
+  "personal_reading_states_changed": false,
+  "recommendation": "Priorizar documentalmente para discusión/piloto la línea española de RAS7; CSI4 alternativa; selección no confirmada",
+  "recommendation_conditions": [
+    "Captación principal en España es un supuesto, Q10 abierta",
+    "Formulario, anclajes y clave exactos",
+    "Condiciones de uso verificadas",
+    "Referencia temporal y faltantes acordados",
+    "Piloto y acuerdo de instrumentos"
+  ],
+  "claims": [
+    {
+      "claim": "CSI4 original tiene rangos distintos entre ítems y total0–21",
+      "source": [
+        "R1"
+      ],
+      "kind": "Clave original, no traducción implementada"
+    },
+    {
+      "claim": "Evidencia CSI4 española reciente existe pero con alcances distintos",
+      "source": [
+        "R3",
+        "R4"
+      ],
+      "kind": "Resumen de congreso y uso publicado, no validaciones independientes sumadas"
+    },
+    {
+      "claim": "La validación mexicana elimina4/7 y termina con cinco ítems",
+      "source": [
+        "R6"
+      ],
+      "kind": "Lectura crítica de resultados frente al resumen"
+    },
+    {
+      "claim": "RAS española no identifica una única forma ni un único rango",
+      "source": [
+        "R6",
+        "R7",
+        "R9",
+        "R10"
+      ],
+      "kind": "Comparación documental de versiones"
+    },
+    {
+      "claim": "No se verificó validación para recuerdos de ventana anterior a ruptura",
+      "source": [
+        "R1",
+        "R3",
+        "R4",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "kind": "Límite de búsqueda/traslado; no afirmación de inexistencia universal"
+    },
+    {
+      "claim": "Conservar SA/SB, no imputar target por defecto ni fijar Q",
+      "source": [
+        "PROJECT_SCOPE",
+        "QUESTIONS_TUTOR Q13",
+        "PROV-001/004/005"
+      ],
+      "kind": "Propuesta metodológica del proyecto, no acuerdo nuevo"
+    },
+    {
+      "claim": "Prioridad provisional RAS por contexto/población, no por mayor alfa",
+      "source": [
+        "R8",
+        "R10"
+      ],
+      "kind": "Juicio condicionado a población y versión; sin superioridad demostrada"
+    }
+  ],
+  "criteria": [
+    {
+      "id": 1,
+      "satisfied": true,
+      "sections": [
+        2,
+        3,
+        4,
+        7
+      ],
+      "covers": "Constructo, español, evidencia/población, ítems/carga y uso"
+    },
+    {
+      "id": 2,
+      "satisfied": true,
+      "sections": [
+        5
+      ],
+      "covers": "Rangos y orientación por variante, falta de regla de prorrateo verificada, propuesta y conservación bilateral"
+    },
+    {
+      "id": 3,
+      "satisfied": true,
+      "sections": [
+        6
+      ],
+      "covers": "Límites retrospectivos y de cambiar ventana/instrucciones"
+    }
+  ],
+  "checks": {
+    "external_urls_verified": 16,
+    "task_changed_properties": [
+      "Estado",
+      "Notas"
+    ],
+    "open_f1": 19,
+    "has_more": false,
+    "final_scope_assumption_verified": true,
+    "task_criteria_checked": 3,
+    "source_links_missing": []
+  },
+  "scientific_decisions_closed": false,
+  "scope_changed": false,
+  "notion_verification": "docs\\bibliography\\SATISFACTION_NOTION_VERIFICATION_2026-10-23.json",
+  "historical_f110_report_hash_unchanged": true
+}

@@ -1,0 +1,98 @@
+{
+  "review_cut": "2026-12-02",
+  "execution_date": "2026-12-03",
+  "completed_through": 60,
+  "total": 69,
+  "records": [
+    {
+      "id": "3ea512f7b51281d896dac19f674d12be",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Con qué frecuencia preferías que tu pareja saliera por ocio nocturno? (1 nunca; 2 menos de mensual; 3 mensual; 4 semanal; 5 varias veces/semana)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81d8-96da-c19f674d12be"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281d9af38e8806e7a5451",
+      "db": "Formulario TFG",
+      "title": "Persona B — Al comenzar, ¿qué actividades te interesaban?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81d9-af38-e8806e7a5451"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281ddad19f7b78b9bb5fa",
+      "db": "Formulario TFG",
+      "title": "Persona B — Bloque de apego global: ansiedad y evitación anteriores a esta relación",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas",
+        "Fuente",
+        "Pregunta",
+        "Escala"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas",
+        "Vigencia y condición de diseño legado",
+        "Candidatura de apego y referente no definitivo"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81dd-ad19-f7b78b9bb5fa"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281ddb437d538b3afcc30",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Con qué frecuencia deseabas veros? (1 menos de mensual; 2 mensual; 3 semanal; 4 varios días/semana; 5 diario)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81dd-b437-d538b3afcc30"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281df86f8ffb2a7ded498",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué objetivo relacional preferías que tuviera una posible pareja?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81df-86f8-ffb2a7ded498"
+      },
+      "isError": false
+    }
+  ]
+}

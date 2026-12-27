@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-01",
+  "source": "Respuesta explícita al selector de resultado T1 en esta conversación",
+  "question": "Para concretar T1, ¿qué resultado quieres medir?",
+  "answer": "Últimos 30 días de relación: hasta una fecha común si sigue vigente, o hasta la ruptura si terminó (recomendado como propuesta).",
+  "interpretation": "Opción de trabajo seleccionada por el investigador; no resolución del tutor, copia validada, congelación del protocolo o autorización institucional.",
+  "working_window": "T1_30D_STATE_ANCHORED_WORKING_V1"
+}

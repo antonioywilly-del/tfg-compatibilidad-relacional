@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Europe/Madrid",
+  "scope": "Documentación del TFG bajo anteproyecto presentado; ambos informantes ratificados el 23-11-2026",
+  "status": "borrador_documental_entregado_para_revision",
+  "new_scientific_decisions_adopted": false,
+  "participant_data_collected": false,
+  "notion_modified": false,
+  "code_or_schema_modified": false,
+  "institutional_contact_sent": false,
+  "ethics_authorization_confirmed": false,
+  "sources_note": "Revisión focal; no revisión sistemática ni adición retrospectiva al corpus de 42 referencias.",
+  "task": "F1.15",
+  "artifact": "docs/DATA_MANAGEMENT_PROTOCOL_DRAFT.md",
+  "artifact_sha256": "dcaaad04b140fd90201923c83fd24c023790a565cd25940c3be0235d2d02dabb",
+  "criteria": [
+    {
+      "id": "F1.15-C1",
+      "covered": true,
+      "evidence": "§§1–4 y 9: finalidad/datos/autorrespuesta-consentimiento bilateral y textos propios con campos pendientes."
+    },
+    {
+      "id": "F1.15-C2",
+      "covered": true,
+      "evidence": "§§5–7: acceso, conservación/retirada, copia/derivados, seudonimización de trabajo y entrega anonimizada por revisar."
+    },
+    {
+      "id": "F1.15-C3",
+      "covered": true,
+      "evidence": "§2 y §8: revisión institucional pendiente, 12 comprobaciones Forms sin ejecutar y visual con protocolo independiente."
+    }
+  ],
+  "official_privacy_sources_only": true,
+  "source_records": [
+    {
+      "id": "O1",
+      "publisher": "UMA / CEUMA",
+      "url": "https://www.uma.es/ceuma/cms/menu/funciones-y-ambito-de-aplicacion/",
+      "read_date": "2026-11-23",
+      "scope": "Cuerpo de funciones y ámbito.",
+      "limit": "Sin determinación del cauce o autorización específica; enlace interno a proyecto con humanos devolvió 404."
+    },
+    {
+      "id": "O2",
+      "publisher": "UMA / Secretaría General",
+      "url": "https://www.uma.es/secretaria-general-uma/info/133115/informacion-basica-sobre-proteccion-de-datos/",
+      "read_date": "2026-11-23",
+      "scope": "Información general y contacto DPD dpo@uma.es.",
+      "limit": "No asigna por inferencia responsable/base/plazos concretos del TFG."
+    },
+    {
+      "id": "O3",
+      "publisher": "UE / reproducción oficial BOE",
+      "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807",
+      "read_date": "2026-11-23",
+      "scope": "Lectura focal de definiciones y artículos 5–9, 13, 17 y 89.",
+      "limit": "Texto oficial original; no auditoría jurídica exhaustiva o selección de base/condición/plazo. EUR-Lex requirió verificación automática."
+    },
+    {
+      "id": "O4",
+      "publisher": "Google Docs Editors Help",
+      "url": "https://support.google.com/docs/answer/2839588",
+      "read_date": "2026-11-23",
+      "scope": "Publicación, acceso, una respuesta, edición y resumen.",
+      "limit": "Sin inspección de cuenta o formulario; opciones no prueban privacidad real."
+    },
+    {
+      "id": "O5",
+      "publisher": "Google Docs Editors Help",
+      "url": "https://support.google.com/docs/answer/139706",
+      "read_date": "2026-11-23",
+      "scope": "Correo, copias y gestión de respuestas/hoja.",
+      "limit": "No se verificó configuración ni tratamiento de cuenta/proveedor específico."
+    },
+    {
+      "id": "O6",
+      "publisher": "Google Docs Editors Help",
+      "url": "https://support.google.com/docs/answer/2917686",
+      "read_date": "2026-11-23",
+      "scope": "Destinos, permisos separados, desvinculación y borrado.",
+      "limit": "Sin prueba de borrado realizada; Forms/Sheet/copia requieren comprobación futura."
+    },
+    {
+      "id": "O7",
+      "publisher": "Google Docs Editors Help",
+      "url": "https://support.google.com/docs/answer/10952360",
+      "read_date": "2026-11-23",
+      "scope": "Borradores ligados a cuenta y opción de desactivación.",
+      "limit": "30 días descritos por Google no son retención adoptada del TFG."
+    }
+  ],
+  "pending": [
+    "responsable/unidad/custodio",
+    "base jurídica y categorías especiales",
+    "cauce/resolución institucional",
+    "cuenta/proveedor/contrato/transferencias",
+    "instrumentos/ventanas/Q",
+    "población/edades",
+    "información final y evidencia de consentimiento",
+    "contacto operativo",
+    "conservación",
+    "retirada y efecto bilateral",
+    "destinatarios/entrega anonimizada",
+    "protocolo visual"
+  ],
+  "qa": {
+    "utf8": true,
+    "replacement_characters": 0,
+    "local_links_checked": 6,
+    "local_links_missing": 0,
+    "documentary_criteria_covered": 3,
+    "forms_checklist_items": 12,
+    "forms_checklist_executed": false,
+    "semantic_review": "Borrador no utilizable para recogida; no responsables/bases/plazos/autorizaciones inventados. Sin datos personales reales, fotos, envíos o publicación.",
+    "section_11_query_checked": "Destinatario pendiente, sin envío ni autorización institucional inferida."
+  },
+  "prepared_institutional_query": {
+    "section": "11",
+    "status": "draft_for_review_not_sent",
+    "recipient": null,
+    "date": "2026-11-23",
+    "participant_data_attached": false
+  },
+  "post_acta_documentary_notice": {
+    "date": "2026-11-23",
+    "report": "docs/POST_TUTOR_PROJECT_UPDATE_2026-11-23.md",
+    "artifact_sha256_after_precedence_notice": "08592d74a1226bb20fb226833f22925437a186f91264302ac32804b99d21face",
+    "original_cut_retained": true
+  }
+}

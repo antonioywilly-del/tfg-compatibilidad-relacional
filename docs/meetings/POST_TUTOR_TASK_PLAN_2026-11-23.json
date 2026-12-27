@@ -1,0 +1,312 @@
+{
+  "date": "2026-11-23",
+  "source_report": {
+    "id": "421512f7-b512-81e0-8dab-fa92c2eb467a",
+    "url": "https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a?pvs=204",
+    "properties": {
+      "title": "F1.16 — Acuerdos del acta y dirección del proyecto"
+    }
+  },
+  "tasks": [
+    {
+      "id": "F1.18",
+      "title": "Especificar y comprobar la viabilidad del modelo de medida SEM",
+      "phase": "F1",
+      "status": "Siguiente",
+      "priority": "Alta",
+      "area": "Machine Learning",
+      "what": "Dibujar qué significa Q, qué ítems T1 lo miden y cómo se conservarán las respuestas de ambos. Definir identificación, puntuación, calibración fuera de muestra y qué hacer si el modelo no es viable.",
+      "criteria": [
+        "Diagrama y estimando distinguen satisfacción A/B, componente compartido y Q, sin usar T0 para fabricar la etiqueta.",
+        "Indicadores, restricciones de identificación, escala, estimador, faltantes y dependencia diádica especificados con fuentes.",
+        "Plan de calibración/validación de medida y contingencia previo a datos/resultados; no basta un score único o buen ajuste."
+      ],
+      "deps": [
+        "400512f7b5128169ba2bd0ff71b9c25c",
+        "400512f7b51281958306d3c7b776e62c"
+      ],
+      "notion": {
+        "id": "421512f7-b512-810e-8e18-dc89bb45581a",
+        "url": "https://app.notion.com/p/421512f7b512810e8e18dc89bb45581a?pvs=204",
+        "properties": {
+          "Tarea": "F1.18 — Especificar y comprobar la viabilidad del modelo de medida SEM",
+          "Estado": "Siguiente",
+          "Prioridad": "Alta",
+          "Área": "Machine Learning",
+          "Qué hay que hacer": "Dibujar qué significa Q, qué ítems T1 lo miden y cómo se conservarán las respuestas de ambos. Definir identificación, puntuación, calibración fuera de muestra y qué hacer si el modelo no es viable.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c",
+            "https://app.notion.com/p/400512f7b51281958306d3c7b776e62c"
+          ],
+          "Notas": "Acta revisada23-11 y aclaraciones explícitas. F1.18; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+        }
+      }
+    },
+    {
+      "id": "F1.19",
+      "title": "Definir TIPI y el protocolo de selección empírica de ítems",
+      "phase": "F1",
+      "status": "Siguiente",
+      "priority": "Alta",
+      "area": "Formulario",
+      "what": "Preparar TIPI-SPA de 10 preguntas por persona y el conjunto candidato de apego/satisfacción. Explicar qué criterio seleccionará ítems con los datos del TFG y cómo se evaluará sin mirar el test.",
+      "criteria": [
+        "Copia, clave, dominios y omisiones de TIPI10/persona documentados; versiones candidatas de apego/RAS identificadas.",
+        "Pool candidato y criterios de selección distinguen medir constructos, predecir Q y construir el propio Q; carga inicial explícita.",
+        "Selección dentro de train/calibración y validación reservada; forma reducida experimental y reglas de versión definidas."
+      ],
+      "deps": [
+        "400512f7b51281ad9c9ed27073310107",
+        "400512f7b5128187b94fc67bc7f47507",
+        "400512f7b5128192a8e3e3a69047aaf4",
+        "400512f7b512816c9bd6cd974cb42cab"
+      ],
+      "notion": {
+        "id": "421512f7-b512-81f5-b03b-c5b7f4ab46c3",
+        "url": "https://app.notion.com/p/421512f7b51281f5b03bc5b7f4ab46c3?pvs=204",
+        "properties": {
+          "Tarea": "F1.19 — Definir TIPI y el protocolo de selección empírica de ítems",
+          "Estado": "Siguiente",
+          "Prioridad": "Alta",
+          "Área": "Formulario",
+          "Qué hay que hacer": "Preparar TIPI-SPA de 10 preguntas por persona y el conjunto candidato de apego/satisfacción. Explicar qué criterio seleccionará ítems con los datos del TFG y cómo se evaluará sin mirar el test.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+            "https://app.notion.com/p/400512f7b5128187b94fc67bc7f47507",
+            "https://app.notion.com/p/400512f7b5128192a8e3e3a69047aaf4",
+            "https://app.notion.com/p/400512f7b512816c9bd6cd974cb42cab"
+          ],
+          "Notas": "Acta revisada23-11 y aclaraciones explícitas. F1.19; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+        }
+      }
+    },
+    {
+      "id": "F1.20",
+      "title": "Concretar T1 y la aplicación de los filtros de 3 y 12 meses",
+      "phase": "F1",
+      "status": "Pendiente tutor",
+      "priority": "Alta",
+      "area": "Dataset",
+      "what": "Escribir qué periodo de satisfacción responde cada miembro, cómo se cuentan los 3 meses mínimos y los 12 meses desde la ruptura y cómo se resuelven respuestas con fechas o ventanas distintas.",
+      "criteria": [
+        "Umbrales confirmados 3/12 se separan de la ventana T1 aún por acordar; regla de cómputo y metadatos mínimos definidos.",
+        "Ejemplos de actuales/finalizadas, límites, reconciliaciones y desacuerdo temporal resueltos sin forzar consenso de satisfacción.",
+        "Texto de formulario y regla de inclusión/versionado coherentes; no se afirma que el filtro valide el recuerdo."
+      ],
+      "deps": [
+        "400512f7b51281bfa3cedcdd94aac43f",
+        "400512f7b51281e2bc3af160fb2f0aea"
+      ],
+      "notion": {
+        "id": "421512f7-b512-8153-9bac-d2e47d98ca81",
+        "url": "https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81?pvs=204",
+        "properties": {
+          "Tarea": "F1.20 — Concretar T1 y la aplicación de los filtros de 3 y 12 meses",
+          "Estado": "Pendiente tutor",
+          "Prioridad": "Alta",
+          "Área": "Dataset",
+          "Qué hay que hacer": "Escribir qué periodo de satisfacción responde cada miembro, cómo se cuentan los 3 meses mínimos y los 12 meses desde la ruptura y cómo se resuelven respuestas con fechas o ventanas distintas.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f",
+            "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea"
+          ],
+          "Notas": "Acta revisada23-11 y aclaraciones explícitas. F1.20; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+        }
+      }
+    },
+    {
+      "id": "F2.01",
+      "title": "Prototipar autorrespuesta bilateral y privacidad en Google Forms",
+      "phase": "F2",
+      "status": "Siguiente",
+      "priority": "Alta",
+      "area": "Formulario",
+      "what": "Probar con datos ficticios cómo usar un único cuestionario para obtener las respuestas individuales de ambos y unirlas en una relación. Comprobar navegación, códigos y quién puede ver o cambiar respuestas.",
+      "criteria": [
+        "Comparación documentada entre sesión compartida y envíos individuales del mismo instrumento; el cambio de interpretación de formulario se hace explícito.",
+        "Casos ficticios verifican ramificación, enlaces/códigos, duplicados, respuesta ausente, edición y visibilidad entre miembros.",
+        "Se distinguen códigos, cuenta y autenticación real; ninguna opción promete garantizar quién responde. Sin participantes ni publicación."
+      ],
+      "deps": [
+        "400512f7b51281018ac6f21c57c6ffcc",
+        "400512f7b512814abe80d6d9fbd95e3e"
+      ],
+      "notion": {
+        "id": "421512f7-b512-81ce-b2a7-f4eee0ac8be0",
+        "url": "https://app.notion.com/p/421512f7b51281ceb2a7f4eee0ac8be0?pvs=204",
+        "properties": {
+          "Tarea": "F2.01 — Prototipar autorrespuesta bilateral y privacidad en Google Forms",
+          "Estado": "Siguiente",
+          "Prioridad": "Alta",
+          "Área": "Formulario",
+          "Qué hay que hacer": "Probar con datos ficticios cómo usar un único cuestionario para obtener las respuestas individuales de ambos y unirlas en una relación. Comprobar navegación, códigos y quién puede ver o cambiar respuestas.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/400512f7b51281018ac6f21c57c6ffcc",
+            "https://app.notion.com/p/400512f7b512814abe80d6d9fbd95e3e"
+          ],
+          "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+        }
+      }
+    },
+    {
+      "id": "F2.02",
+      "title": "Predefinir controles de calidad e integridad de las respuestas",
+      "phase": "F2",
+      "status": "Siguiente",
+      "priority": "Alta",
+      "area": "Formulario",
+      "what": "Preparar reglas para detectar respuestas descuidadas, duplicados o incoherencias. Separar avisos para revisar de exclusiones justificadas y probarlas con casos ficticios.",
+      "criteria": [
+        "Reglas de calidad estructural, temporal y de respuesta con fuentes, limitaciones y conteo de motivos.",
+        "No se elimina automáticamente por un único indicador, respuesta extrema, desacuerdo A/B o mal resultado Q; umbrales antes de test.",
+        "Casos ficticios y procedimiento de revisión/versionado preparados; los ítems de control no alteran una escala sin documentarlo."
+      ],
+      "deps": [
+        "400512f7b5128157be64e70104412979",
+        "400512f7b5128105afaede37933293c4"
+      ],
+      "notion": {
+        "id": "421512f7-b512-81ff-b79b-d9b9176cd0c4",
+        "url": "https://app.notion.com/p/421512f7b51281ffb79bd9b9176cd0c4?pvs=204",
+        "properties": {
+          "Tarea": "F2.02 — Predefinir controles de calidad e integridad de las respuestas",
+          "Estado": "Siguiente",
+          "Prioridad": "Alta",
+          "Área": "Formulario",
+          "Qué hay que hacer": "Preparar reglas para detectar respuestas descuidadas, duplicados o incoherencias. Separar avisos para revisar de exclusiones justificadas y probarlas con casos ficticios.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/400512f7b5128157be64e70104412979",
+            "https://app.notion.com/p/400512f7b5128105afaede37933293c4"
+          ],
+          "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.02; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+        }
+      }
+    },
+    {
+      "id": "F2.03",
+      "title": "Migrar el contrato de ingeniería al protocolo real versionado",
+      "phase": "F2",
+      "status": "Bloqueado",
+      "priority": "Alta",
+      "area": "Dataset",
+      "what": "Preparar la versión de datos que aplicará 3 meses y 12 meses, conservará ítems y versiones en privado y calculará las puntuaciones acordadas. El contrato antiguo no debe admitir datos reales.",
+      "criteria": [
+        "Esquema/metadatos de ítems, procedencia, T0/T1, versiones, elegibilidad3/12 y enlace definidos sin datos personales en Git/Notion.",
+        "Scoring y Q acordados se implementan con versión nueva, separando T1 de X y sin sobrescribir resultados v0.1.",
+        "Pruebas de frontera y de ausencia de fuga; importación en seco y coherencia con formulario/consentimiento antes de datos reales."
+      ],
+      "deps": [
+        "3ea512f7b5128155bbbee87b1e586799",
+        "3ea512f7b51281449b04fe4926e8b855",
+        "3ea512f7b51281459d0cc8185a1ed6cc"
+      ],
+      "notion": {
+        "id": "421512f7-b512-81b8-a573-ddf47ffb891a",
+        "url": "https://app.notion.com/p/421512f7b51281b8a573ddf47ffb891a?pvs=204",
+        "properties": {
+          "Tarea": "F2.03 — Migrar el contrato de ingeniería al protocolo real versionado",
+          "Estado": "Bloqueado",
+          "Prioridad": "Alta",
+          "Área": "Dataset",
+          "Qué hay que hacer": "Preparar la versión de datos que aplicará 3 meses y 12 meses, conservará ítems y versiones en privado y calculará las puntuaciones acordadas. El contrato antiguo no debe admitir datos reales.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+            "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+            "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc"
+          ],
+          "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.03; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+        }
+      }
+    },
+    {
+      "id": "F3.01",
+      "title": "Diseñar captación, estratos y seguimiento de pérdidas",
+      "phase": "F3",
+      "status": "Siguiente",
+      "priority": "Alta",
+      "area": "Dataset",
+      "what": "Definir a quién intentaremos llegar y qué grupos tienen sentido describir. Contar invitaciones y pérdidas cuando proceda, manteniendo personas disjuntas en la evaluación.",
+      "criteria": [
+        "Población/canales propuestos y estratos teóricos justificados, sin llamar representativa a una muestra de conveniencia.",
+        "Relaciones, personas y componentes contados por separado; plan descriptivo de pérdidas y cobertura sin cuotas arbitrarias.",
+        "Estratificación de captación, validación y ponderación diferenciadas; componentes priorizados y subgrupos pequeños no sobreinterpretados."
+      ],
+      "deps": [
+        "400512f7b51281e2bc3af160fb2f0aea",
+        "400512f7b5128157be64e70104412979"
+      ],
+      "notion": {
+        "id": "421512f7-b512-8199-84cc-e18ad3d915cf",
+        "url": "https://app.notion.com/p/421512f7b512819984cce18ad3d915cf?pvs=204",
+        "properties": {
+          "Tarea": "F3.01 — Diseñar captación, estratos y seguimiento de pérdidas",
+          "Estado": "Siguiente",
+          "Prioridad": "Alta",
+          "Área": "Dataset",
+          "Qué hay que hacer": "Definir a quién intentaremos llegar y qué grupos tienen sentido describir. Contar invitaciones y pérdidas cuando proceda, manteniendo personas disjuntas en la evaluación.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b512811ba7add307aec42dd7"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea",
+            "https://app.notion.com/p/400512f7b5128157be64e70104412979"
+          ],
+          "Notas": "Acta revisada23-11 y aclaraciones explícitas. F3.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+        }
+      }
+    },
+    {
+      "id": "F7.01",
+      "title": "Precisar el comparador genético y su problema objetivo",
+      "phase": "F7",
+      "status": "Backlog",
+      "priority": "Media",
+      "area": "Matching",
+      "what": "Antes de programar el genético, aclarar qué optimiza: selección de candidatos, ranking o asignación. Preparar una comparación justa con los métodos que resuelvan el mismo problema.",
+      "criteria": [
+        "Objetivo, representación, restricciones y significado de clasificación acordados; no equiparar ranking, estabilidad y máximo peso.",
+        "Mismos candidatos, señales y presupuesto frente a referencias simples/exactas apropiadas; factibilidad y objetivo verificables.",
+        "Separar rendimiento del optimizador de utilidad humana; etiquetas externas y fases visual/Hopfield pendientes sin ampliar las296horas."
+      ],
+      "deps": [
+        "400512f7b512813eb196f51d348e3b61"
+      ],
+      "notion": {
+        "id": "421512f7-b512-81ac-b472-d8062a57055f",
+        "url": "https://app.notion.com/p/421512f7b51281acb472d8062a57055f?pvs=204",
+        "properties": {
+          "Tarea": "F7.01 — Precisar el comparador genético y su problema objetivo",
+          "Estado": "Backlog",
+          "Prioridad": "Media",
+          "Área": "Matching",
+          "Qué hay que hacer": "Antes de programar el genético, aclarar qué optimiza: selección de candidatos, ranking o asignación. Preparar una comparación justa con los métodos que resuelvan el mismo problema.",
+          "Fase": [
+            "https://app.notion.com/p/3ea512f7b51281eca883c7cc1a8a7fd5"
+          ],
+          "Dependencias": [
+            "https://app.notion.com/p/400512f7b512813eb196f51d348e3b61"
+          ],
+          "Notas": "Acta revisada23-11 y aclaraciones explícitas. F7.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+        }
+      }
+    }
+  ]
+}

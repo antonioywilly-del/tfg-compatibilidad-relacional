@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "bibliography_count": 75,
+  "doi_duplicates": 0,
+  "old_66_reading_states_and_themes_preserved": true,
+  "new9_urls_read_back_correct": true,
+  "create_warning_resolution": "URL fue normalizada a userDefined:URL por Notion; nueve enlaces leídos de vuelta y correctos.",
+  "decision_count": 33,
+  "decision_repository_ids_unique": true,
+  "chapter_state": "Borrador",
+  "chapter_references": 75,
+  "chapter_reference_set_correct": true,
+  "task": {
+    "url": "https://app.notion.com/p/400512f7b512810c90fcc4b9d68be37f",
+    "Tarea": "F1.10 — Sintetizar el estado del arte por preguntas del proyecto",
+    "Estado": "Completado",
+    "Resultado breve": "Síntesis ampliada con medida/SEM, APIM/DRSA y candidatos PLS-SEM; decisiones recientes y bibliografía75 fichas sincronizadas. Capítulo Borrador, sin modelo PLS diseñado ni validación real.",
+    "Revisar con": "Tutor",
+    "Horas reales": null,
+    "Horas estimadas": null,
+    "date:Fecha límite:start": null
+  },
+  "new_tasks": 0,
+  "new_databases": 0,
+  "model_pls_designed": false,
+  "scope_hours": 296,
+  "new9_cited_in_draft": true,
+  "new9_section_relations_correct": true
+}

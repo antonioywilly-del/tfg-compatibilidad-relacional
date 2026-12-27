@@ -1,0 +1,69 @@
+{
+  "task": "F1.19",
+  "date": "2026-11-25",
+  "state": "Completado",
+  "completion_kind": "documentary_specification",
+  "criteria_satisfied": 3,
+  "task_url": "https://app.notion.com/p/421512f7b51281f5b03bc5b7f4ab46c3",
+  "report_url": "https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25",
+  "appendix_url": "https://app.notion.com/p/423512f7b51281369575fca517129575",
+  "safe_metadata_only": true,
+  "created_pages": 2,
+  "new_tasks": 0,
+  "new_databases": 0,
+  "new_decisions": 0,
+  "updated_management_pages": [
+    {
+      "url": "https://app.notion.com/p/3ea512f7b512818abba0c0a348247703",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/421512f7b5128125bc8aca89f28bd598",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa",
+      "success": true
+    }
+  ],
+  "counts_verified": {
+    "total_tasks": 37,
+    "F1_total": 26,
+    "F1_states": {
+      "Pendiente tutor": 3,
+      "En progreso": 1,
+      "Completado": 20,
+      "Bloqueado": 1,
+      "Siguiente": 1
+    }
+  },
+  "F1": "En progreso",
+  "F2": "En progreso",
+  "F1_18": "Siguiente",
+  "F1_20": "Pendiente tutor",
+  "instruments_closure": "Pendiente tutor",
+  "ethics_task": "En progreso",
+  "F1_17": "Bloqueado",
+  "sources_bibliography_count_unchanged": 63,
+  "real_training": false,
+  "real_selection": false,
+  "scientific_decisions_closed": false,
+  "approval_to_collect": false,
+  "verification": {
+    "successful_write_results_without_warnings": true,
+    "post_update_task_query_complete": true,
+    "only_task_status_changed": "F1.19"
+  }
+}

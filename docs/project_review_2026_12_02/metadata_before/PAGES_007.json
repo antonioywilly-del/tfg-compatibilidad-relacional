@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-02",
+  "fetched_before_mutation": true,
+  "pages": [
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281aa8a4fe6fa0a2401eb",
+        "title": "Persona B — ¿Con qué frecuencia deseabas veros? (1 menos de mensual; 2 mensual; 3 semanal; 4 varios días/semana; 5 diario)",
+        "order": 62
+      },
+      "page": {
+        "id": "3ea512f7b51281aa8a4fe6fa0a2401eb",
+        "title": "Persona B — ¿Con qué frecuencia deseabas veros? (1 menos de mensual; 2 mensual; 3 semanal; 4 varios días/semana; 5 diario)",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281aa8a4fe6fa0a2401eb as of 2026-09-29T13:46:57.446Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281aa8a4fe6fa0a2401eb\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"Escala propia 1–5; conversión (x−1)/4 provisional.\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":62,\"Persona\":\"Persona B\",\"Pregunta\":\"Persona B — ¿Con qué frecuencia deseabas veros? (1 menos de mensual; 2 mensual; 3 semanal; 4 varios días/semana; 5 diario)\",\"Sección\":\"Expectativas\",\"Tipo de respuesta\":\"Escala 1–5\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b512813ca399e9b8efbaf16b\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281aa8a4fe6fa0a2401eb\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281aa8a4fe6fa0a2401eb?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:57.446Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281aa9aaad7b11cf592a6",
+        "title": "Persona A — ¿Qué edad tenías al empezar la relación? (años cumplidos)",
+        "order": 5
+      },
+      "page": {
+        "id": "3ea512f7b51281aa9aaad7b11cf592a6",
+        "title": "Persona A — ¿Qué edad tenías al empezar la relación? (años cumplidos)",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281aa9aaad7b11cf592a6 as of 2026-09-29T13:46:55.067Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281aa9aaad7b11cf592a6\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"Rango técnico de 18 a 100.\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__YES__\",\"Orden\":5,\"Persona\":\"Persona A\",\"Pregunta\":\"Persona A — ¿Qué edad tenías al empezar la relación? (años cumplidos)\",\"Sección\":\"Contexto\",\"Tipo de respuesta\":\"Numérica\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b51281ebb29accc275cce5a9\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281aa9aaad7b11cf592a6\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281aa9aaad7b11cf592a6?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:55.067Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281aaad6dd298c9cea6fc",
+        "title": "Persona B — ¿Querías convivir con mascotas?",
+        "order": 74
+      },
+      "page": {
+        "id": "3ea512f7b51281aaad6dd298c9cea6fc",
+        "title": "Persona B — ¿Querías convivir con mascotas?",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281aaad6dd298c9cea6fc as of 2026-09-29T13:46:57.446Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281aaad6dd298c9cea6fc\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"si; no; indiferente\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":74,\"Persona\":\"Persona B\",\"Pregunta\":\"Persona B — ¿Querías convivir con mascotas?\",\"Sección\":\"Estilo de vida\",\"Tipo de respuesta\":\"Selección única\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b51281eeba41c4ae85d52614\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281aaad6dd298c9cea6fc\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281aaad6dd298c9cea6fc?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:57.446Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281ae820ac32e71a82b43",
+        "title": "Persona A — ¿Has respondido personalmente tus propias preguntas?",
+        "order": 87
+      },
+      "page": {
+        "id": "3ea512f7b51281ae820ac32e71a82b43",
+        "title": "Persona A — ¿Has respondido personalmente tus propias preguntas?",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281ae820ac32e71a82b43 as of 2026-09-29T13:46:58.584Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281ae820ac32e71a82b43\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Control de autorrespuesta; no input del modelo.\",\"Obligatoria\":\"__YES__\",\"Orden\":87,\"Persona\":\"Persona A\",\"Pregunta\":\"Persona A — ¿Has respondido personalmente tus propias preguntas?\",\"Sección\":\"Consentimiento\",\"Tipo de respuesta\":\"Sí/no\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b5128159adf8e499f2df86ed\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281ae820ac32e71a82b43\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281ae820ac32e71a82b43?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:58.584Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281af9be9c8503f7a3a78",
+        "title": "Persona B — ¿Qué actitud tenías hacia casarte?",
+        "order": 59
+      },
+      "page": {
+        "id": "3ea512f7b51281af9be9c8503f7a3a78",
+        "title": "Persona B — ¿Qué actitud tenías hacia casarte?",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281af9be9c8503f7a3a78 as of 2026-09-29T13:46:57.446Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281af9be9c8503f7a3a78\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"a\\\\_favor; indiferente; en\\\\_contra; indeciso\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":59,\"Persona\":\"Persona B\",\"Pregunta\":\"Persona B — ¿Qué actitud tenías hacia casarte?\",\"Sección\":\"Proyecto vital\",\"Tipo de respuesta\":\"Selección única\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b51281d093b1e7946e82f096\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281af9be9c8503f7a3a78\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281af9be9c8503f7a3a78?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:57.446Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281b0bff8eae1aee17de9",
+        "title": "Persona A — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)",
+        "order": 32
+      },
+      "page": {
+        "id": "3ea512f7b51281b0bff8eae1aee17de9",
+        "title": "Persona A — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281b0bff8eae1aee17de9 as of 2026-09-29T13:46:56.230Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281b0bff8eae1aee17de9\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"Escala propia 1–5; conversión (x−1)/4 provisional.\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":32,\"Persona\":\"Persona A\",\"Pregunta\":\"Persona A — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)\",\"Sección\":\"Estilo de vida\",\"Tipo de respuesta\":\"Escala 1–5\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b512814a8961e6ecfa3caa43\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281b0bff8eae1aee17de9\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281b0bff8eae1aee17de9?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:56.230Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281b299adfbb17368ece4",
+        "title": "Persona A — ¿Deseabas tener hijos en algún momento?",
+        "order": 19
+      },
+      "page": {
+        "id": "3ea512f7b51281b299adfbb17368ece4",
+        "title": "Persona A — ¿Deseabas tener hijos en algún momento?",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281b299adfbb17368ece4 as of 2026-09-29T13:46:55.067Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281b299adfbb17368ece4\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"si; no; indeciso\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":19,\"Persona\":\"Persona A\",\"Pregunta\":\"Persona A — ¿Deseabas tener hijos en algún momento?\",\"Sección\":\"Proyecto vital\",\"Tipo de respuesta\":\"Selección única\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b512816d88e9cdf05228befe\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281b299adfbb17368ece4\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281b299adfbb17368ece4?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:55.067Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281b7b74fe11bef235b48",
+        "title": "Persona A — ¿Cuánto preferías una rutina cotidiana previsible? (1 muy poco; 3 intermedio; 5 mucho)",
+        "order": 31
+      },
+      "page": {
+        "id": "3ea512f7b51281b7b74fe11bef235b48",
+        "title": "Persona A — ¿Cuánto preferías una rutina cotidiana previsible? (1 muy poco; 3 intermedio; 5 mucho)",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281b7b74fe11bef235b48 as of 2026-09-29T13:46:56.230Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281b7b74fe11bef235b48\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"Escala propia 1–5; conversión (x−1)/4 provisional.\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":31,\"Persona\":\"Persona A\",\"Pregunta\":\"Persona A — ¿Cuánto preferías una rutina cotidiana previsible? (1 muy poco; 3 intermedio; 5 mucho)\",\"Sección\":\"Estilo de vida\",\"Tipo de respuesta\":\"Escala 1–5\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b51281d2a8dac5d992d7b844\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281b7b74fe11bef235b48\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281b7b74fe11bef235b48?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:56.230Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281b89c0af2e05a6490b0",
+        "title": "Persona B — ¿Qué patrón de actividad diaria describía mejor tus horarios habituales?",
+        "order": 73
+      },
+      "page": {
+        "id": "3ea512f7b51281b89c0af2e05a6490b0",
+        "title": "Persona B — ¿Qué patrón de actividad diaria describía mejor tus horarios habituales?",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281b89c0af2e05a6490b0 as of 2026-09-29T13:46:57.446Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281b89c0af2e05a6490b0\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"matutino; intermedio; nocturno; variable\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":73,\"Persona\":\"Persona B\",\"Pregunta\":\"Persona B — ¿Qué patrón de actividad diaria describía mejor tus horarios habituales?\",\"Sección\":\"Estilo de vida\",\"Tipo de respuesta\":\"Selección única\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b512811bbbd0ec8ae75d1417\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281b89c0af2e05a6490b0\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281b89c0af2e05a6490b0?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:57.446Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281bc81a2e60132cacc67",
+        "title": "Persona B — ¿Cuánto contacto remoto deseabas? (1 menos de semanal; 2 semanal; 3 varios días/semana; 4 diario; 5 varias veces/día)",
+        "order": 61
+      },
+      "page": {
+        "id": "3ea512f7b51281bc81a2e60132cacc67",
+        "title": "Persona B — ¿Cuánto contacto remoto deseabas? (1 menos de semanal; 2 semanal; 3 varios días/semana; 4 diario; 5 varias veces/día)",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281bc81a2e60132cacc67 as of 2026-09-29T13:46:57.446Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281bc81a2e60132cacc67\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"Escala propia 1–5; conversión (x−1)/4 provisional.\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":61,\"Persona\":\"Persona B\",\"Pregunta\":\"Persona B — ¿Cuánto contacto remoto deseabas? (1 menos de semanal; 2 semanal; 3 varios días/semana; 4 diario; 5 varias veces/día)\",\"Sección\":\"Expectativas\",\"Tipo de respuesta\":\"Escala 1–5\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b51281d48e98c50a84460a9b\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281bc81a2e60132cacc67\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281bc81a2e60132cacc67?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:57.446Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281bd9bcdfb2bbf8193a0",
+        "title": "Persona B — ¿En qué sector desarrollabas tu actividad principal?",
+        "order": 47
+      },
+      "page": {
+        "id": "3ea512f7b51281bd9bcdfb2bbf8193a0",
+        "title": "Persona B — ¿En qué sector desarrollabas tu actividad principal?",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281bd9bcdfb2bbf8193a0 as of 2026-09-29T13:46:56.230Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281bd9bcdfb2bbf8193a0\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"servicios; industria; educacion; salud; tecnologia; administracion; otros; no\\\\_aplica\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":47,\"Persona\":\"Persona B\",\"Pregunta\":\"Persona B — ¿En qué sector desarrollabas tu actividad principal?\",\"Sección\":\"Contexto\",\"Tipo de respuesta\":\"Selección única\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b51281e68ee4d918946fddb0\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281bd9bcdfb2bbf8193a0\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281bd9bcdfb2bbf8193a0?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:56.230Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Formulario TFG",
+        "id": "3ea512f7b51281c5ad9ec9a0155b4e42",
+        "title": "Persona B — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)",
+        "order": 71
+      },
+      "page": {
+        "id": "3ea512f7b51281c5ad9ec9a0155b4e42",
+        "title": "Persona B — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281c5ad9ec9a0155b4e42 as of 2026-09-29T13:46:57.446Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281c5ad9ec9a0155b4e42\">\n<ancestor-path>\n<parent-data-source url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" name=\"Formulario TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/2fb49e4e9c04475fb14db60bea5cf0f3\" title=\"Formulario TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Escala\":\"Escala propia 1–5; conversión (x−1)/4 provisional.\",\"Estado\":\"Propuesta\",\"Fuente\":\"Borrador local v0.1: docs/FORM\\\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\\\_design\\\\_[tables.py](http://tables.py). No es formulario definitivo.\",\"Notas\":\"Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto.\",\"Obligatoria\":\"__NO__\",\"Orden\":71,\"Persona\":\"Persona B\",\"Pregunta\":\"Persona B — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)\",\"Sección\":\"Estilo de vida\",\"Tipo de respuesta\":\"Escala 1–5\",\"Variable asociada\":[\"https://app.notion.com/p/3ea512f7b51281f3a8bacebd48c372e6\"],\"url\":\"https://app.notion.com/p/3ea512f7b51281c5ad9ec9a0155b4e42\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Orden\" FLOAT,\n\t\"Escala\" TEXT,\n\t\"Persona\" TEXT, -- one of [\"Persona A\", \"Persona B\", \"Pareja\", \"Control\"]\n\t\"Tipo de respuesta\" TEXT, -- one of [\"Numérica\", \"Selección única\", \"Selección múltiple\", \"Escala 1–5\", \"Bloque de escala validada\", \"Sí/no\", \"Instrucción\"]\n\t\"Notas\" TEXT,\n\t\"Variable asociada\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"Estado\" TEXT, -- one of [\"Propuesta\", \"Revisar\", \"Aprobada\", \"Piloto\", \"Modificada\", \"Definitiva\"]\n\t\"Obligatoria\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Fuente\" TEXT,\n\t\"Sección\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Proyecto vital\", \"Expectativas\", \"Límites\", \"Estilo de vida\", \"Preferencias\", \"Flexibilidad\", \"Relación\", \"Consentimiento\"]\n\t\"Pregunta\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281c5ad9ec9a0155b4e42?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Formulario TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:46:57.446Z"
+      }
+    }
+  ]
+}

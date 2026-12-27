@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-02",
+  "fetched_before_mutation": true,
+  "pages": [
+    {
+      "target": {
+        "db": "Modelos TFG",
+        "id": "3ea512f7b51281419948d6da92a80e3f",
+        "title": "Ridge — sintético RAW + PAIR",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281419948d6da92a80e3f",
+        "title": "Ridge — sintético RAW + PAIR",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281419948d6da92a80e3f as of 2026-09-29T13:48:04.298Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281419948d6da92a80e3f\">\n<ancestor-path>\n<parent-data-source url=\"collection://1f877eda-55b0-4442-b183-60c96777d2c6\" name=\"Modelos TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/e09804005bfa4c68b6ed05637486784f\" title=\"Modelos TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/79e9b8b72fd8419f8216b48d9328c806\" title=\"Bases originales del proyecto\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Dataset versión\":\"Sintético v0.1; semilla 20260927; 300 relaciones\",\"Estado\":\"Probado en sintético\",\"Experimento\":[\"https://app.notion.com/p/3ea512f7b51281a89a2efdcddb83f087\",\"https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23\"],\"Features\":\"RAW + PAIR; 199 features antes de one-hot\",\"Git commit\":\"\",\"MAE\":13.112253689016091,\"Modelo\":\"Ridge — sintético RAW + PAIR\",\"Notas\":\"Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica.\",\"Parámetros\":\"alpha=10\",\"Pearson\":0.4108017335471952,\"RMSE\":16.779799464076614,\"R²\":-0.23251395888622506,\"Spearman\":0.4099396770407502,\"Tipo\":\"Regresión\",\"url\":\"https://app.notion.com/p/3ea512f7b51281419948d6da92a80e3f\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n## Alcance\n\nDatos totalmente artificiales. No usar estas métricas para afirmar capacidad predictiva sobre relaciones humanas.\n\n## Fuente\n\nexperiments/synthetic\\_baseline/metrics.json y docs/ITERATION\\_[001.md](http://001.md).\n\n## Comparabilidad\n\nMisma representación RAW + PAIR y mismas particiones para los cuatro modelos.\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://1f877eda-55b0-4442-b183-60c96777d2c6\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://1f877eda-55b0-4442-b183-60c96777d2c6\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"MAE\" FLOAT,\n\t\"Estado\" TEXT, -- one of [\"Propuesto\", \"Probado en sintético\", \"Evaluado con datos reales\"]\n\t\"Notas\" TEXT,\n\t\"Pearson\" FLOAT,\n\t\"Spearman\" FLOAT,\n\t\"R²\" FLOAT,\n\t\"RMSE\" FLOAT,\n\t\"Git commit\" TEXT,\n\t\"Features\" TEXT,\n\t\"Dataset versión\" TEXT,\n\t\"Parámetros\" TEXT,\n\t\"Experimento\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Tipo\" TEXT, -- one of [\"Baseline\", \"Regresión\", \"Tree-based\", \"Boosting\", \"CNN\", \"Hopfield\", \"Matching\", \"Otros\"]\n\t\"Modelo\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281419948d6da92a80e3f?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Modelos TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:48:04.262Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Modelos TFG",
+        "id": "3ea512f7b5128146871ce660516e2d2d",
+        "title": "Dummy Regressor — sintético RAW + PAIR",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b5128146871ce660516e2d2d",
+        "title": "Dummy Regressor — sintético RAW + PAIR",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b5128146871ce660516e2d2d as of 2026-09-29T13:48:04.288Z:\n<page url=\"https://app.notion.com/p/3ea512f7b5128146871ce660516e2d2d\">\n<ancestor-path>\n<parent-data-source url=\"collection://1f877eda-55b0-4442-b183-60c96777d2c6\" name=\"Modelos TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/e09804005bfa4c68b6ed05637486784f\" title=\"Modelos TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Dataset versión\":\"Sintético v0.1; semilla 20260927; 300 relaciones\",\"Estado\":\"Probado en sintético\",\"Experimento\":[\"https://app.notion.com/p/3ea512f7b51281a89a2efdcddb83f087\",\"https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23\"],\"Features\":\"RAW + PAIR; 199 features antes de one-hot\",\"Git commit\":\"\",\"MAE\":12.254038301823387,\"Modelo\":\"Dummy Regressor — sintético RAW + PAIR\",\"Notas\":\"Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica.\",\"Parámetros\":\"Media de entrenamiento\",\"Pearson\":-0.1568373996437098,\"RMSE\":15.21860250543808,\"R²\":-0.013836358083938016,\"Spearman\":-0.1300958446511845,\"Tipo\":\"Baseline\",\"url\":\"https://app.notion.com/p/3ea512f7b5128146871ce660516e2d2d\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n## Alcance\n\nDatos totalmente artificiales. No usar estas métricas para afirmar capacidad predictiva sobre relaciones humanas.\n\n## Fuente\n\nexperiments/synthetic\\_baseline/metrics.json y docs/ITERATION\\_[001.md](http://001.md).\n\n## Comparabilidad\n\nMisma representación RAW + PAIR y mismas particiones para los cuatro modelos.\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://1f877eda-55b0-4442-b183-60c96777d2c6\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://1f877eda-55b0-4442-b183-60c96777d2c6\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"MAE\" FLOAT,\n\t\"Estado\" TEXT, -- one of [\"Propuesto\", \"Probado en sintético\", \"Evaluado con datos reales\"]\n\t\"Notas\" TEXT,\n\t\"Pearson\" FLOAT,\n\t\"Spearman\" FLOAT,\n\t\"R²\" FLOAT,\n\t\"RMSE\" FLOAT,\n\t\"Git commit\" TEXT,\n\t\"Features\" TEXT,\n\t\"Dataset versión\" TEXT,\n\t\"Parámetros\" TEXT,\n\t\"Experimento\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Tipo\" TEXT, -- one of [\"Baseline\", \"Regresión\", \"Tree-based\", \"Boosting\", \"CNN\", \"Hopfield\", \"Matching\", \"Otros\"]\n\t\"Modelo\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b5128146871ce660516e2d2d?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Modelos TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:48:04.262Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Modelos TFG",
+        "id": "3ea512f7b51281499f9acc8f468a7b1f",
+        "title": "Gradient Boosting — sintético RAW + PAIR",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281499f9acc8f468a7b1f",
+        "title": "Gradient Boosting — sintético RAW + PAIR",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281499f9acc8f468a7b1f as of 2026-09-29T13:48:04.320Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281499f9acc8f468a7b1f\">\n<ancestor-path>\n<parent-data-source url=\"collection://1f877eda-55b0-4442-b183-60c96777d2c6\" name=\"Modelos TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/e09804005bfa4c68b6ed05637486784f\" title=\"Modelos TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Dataset versión\":\"Sintético v0.1; semilla 20260927; 300 relaciones\",\"Estado\":\"Probado en sintético\",\"Experimento\":[\"https://app.notion.com/p/3ea512f7b51281a89a2efdcddb83f087\",\"https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23\"],\"Features\":\"RAW + PAIR; 199 features antes de one-hot\",\"Git commit\":\"\",\"MAE\":9.090262221632484,\"Modelo\":\"Gradient Boosting — sintético RAW + PAIR\",\"Notas\":\"Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica.\",\"Parámetros\":\"n\\\\_estimators=80; max\\\\_depth=2; min\\\\_samples\\\\_leaf=8; learning\\\\_rate=0.04\",\"Pearson\":0.6705841374834645,\"RMSE\":11.429754237316574,\"R²\":0.4281368677747962,\"Spearman\":0.674965796838391,\"Tipo\":\"Boosting\",\"url\":\"https://app.notion.com/p/3ea512f7b51281499f9acc8f468a7b1f\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n## Alcance\n\nDatos totalmente artificiales. No usar estas métricas para afirmar capacidad predictiva sobre relaciones humanas.\n\n## Fuente\n\nexperiments/synthetic\\_baseline/metrics.json y docs/ITERATION\\_[001.md](http://001.md).\n\n## Comparabilidad\n\nMisma representación RAW + PAIR y mismas particiones para los cuatro modelos.\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://1f877eda-55b0-4442-b183-60c96777d2c6\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://1f877eda-55b0-4442-b183-60c96777d2c6\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"MAE\" FLOAT,\n\t\"Estado\" TEXT, -- one of [\"Propuesto\", \"Probado en sintético\", \"Evaluado con datos reales\"]\n\t\"Notas\" TEXT,\n\t\"Pearson\" FLOAT,\n\t\"Spearman\" FLOAT,\n\t\"R²\" FLOAT,\n\t\"RMSE\" FLOAT,\n\t\"Git commit\" TEXT,\n\t\"Features\" TEXT,\n\t\"Dataset versión\" TEXT,\n\t\"Parámetros\" TEXT,\n\t\"Experimento\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Tipo\" TEXT, -- one of [\"Baseline\", \"Regresión\", \"Tree-based\", \"Boosting\", \"CNN\", \"Hopfield\", \"Matching\", \"Otros\"]\n\t\"Modelo\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281499f9acc8f468a7b1f?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Modelos TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:48:04.262Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Modelos TFG",
+        "id": "3ea512f7b51281c48b9dcb2bfa02d76a",
+        "title": "Random Forest — sintético RAW + PAIR",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281c48b9dcb2bfa02d76a",
+        "title": "Random Forest — sintético RAW + PAIR",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281c48b9dcb2bfa02d76a as of 2026-09-29T13:48:04.309Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281c48b9dcb2bfa02d76a\">\n<ancestor-path>\n<parent-data-source url=\"collection://1f877eda-55b0-4442-b183-60c96777d2c6\" name=\"Modelos TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/e09804005bfa4c68b6ed05637486784f\" title=\"Modelos TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Dataset versión\":\"Sintético v0.1; semilla 20260927; 300 relaciones\",\"Estado\":\"Probado en sintético\",\"Experimento\":[\"https://app.notion.com/p/3ea512f7b51281a89a2efdcddb83f087\",\"https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23\"],\"Features\":\"RAW + PAIR; 199 features antes de one-hot\",\"Git commit\":\"\",\"MAE\":9.394244887429549,\"Modelo\":\"Random Forest — sintético RAW + PAIR\",\"Notas\":\"Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica.\",\"Parámetros\":\"n\\\\_estimators=100; max\\\\_depth=6; min\\\\_samples\\\\_leaf=8\",\"Pearson\":0.6329017636853078,\"RMSE\":11.707603309315495,\"R²\":0.3999957708127687,\"Spearman\":0.6392493249924999,\"Tipo\":\"Tree-based\",\"url\":\"https://app.notion.com/p/3ea512f7b51281c48b9dcb2bfa02d76a\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n## Alcance\n\nDatos totalmente artificiales. No usar estas métricas para afirmar capacidad predictiva sobre relaciones humanas.\n\n## Fuente\n\nexperiments/synthetic\\_baseline/metrics.json y docs/ITERATION\\_[001.md](http://001.md).\n\n## Comparabilidad\n\nMisma representación RAW + PAIR y mismas particiones para los cuatro modelos.\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://1f877eda-55b0-4442-b183-60c96777d2c6\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://1f877eda-55b0-4442-b183-60c96777d2c6\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"MAE\" FLOAT,\n\t\"Estado\" TEXT, -- one of [\"Propuesto\", \"Probado en sintético\", \"Evaluado con datos reales\"]\n\t\"Notas\" TEXT,\n\t\"Pearson\" FLOAT,\n\t\"Spearman\" FLOAT,\n\t\"R²\" FLOAT,\n\t\"RMSE\" FLOAT,\n\t\"Git commit\" TEXT,\n\t\"Features\" TEXT,\n\t\"Dataset versión\" TEXT,\n\t\"Parámetros\" TEXT,\n\t\"Experimento\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Tipo\" TEXT, -- one of [\"Baseline\", \"Regresión\", \"Tree-based\", \"Boosting\", \"CNN\", \"Hopfield\", \"Matching\", \"Otros\"]\n\t\"Modelo\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281c48b9dcb2bfa02d76a?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Modelos TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:48:04.262Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Variables Dataset",
+        "id": "3ea512f7b51281cfafb8dcc3855e8fc7",
+        "title": "b\\_big\\_five\\_n",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281cfafb8dcc3855e8fc7",
+        "title": "b_big_five_n",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281cfafb8dcc3855e8fc7 as of 2026-09-29T13:44:52.356Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281cfafb8dcc3855e8fc7\">\n<ancestor-path>\n<parent-data-source url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\" name=\"Variables Dataset\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/aad5f6d4d4bf429ba2fa09bcbd958b92\" title=\"Variables Dataset\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Bloque\":\"Personalidad\",\"Clase\":\"RAW\",\"Codificación\":\"Puntuación normalizada \\\\[0,1\\\\]. Reglas de scoring según instrumento; no asumir validación.\",\"Descripción\":\"Autoinforme retrospectivo T0; null = no recuerda/no responde\",\"Escala\":\"Big Five: instrumento y versión española pendientes\",\"Estado\":\"Pendiente validar\",\"Experimentos\":[\"https://app.notion.com/p/3ea512f7b51281a89a2efdcddb83f087\",\"https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23\",\"https://app.notion.com/p/3ea512f7b51281e783d1d2dc1543744a\"],\"Momento\":\"T0\",\"Notas\":\"Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). \",\"Pregunta origen\":[\"https://app.notion.com/p/3ea512f7b51281c9a0f5d230d1982f3a\"],\"Tipo de dato\":\"number\",\"Usar como predictor\":\"__YES__\",\"Usar como target\":\"__NO__\",\"Valores permitidos\":\"\\\\[0, 1\\\\]; null permitido\",\"Variable\":\"b\\\\_big\\\\_five\\\\_n\",\"url\":\"https://app.notion.com/p/3ea512f7b51281cfafb8dcc3855e8fc7\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://472e14bc-5807-4ffd-a27e-455095be5641\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Clase\" TEXT, -- one of [\"RAW\", \"DERIVED\", \"TARGET\", \"VALIDATION\", \"CONTROL\", \"VISUAL\"]\n\t\"Estado\" TEXT, -- one of [\"Provisional\", \"Pendiente validar\", \"Validada\"]\n\t\"Valores permitidos\" TEXT,\n\t\"Experimentos\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Bloque\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Objetivos relacionales\", \"Proyecto familiar\", \"Estilo de vida\", \"Preferencias\", \"Resultado relacional\", \"Atracción\", \"Control\", \"Expectativas\", \"Límites\", \"Flexibilidad\"]\n\t\"Descripción\" TEXT,\n\t\"Usar como target\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Notas\" TEXT,\n\t\"Pregunta origen\" TEXT, -- JSON array of page URLs relating to {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} data source, you must \"view\" {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} to query this column\n\t\"Usar como predictor\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Momento\" TEXT, -- one of [\"T0\", \"T1\", \"Experimental\", \"Control\"]\n\t\"Fuente científica\" TEXT, -- JSON array of page URLs relating to {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} data source, you must \"view\" {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} to query this column\n\t\"Escala\" TEXT,\n\t\"Tipo de dato\" TEXT, -- one of [\"integer\", \"number\", \"string\", \"boolean\"]\n\t\"Codificación\" TEXT,\n\t\"Variable\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281cfafb8dcc3855e8fc7?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Variables Dataset",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:44:52.356Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Variables Dataset",
+        "id": "3ea512f7b512812e9c15f9ed8e4aa906",
+        "title": "duracion\\_relacion\\_meses",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b512812e9c15f9ed8e4aa906",
+        "title": "duracion_relacion_meses",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b512812e9c15f9ed8e4aa906 as of 2026-09-29T13:44:48.434Z:\n<page url=\"https://app.notion.com/p/3ea512f7b512812e9c15f9ed8e4aa906\">\n<ancestor-path>\n<parent-data-source url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\" name=\"Variables Dataset\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/aad5f6d4d4bf429ba2fa09bcbd958b92\" title=\"Variables Dataset\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Bloque\":\"Resultado relacional\",\"Clase\":\"VALIDATION\",\"Codificación\":\"Codificación según contrato técnico v0.1.\",\"Descripción\":\"Campo duracion\\\\_relacion\\\\_meses del contrato local v0.1; definición pendiente de validar cuando corresponda.\",\"Escala\":\"\",\"Estado\":\"Pendiente validar\",\"Momento\":\"T1\",\"Notas\":\"Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). \",\"Pregunta origen\":[\"https://app.notion.com/p/3ea512f7b512817dadacc233851d46fa\"],\"Tipo de dato\":\"number\",\"Usar como predictor\":\"__NO__\",\"Usar como target\":\"__NO__\",\"Valores permitidos\":\"\\\\[1, 1200\\\\]; requerido no nulo\",\"Variable\":\"duracion\\\\_relacion\\\\_meses\",\"url\":\"https://app.notion.com/p/3ea512f7b512812e9c15f9ed8e4aa906\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://472e14bc-5807-4ffd-a27e-455095be5641\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Clase\" TEXT, -- one of [\"RAW\", \"DERIVED\", \"TARGET\", \"VALIDATION\", \"CONTROL\", \"VISUAL\"]\n\t\"Estado\" TEXT, -- one of [\"Provisional\", \"Pendiente validar\", \"Validada\"]\n\t\"Valores permitidos\" TEXT,\n\t\"Experimentos\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Bloque\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Objetivos relacionales\", \"Proyecto familiar\", \"Estilo de vida\", \"Preferencias\", \"Resultado relacional\", \"Atracción\", \"Control\", \"Expectativas\", \"Límites\", \"Flexibilidad\"]\n\t\"Descripción\" TEXT,\n\t\"Usar como target\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Notas\" TEXT,\n\t\"Pregunta origen\" TEXT, -- JSON array of page URLs relating to {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} data source, you must \"view\" {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} to query this column\n\t\"Usar como predictor\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Momento\" TEXT, -- one of [\"T0\", \"T1\", \"Experimental\", \"Control\"]\n\t\"Fuente científica\" TEXT, -- JSON array of page URLs relating to {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} data source, you must \"view\" {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} to query this column\n\t\"Escala\" TEXT,\n\t\"Tipo de dato\" TEXT, -- one of [\"integer\", \"number\", \"string\", \"boolean\"]\n\t\"Codificación\" TEXT,\n\t\"Variable\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b512812e9c15f9ed8e4aa906?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Variables Dataset",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:44:48.434Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Variables Dataset",
+        "id": "3ea512f7b51281acb7dbd86f5f278e29",
+        "title": "a\\_big\\_five\\_n",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281acb7dbd86f5f278e29",
+        "title": "a_big_five_n",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281acb7dbd86f5f278e29 as of 2026-09-29T13:44:48.434Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281acb7dbd86f5f278e29\">\n<ancestor-path>\n<parent-data-source url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\" name=\"Variables Dataset\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/aad5f6d4d4bf429ba2fa09bcbd958b92\" title=\"Variables Dataset\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Bloque\":\"Personalidad\",\"Clase\":\"RAW\",\"Codificación\":\"Puntuación normalizada \\\\[0,1\\\\]. Reglas de scoring según instrumento; no asumir validación.\",\"Descripción\":\"Autoinforme retrospectivo T0; null = no recuerda/no responde\",\"Escala\":\"Big Five: instrumento y versión española pendientes\",\"Estado\":\"Pendiente validar\",\"Experimentos\":[\"https://app.notion.com/p/3ea512f7b51281a89a2efdcddb83f087\",\"https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23\",\"https://app.notion.com/p/3ea512f7b51281e783d1d2dc1543744a\"],\"Momento\":\"T0\",\"Notas\":\"Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). \",\"Pregunta origen\":[\"https://app.notion.com/p/3ea512f7b512812e8cf8dd56ef646008\"],\"Tipo de dato\":\"number\",\"Usar como predictor\":\"__YES__\",\"Usar como target\":\"__NO__\",\"Valores permitidos\":\"\\\\[0, 1\\\\]; null permitido\",\"Variable\":\"a\\\\_big\\\\_five\\\\_n\",\"url\":\"https://app.notion.com/p/3ea512f7b51281acb7dbd86f5f278e29\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://472e14bc-5807-4ffd-a27e-455095be5641\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Clase\" TEXT, -- one of [\"RAW\", \"DERIVED\", \"TARGET\", \"VALIDATION\", \"CONTROL\", \"VISUAL\"]\n\t\"Estado\" TEXT, -- one of [\"Provisional\", \"Pendiente validar\", \"Validada\"]\n\t\"Valores permitidos\" TEXT,\n\t\"Experimentos\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Bloque\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Objetivos relacionales\", \"Proyecto familiar\", \"Estilo de vida\", \"Preferencias\", \"Resultado relacional\", \"Atracción\", \"Control\", \"Expectativas\", \"Límites\", \"Flexibilidad\"]\n\t\"Descripción\" TEXT,\n\t\"Usar como target\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Notas\" TEXT,\n\t\"Pregunta origen\" TEXT, -- JSON array of page URLs relating to {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} data source, you must \"view\" {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} to query this column\n\t\"Usar como predictor\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Momento\" TEXT, -- one of [\"T0\", \"T1\", \"Experimental\", \"Control\"]\n\t\"Fuente científica\" TEXT, -- JSON array of page URLs relating to {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} data source, you must \"view\" {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} to query this column\n\t\"Escala\" TEXT,\n\t\"Tipo de dato\" TEXT, -- one of [\"integer\", \"number\", \"string\", \"boolean\"]\n\t\"Codificación\" TEXT,\n\t\"Variable\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281acb7dbd86f5f278e29?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Variables Dataset",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:44:48.434Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Variables Dataset",
+        "id": "3ea512f7b51281c48b4ceb005f6c946e",
+        "title": "ventana\\_t1",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281c48b4ceb005f6c946e",
+        "title": "ventana_t1",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281c48b4ceb005f6c946e as of 2026-09-29T13:44:48.434Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281c48b4ceb005f6c946e\">\n<ancestor-path>\n<parent-data-source url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\" name=\"Variables Dataset\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/aad5f6d4d4bf429ba2fa09bcbd958b92\" title=\"Variables Dataset\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Bloque\":\"Resultado relacional\",\"Clase\":\"VALIDATION\",\"Codificación\":\"Codificación según contrato técnico v0.1.\",\"Descripción\":\"Campo ventana\\\\_t1 del contrato local v0.1; definición pendiente de validar cuando corresponda.\",\"Escala\":\"\",\"Estado\":\"Pendiente validar\",\"Momento\":\"T1\",\"Notas\":\"Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). \",\"Tipo de dato\":\"string\",\"Usar como predictor\":\"__NO__\",\"Usar como target\":\"__NO__\",\"Valores permitidos\":\"actual \\\\| ultimo\\\\_mes\\\\_pre\\\\_ruptura; requerido no nulo\",\"Variable\":\"ventana\\\\_t1\",\"url\":\"https://app.notion.com/p/3ea512f7b51281c48b4ceb005f6c946e\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://472e14bc-5807-4ffd-a27e-455095be5641\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Clase\" TEXT, -- one of [\"RAW\", \"DERIVED\", \"TARGET\", \"VALIDATION\", \"CONTROL\", \"VISUAL\"]\n\t\"Estado\" TEXT, -- one of [\"Provisional\", \"Pendiente validar\", \"Validada\"]\n\t\"Valores permitidos\" TEXT,\n\t\"Experimentos\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Bloque\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Objetivos relacionales\", \"Proyecto familiar\", \"Estilo de vida\", \"Preferencias\", \"Resultado relacional\", \"Atracción\", \"Control\", \"Expectativas\", \"Límites\", \"Flexibilidad\"]\n\t\"Descripción\" TEXT,\n\t\"Usar como target\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Notas\" TEXT,\n\t\"Pregunta origen\" TEXT, -- JSON array of page URLs relating to {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} data source, you must \"view\" {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} to query this column\n\t\"Usar como predictor\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Momento\" TEXT, -- one of [\"T0\", \"T1\", \"Experimental\", \"Control\"]\n\t\"Fuente científica\" TEXT, -- JSON array of page URLs relating to {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} data source, you must \"view\" {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} to query this column\n\t\"Escala\" TEXT,\n\t\"Tipo de dato\" TEXT, -- one of [\"integer\", \"number\", \"string\", \"boolean\"]\n\t\"Codificación\" TEXT,\n\t\"Variable\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281c48b4ceb005f6c946e?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Variables Dataset",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:44:48.434Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Variables Dataset",
+        "id": "3ea512f7b51281e992b5fc1ae034cf89",
+        "title": "calidad\\_relacion\\_0\\_100",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281e992b5fc1ae034cf89",
+        "title": "calidad_relacion_0_100",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281e992b5fc1ae034cf89 as of 2026-10-26T17:27:22.935Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281e992b5fc1ae034cf89\">\n<ancestor-path>\n<parent-data-source url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\" name=\"Variables Dataset\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/aad5f6d4d4bf429ba2fa09bcbd958b92\" title=\"Variables Dataset\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/79e9b8b72fd8419f8216b48d9328c806\" title=\"Bases originales del proyecto\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Bloque\":\"Resultado relacional\",\"Clase\":\"TARGET\",\"Codificación\":\"Codificación según contrato técnico v0.1.\",\"Descripción\":\"Campo calidad\\\\_relacion\\\\_0\\\\_100 del contrato local v0.1; definición pendiente de validar cuando corresponda.\",\"Escala\":\"\",\"Estado\":\"Pendiente validar\",\"Momento\":\"T1\",\"Notas\":\"\\\\<p><br />Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py).<br />\\\\</p><br /><br />26-10-2026: F1.05 distingue fórmula operativa de propuesta documental. El contrato v0.1 conserva Q armónica; se propone A si se acuerda satisfacción media bilateral y H/G/mínimo como sensibilidad. PROV-001 sigue abierta; no cambia clase, rango, target activo ni validador. Informe: <mention url=\\\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\\\">Informe F1.05 — Definición y alternativas del target Q</mention>. Decisión provisional: <mention url=\\\"https://app.notion.com/p/405512f7b51281e7b49dca345f305814\\\">PROV-001</mention>\",\"Tipo de dato\":\"number\",\"Usar como predictor\":\"__NO__\",\"Usar como target\":\"__YES__\",\"Valores permitidos\":\"\\\\[0, 100\\\\]; requerido no nulo\",\"Variable\":\"calidad\\\\_relacion\\\\_0\\\\_100\",\"url\":\"https://app.notion.com/p/3ea512f7b51281e992b5fc1ae034cf89\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<blank-page>This page is blank and has no content.</blank-page>\n</page>\n\n<parent-data-source-schema url=\"collection://472e14bc-5807-4ffd-a27e-455095be5641\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://472e14bc-5807-4ffd-a27e-455095be5641\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Clase\" TEXT, -- one of [\"RAW\", \"DERIVED\", \"TARGET\", \"VALIDATION\", \"CONTROL\", \"VISUAL\"]\n\t\"Estado\" TEXT, -- one of [\"Provisional\", \"Pendiente validar\", \"Validada\"]\n\t\"Valores permitidos\" TEXT,\n\t\"Experimentos\" TEXT, -- JSON array of page URLs relating to {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} data source, you must \"view\" {{collection://862a096c-e4a0-4e0f-86ab-c19416127371}} to query this column\n\t\"Bloque\" TEXT, -- one of [\"Contexto\", \"Personalidad\", \"Apego\", \"Autonomía\", \"Conflicto\", \"Intereses\", \"Valores\", \"Objetivos relacionales\", \"Proyecto familiar\", \"Estilo de vida\", \"Preferencias\", \"Resultado relacional\", \"Atracción\", \"Control\", \"Expectativas\", \"Límites\", \"Flexibilidad\"]\n\t\"Descripción\" TEXT,\n\t\"Usar como target\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Notas\" TEXT,\n\t\"Pregunta origen\" TEXT, -- JSON array of page URLs relating to {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} data source, you must \"view\" {{collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55}} to query this column\n\t\"Usar como predictor\" TEXT, -- \"__YES__\" = true, \"__NO__\" = false, NULL defaults to false\n\t\"Momento\" TEXT, -- one of [\"T0\", \"T1\", \"Experimental\", \"Control\"]\n\t\"Fuente científica\" TEXT, -- JSON array of page URLs relating to {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} data source, you must \"view\" {{collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c}} to query this column\n\t\"Escala\" TEXT,\n\t\"Tipo de dato\" TEXT, -- one of [\"integer\", \"number\", \"string\", \"boolean\"]\n\t\"Codificación\" TEXT,\n\t\"Variable\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281e992b5fc1ae034cf89?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Variables Dataset",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-10-26T17:27:22.935Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Experimentos TFG",
+        "id": "3ea512f7b51281088390f47a6c4a07a8",
+        "title": "EXP-008",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281088390f47a6c4a07a8",
+        "title": "EXP-008",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281088390f47a6c4a07a8 as of 2026-09-29T13:43:07.577Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281088390f47a6c4a07a8\">\n<ancestor-path>\n<parent-data-source url=\"collection://862a096c-e4a0-4e0f-86ab-c19416127371\" name=\"Experimentos TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/b77c80a4be524fafa05958fcc1941ff9\" title=\"Experimentos TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Baseline\":\"Solo compatibilidad; solo atracción\",\"Capítulos memoria\":[\"https://app.notion.com/p/3ea512f7b512811bae73d0e031cbf0be\",\"https://app.notion.com/p/3ea512f7b51281fe872cf29ef6b5b7d1\"],\"Conclusión\":\"No hay conclusión científica todavía.\",\"Dataset versión\":\"Pendiente\",\"EXP-ID\":\"EXP-008\",\"Estado\":\"Propuesto\",\"Fase\":[\"https://app.notion.com/p/3ea512f7b51281eca883c7cc1a8a7fd5\"],\"Git commit\":\"\",\"Hipótesis\":\"Contrastar pesos validados, no asumir superioridad de la combinación.\",\"Métricas\":\"Métricas de ranking con relevancia independiente\",\"Nombre\":\"Compatibilidad vs atracción vs combinación multimodal.\",\"Notebook\":\"\",\"Pregunta de investigación\":\"¿Mejora la recomendación al combinar señales independientes?\",\"Registro creado\":\"2026-09-29T13:43:07.405Z\",\"Resultados\":\"No ejecutado.\",\"Split\":\"Pendiente de protocolo independiente.\",\"date:Fecha:is_datetime\":0,\"url\":\"https://app.notion.com/p/3ea512f7b51281088390f47a6c4a07a8\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n## Pregunta\n\n¿Mejora la recomendación al combinar señales independientes?\n\n## Hipótesis\n\nContrastar pesos validados, no asumir superioridad de la combinación.\n\n## Dataset\n\nDatos reales pendientes. No generar pares no observados y etiquetarlos como fracasos.\n\n## Variables\n\nSolo variables T0 para predictor principal. Las variables T1 se reservan para target/validación.\n\n## Baseline\n\nSolo compatibilidad; solo atracción\n\n## Modelo\n\nConsultar la relación Modelos.\n\n## Split\n\nSeparar personas antes de preprocesar o aumentar orientaciones A/B.\n\n## Métricas\n\nMétricas de ranking con relevancia independiente\n\n## Resultados\n\nLa verificación sintética es una prueba de ingeniería y no valida relaciones humanas.\n\n## Interpretación\n\nPendiente de evidencia real.\n\n## Limitaciones\n\nSesgos de selección, recuerdo y participación conjunta; alcance prospectivo no demostrado.\n\n## Conclusión\n\nPendiente.\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://862a096c-e4a0-4e0f-86ab-c19416127371\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\nThese columns are read-only, so don't set them: \"Registro creado\".\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://862a096c-e4a0-4e0f-86ab-c19416127371\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Resultados\" TEXT,\n\t\"Estado\" TEXT, -- one of [\"Propuesto\", \"Preparando\", \"Ejecutando\", \"Analizando\", \"Completado\", \"Descartado\"]\n\t\"Baseline\" TEXT,\n\t\"Dataset versión\" TEXT,\n\t\"Conclusión\" TEXT,\n\t\"Riesgos\" TEXT, -- JSON array of page URLs relating to {{collection://aff7528e-b164-456d-8a83-6b365336bb9b}} data source, you must \"view\" {{collection://aff7528e-b164-456d-8a83-6b365336bb9b}} to query this column\n\t\"Capítulos memoria\" TEXT, -- JSON array of page URLs relating to {{collection://c7a77309-ddcb-49ae-8998-8811154067c0}} data source, you must \"view\" {{collection://c7a77309-ddcb-49ae-8998-8811154067c0}} to query this column\n\t\"Fase\" TEXT, -- JSON array of page URLs relating to {{collection://c296ee00-834c-48b3-9588-0ec52ce4f209}} data source, you must \"view\" {{collection://c296ee00-834c-48b3-9588-0ec52ce4f209}} to query this column\n\t\"Notebook\" TEXT,\n\t\"Modelos\" TEXT, -- JSON array of page URLs relating to {{collection://1f877eda-55b0-4442-b183-60c96777d2c6}} data source, you must \"view\" {{collection://1f877eda-55b0-4442-b183-60c96777d2c6}} to query this column\n\t\"Tareas\" TEXT, -- JSON array of page URLs relating to {{collection://6cff3aba-d233-454a-8875-87333f23da32}} data source, you must \"view\" {{collection://6cff3aba-d233-454a-8875-87333f23da32}} to query this column\n\t\"Pregunta de investigación\" TEXT,\n\t\"date:Fecha:start\" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.\n\t\"date:Fecha:end\" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.\n\t\"date:Fecha:is_datetime\" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.\n\t\"Nombre\" TEXT,\n\t\"Métricas\" TEXT,\n\t\"Split\" TEXT,\n\t\"Git commit\" TEXT,\n\t\"Hipótesis\" TEXT,\n\t\"Registro creado\" TEXT NOT NULL, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Features\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"EXP-ID\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281088390f47a6c4a07a8?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Experimentos TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:43:07.405Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Experimentos TFG",
+        "id": "3ea512f7b51281608a79d58b901199df",
+        "title": "EXP-005",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281608a79d58b901199df",
+        "title": "EXP-005",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281608a79d58b901199df as of 2026-09-29T13:43:07.515Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281608a79d58b901199df\">\n<ancestor-path>\n<parent-data-source url=\"collection://862a096c-e4a0-4e0f-86ab-c19416127371\" name=\"Experimentos TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/b77c80a4be524fafa05958fcc1941ff9\" title=\"Experimentos TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Baseline\":\"Análisis global\",\"Capítulos memoria\":[\"https://app.notion.com/p/3ea512f7b51281fe872cf29ef6b5b7d1\",\"https://app.notion.com/p/3ea512f7b51281898df4cec9f2025cae\",\"https://app.notion.com/p/3ea512f7b512812bbb8bcbd898948911\"],\"Conclusión\":\"No hay conclusión científica todavía.\",\"Dataset versión\":\"Prototipo sintético v0.1 disponible; dataset real pendiente.\",\"EXP-ID\":\"EXP-005\",\"Estado\":\"Propuesto\",\"Fase\":[\"https://app.notion.com/p/3ea512f7b5128114ab79ff0c2b705005\"],\"Git commit\":\"\",\"Hipótesis\":\"Estudiar desequilibrio y diferencias sin asumir representatividad.\",\"Métricas\":\"Distribución del target y errores por estado\",\"Nombre\":\"Relaciones actuales vs finalizadas.\",\"Notebook\":\"\",\"Pregunta de investigación\":\"¿Cambian target y errores según estado relacional?\",\"Registro creado\":\"2026-09-29T13:43:07.405Z\",\"Resultados\":\"Existen diagnósticos sintéticos de integración. Análisis real pendiente.\",\"Riesgos\":[\"https://app.notion.com/p/3ea512f7b51281f888dcc8e3318ac245\",\"https://app.notion.com/p/3ea512f7b5128113aa9ddcc1be16aeb6\",\"https://app.notion.com/p/3ea512f7b5128199a95cde5b31fdb94a\"],\"Split\":\"Person-disjoint por componentes; GroupKFold. Validación real pendiente.\",\"date:Fecha:is_datetime\":0,\"url\":\"https://app.notion.com/p/3ea512f7b51281608a79d58b901199df\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n## Pregunta\n\n¿Cambian target y errores según estado relacional?\n\n## Hipótesis\n\nEstudiar desequilibrio y diferencias sin asumir representatividad.\n\n## Dataset\n\nDatos reales pendientes. No generar pares no observados y etiquetarlos como fracasos.\n\n## Variables\n\nSolo variables T0 para predictor principal. Las variables T1 se reservan para target/validación.\n\n## Baseline\n\nAnálisis global\n\n## Modelo\n\nConsultar la relación Modelos.\n\n## Split\n\nSeparar personas antes de preprocesar o aumentar orientaciones A/B.\n\n## Métricas\n\nDistribución del target y errores por estado\n\n## Resultados\n\nLa verificación sintética es una prueba de ingeniería y no valida relaciones humanas.\n\n## Interpretación\n\nPendiente de evidencia real.\n\n## Limitaciones\n\nSesgos de selección, recuerdo y participación conjunta; alcance prospectivo no demostrado.\n\n## Conclusión\n\nPendiente.\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://862a096c-e4a0-4e0f-86ab-c19416127371\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\nThese columns are read-only, so don't set them: \"Registro creado\".\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://862a096c-e4a0-4e0f-86ab-c19416127371\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Resultados\" TEXT,\n\t\"Estado\" TEXT, -- one of [\"Propuesto\", \"Preparando\", \"Ejecutando\", \"Analizando\", \"Completado\", \"Descartado\"]\n\t\"Baseline\" TEXT,\n\t\"Dataset versión\" TEXT,\n\t\"Conclusión\" TEXT,\n\t\"Riesgos\" TEXT, -- JSON array of page URLs relating to {{collection://aff7528e-b164-456d-8a83-6b365336bb9b}} data source, you must \"view\" {{collection://aff7528e-b164-456d-8a83-6b365336bb9b}} to query this column\n\t\"Capítulos memoria\" TEXT, -- JSON array of page URLs relating to {{collection://c7a77309-ddcb-49ae-8998-8811154067c0}} data source, you must \"view\" {{collection://c7a77309-ddcb-49ae-8998-8811154067c0}} to query this column\n\t\"Fase\" TEXT, -- JSON array of page URLs relating to {{collection://c296ee00-834c-48b3-9588-0ec52ce4f209}} data source, you must \"view\" {{collection://c296ee00-834c-48b3-9588-0ec52ce4f209}} to query this column\n\t\"Notebook\" TEXT,\n\t\"Modelos\" TEXT, -- JSON array of page URLs relating to {{collection://1f877eda-55b0-4442-b183-60c96777d2c6}} data source, you must \"view\" {{collection://1f877eda-55b0-4442-b183-60c96777d2c6}} to query this column\n\t\"Tareas\" TEXT, -- JSON array of page URLs relating to {{collection://6cff3aba-d233-454a-8875-87333f23da32}} data source, you must \"view\" {{collection://6cff3aba-d233-454a-8875-87333f23da32}} to query this column\n\t\"Pregunta de investigación\" TEXT,\n\t\"date:Fecha:start\" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.\n\t\"date:Fecha:end\" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.\n\t\"date:Fecha:is_datetime\" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.\n\t\"Nombre\" TEXT,\n\t\"Métricas\" TEXT,\n\t\"Split\" TEXT,\n\t\"Git commit\" TEXT,\n\t\"Hipótesis\" TEXT,\n\t\"Registro creado\" TEXT NOT NULL, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Features\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"EXP-ID\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281608a79d58b901199df?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Experimentos TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:43:07.405Z"
+      }
+    },
+    {
+      "target": {
+        "db": "Experimentos TFG",
+        "id": "3ea512f7b51281a0ab2dd1ced7bc9a3c",
+        "title": "EXP-006",
+        "order": null
+      },
+      "page": {
+        "id": "3ea512f7b51281a0ab2dd1ced7bc9a3c",
+        "title": "EXP-006",
+        "text": "Here is the result of \"fetch\" for the Page with URL https://app.notion.com/p/3ea512f7b51281a0ab2dd1ced7bc9a3c as of 2026-09-29T13:43:07.536Z:\n<page url=\"https://app.notion.com/p/3ea512f7b51281a0ab2dd1ced7bc9a3c\">\n<ancestor-path>\n<parent-data-source url=\"collection://862a096c-e4a0-4e0f-86ab-c19416127371\" name=\"Experimentos TFG\"/>\n<ancestor-2-database url=\"https://app.notion.com/p/b77c80a4be524fafa05958fcc1941ff9\" title=\"Experimentos TFG\"/>\n<ancestor-3-page url=\"https://app.notion.com/p/42a512f7b51281a38aa9cf1639a248a0\" title=\"Bases originales — las vistas anteriores utilizan estas mismas bases\"/>\n<ancestor-4-page url=\"https://app.notion.com/p/3ea512f7b512818abba0c0a348247703\" title=\"TFG — Compatibilidad Relacional IA\"/>\n</ancestor-path>\n<properties>\n{\"Baseline\":\"Análisis global\",\"Capítulos memoria\":[\"https://app.notion.com/p/3ea512f7b51281fe872cf29ef6b5b7d1\",\"https://app.notion.com/p/3ea512f7b51281898df4cec9f2025cae\",\"https://app.notion.com/p/3ea512f7b512812bbb8bcbd898948911\"],\"Conclusión\":\"No hay conclusión científica todavía.\",\"Dataset versión\":\"Prototipo sintético v0.1 disponible; dataset real pendiente.\",\"EXP-ID\":\"EXP-006\",\"Estado\":\"Propuesto\",\"Fase\":[\"https://app.notion.com/p/3ea512f7b5128114ab79ff0c2b705005\"],\"Git commit\":\"\",\"Hipótesis\":\"La duración es contexto de validación y nunca input.\",\"Métricas\":\"Conteos y MAE por duración\",\"Nombre\":\"Análisis según duración de relación.\",\"Notebook\":\"\",\"Pregunta de investigación\":\"¿Cómo cambian los errores según duración?\",\"Registro creado\":\"2026-09-29T13:43:07.405Z\",\"Resultados\":\"Existen diagnósticos sintéticos de integración. Análisis real pendiente.\",\"Split\":\"Person-disjoint por componentes; GroupKFold. Validación real pendiente.\",\"date:Fecha:is_datetime\":0,\"url\":\"https://app.notion.com/p/3ea512f7b51281a0ab2dd1ced7bc9a3c\"}\n</properties>\n<iconMetadata>null</iconMetadata>\n<content>\n## Pregunta\n\n¿Cómo cambian los errores según duración?\n\n## Hipótesis\n\nLa duración es contexto de validación y nunca input.\n\n## Dataset\n\nDatos reales pendientes. No generar pares no observados y etiquetarlos como fracasos.\n\n## Variables\n\nSolo variables T0 para predictor principal. Las variables T1 se reservan para target/validación.\n\n## Baseline\n\nAnálisis global\n\n## Modelo\n\nConsultar la relación Modelos.\n\n## Split\n\nSeparar personas antes de preprocesar o aumentar orientaciones A/B.\n\n## Métricas\n\nConteos y MAE por duración\n\n## Resultados\n\nLa verificación sintética es una prueba de ingeniería y no valida relaciones humanas.\n\n## Interpretación\n\nPendiente de evidencia real.\n\n## Limitaciones\n\nSesgos de selección, recuerdo y participación conjunta; alcance prospectivo no demostrado.\n\n## Conclusión\n\nPendiente.\n</content>\n</page>\n\n<parent-data-source-schema url=\"collection://862a096c-e4a0-4e0f-86ab-c19416127371\">\nThe SQLite table definition for this page's parent data source. Use these column names and option values to set this page's properties, create sibling pages, or query the data source.\nRows mode can also query it: it takes structured filters and sorts, returns up to 100 rows, and keeps mentions, links, and formatting in property values.\nThese columns are read-only, so don't set them: \"Registro creado\".\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://862a096c-e4a0-4e0f-86ab-c19416127371\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Resultados\" TEXT,\n\t\"Estado\" TEXT, -- one of [\"Propuesto\", \"Preparando\", \"Ejecutando\", \"Analizando\", \"Completado\", \"Descartado\"]\n\t\"Baseline\" TEXT,\n\t\"Dataset versión\" TEXT,\n\t\"Conclusión\" TEXT,\n\t\"Riesgos\" TEXT, -- JSON array of page URLs relating to {{collection://aff7528e-b164-456d-8a83-6b365336bb9b}} data source, you must \"view\" {{collection://aff7528e-b164-456d-8a83-6b365336bb9b}} to query this column\n\t\"Capítulos memoria\" TEXT, -- JSON array of page URLs relating to {{collection://c7a77309-ddcb-49ae-8998-8811154067c0}} data source, you must \"view\" {{collection://c7a77309-ddcb-49ae-8998-8811154067c0}} to query this column\n\t\"Fase\" TEXT, -- JSON array of page URLs relating to {{collection://c296ee00-834c-48b3-9588-0ec52ce4f209}} data source, you must \"view\" {{collection://c296ee00-834c-48b3-9588-0ec52ce4f209}} to query this column\n\t\"Notebook\" TEXT,\n\t\"Modelos\" TEXT, -- JSON array of page URLs relating to {{collection://1f877eda-55b0-4442-b183-60c96777d2c6}} data source, you must \"view\" {{collection://1f877eda-55b0-4442-b183-60c96777d2c6}} to query this column\n\t\"Tareas\" TEXT, -- JSON array of page URLs relating to {{collection://6cff3aba-d233-454a-8875-87333f23da32}} data source, you must \"view\" {{collection://6cff3aba-d233-454a-8875-87333f23da32}} to query this column\n\t\"Pregunta de investigación\" TEXT,\n\t\"date:Fecha:start\" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.\n\t\"date:Fecha:end\" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.\n\t\"date:Fecha:is_datetime\" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.\n\t\"Nombre\" TEXT,\n\t\"Métricas\" TEXT,\n\t\"Split\" TEXT,\n\t\"Git commit\" TEXT,\n\t\"Hipótesis\" TEXT,\n\t\"Registro creado\" TEXT NOT NULL, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"Features\" TEXT, -- JSON array of page URLs relating to {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} data source, you must \"view\" {{collection://472e14bc-5807-4ffd-a27e-455095be5641}} to query this column\n\t\"EXP-ID\" TEXT\n)\n</sqlite-table>\n</parent-data-source-schema>",
+        "url": "https://app.notion.com/p/3ea512f7b51281a0ab2dd1ced7bc9a3c?pvs=204",
+        "metadata": {
+          "type": "page"
+        },
+        "cover": null,
+        "icon": null,
+        "full_width": false,
+        "small_text": false,
+        "path": "TFG — Compatibilidad Relacional IA / Experimentos TFG",
+        "verification": {
+          "state": "unverified"
+        },
+        "page_last_edited_at": "2026-09-29T13:43:07.405Z"
+      }
+    }
+  ]
+}

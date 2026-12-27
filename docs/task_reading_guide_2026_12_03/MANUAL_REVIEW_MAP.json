@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-03",
+  "purpose": "Rutas sugeridas de revisión manual para lectura rápida; no prueba de que el usuario no haya leído los recursos ni nuevas decisiones científicas.",
+  "items": [
+    {
+      "order": 1,
+      "who": "Tutor",
+      "topic": "Cerrar las copias del cuestionario",
+      "task_ids": [
+        "F1.03",
+        "F1.04",
+        "F1.19"
+      ],
+      "open": "F1.19, apartados 2–3 y anexo de candidatas",
+      "url": "https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25",
+      "look_at": "Comprobar texto, orden, anclajes y clave de RAS; elegir referente/copia de apego; cotejar las etiquetas españolas de TIPI. No volver a elegir el número de ítems TIPI.",
+      "closure": "Banco exacto y clave versionados, con fuente y condiciones de uso; pendientes residuales explícitos."
+    },
+    {
+      "order": 2,
+      "who": "Tutor",
+      "topic": "Ratificar qué representa Q y cómo se calculará",
+      "task_ids": [
+        "F1.18"
+      ],
+      "open": "Ficha visual F1.18; informe §§1, 4–5 y 9",
+      "url": "https://app.notion.com/p/429512f7b51281f6aeecde6d9adb84e0",
+      "look_at": "Revisar satisfacción A/B frente a componente compartido, restricciones, escala/puntuación y contingencia. El segundo orden libre no se identifica y la propuesta aún no está implantada.",
+      "closure": "Decisión documentada sobre constructo, receta mínima, puntuación y contingencia; implementación/validación quedan como trabajo posterior."
+    },
+    {
+      "order": 3,
+      "who": "Tutor",
+      "topic": "Acotar la selección de ítems",
+      "task_ids": [
+        "F1.19"
+      ],
+      "open": "F1.19 §§1 y 4–7",
+      "url": "https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25",
+      "look_at": "Distinguir conservar medida, elegir predictores y construir Q; recoger primero el pool completo; mantener comparador completo y selección dentro de desarrollo.",
+      "closure": "Objetivo y procedimiento acotados, sin prometer reducción ni confundir una forma experimental con una validada."
+    },
+    {
+      "order": 4,
+      "who": "Tutor",
+      "topic": "Formalizar los casos temporales difíciles",
+      "task_ids": [
+        "F1.20"
+      ],
+      "open": "Diagrama F1.20 y anexo de textos/casos; informe §§2–5",
+      "url": "https://app.notion.com/p/429512f7b51281aea28df517d3391cfb",
+      "look_at": "Revisar límite exacto de 3 meses, 12 meses en cada respuesta, final de mes, fechas aproximadas, reconciliaciones y ruptura entre A/B. Los últimos 30 días ya son la opción de trabajo elegida.",
+      "closure": "Reglas y mensajes fijados en una versión del protocolo, sin inventar precisión ni consenso de satisfacción."
+    },
+    {
+      "order": 5,
+      "who": "Tutor",
+      "topic": "Concretar privacidad y consentimiento",
+      "task_ids": [
+        "F1.15"
+      ],
+      "open": "Revisión de privacidad; protocolo §§4–8",
+      "url": "https://app.notion.com/p/422512f7b51281c29caccbb4a55313d9",
+      "look_at": "Cuenta/proveedor, acceso individual A/B, registro de consentimiento separado, custodia, plazos y retirada sin permiso de la pareja. Señalar qué debe resolver DPD/UMA.",
+      "closure": "Responsables y flujo definidos, cuestiones institucionales remitidas por su cauce y criterios de prueba F2.01 claros."
+    },
+    {
+      "order": 6,
+      "who": "UMA",
+      "topic": "Revisar y tramitar el expediente por medio del tutor/IP",
+      "task_ids": [
+        "Confirmar requisitos éticos y protocolo UMA"
+      ],
+      "open": "Expediente UMA: revisión pendiente, modelos y campos P01–P22",
+      "url": "https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed",
+      "look_at": "Cotejar banco e instrucciones F1.18–20 con los PDF; completar datos y firmas localmente; confirmar competencia, formalización y condiciones de piloto/captación.",
+      "closure": "Justificante/consulta, respuesta y condiciones registrados. El borrador preparado no es autorización."
+    },
+    {
+      "order": 7,
+      "who": "Tú",
+      "topic": "Aportar estado externo, disponibilidad y requisitos personales",
+      "task_ids": [
+        "F10.02",
+        "F3.01"
+      ],
+      "open": "Revisión integral §§1 y 6; agenda vigente",
+      "url": "https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc",
+      "look_at": "Indicar horas semanales reales, estado del expediente y canales posibles; confirmar anteproyecto autorizado, jornadas y requisitos personales para entrega. Las ventanas oficiales ya están aclaradas.",
+      "closure": "Datos reales registrados y revisión de viabilidad con tutor. No se asignan horas o aprobación por inferencia."
+    },
+    {
+      "order": 8,
+      "who": "Tú",
+      "topic": "Aprovechar los borradores de memoria",
+      "task_ids": [
+        "F10.01"
+      ],
+      "open": "Memoria TFG: Estado del arte, Metodología, Dataset y Modelos de compatibilidad",
+      "url": "https://app.notion.com/p/5d867743f728412a86d602ff674e8e60",
+      "look_at": "Revisar primero estructura, resumen y conclusiones de cada borrador: ¿reflejan acuerdos actuales?, ¿distinguen propuesta y resultado?, ¿qué bloque falta redactar? Lectura académica completa después.",
+      "closure": "Comentarios concretos por capítulo y lista de redacción; no marcar revisión del tutor por una comprobación propia."
+    }
+  ]
+}

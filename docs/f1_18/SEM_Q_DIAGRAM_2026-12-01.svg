@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+<rect width="1200" height="720" fill="#ffffff"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#16324f">
+<text x="60" y="46" font-size="26" font-weight="700">F1.18 · Medir satisfacción individual y estudiar la parte compartida</text>
+<text x="60" y="80" font-size="18" fill="#57677b">Propuesta por revisar · Sin calibración con personas · Las flechas no demuestran causalidad</text>
+<ellipse cx="600" cy="170" rx="145" ry="54" fill="#e1f3eb" stroke="#247557" stroke-width="2"/>
+<text x="600" y="162" text-anchor="middle" font-size="23" font-weight="700">Q_c</text>
+<text x="600" y="190" text-anchor="middle" font-size="18">satisfacción compartida</text>
+<g stroke="#334155" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+<path d="M506 214 L370 283"/><path d="M694 214 L830 283"/>
+<path d="M245 325 L272 325"/><path d="M955 325 L928 325"/>
+<path d="M350 368 L350 452"/><path d="M850 368 L850 452"/>
+</g>
+<text x="422" y="254" font-size="20">1</text><text x="768" y="254" font-size="20">1</text>
+<ellipse cx="350" cy="325" rx="76" ry="45" fill="#e6effc" stroke="#3b6ca9" stroke-width="2"/>
+<ellipse cx="850" cy="325" rx="76" ry="45" fill="#e6effc" stroke="#3b6ca9" stroke-width="2"/>
+<text x="350" y="332" text-anchor="middle" font-size="25" font-weight="700">S_A</text>
+<text x="850" y="332" text-anchor="middle" font-size="25" font-weight="700">S_B</text>
+<ellipse cx="170" cy="325" rx="72" ry="43" fill="#fff2db" stroke="#b37a23" stroke-width="2"/>
+<ellipse cx="1030" cy="325" rx="72" ry="43" fill="#fff2db" stroke="#b37a23" stroke-width="2"/>
+<text x="170" y="332" text-anchor="middle" font-size="24">u_A</text>
+<text x="1030" y="332" text-anchor="middle" font-size="24">u_B</text>
+<text x="170" y="400" text-anchor="middle" font-size="17">parte específica A</text>
+<text x="1030" y="400" text-anchor="middle" font-size="17">parte específica B</text>
+<text x="377" y="413" font-size="18">cargas por ítem</text>
+<text x="662" y="413" font-size="18">cargas por ítem</text>
+<rect x="180" y="457" width="340" height="85" rx="12" fill="#f3f6fa" stroke="#738295" stroke-width="1.5"/>
+<rect x="680" y="457" width="340" height="85" rx="12" fill="#f3f6fa" stroke="#738295" stroke-width="1.5"/>
+<text x="350" y="491" text-anchor="middle" font-size="21">7 respuestas RAS propias</text>
+<text x="350" y="522" text-anchor="middle" font-size="18">miembro A · T1</text>
+<text x="850" y="491" text-anchor="middle" font-size="21">7 respuestas RAS propias</text>
+<text x="850" y="522" text-anchor="middle" font-size="18">miembro B · T1</text>
+<text x="600" y="588" text-anchor="middle" font-size="18">Supuestos: cargas superiores 1; Cov(u_A,u_B)=0; misma medida y ventana A/B</text>
+<path d="M60 616 H1140" stroke="#a3aebd" stroke-dasharray="6 6" fill="none"/>
+<text x="60" y="651" font-size="19" font-weight="700">T0 → predictor posterior de q_hat. T0 no calibra ni fabrica la etiqueta Q.</text>
+<text x="60" y="685" font-size="17" fill="#57677b">Se conservan ambas satisfacciones. q_hat es un score estimado; no es probabilidad de éxito ni Q verdadero observado.</text>
+</g></svg>

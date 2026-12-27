@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-07",
+  "decision": "DEC-052",
+  "notion_decision_id": "DEC-034",
+  "notion_decision_url": "https://app.notion.com/p/42f512f7b5128160a5c9c941f67fb353",
+  "document": "docs/CANDIDATE_CAUSAL_RELATIONS.md",
+  "notion_document_url": "https://app.notion.com/p/42e512f7b51281b392b6d4e23f4dcfdd",
+  "existing_document_extended": true,
+  "task": "F1.19",
+  "task_status_changed": false,
+  "state_of_art_chapter_status_changed": false,
+  "notion_writes": "Four warning-free update responses and one decision creation response; no redundant content refetch.",
+  "bibliography_ids_reused": [
+    "LOCAL-05",
+    "LOCAL-06",
+    "LOCAL-07",
+    "LOCAL-12",
+    "LOCAL-14",
+    "N12",
+    "F110SEM-02"
+  ],
+  "new_bibliography_records": 0,
+  "catalog_reading_states_changed": false,
+  "model_adopted": false,
+  "causality_identified": false,
+  "empirical_item_selection_executed": false,
+  "participants_processed": false,
+  "graph_changed": false,
+  "hypothesis_source_map": {
+    "H01-H04": {
+      "level": "A_direct_associative",
+      "source_ids": [
+        "LOCAL-12",
+        "LOCAL-14"
+      ]
+    },
+    "H05-H10": {
+      "level": "B_indirect",
+      "source_ids": [
+        "LOCAL-07"
+      ],
+      "mechanisms": "theoretical interpretations, not established mediations"
+    },
+    "E01-E07": {
+      "level": "C_exploratory",
+      "note": "reasoned proposals; current corpus insufficient for confirmatory directional claims"
+    }
+  },
+  "checks": {
+    "hypotheses": 10,
+    "exploratory_questions": 7,
+    "missing_local_links": [],
+    "missing_bibliography_ids": [],
+    "catalog_records": 75,
+    "source_sha256": "f3c7a6f8f07f3a42652f570822ba4d3cde141665d8ae7ba3101423369f83404c",
+    "source_unchanged": true
+  }
+}

@@ -1,0 +1,823 @@
+{
+  "prepared_on": "2026-11-23",
+  "purpose": "Alta bibliográfica en base existente; preparación sin escrituras Notion",
+  "baseline_file": "docs/research/NOTION_BIBLIOGRAPHY_BASELINE_2026-11-23.json",
+  "baseline_count": 42,
+  "baseline_sha256": "d4b2cd6731c6d297725d5df68300c525189e99cd35b675350b504c989ed024bf",
+  "source_files": [
+    "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+    "docs/research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23_SOURCES.json",
+    "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json"
+  ],
+  "source_sha256": {
+    "PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json": "5f56b53723856938ee30c7294162932a92d89885155c3923c9310803abd9cfa5",
+    "EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23_SOURCES.json": "aba0526db1f804a3de603e593f5b6dce1a52ce559a9610947e3218b9f24c2395",
+    "COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json": "c18ec55f06ff782d1bb37dd2a0327e1b36f1cbe1dce1e1e56bbb5cdca630d3d4"
+  },
+  "selection_policy": "Siete candidatos psicométricos; TIPI Gosling/Renau/Romero y ECR12 si faltan; Bethlehem/Zygar-Hoffmann/Chu; cuatro artículos de calidad; UMA funcionamiento/instrucciones y Forms ramificación/FormResponse. Excluye Neyman, fuentes de solo metadatos y diluciones técnicas adicionales.",
+  "taxonomy": {
+    "source": "docs/bibliography/NOTION_TAXONOMY.md",
+    "allowed_themes": [
+      "01. Marco teórico",
+      "02. Diseño del dataset",
+      "03. Modelo de datos y variables",
+      "04. Arquitectura y modelos de IA",
+      "05. Recomendación y emparejamiento",
+      "06. Evaluación y validación",
+      "07. Ética / privacidad / sesgos"
+    ],
+    "allowed_subthemes": [
+      "Apego",
+      "Aprendizaje multimodal",
+      "Asignación de máximo peso",
+      "Atracción inicial",
+      "Atractivo y percepción facial",
+      "Big Five",
+      "Calidad relacional",
+      "CNN",
+      "Compromiso de pareja",
+      "Datos diádicos",
+      "Documentación de datos y modelos",
+      "Fuga de información",
+      "Grafos y aprendizaje contrastivo",
+      "Hopfield clásico",
+      "Hopfield moderno",
+      "Matching estable",
+      "Métricas de ranking",
+      "Modelos tabulares",
+      "Muestras pequeñas e incertidumbre",
+      "Optimización combinatoria",
+      "Personalidad",
+      "Preferencias y personalización",
+      "Privacidad y consentimiento",
+      "Psicometría y cuestionarios",
+      "Recomendación recíproca",
+      "Reproducibilidad",
+      "Satisfacción de pareja",
+      "Sesgos y equidad",
+      "Transferencia de aprendizaje",
+      "Validación cruzada"
+    ],
+    "new_options_required": false,
+    "allowed_types_used": [
+      "Artículo",
+      "Documentación"
+    ],
+    "allowed_statuses_used": [
+      "Leyendo"
+    ]
+  },
+  "deduplication_method": {
+    "doi": "Decodificar URL, quitar prefijo DOI/doi.org y comparar sin distinguir mayúsculas",
+    "url": "Normalizar protocolo/host www, barras finales y codificación; doi.org se convierte a DOI",
+    "title": "Unicode sin acentos, signos o espacios; comparación de letras/números sin mayúsculas",
+    "baseline": "Comparación de cada seleccionado con las 42 fichas reales suministradas",
+    "internal": "Comparación de DOI/URL/título entre altas seleccionadas"
+  },
+  "records": [
+    {
+      "import_id": "PTB-01",
+      "source_id": "PSY-01",
+      "title": "The common fate model for dyadic data: Variations of a theoretically important but underutilized model",
+      "authors": [
+        "Thomas Ledermann",
+        "David A. Kenny"
+      ],
+      "year": 2012,
+      "doi": "10.1037/a0026624",
+      "url": "https://doi.org/10.1037/a0026624",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "03. Modelo de datos y variables",
+      "subthemes": [
+        "Datos diádicos",
+        "Calidad relacional",
+        "Psicometría y cuestionarios"
+      ],
+      "summary": "Artículo metodológico que desarrolla modelos diádicos de destino común y variaciones para representar influencias compartidas, distinguiéndolos de APIM.",
+      "contribution": "Modelo diádico compartido y distinción respecto de APIM; referencia central para concretar R01.",
+      "limitations": "No define el Q del TFG ni convierte diferencias individuales en error irrelevante. Identificación y puntuación deben comprobarse en el modelo elegido.",
+      "reading_actual": "Resumen, planteamiento y diagramas indexados del manuscrito en la web del autor. Apertura directa del PDF incompatible con el visor; no lectura íntegra ni descarga local.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «La parte compartida de dos respuestas no agota la calidad de una relación.». Aporte al TFG: Modelo diádico compartido y distinción respecto de APIM; referencia central para concretar R01. Límite: No define el Q del TFG ni convierte diferencias individuales en error irrelevante. Identificación y puntuación deben comprobarse en el modelo elegido. Lectura: Resumen, planteamiento y diagramas indexados del autor; sin lectura íntegra.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "psychometrics_new",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-02",
+      "source_id": "PSY-02",
+      "title": "Psychometric and Machine Learning Approaches to Reduce the Length of Scales",
+      "authors": [
+        "Oscar Gonzalez"
+      ],
+      "year": 2021,
+      "doi": "10.1080/00273171.2020.1781585",
+      "url": "https://doi.org/10.1080/00273171.2020.1781585",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Validación cruzada",
+        "Optimización combinatoria"
+      ],
+      "summary": "Compara e ilustra selección psicométrica y métodos de ML para abreviar medidas, distinguiendo precisión del constructo y predicción del total.",
+      "contribution": "Distingue estimar un constructo de recuperar un total y ejemplifica selección, validación y estabilidad de ítems.",
+      "limitations": "El ejemplo no estudia relaciones románticas retrospectivas ni determina un mínimo universal. No se adopta IRT, CAT o genético por citarlo.",
+      "reading_actual": "Texto completo focalizado: consideraciones de selección, métodos psicométricos/ML, procedimiento de entrenamiento y discusión; no auditoría de suplementos.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Medir un constructo y reproducir su total son objetivos diferentes.». Aporte al TFG: Distingue estimar un constructo de recuperar un total y ejemplifica selección, validación y estabilidad de ítems. Límite: El ejemplo no estudia relaciones románticas retrospectivas ni determina un mínimo universal. No se adopta IRT, CAT o genético por citarlo. Lectura: Texto focalizado de métodos, procedimiento y discusión; sin suplementos.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "psychometrics_new",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-03",
+      "source_id": "PSY-03",
+      "title": "An evaluation of the consequences of using short measures of the Big Five personality traits",
+      "authors": [
+        "Marcus Credé",
+        "Peter D. Harms",
+        "Sarah Niehorster",
+        "Andrea Gaye-Valentine"
+      ],
+      "year": 2012,
+      "doi": "10.1037/a0027403",
+      "url": "https://doi.org/10.1037/a0027403",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Big Five",
+        "Personalidad",
+        "Psicometría y cuestionarios"
+      ],
+      "summary": "Estudio con dos muestras sobre consecuencias de usar medidas Big Five muy breves; encuentra costes especialmente relevantes con indicadores únicos.",
+      "contribution": "Evidencia de costes de medidas Big Five muy breves, especialmente de un ítem, para evaluar la reducción solicitada.",
+      "limitations": "No demuestra que todo ítem único sea inválido ni estima el rendimiento de TIPI retrospectivo en este TFG.",
+      "reading_actual": "Resumen y metadatos del depósito institucional de los autores; no texto íntegro o tablas.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Una pregunta puede ahorrar carga y perder información del rasgo.». Aporte al TFG: Evidencia de costes de medidas Big Five muy breves, especialmente de un ítem, para evaluar la reducción solicitada. Límite: No demuestra que todo ítem único sea inválido ni estima el rendimiento de TIPI retrospectivo en este TFG. Lectura: Resumen institucional de autores y metadatos; sin texto íntegro.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "psychometrics_new",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-04",
+      "source_id": "PSY-04",
+      "title": "A two-study validation of a single-item measure of relationship satisfaction: RAS-1",
+      "authors": [
+        "Flóra Fülöp",
+        "Beáta Bőthe",
+        "Éva Gál",
+        "Julie Youko Anne Cachia",
+        "Zsolt Demetrovics",
+        "Gábor Orosz"
+      ],
+      "year": 2022,
+      "doi": "10.1007/s12144-020-00727-y",
+      "url": "https://doi.org/10.1007/s12144-020-00727-y",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Satisfacción de pareja",
+        "Psicometría y cuestionarios"
+      ],
+      "summary": "Dos estudios transversales examinan una versión de un ítem de RAS frente a siete preguntas y sus asociaciones con otros constructos.",
+      "contribution": "Antecedente específico para diseñar selección propia de satisfacción y examinar contenido además de estadísticas.",
+      "limitations": "Diseño transversal, solapamiento ítem/total y supuestos de fiabilidad. No valida la futura reducción española retrospectiva del TFG.",
+      "reading_actual": "Texto editorial completo focalizado: medidas, selección del ítem, análisis y limitaciones de ambos estudios.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Reducir satisfacción a un ítem exige estudiar contenido y error.». Aporte al TFG: Antecedente específico para diseñar selección propia de satisfacción y examinar contenido además de estadísticas. Límite: Diseño transversal, solapamiento ítem/total y supuestos de fiabilidad. No valida la futura reducción española retrospectiva del TFG. Lectura: Texto focalizado de medidas, análisis y limitaciones; sin réplica.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "psychometrics_new",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-05",
+      "source_id": "PSY-05",
+      "title": "Psychometric Evaluation of Single-Item Relationship Satisfaction, Love, Conflict, and Commitment Measures",
+      "authors": [
+        "Sylvia Niehuis",
+        "Karsen Davis",
+        "Alan Reifman",
+        "Kenzi Callaway",
+        "Ali Luempert",
+        "C. Rebecca Oldham",
+        "Jayla Head",
+        "Emma Willis-Grossmann"
+      ],
+      "year": 2024,
+      "doi": "10.1177/01461672221133693",
+      "url": "https://doi.org/10.1177/01461672221133693",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Satisfacción de pareja",
+        "Datos diádicos",
+        "Psicometría y cuestionarios"
+      ],
+      "summary": "Dos estudios evalúan medidas relacionales de un ítem; el primero sigue parejas en tres ocasiones y el segundo es una encuesta transversal.",
+      "contribution": "Evidencia relacional de medidas de un ítem, incluyendo un estudio longitudinal con ambos miembros de parejas.",
+      "limitations": "Faltan ítems/análisis íntegros; resultados de población joven no validan recuerdo ni la forma española TFG. No añade amor o compromiso al target.",
+      "reading_actual": "Resumen editorial y metadatos, contrastados con PubMed; acceso al cuerpo restringido, sin lectura íntegra ni anexos.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Un ítem puede funcionar en un contexto sin quedar validado para todos.». Aporte al TFG: Evidencia relacional de medidas de un ítem, incluyendo un estudio longitudinal con ambos miembros de parejas. Límite: Faltan ítems/análisis íntegros; resultados de población joven no validan recuerdo ni la forma española TFG. No añade amor o compromiso al target. Lectura: Resumen editorial y metadatos; cuerpo restringido, sin anexos.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "psychometrics_new",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-06",
+      "source_id": "PSY-06",
+      "title": "Sample Size Requirements for Structural Equation Models: An Evaluation of Power, Bias, and Solution Propriety",
+      "authors": [
+        "Erika J. Wolf",
+        "Kelly M. Harrington",
+        "Shaunna L. Clark",
+        "Mark W. Miller"
+      ],
+      "year": 2013,
+      "doi": "10.1177/0013164413495237",
+      "url": "https://doi.org/10.1177/0013164413495237",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "06. Evaluación y validación",
+      "subthemes": [
+        "Muestras pequeñas e incertidumbre",
+        "Psicometría y cuestionarios",
+        "Datos diádicos"
+      ],
+      "summary": "Simulaciones Monte Carlo estudian cómo estructura, cargas, efectos y faltantes afectan potencia, sesgo y soluciones admisibles de SEM.",
+      "contribution": "Muestra por simulación la dependencia de necesidades de N respecto de estructura, cargas, efectos y faltantes.",
+      "limitations": "No garantiza que 250–400 relaciones basten para el SEM aún no definido ni sustituye análisis de dependencia diádica.",
+      "reading_actual": "Resumen editorial y secciones indexadas de resultados/discusión del manuscrito primario. Apertura PMC inicial con bloqueo y apertura editorial posterior con timeout; sin revisión completa de tablas/suplementos.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «El tamaño necesario depende del modelo, no de una cifra universal.». Aporte al TFG: Muestra por simulación la dependencia de necesidades de N respecto de estructura, cargas, efectos y faltantes. Límite: No garantiza que 250–400 relaciones basten para el SEM aún no definido ni sustituye análisis de dependencia diádica. Lectura: Resumen y secciones indexadas de resultados/discusión; sin tablas completas.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "psychometrics_new",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-07",
+      "source_id": "PSY-07",
+      "title": "Computing and evaluating factor scores",
+      "authors": [
+        "James W. Grice"
+      ],
+      "year": 2001,
+      "doi": "10.1037/1082-989X.6.4.430",
+      "url": "https://doi.org/10.1037/1082-989X.6.4.430",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Media",
+      "theme": "03. Modelo de datos y variables",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Calidad relacional"
+      ],
+      "summary": "Examina la indeterminación y los procedimientos de puntuación factorial y propone evaluar los scores antes de reutilizarlos estadísticamente.",
+      "contribution": "Advierte sobre determinación y evaluación de puntuaciones factoriales antes de reutilizarlas en otros análisis.",
+      "limitations": "Su enfoque no proporciona un scorer diádico ni valida el target TFG; detalles de estimación deben revisarse íntegramente.",
+      "reading_actual": "Resumen original y metadatos indexados en PubMed; el DOI redirige a APA inaccesible. No lectura íntegra.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Obtener un score factorial no lo convierte en una etiqueta natural.». Aporte al TFG: Advierte sobre determinación y evaluación de puntuaciones factoriales antes de reutilizarlas en otros análisis. Límite: Su enfoque no proporciona un scorer diádico ni valida el target TFG; detalles de estimación deben revisarse íntegramente. Lectura: Resumen original indexado y metadatos; texto íntegro no recuperado.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "psychometrics_new",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-08",
+      "source_id": "REUSE-GOSLING-2003",
+      "title": "A very brief measure of the Big-Five personality domains",
+      "authors": [
+        "Samuel D. Gosling",
+        "Peter J. Rentfrow",
+        "William B. Swann Jr."
+      ],
+      "year": 2003,
+      "doi": "10.1016/S0092-6566(03)00046-1",
+      "url": "https://gosling.psy.utexas.edu/wp-content/uploads/2014/09/JRP-03-tipi.pdf",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Big Five",
+        "Personalidad",
+        "Psicometría y cuestionarios"
+      ],
+      "summary": "Desarrolla y evalúa un inventario Big Five ultrabreve de diez ítems, dos por dominio, con un compromiso explícito entre brevedad y propiedades de medida.",
+      "contribution": "Diez ítems, cinco dominios y límites de la brevedad",
+      "limitations": "No valida retrospectividad ni un subconjunto experimental",
+      "reading_actual": "Nueva consulta focalizada de resumen, construcción Study 2 y consistencia/contenido; página oficial de puntuación",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «TIPI son diez ítems por persona y veinte respuestas por relación.». Aporte al TFG: Diez ítems, cinco dominios y límites de la brevedad Límite: No valida retrospectividad ni un subconjunto experimental Lectura: Resumen, construcción de Study 2 y consistencia/contenido; consulta focalizada.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "previous_project_source_new_catalog_entry",
+      "already_cited_in_project_documents": true,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-09",
+      "source_id": "REUSE-RENAU-2013",
+      "title": "Translation and validation of the Ten-Item-Personality Inventory into Spanish and Catalan",
+      "authors": [
+        "Vanessa Renau",
+        "Ursula Oberst",
+        "Samuel D. Gosling",
+        "Jordi Rusiñol",
+        "Andrés Chamarro"
+      ],
+      "year": 2013,
+      "doi": null,
+      "url": "https://gosling.psy.utexas.edu/wp-content/uploads/2014/09/TIPI-SPA-CAT.pdf",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Big Five",
+        "Personalidad",
+        "Psicometría y cuestionarios"
+      ],
+      "summary": "Traduce y evalúa TIPI en castellano y catalán; identifica versiones españolas diferentes y una castellana revisada v2 con material de puntuación.",
+      "contribution": "Versiones españolas, diez ítems por persona y elección de copia reproducible",
+      "limitations": "No mezclar traducciones ni transferir validez al encuadre T0 recordado",
+      "reading_actual": "Nueva consulta de resumen y método; apéndice/clave v2 identificados por F1.02, sin atribuir lectura íntegra nueva",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «La copia y traducción elegidas importan tanto como el nombre TIPI.». Aporte al TFG: Versiones españolas, diez ítems por persona y elección de copia reproducible Límite: No mezclar traducciones ni transferir validez al encuadre T0 recordado Lectura: Resumen y método reconsultados; apéndice/clave identificados en F1.02.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "previous_project_source_new_catalog_entry",
+      "already_cited_in_project_documents": true,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-10",
+      "source_id": "REUSE-ROMERO-2012",
+      "title": "Measuring personality traits with ultra-short scales: A study of the Ten Item Personality Inventory (TIPI) in a Spanish sample",
+      "authors": [
+        "Estrella Romero",
+        "Paula Villar",
+        "J. Antonio Gómez-Fraguela",
+        "Laura López-Romero"
+      ],
+      "year": 2012,
+      "doi": "10.1016/j.paid.2012.03.035",
+      "url": "https://doi.org/10.1016/j.paid.2012.03.035",
+      "type": "Artículo",
+      "source_type": "primary_scholarly_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Big Five",
+        "Personalidad",
+        "Psicometría y cuestionarios"
+      ],
+      "summary": "Evalúa TIPI en 1.181 adultos españoles, con convergencia y submuestras para estabilidad y acuerdo entre informantes.",
+      "contribution": "Adaptación española distinta que exige identificar la copia",
+      "limitations": "Sus resultados no pertenecen a la traducción de Renau",
+      "reading_actual": "Resumen editorial reconsultado; no texto íntegro",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Dos adaptaciones españolas de TIPI no son la misma versión.». Aporte al TFG: Adaptación española distinta que exige identificar la copia Límite: Sus resultados no pertenecen a la traducción de Renau Lectura: Resumen editorial y metadatos; sin texto íntegro.",
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/PSYCHOMETRICS_POST_TUTOR_SOURCES_2026-11-23.json",
+      "selection_group": "previous_project_source_new_catalog_entry",
+      "already_cited_in_project_documents": true,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-11",
+      "source_id": "EOPT-01",
+      "title": "Selection Bias in Web Surveys",
+      "authors": [
+        "Jelke Bethlehem"
+      ],
+      "year": 2010,
+      "doi": "10.1111/j.1751-5823.2010.00112.x",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2010.00112.x",
+      "type": "Artículo",
+      "source_type": "primary_methodological_article",
+      "priority": "Alta",
+      "theme": "07. Ética / privacidad / sesgos",
+      "subthemes": [
+        "Sesgos y equidad",
+        "Muestras pequeñas e incertidumbre"
+      ],
+      "summary": "Artículo metodológico sobre sesgos de cobertura y autoselección en encuestas web y condiciones de posibles correcciones.",
+      "contribution": "Distingue cobertura y autoselección; examina correcciones de encuestas web.",
+      "limitations": "No evalúa este formulario ni colaboración bilateral. No inferir representatividad por cuotas ni estimar magnitudes actuales de cobertura digital desde 2010.",
+      "reading_actual": "Resumen editorial y metadatos leídos; no lectura íntegra ni nuevos cálculos de ponderación.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Las cuotas no convierten una captación voluntaria en muestra probabilística.». Aporte al TFG: Distingue cobertura y autoselección; examina correcciones de encuestas web. Límite: No evalúa este formulario ni colaboración bilateral. No inferir representatividad por cuotas ni estimar magnitudes actuales de cobertura digital desde 2010. Lectura: Resumen editorial y metadatos; sin texto íntegro.",
+      "source_report": "docs/research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23_SOURCES.json",
+      "selection_group": "evaluation_optimization",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-12",
+      "source_id": "EOPT-07",
+      "title": "Recalling Experiences: Looking at Momentary, Retrospective and Global Assessments of Relationship Satisfaction",
+      "authors": [
+        "Caroline Zygar-Hoffmann",
+        "Felix D. Schönbrodt"
+      ],
+      "year": 2020,
+      "doi": "10.1525/collabra.278",
+      "url": "https://online.ucpress.edu/collabra/article/6/1/7/113053/Recalling-Experiences-Looking-at-Momentary",
+      "type": "Artículo",
+      "source_type": "primary_empirical_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Satisfacción de pareja",
+        "Calidad relacional",
+        "Psicometría y cuestionarios"
+      ],
+      "summary": "Compara evaluaciones momentáneas, retrospectivas y globales de satisfacción en relaciones existentes durante periodos breves.",
+      "contribution": "Compara ESM, evaluación global y retrospectiva durante dos/cuatro semanas; diferencia patrones según ítem y satisfacción concurrente.",
+      "limitations": "Relaciones existentes y periodos breves; no valida recuerdo T0 de exparejas ni umbral de doce meses. No exige añadir ESM al TFG.",
+      "reading_actual": "Resumen, secciones focales de método de ambos estudios y resultados RQ2/RQ3 leídos en editorial; no suplementos, datos o código ni lectura íntegra.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Lo recordado, lo global y lo vivido momento a momento pueden diferir.». Aporte al TFG: Compara ESM, evaluación global y retrospectiva durante dos/cuatro semanas; diferencia patrones según ítem y satisfacción concurrente. Límite: Relaciones existentes y periodos breves; no valida recuerdo T0 de exparejas ni umbral de doce meses. No exige añadir ESM al TFG. Lectura: Resumen, métodos focales y resultados RQ2/RQ3; sin suplementos.",
+      "source_report": "docs/research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23_SOURCES.json",
+      "selection_group": "evaluation_optimization",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-13",
+      "source_id": "EOPT-08",
+      "title": "A genetic algorithm for the generalised assignment problem",
+      "authors": [
+        "P. C. Chu",
+        "J. E. Beasley"
+      ],
+      "year": 1997,
+      "doi": "10.1016/S0305-0548(96)00032-9",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0305054896000329",
+      "type": "Artículo",
+      "source_type": "primary_algorithmic_article",
+      "priority": "Alta",
+      "theme": "05. Recomendación y emparejamiento",
+      "subthemes": [
+        "Optimización combinatoria",
+        "Reproducibilidad"
+      ],
+      "summary": "Presenta un algoritmo genético para el problema de asignación generalizada con capacidades y recursos de benchmark del autor.",
+      "contribution": "Antecedente genético para asignación con capacidades, factibilidad y mejora local; recurso de benchmark del autor.",
+      "limitations": "Asignación generalizada, distinta del matching romántico uno-a-uno; resultados de optimización no acreditan satisfacción o interés humanos.",
+      "reading_actual": "Resumen editorial indexado y metadatos recuperados por búsqueda; acceso directo editorial 403. Leída página OR-Library del autor con formato y valores óptimos. No leído artículo completo ni descargadas/evaluadas instancias.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Una buena asignación matemática no demuestra compatibilidad humana.». Aporte al TFG: Antecedente genético para asignación con capacidades, factibilidad y mejora local; recurso de benchmark del autor. Límite: Asignación generalizada, distinta del matching romántico uno-a-uno; resultados de optimización no acreditan satisfacción o interés humanos. Lectura: Resumen indexado y página OR-Library del autor; artículo completo no leído.",
+      "source_report": "docs/research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23_SOURCES.json",
+      "selection_group": "evaluation_optimization",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-14",
+      "source_id": "P1",
+      "title": "Identifying Careless Responses in Survey Data",
+      "authors": [
+        "Adam W. Meade",
+        "S. Bartholomew Craig"
+      ],
+      "year": 2012,
+      "doi": "10.1037/a0028085",
+      "url": "https://doi.org/10.1037/a0028085",
+      "type": "Artículo",
+      "source_type": "primary_empirical_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Sesgos y equidad"
+      ],
+      "summary": "Investiga detección de respuestas descuidadas y el comportamiento de distintos indicadores de calidad de respuesta.",
+      "contribution": "Fundamenta distinguir patrones e indicadores de descuido; velocidad o autodeclaración aisladas dejan casos sin detectar.",
+      "limitations": "No valida filtros de TIPI ni estima pérdida en el TFG. No importar tasas, cortes o recogida nominal por recomendación del artículo.",
+      "reading_actual": "Texto completo accesible: lectura focal de resumen, métodos, discusión y recomendaciones; PDF de 20 páginas, especialmente pp. PDF 15–17. No lectura lineal exhaustiva ni reproducción.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Ningún indicador aislado identifica toda respuesta descuidada.». Aporte al TFG: Fundamenta distinguir patrones e indicadores de descuido; velocidad o autodeclaración aisladas dejan casos sin detectar. Límite: No valida filtros de TIPI ni estima pérdida en el TFG. No importar tasas, cortes o recogida nominal por recomendación del artículo. Lectura: Texto focalizado de resumen, métodos y recomendaciones; sin réplica.",
+      "source_report": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json",
+      "selection_group": "data_quality",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-15",
+      "source_id": "P2",
+      "title": "Caring about carelessness: Participant inattention and its effects on research",
+      "authors": [
+        "Michael R. Maniaci",
+        "Ronald D. Rogge"
+      ],
+      "year": 2014,
+      "doi": "10.1016/j.jrp.2013.09.008",
+      "url": "https://doi.org/10.1016/j.jrp.2013.09.008",
+      "type": "Artículo",
+      "source_type": "primary_empirical_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Sesgos y equidad"
+      ],
+      "summary": "Examina inatención y sus consecuencias analíticas, distinguiéndola de deseabilidad social y considerando estrategias de cribado.",
+      "contribution": "Distingue inatención y deseabilidad social; muestra efectos analíticos y cautela al combinar índices de cribado.",
+      "limitations": "No adoptar sus escalas, tasas o cortes sin evaluación. Agregar más filtros no asegura mayor calidad o potencia.",
+      "reading_actual": "Texto completo accesible: resumen, introducción y método focal; discusión/recomendaciones pp. 80–82, PDF 20–22 de 23. Sin réplica ni lectura exhaustiva de todos los análisis.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Descuido y deseabilidad social son problemas distintos.». Aporte al TFG: Distingue inatención y deseabilidad social; muestra efectos analíticos y cautela al combinar índices de cribado. Límite: No adoptar sus escalas, tasas o cortes sin evaluación. Agregar más filtros no asegura mayor calidad o potencia. Lectura: Texto focalizado de métodos y discusión; sin lectura exhaustiva.",
+      "source_report": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json",
+      "selection_group": "data_quality",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-16",
+      "source_id": "P3",
+      "title": "Response Speed and Response Consistency as Mutually Validating Indicators of Data Quality in Online Samples",
+      "authors": [
+        "Dustin Wood",
+        "P. D. Harms",
+        "Graham H. Lowman",
+        "Justin A. DeSimone"
+      ],
+      "year": 2017,
+      "doi": "10.1177/1948550617703168",
+      "url": "https://journals.sagepub.com/doi/10.1177/1948550617703168",
+      "type": "Artículo",
+      "source_type": "primary_empirical_article",
+      "priority": "Media",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Reproducibilidad"
+      ],
+      "summary": "Estudia velocidad y consistencia como indicadores complementarios de calidad de datos en muestras online.",
+      "contribution": "Relaciona velocidad/consistencia y posible distorsión de asociaciones; recurso para profundizar antes de diseñar filtros.",
+      "limitations": "El resultado de un segundo por ítem no se importa como umbral TFG. Timestamps de envío de Forms no miden duración.",
+      "reading_actual": "Resumen editorial y metadatos leídos directamente; acceso editorial restringido, sin lectura del texto completo.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «La marca de envío no mide el tiempo que alguien tardó en responder.». Aporte al TFG: Relaciona velocidad/consistencia y posible distorsión de asociaciones; recurso para profundizar antes de diseñar filtros. Límite: El resultado de un segundo por ítem no se importa como umbral TFG. Timestamps de envío de Forms no miden duración. Lectura: Resumen editorial y metadatos; texto completo restringido.",
+      "source_report": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json",
+      "selection_group": "data_quality",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-17",
+      "source_id": "P4",
+      "title": "Evaluating the Construct Validity of Instructional Manipulation Checks as Measures of Careless Responding to Surveys",
+      "authors": [
+        "Mark C. Ramsey",
+        "Nathan A. Bowling",
+        "Preston S. Menke"
+      ],
+      "year": 2024,
+      "doi": "10.1177/01466216241284293",
+      "url": "https://journals.sagepub.com/doi/10.1177/01466216241284293",
+      "type": "Artículo",
+      "source_type": "primary_empirical_article",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Sesgos y equidad"
+      ],
+      "summary": "Evalúa la validez de constructo de comprobaciones de instrucciones como indicadores de respuestas descuidadas.",
+      "contribution": "Evidencia crítica sobre validez de instructional manipulation checks como cribado; matiza adoptar preguntas trampa como solución automática.",
+      "limitations": "Resultados sobre el tipo de comprobación estudiado, no todos los controles breves posibles ni este formulario.",
+      "reading_actual": "Resumen editorial y metadatos leídos directamente; acceso editorial restringido. No lectura del texto completo.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Una pregunta trampa también necesita evidencia de validez.». Aporte al TFG: Evidencia crítica sobre validez de instructional manipulation checks como cribado; matiza adoptar preguntas trampa como solución automática. Límite: Resultados sobre el tipo de comprobación estudiado, no todos los controles breves posibles ni este formulario. Lectura: Resumen editorial y metadatos; sin texto íntegro.",
+      "source_report": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json",
+      "selection_group": "data_quality",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-18",
+      "source_id": "G5",
+      "title": "Show questions based on answers",
+      "authors": [
+        "Google, Google Docs Editors Help"
+      ],
+      "year": null,
+      "doi": null,
+      "url": "https://support.google.com/docs/answer/141062",
+      "type": "Documentación",
+      "source_type": "official_technical_documentation",
+      "priority": "Alta",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Datos diádicos",
+        "Reproducibilidad"
+      ],
+      "summary": "Ayuda oficial de Forms sobre dirigir respuestas de opción múltiple o desplegable a distintas secciones.",
+      "contribution": "Documenta ramificación por opción múltiple/desplegable hacia secciones.",
+      "limitations": "La ramificación no se documenta como autenticación ni control privado de acceso entre miembros. Debe probarse el flujo real.",
+      "reading_actual": "Cuerpo de la ayuda oficial leído directamente; sin inspección de cuenta o formulario.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Ramificar el formulario no autentica quién responde.». Aporte al TFG: Documenta ramificación por opción múltiple/desplegable hacia secciones. Límite: La ramificación no se documenta como autenticación ni control privado de acceso entre miembros. Debe probarse el flujo real. Lectura: Ayuda oficial pertinente; flujo de cuenta real no probado.",
+      "source_report": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json",
+      "selection_group": "official_guidance",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-19",
+      "source_id": "G6",
+      "title": "Class FormResponse",
+      "authors": [
+        "Google for Developers, Apps Script"
+      ],
+      "year": null,
+      "doi": null,
+      "url": "https://developers.google.com/apps-script/reference/forms/form-response",
+      "type": "Documentación",
+      "source_type": "official_technical_documentation",
+      "priority": "Alta",
+      "theme": "07. Ética / privacidad / sesgos",
+      "subthemes": [
+        "Privacidad y consentimiento",
+        "Datos diádicos",
+        "Reproducibilidad"
+      ],
+      "summary": "Referencia oficial de Apps Script para ID, marcas de envío, correo y enlaces precargados o de edición de respuestas.",
+      "contribution": "Distingue enlace precargado, enlace de edición, ID de respuesta y marca de envío.",
+      "limitations": "Precarga no acredita identidad. Compartir enlace de edición puede permitir cambios según acceso; el correo puede pasar al editor. Verificar en cuenta real con casos ficticios.",
+      "reading_actual": "Referencia oficial: métodos getEditResponseUrl, getId, getRespondentEmail, getTimestamp y toPrefilledUrl, con advertencias de edición. No script implementado.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Un enlace precargado y un enlace de edición dan capacidades distintas.». Aporte al TFG: Distingue enlace precargado, enlace de edición, ID de respuesta y marca de envío. Límite: Precarga no acredita identidad. Compartir enlace de edición puede permitir cambios según acceso; el correo puede pasar al editor. Verificar en cuenta real con casos ficticios. Lectura: Métodos y advertencias oficiales pertinentes; sin implementación.",
+      "source_report": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json",
+      "selection_group": "official_guidance",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-20",
+      "source_id": "U1",
+      "title": "Subcomité de Investigación Humana: Funcionamiento",
+      "authors": [
+        "Universidad de Málaga, Subcomité de Investigación Humana"
+      ],
+      "year": null,
+      "doi": null,
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/funcionamiento/",
+      "type": "Documentación",
+      "source_type": "official_institutional_guidance",
+      "priority": "Alta",
+      "theme": "07. Ética / privacidad / sesgos",
+      "subthemes": [
+        "Privacidad y consentimiento",
+        "Documentación de datos y modelos"
+      ],
+      "summary": "Guía oficial sobre funcionamiento y cauce de solicitudes del Subcomité de Investigación Humana de la Universidad de Málaga.",
+      "contribution": "Localiza cauce TFG mediante Gestor de Peticiones y datos de tutor, firma y evaluación.",
+      "limitations": "No demuestra trámite presentado, competencia confirmada o informe favorable. No promete plazo de resolución.",
+      "reading_actual": "Cuerpo oficial de funcionamiento leído directamente; sin acceso a expediente o Gestor autenticado.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «Preparar la solicitud no equivale a obtener un informe favorable.». Aporte al TFG: Localiza cauce TFG mediante Gestor de Peticiones y datos de tutor, firma y evaluación. Límite: No demuestra trámite presentado, competencia confirmada o informe favorable. No promete plazo de resolución. Lectura: Cuerpo oficial pertinente; sin expediente ni Gestor autenticado.",
+      "source_report": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json",
+      "selection_group": "official_guidance",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    },
+    {
+      "import_id": "PTB-21",
+      "source_id": "U2",
+      "title": "Subcomité de Investigación Humana: Instrucciones",
+      "authors": [
+        "Universidad de Málaga, Subcomité de Investigación Humana"
+      ],
+      "year": null,
+      "doi": null,
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/instrucciones-y-documentacion/instrucciones/",
+      "type": "Documentación",
+      "source_type": "official_institutional_guidance",
+      "priority": "Alta",
+      "theme": "07. Ética / privacidad / sesgos",
+      "subthemes": [
+        "Privacidad y consentimiento",
+        "Documentación de datos y modelos"
+      ],
+      "summary": "Instrucciones oficiales sobre competencia y condiciones de revisión previa del Subcomité de Investigación Humana de la UMA.",
+      "contribution": "Permite comprobar competencia antes de solicitar: excluye proyectos con reclutamiento iniciado y otros supuestos.",
+      "limitations": "No resuelve la ruta concreta del TFG ni clasifica automáticamente instrumentos psicológicos como clínicos. Confirmar captación territorial y contenido final.",
+      "reading_actual": "Cuerpo oficial leído directamente; enlace a Reglamento 2/2026 no recuperado, articulado no leído.",
+      "status": "Leyendo",
+      "notes": "Idea para recordar: «La ruta de revisión se aclara antes de iniciar reclutamiento.». Aporte al TFG: Permite comprobar competencia antes de solicitar: excluye proyectos con reclutamiento iniciado y otros supuestos. Límite: No resuelve la ruta concreta del TFG ni clasifica automáticamente instrumentos psicológicos como clínicos. Confirmar captación territorial y contenido final. Lectura: Cuerpo oficial; articulado del reglamento enlazado no recuperado.",
+      "source_report": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "source_file": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.json",
+      "selection_group": "official_guidance",
+      "already_cited_in_project_documents": false,
+      "notion_action": "create_new_record"
+    }
+  ],
+  "reused_existing": [
+    {
+      "source_id": "LOCAL-05",
+      "title": "Measuring adult romantic attachment: psychometric properties of the brief Spanish version of the Experiences in Close Relationships",
+      "doi": "10.1186/s41155-020-00145-w",
+      "reason": "Reutilizar ficha existente; no crear duplicado",
+      "existing_matches": [
+        {
+          "title": "Measuring adult romantic attachment: psychometric properties of the brief Spanish version of the Experiences in Close Relationships",
+          "notion_url": "https://app.notion.com/p/3fa512f7b51281d28efadc57e6698405",
+          "matched_by": [
+            "doi",
+            "url",
+            "title"
+          ]
+        }
+      ],
+      "source_report": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md"
+    }
+  ],
+  "omitted_by_scope": [
+    {
+      "source_id": "EOPT-02",
+      "reason": "Neyman: solo metadatos y fuera de selección autorizada"
+    },
+    {
+      "source_ids": [
+        "EOPT-03",
+        "EOPT-11",
+        "EOPT-12",
+        "EOPT-13"
+      ],
+      "reason": "Referencias ya existentes; se reutilizan fuera de las altas seleccionadas"
+    },
+    {
+      "source_ids": [
+        "EOPT-04",
+        "EOPT-05",
+        "EOPT-06",
+        "EOPT-09",
+        "EOPT-10",
+        "G7",
+        "G8",
+        "U3",
+        "U4"
+      ],
+      "reason": "Fuera de selección final autorizada; no se amplía el catálogo con más recursos técnicos o antecedentes en esta importación"
+    }
+  ],
+  "qa": {
+    "selected_records": 21,
+    "new_psychometrics": 7,
+    "previous_project_tip_sources_added_to_catalog": 3,
+    "evaluation_optimization": 3,
+    "data_quality": 4,
+    "official_guidance": 4,
+    "existing_ecr12_reused": 1,
+    "baseline_duplicates": 0,
+    "internal_duplicates": 0,
+    "unrecognized_themes_or_subthemes": 0,
+    "metadata_only_records": 0,
+    "reading_policy": "Leyendo para lectura focalizada o resumen; no Leído por una síntesis. Las fuentes de solo metadatos no están seleccionadas.",
+    "long_quotations": false,
+    "notion_written": false,
+    "unresolved_relations_added": false,
+    "new_scientific_decisions": false
+  }
+}

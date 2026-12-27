@@ -1,0 +1,87 @@
+{
+  "task": "F1.20",
+  "date": "2026-12-01",
+  "state": "Completado",
+  "completion_kind": "documentary_specification_and_calendar_engineering",
+  "criteria_satisfied": 3,
+  "task_url": "https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81",
+  "report_url": "https://app.notion.com/p/429512f7b51281cc9864d50cbd212417?pvs=204",
+  "forms_annex_url": "https://app.notion.com/p/429512f7b51281aea28df517d3391cfb?pvs=204",
+  "diagram_upload_source": "file-upload://429512f7-b512-81c7-b1ea-00b22240e68f",
+  "user_window_selection": {
+    "date": "2026-12-01",
+    "source": "Respuesta explícita al selector de resultado T1 en esta conversación",
+    "question": "Para concretar T1, ¿qué resultado quieres medir?",
+    "answer": "Últimos 30 días de relación: hasta una fecha común si sigue vigente, o hasta la ruptura si terminó (recomendado como propuesta).",
+    "interpretation": "Opción de trabajo seleccionada por el investigador; no resolución del tutor, copia validada, congelación del protocolo o autorización institucional.",
+    "working_window": "T1_30D_STATE_ANCHORED_WORKING_V1"
+  },
+  "PROV_005": {
+    "url": "https://app.notion.com/p/40c512f7b512816080a5fc5a72fef883",
+    "state": "Provisional",
+    "scope": "Working30daydirection selected by user; operational formalisation/instrument/comparability pending"
+  },
+  "new_tasks": 0,
+  "new_databases": 0,
+  "new_scientific_DEC_records": 0,
+  "bibliography_unchanged": 66,
+  "active_counts": {
+    "total_tasks": 36,
+    "F1_total": 25,
+    "F1_states": {
+      "Pendiente tutor": 1,
+      "En progreso": 1,
+      "Completado": 22,
+      "Bloqueado": 1
+    },
+    "has_more": false
+  },
+  "only_active_task_status_changes": [
+    {
+      "task": "F1.20 — Concretar T1 y la aplicación de los filtros de 3 y 12 meses",
+      "state": "Completado"
+    }
+  ],
+  "F1": "En progreso",
+  "F2": "En progreso",
+  "target_closure": "Pendiente tutor",
+  "UMA": "En progreso",
+  "F1_17": "Bloqueado",
+  "next_work_preparation": "F2.01 with fictitious cases",
+  "management_updates": [
+    {
+      "url": "https://app.notion.com/p/3ea512f7b512818abba0c0a348247703",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/405512f7b5128106bba2ea2193ed5dca",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f",
+      "success": true
+    },
+    {
+      "url": "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59",
+      "success": true
+    }
+  ],
+  "safe_metadata_only": true,
+  "real_forms_changed": false,
+  "real_participants_used": false,
+  "legacy_contract_changed": false,
+  "execution_ready": false,
+  "deleted_instruments_task_not_recreated": true
+}

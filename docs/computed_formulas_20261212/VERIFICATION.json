@@ -1,0 +1,11 @@
+{
+  "computed_rows": 38,
+  "source_sha256": "a09e7460fac1cf8bd0f393cfc60566b54a9153e4f98122b4deb21821df9ecef1",
+  "updated_sha256": "9d4787359094deb15247e8850458d21c92bd4492d48669d0483cdbec1e27404e",
+  "unrelated_cells_and_styles_preserved": true,
+  "native_parts_preserved": true,
+  "arithmetic_examples": "TIPI, ECR, Jaccard, age limits, zero distance and set membership passed",
+  "scope": "K formula specifications, K width, height of the 38 affected rows; no model/target adopted",
+  "calculation_settings": "autoNoTable; iterateCount=100; iterateDelta=0.001; no live formulas introduced",
+  "saved_workbook_typed_checks_passed": true
+}

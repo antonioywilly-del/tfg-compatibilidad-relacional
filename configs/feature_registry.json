@@ -1,0 +1,2001 @@
+{
+  "distancia_aproximada_km": {
+    "role": "T0_RAW",
+    "sources": [
+      "distancia_aproximada_km"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "a_edad": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_edad"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "a_zona": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_zona"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "a_estudios": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_estudios"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "a_sector_profesional": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_sector_profesional"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "a_situacion_laboral": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_situacion_laboral"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "a_big_five_o": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_big_five_o"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "a_big_five_c": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_big_five_c"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "a_big_five_e": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_big_five_e"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "a_big_five_a": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_big_five_a"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "a_big_five_n": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_big_five_n"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "a_apego_ansiedad": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_apego_ansiedad"
+    ],
+    "blocks": [
+      "apego"
+    ]
+  },
+  "a_apego_evitacion": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_apego_evitacion"
+    ],
+    "blocks": [
+      "apego"
+    ]
+  },
+  "a_necesidad_autonomia": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_necesidad_autonomia"
+    ],
+    "blocks": [
+      "autonomia"
+    ]
+  },
+  "a_flexibilidad": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_flexibilidad"
+    ],
+    "blocks": [
+      "flexibilidad"
+    ]
+  },
+  "a_estilo_conflicto": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_estilo_conflicto"
+    ],
+    "blocks": [
+      "conflicto"
+    ]
+  },
+  "a_interes_deporte": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_deporte"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_viajes": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_viajes"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_naturaleza": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_naturaleza"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_videojuegos": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_videojuegos"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_cine": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_cine"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_musica": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_musica"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_lectura": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_lectura"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_tecnologia": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_tecnologia"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_cultura": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_cultura"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_gastronomia": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_gastronomia"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_ocio_nocturno": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_ocio_nocturno"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_interes_actividades_sociales": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_interes_actividades_sociales"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "a_valor_familia": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_familia"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_valor_carrera": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_carrera"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_valor_estabilidad": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_estabilidad"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_valor_aventura": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_aventura"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_valor_independencia": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_independencia"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_valor_crecimiento_personal": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_crecimiento_personal"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_valor_situacion_economica": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_situacion_economica"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_valor_vida_social": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_vida_social"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_valor_salud": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_valor_salud"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "a_modelo_relacion": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_modelo_relacion"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "a_objetivo_relacional": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_objetivo_relacional"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "a_deseo_hijos": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_deseo_hijos"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "a_actitud_matrimonio": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_actitud_matrimonio"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "a_ritmo_relacion": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_ritmo_relacion"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "a_contacto_deseado": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_contacto_deseado"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "a_encuentros_deseados": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_encuentros_deseados"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "a_independencia_deseada": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_independencia_deseada"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "a_limites_amistades": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_limites_amistades"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "a_limites_tiempo_individual": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_limites_tiempo_individual"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "a_privacidad_deseada": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_privacidad_deseada"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "a_espacio_personal": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_espacio_personal"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "a_integracion_familiar": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_integracion_familiar"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "a_movilidad_geografica": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_movilidad_geografica"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "a_preferencia_rutina": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_rutina"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "a_centralidad_trabajo": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_centralidad_trabajo"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "a_frecuencia_ocio_nocturno": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_frecuencia_ocio_nocturno"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "a_horario_vital": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_horario_vital"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "a_preferencia_mascotas": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_mascotas"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "a_preferencia_edad_min": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_edad_min"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "a_preferencia_edad_max": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_edad_max"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "a_distancia_maxima_km": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_distancia_maxima_km"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "a_preferencia_hijos": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_hijos"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "a_preferencia_objetivo_relacional": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_objetivo_relacional"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "a_preferencia_rutina_pareja": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_rutina_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "a_preferencia_ocio_nocturno_pareja": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_ocio_nocturno_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "a_preferencia_valor_familia_pareja": {
+    "role": "T0_RAW",
+    "sources": [
+      "a_preferencia_valor_familia_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "b_edad": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_edad"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "b_zona": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_zona"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "b_estudios": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_estudios"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "b_sector_profesional": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_sector_profesional"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "b_situacion_laboral": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_situacion_laboral"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "b_big_five_o": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_big_five_o"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "b_big_five_c": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_big_five_c"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "b_big_five_e": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_big_five_e"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "b_big_five_a": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_big_five_a"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "b_big_five_n": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_big_five_n"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "b_apego_ansiedad": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_apego_ansiedad"
+    ],
+    "blocks": [
+      "apego"
+    ]
+  },
+  "b_apego_evitacion": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_apego_evitacion"
+    ],
+    "blocks": [
+      "apego"
+    ]
+  },
+  "b_necesidad_autonomia": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_necesidad_autonomia"
+    ],
+    "blocks": [
+      "autonomia"
+    ]
+  },
+  "b_flexibilidad": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_flexibilidad"
+    ],
+    "blocks": [
+      "flexibilidad"
+    ]
+  },
+  "b_estilo_conflicto": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_estilo_conflicto"
+    ],
+    "blocks": [
+      "conflicto"
+    ]
+  },
+  "b_interes_deporte": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_deporte"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_viajes": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_viajes"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_naturaleza": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_naturaleza"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_videojuegos": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_videojuegos"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_cine": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_cine"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_musica": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_musica"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_lectura": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_lectura"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_tecnologia": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_tecnologia"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_cultura": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_cultura"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_gastronomia": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_gastronomia"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_ocio_nocturno": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_ocio_nocturno"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_interes_actividades_sociales": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_interes_actividades_sociales"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "b_valor_familia": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_familia"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_valor_carrera": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_carrera"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_valor_estabilidad": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_estabilidad"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_valor_aventura": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_aventura"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_valor_independencia": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_independencia"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_valor_crecimiento_personal": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_crecimiento_personal"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_valor_situacion_economica": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_situacion_economica"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_valor_vida_social": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_vida_social"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_valor_salud": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_valor_salud"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "b_modelo_relacion": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_modelo_relacion"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "b_objetivo_relacional": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_objetivo_relacional"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "b_deseo_hijos": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_deseo_hijos"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "b_actitud_matrimonio": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_actitud_matrimonio"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "b_ritmo_relacion": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_ritmo_relacion"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "b_contacto_deseado": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_contacto_deseado"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "b_encuentros_deseados": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_encuentros_deseados"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "b_independencia_deseada": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_independencia_deseada"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "b_limites_amistades": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_limites_amistades"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "b_limites_tiempo_individual": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_limites_tiempo_individual"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "b_privacidad_deseada": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_privacidad_deseada"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "b_espacio_personal": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_espacio_personal"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "b_integracion_familiar": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_integracion_familiar"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "b_movilidad_geografica": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_movilidad_geografica"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "b_preferencia_rutina": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_rutina"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "b_centralidad_trabajo": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_centralidad_trabajo"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "b_frecuencia_ocio_nocturno": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_frecuencia_ocio_nocturno"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "b_horario_vital": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_horario_vital"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "b_preferencia_mascotas": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_mascotas"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "b_preferencia_edad_min": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_edad_min"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "b_preferencia_edad_max": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_edad_max"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "b_distancia_maxima_km": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_distancia_maxima_km"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "b_preferencia_hijos": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_hijos"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "b_preferencia_objetivo_relacional": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_objetivo_relacional"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "b_preferencia_rutina_pareja": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_rutina_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "b_preferencia_ocio_nocturno_pareja": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_ocio_nocturno_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "b_preferencia_valor_familia_pareja": {
+    "role": "T0_RAW",
+    "sources": [
+      "b_preferencia_valor_familia_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_diferencia_edad": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_edad",
+      "b_edad"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "par_edad_media": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_edad",
+      "b_edad"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "par_coincidencia_zona": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_zona",
+      "b_zona"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "par_coincidencia_estudios": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_estudios",
+      "b_estudios"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "par_coincidencia_sector_profesional": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_sector_profesional",
+      "b_sector_profesional"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "par_coincidencia_situacion_laboral": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_situacion_laboral",
+      "b_situacion_laboral"
+    ],
+    "blocks": [
+      "contexto"
+    ]
+  },
+  "par_diferencia_big_five_o": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_big_five_o",
+      "b_big_five_o"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "par_diferencia_big_five_c": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_big_five_c",
+      "b_big_five_c"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "par_diferencia_big_five_e": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_big_five_e",
+      "b_big_five_e"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "par_diferencia_big_five_a": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_big_five_a",
+      "b_big_five_a"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "par_diferencia_big_five_n": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_big_five_n",
+      "b_big_five_n"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "par_diferencia_apego_ansiedad": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_apego_ansiedad",
+      "b_apego_ansiedad"
+    ],
+    "blocks": [
+      "apego"
+    ]
+  },
+  "par_diferencia_apego_evitacion": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_apego_evitacion",
+      "b_apego_evitacion"
+    ],
+    "blocks": [
+      "apego"
+    ]
+  },
+  "par_diferencia_necesidad_autonomia": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_necesidad_autonomia",
+      "b_necesidad_autonomia"
+    ],
+    "blocks": [
+      "autonomia"
+    ]
+  },
+  "par_diferencia_flexibilidad": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_flexibilidad",
+      "b_flexibilidad"
+    ],
+    "blocks": [
+      "flexibilidad"
+    ]
+  },
+  "par_coincidencia_estilo_conflicto": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_estilo_conflicto",
+      "b_estilo_conflicto"
+    ],
+    "blocks": [
+      "conflicto"
+    ]
+  },
+  "par_diferencia_interes_deporte": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_deporte",
+      "b_interes_deporte"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_viajes": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_viajes",
+      "b_interes_viajes"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_naturaleza": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_naturaleza",
+      "b_interes_naturaleza"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_videojuegos": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_videojuegos",
+      "b_interes_videojuegos"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_cine": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_cine",
+      "b_interes_cine"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_musica": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_musica",
+      "b_interes_musica"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_lectura": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_lectura",
+      "b_interes_lectura"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_tecnologia": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_tecnologia",
+      "b_interes_tecnologia"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_cultura": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_cultura",
+      "b_interes_cultura"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_gastronomia": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_gastronomia",
+      "b_interes_gastronomia"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_ocio_nocturno": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_ocio_nocturno",
+      "b_interes_ocio_nocturno"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_interes_actividades_sociales": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_actividades_sociales",
+      "b_interes_actividades_sociales"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_diferencia_valor_familia": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_familia",
+      "b_valor_familia"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_diferencia_valor_carrera": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_carrera",
+      "b_valor_carrera"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_diferencia_valor_estabilidad": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_estabilidad",
+      "b_valor_estabilidad"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_diferencia_valor_aventura": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_aventura",
+      "b_valor_aventura"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_diferencia_valor_independencia": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_independencia",
+      "b_valor_independencia"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_diferencia_valor_crecimiento_personal": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_crecimiento_personal",
+      "b_valor_crecimiento_personal"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_diferencia_valor_situacion_economica": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_situacion_economica",
+      "b_valor_situacion_economica"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_diferencia_valor_vida_social": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_vida_social",
+      "b_valor_vida_social"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_diferencia_valor_salud": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_salud",
+      "b_valor_salud"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_coincidencia_modelo_relacion": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_modelo_relacion",
+      "b_modelo_relacion"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "par_coincidencia_objetivo_relacional": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_objetivo_relacional",
+      "b_objetivo_relacional"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "par_coincidencia_deseo_hijos": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_deseo_hijos",
+      "b_deseo_hijos"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "par_coincidencia_actitud_matrimonio": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_actitud_matrimonio",
+      "b_actitud_matrimonio"
+    ],
+    "blocks": [
+      "proyecto_vital"
+    ]
+  },
+  "par_diferencia_ritmo_relacion": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_ritmo_relacion",
+      "b_ritmo_relacion"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "par_diferencia_contacto_deseado": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_contacto_deseado",
+      "b_contacto_deseado"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "par_diferencia_encuentros_deseados": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_encuentros_deseados",
+      "b_encuentros_deseados"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "par_diferencia_independencia_deseada": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_independencia_deseada",
+      "b_independencia_deseada"
+    ],
+    "blocks": [
+      "expectativas"
+    ]
+  },
+  "par_diferencia_limites_amistades": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_limites_amistades",
+      "b_limites_amistades"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "par_diferencia_limites_tiempo_individual": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_limites_tiempo_individual",
+      "b_limites_tiempo_individual"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "par_diferencia_privacidad_deseada": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_privacidad_deseada",
+      "b_privacidad_deseada"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "par_diferencia_espacio_personal": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_espacio_personal",
+      "b_espacio_personal"
+    ],
+    "blocks": [
+      "limites"
+    ]
+  },
+  "par_diferencia_integracion_familiar": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_integracion_familiar",
+      "b_integracion_familiar"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "par_diferencia_movilidad_geografica": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_movilidad_geografica",
+      "b_movilidad_geografica"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "par_diferencia_preferencia_rutina": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_rutina",
+      "b_preferencia_rutina"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "par_diferencia_centralidad_trabajo": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_centralidad_trabajo",
+      "b_centralidad_trabajo"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "par_diferencia_frecuencia_ocio_nocturno": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_frecuencia_ocio_nocturno",
+      "b_frecuencia_ocio_nocturno"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "par_coincidencia_horario_vital": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_horario_vital",
+      "b_horario_vital"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "par_coincidencia_preferencia_mascotas": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_mascotas",
+      "b_preferencia_mascotas"
+    ],
+    "blocks": [
+      "estilo_de_vida"
+    ]
+  },
+  "par_diferencia_preferencia_edad_min": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_edad_min",
+      "b_preferencia_edad_min"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_diferencia_preferencia_edad_max": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_edad_max",
+      "b_preferencia_edad_max"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_diferencia_distancia_maxima_km": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_distancia_maxima_km",
+      "b_distancia_maxima_km"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_coincidencia_preferencia_hijos": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_hijos",
+      "b_preferencia_hijos"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_coincidencia_preferencia_objetivo_relacional": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_objetivo_relacional",
+      "b_preferencia_objetivo_relacional"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_diferencia_preferencia_rutina_pareja": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_rutina_pareja",
+      "b_preferencia_rutina_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_diferencia_preferencia_ocio_nocturno_pareja": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_ocio_nocturno_pareja",
+      "b_preferencia_ocio_nocturno_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_diferencia_preferencia_valor_familia_pareja": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_valor_familia_pareja",
+      "b_preferencia_valor_familia_pareja"
+    ],
+    "blocks": [
+      "preferencias"
+    ]
+  },
+  "par_jaccard_intereses": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_interes_deporte",
+      "a_interes_viajes",
+      "a_interes_naturaleza",
+      "a_interes_videojuegos",
+      "a_interes_cine",
+      "a_interes_musica",
+      "a_interes_lectura",
+      "a_interes_tecnologia",
+      "a_interes_cultura",
+      "a_interes_gastronomia",
+      "a_interes_ocio_nocturno",
+      "a_interes_actividades_sociales",
+      "b_interes_deporte",
+      "b_interes_viajes",
+      "b_interes_naturaleza",
+      "b_interes_videojuegos",
+      "b_interes_cine",
+      "b_interes_musica",
+      "b_interes_lectura",
+      "b_interes_tecnologia",
+      "b_interes_cultura",
+      "b_interes_gastronomia",
+      "b_interes_ocio_nocturno",
+      "b_interes_actividades_sociales"
+    ],
+    "blocks": [
+      "intereses"
+    ]
+  },
+  "par_distancia_valores": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_familia",
+      "a_valor_carrera",
+      "a_valor_estabilidad",
+      "a_valor_aventura",
+      "a_valor_independencia",
+      "a_valor_crecimiento_personal",
+      "a_valor_situacion_economica",
+      "a_valor_vida_social",
+      "a_valor_salud",
+      "b_valor_familia",
+      "b_valor_carrera",
+      "b_valor_estabilidad",
+      "b_valor_aventura",
+      "b_valor_independencia",
+      "b_valor_crecimiento_personal",
+      "b_valor_situacion_economica",
+      "b_valor_vida_social",
+      "b_valor_salud"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_similitud_valores": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_valor_familia",
+      "a_valor_carrera",
+      "a_valor_estabilidad",
+      "a_valor_aventura",
+      "a_valor_independencia",
+      "a_valor_crecimiento_personal",
+      "a_valor_situacion_economica",
+      "a_valor_vida_social",
+      "a_valor_salud",
+      "b_valor_familia",
+      "b_valor_carrera",
+      "b_valor_estabilidad",
+      "b_valor_aventura",
+      "b_valor_independencia",
+      "b_valor_crecimiento_personal",
+      "b_valor_situacion_economica",
+      "b_valor_vida_social",
+      "b_valor_salud"
+    ],
+    "blocks": [
+      "valores"
+    ]
+  },
+  "par_distancia_personalidad": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_big_five_o",
+      "a_big_five_c",
+      "a_big_five_e",
+      "a_big_five_a",
+      "a_big_five_n",
+      "b_big_five_o",
+      "b_big_five_c",
+      "b_big_five_e",
+      "b_big_five_a",
+      "b_big_five_n"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "par_similitud_personalidad": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_big_five_o",
+      "a_big_five_c",
+      "a_big_five_e",
+      "a_big_five_a",
+      "a_big_five_n",
+      "b_big_five_o",
+      "b_big_five_c",
+      "b_big_five_e",
+      "b_big_five_a",
+      "b_big_five_n"
+    ],
+    "blocks": [
+      "personalidad"
+    ]
+  },
+  "par_ajuste_a_b": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_edad_min",
+      "a_preferencia_edad_max",
+      "b_edad",
+      "a_distancia_maxima_km",
+      "distancia_aproximada_km",
+      "a_preferencia_hijos",
+      "b_deseo_hijos",
+      "a_preferencia_objetivo_relacional",
+      "b_objetivo_relacional",
+      "a_preferencia_rutina_pareja",
+      "b_preferencia_rutina",
+      "a_preferencia_ocio_nocturno_pareja",
+      "b_frecuencia_ocio_nocturno",
+      "a_preferencia_valor_familia_pareja",
+      "b_valor_familia"
+    ],
+    "blocks": [
+      "contexto",
+      "estilo_de_vida",
+      "preferencias",
+      "proyecto_vital",
+      "valores"
+    ]
+  },
+  "par_ajuste_b_a": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "b_preferencia_edad_min",
+      "b_preferencia_edad_max",
+      "a_edad",
+      "b_distancia_maxima_km",
+      "distancia_aproximada_km",
+      "b_preferencia_hijos",
+      "a_deseo_hijos",
+      "b_preferencia_objetivo_relacional",
+      "a_objetivo_relacional",
+      "b_preferencia_rutina_pareja",
+      "a_preferencia_rutina",
+      "b_preferencia_ocio_nocturno_pareja",
+      "a_frecuencia_ocio_nocturno",
+      "b_preferencia_valor_familia_pareja",
+      "a_valor_familia"
+    ],
+    "blocks": [
+      "contexto",
+      "estilo_de_vida",
+      "preferencias",
+      "proyecto_vital",
+      "valores"
+    ]
+  },
+  "par_ajuste_reciproco": {
+    "role": "T0_DERIVED",
+    "sources": [
+      "a_preferencia_edad_min",
+      "a_preferencia_edad_max",
+      "b_edad",
+      "a_distancia_maxima_km",
+      "distancia_aproximada_km",
+      "a_preferencia_hijos",
+      "b_deseo_hijos",
+      "a_preferencia_objetivo_relacional",
+      "b_objetivo_relacional",
+      "a_preferencia_rutina_pareja",
+      "b_preferencia_rutina",
+      "a_preferencia_ocio_nocturno_pareja",
+      "b_frecuencia_ocio_nocturno",
+      "a_preferencia_valor_familia_pareja",
+      "b_valor_familia",
+      "b_preferencia_edad_min",
+      "b_preferencia_edad_max",
+      "a_edad",
+      "b_distancia_maxima_km",
+      "distancia_aproximada_km",
+      "b_preferencia_hijos",
+      "a_deseo_hijos",
+      "b_preferencia_objetivo_relacional",
+      "a_objetivo_relacional",
+      "b_preferencia_rutina_pareja",
+      "a_preferencia_rutina",
+      "b_preferencia_ocio_nocturno_pareja",
+      "a_frecuencia_ocio_nocturno",
+      "b_preferencia_valor_familia_pareja",
+      "a_valor_familia"
+    ],
+    "blocks": [
+      "contexto",
+      "estilo_de_vida",
+      "preferencias",
+      "proyecto_vital",
+      "valores"
+    ]
+  }
+}

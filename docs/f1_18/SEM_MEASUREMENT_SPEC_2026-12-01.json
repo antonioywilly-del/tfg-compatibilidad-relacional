@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "task": "F1.18",
+  "date": "2026-12-01",
+  "status": "documentary_proposal_with_structural_engineering_check",
+  "execution_ready": false,
+  "real_SEM_fitted": false,
+  "real_training": false,
+  "scientific_target_adopted": false,
+  "scope": {
+    "decision": "DEC-035",
+    "population": "18+ at start and response; Spain; relationships>=3months; ended<=12months",
+    "sampling_relationships_planned": [
+      250,
+      400
+    ],
+    "T1_window": null,
+    "person_disjoint_by_connected_components": true,
+    "bilateral_self_report": true
+  },
+  "indicators": {
+    "source": "../f1_19/CANDIDATE_ITEM_BANK_2026-11-25.json",
+    "instrument": "Spanish RAS7 line, exact copy pending",
+    "slots_per_member": 7,
+    "response_columns_per_dyad": 14,
+    "slot_pattern": "RAS7_ES_LINE_SLOT_01...07__A/__B",
+    "copy_version": null,
+    "anchors_and_key": null,
+    "negative_source_positions": null,
+    "variables_used_for_Q": "only both members' T1 satisfaction items",
+    "T0_used_for_Q": false,
+    "other_constructs_added": false
+  },
+  "models": {
+    "M1": {
+      "name": "two correlated individual satisfaction factors",
+      "role": "measurement reference",
+      "cross_loadings": false,
+      "continuous_covariance_only": {
+        "moments": 105,
+        "free_parameters": 29,
+        "df_if_identified": 76
+      }
+    },
+    "M2": {
+      "name": "exchangeable A/B correlated factors",
+      "role": "principal measurement candidate",
+      "equal_loadings": true,
+      "equal_thresholds_or_intercepts": true,
+      "equal_factor_marginal_distributions": true,
+      "equal_continuous_residual_variances": true,
+      "continuous_covariance_only": {
+        "moments": 105,
+        "free_parameters": 15,
+        "df_if_identified": 90
+      }
+    },
+    "M2s": {
+      "name": "homologous item residual correlations sensitivity",
+      "adopted": false,
+      "continuous_covariance_only": {
+        "free_parameters": 22,
+        "df_if_identified": 83
+      }
+    },
+    "M3": {
+      "name": "restricted common satisfaction decomposition",
+      "equations": [
+        "S_A=Q_c+u_A",
+        "S_B=Q_c+u_B"
+      ],
+      "second_order_loadings": [
+        1,
+        1
+      ],
+      "cov_Q_u": [
+        0,
+        0
+      ],
+      "cov_uA_uB": 0,
+      "specific_means": [
+        0,
+        0
+      ],
+      "shared_variance": "c=Cov(S_A,S_B)",
+      "specific_variances": [
+        "v_A-c",
+        "v_B-c"
+      ],
+      "admissibility": "0<=c<=min(v_A,v_B); nondegenerate shared score requires positive stable c",
+      "exchangeable_specific_variance": "psi=v-c",
+      "same_fit_and_df_as_M2_when_admissible": true,
+      "independent_validation_by_perfect_second_order_fit": false,
+      "free_second_order_rejected_as_underidentified": true
+    }
+  },
+  "estimation": {
+    "primary_candidate": "ordinal probit CFA WLSMV, subject to backend and empirical feasibility",
+    "latent_response": "y*_sj=lambda_j*S_s+epsilon_sj; thresholds map to observed categories",
+    "theta_parameterization": {
+      "all_latent_response_intercepts": 0,
+      "all_latent_response_residual_variances": 1,
+      "marker_loading": 1
+    },
+    "ordinal_df": null,
+    "ordinal_df_note": "Do not reuse continuous covariance df; count after copy/category/normalization and software compilation.",
+    "continuous_sensitivity": "robust ML, not silently switched after test results",
+    "backend": null,
+    "packages_installed": false,
+    "official_lavaan_as_reference_only": true,
+    "ordinal_FIML_not_claimed": true
+  },
+  "scale": {
+    "anchor_item_id": null,
+    "anchor_cut": null,
+    "candidate_origin": "same semantic marker threshold fixed0 in all folds; estimate mu_Q",
+    "marker_loading": 1,
+    "all_other_thresholds_estimated_subject_to_order_and_A_B_equality": true,
+    "fix_Q_variance_to1": false,
+    "recenter_each_fold": false,
+    "standardize_per_test": false,
+    "clip_0_100": false,
+    "probability_of_success": false,
+    "anchor_must_survive_reduction": true,
+    "coordinate_identification_is_not_empirical_invariance": true
+  },
+  "scoring": {
+    "primary_candidate": "EAP=E(Q_c | own bilateral T1 responses; Theta_train)",
+    "EAP_ordinal_implemented": false,
+    "EBM_or_MAP_is_not_EAP": true,
+    "new_cases_use_training_parameters_only": true,
+    "empirical_transform_on_test": false,
+    "continuous_gaussian_formula": "mu_Q + Cov(Q,y) Sigma_y^-1 (y-mu_y)",
+    "estimated_score_is_latent_truth": false,
+    "specific_scores_and_original_responses_retained_privately": true
+  },
+  "missingness": {
+    "principal_proposal": "14/14 valid responses, self-report, compatible T1 windows",
+    "approved": false,
+    "T1_imputation": false,
+    "single_informant_Q": false,
+    "pairwise_deletion_default": false,
+    "partial_pattern_extension_requires_new_specification": true,
+    "attrition_denominators_required": true
+  },
+  "dependence": {
+    "within_dyad": "joint wide CFA",
+    "across_related_relationships": "connected-person components, including inference/resampling and simulation",
+    "split_unit": "connected_person_component",
+    "iid_SEs_automatically_valid": false,
+    "real_component_manifest": null
+  },
+  "calibration": {
+    "model_and_item_choice_scope": "development only; no outer test choice",
+    "inner_loop": "calibrate full Q model in each innertrain; same Theta/Q_ref across all T0 masks",
+    "outer_loop": "refit Q on outertrain; score outertest own T1 with fixed Theta; fit T0 predictor only with train labels",
+    "same_target_for_T0_full_reduced": true,
+    "test_T1_used_to_score_own_outcome": true,
+    "test_T1_used_to_reestimate_parameters": false,
+    "cross_fold_anchor_same": true,
+    "real_K_inner": null,
+    "real_K_outer": null,
+    "measurement_validation_is_not_prediction_validation": true
+  },
+  "viability": {
+    "algebra_and_generic_local_Jacobian_executed": true,
+    "engineering_result": "IDENTIFICATION_ENGINEERING_CHECK_2026-12-01.json",
+    "ordinal_fitting_executed": false,
+    "recovery_Monte_Carlo_executed": false,
+    "real_sample_sufficiency_claimed": false,
+    "simulation_plan": "SEM_FEASIBILITY_AND_CONTINGENCIES_2026-12-01.json",
+    "numeric_acceptance_margins_frozen": null,
+    "simulation_replication_budget_frozen": null,
+    "interval_method_and_precision_requirements_frozen": null
+  },
+  "contingencies": {
+    "unidentified": "reformulate/restrict with justification, not increaseN",
+    "inadmissible_or_unstable_shared_factor": "no forced Q; preserve individual satisfaction",
+    "missing_copy_or_window": "no real Q",
+    "sparse_categories_or_backend_failure": "revise before reserved evaluation; no posttest estimator switch",
+    "noninvariance": "explicitly restrict/separate estimand after review",
+    "not_feasible_within_budget": "document to tutor; bilateral simple summary or separate outcomes only by explicit decision",
+    "automatic_A_or_H_fallback": false
+  },
+  "versioning": {
+    "copy_instructions_scoring_model_anchor_versions_required": true,
+    "parameters_and_diagnostics_hashes_required": true,
+    "private_dataset_split_manifest_not_in_Notion_or_Git": true,
+    "scientific_contract_v0_1_changed": false,
+    "ethics_PDF_snapshot_2026_11_24_overwritten": false
+  },
+  "remaining": [
+    "RAS copy/key/anchors and use conditions",
+    "F1.20 T1 compatibility",
+    "tutor freeze of shared versus mean estimand and restrictions",
+    "backend/scorer and ordinal recovery with fold-level sample/components",
+    "institutional clearance and approved private bilateral collection flow"
+  ]
+}

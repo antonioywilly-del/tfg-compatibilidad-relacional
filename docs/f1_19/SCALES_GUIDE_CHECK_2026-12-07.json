@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-07",
+  "document": "docs/SCALES_AND_SCORING_GUIDE.md",
+  "checks": {
+    "missing_local_links": [],
+    "TIPI_example": {
+      "E": 5.5,
+      "A": 6.0,
+      "C": 5.5,
+      "ES": 6.0,
+      "O": 5.5,
+      "N": 2.0
+    },
+    "ECR_example": {
+      "anxiety": 4.5,
+      "avoidance": 2.3333333333333335
+    },
+    "RAS_1_5_conditional_example": {
+      "sum": 30,
+      "mean": 4.285714285714286,
+      "linear_0_100": 82.14285714285714
+    },
+    "inverse_roundtrip_1_5_and_1_7": true,
+    "raw_items_per_person": 29,
+    "raw_responses_per_dyad": 58,
+    "scores_per_person": 8
+  },
+  "examples_are_fictitious": true,
+  "RAS_copy_selected_by_this_document": false,
+  "questionnaire_frozen": false,
+  "scorer_implemented": false,
+  "new_bibliography_records": 0,
+  "scientific_decisions_changed": false,
+  "notion_document_id": "42f512f7-b512-818d-a6ac-f09f23ba93e1",
+  "notion_document_url": "https://app.notion.com/p/42f512f7b512818da6acf09f23ba93e1",
+  "notion_parent_id": "42e512f7-b512-81b3-92b6-d4e23f4dcfdd",
+  "notion_create_successful": true,
+  "notion_F1_19_reference_update_successful": true,
+  "notion_warnings": [],
+  "document_sha256": "11d6660dc027f3bac3b63acd20f8b90a0b9fe5b54f4e2f5438976423406156c9",
+  "task_status_changed": false
+}

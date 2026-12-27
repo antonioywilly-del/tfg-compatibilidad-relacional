@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-09",
+  "decision": "DEC-053",
+  "document": "docs/LEVEL_C_HYPOTHESES_PLSSEM.md",
+  "document_sha256": "c4012caf7c4a50d8582dfeda497322a9f93cbe8241c1fc3717be6f385b47c156",
+  "hypotheses": {
+    "E01": {
+      "sources": [
+        "LOCAL-07",
+        "LOCAL-15"
+      ],
+      "support": "indirect; direct evidence gap for project-specific categories",
+      "new_latent_required": false,
+      "optional_latent": "CM",
+      "time": "post_start"
+    },
+    "E02": {
+      "sources": [
+        "N03",
+        "LOCAL-14"
+      ],
+      "support": "indirect needs/relationship processes; project count fit unvalidated",
+      "new_latent_required": false,
+      "optional_latent": "RC",
+      "time": "post_start"
+    },
+    "E03": {
+      "sources": [
+        "N03",
+        "LOCAL-07",
+        "F110SEM-02"
+      ],
+      "support": "mixed similarity literature; method is not positive substantive evidence",
+      "new_latent_required": false
+    },
+    "E04": {
+      "sources": [
+        "N03"
+      ],
+      "support": "indirect context; direct evidence gap for schedules/nightlife combination",
+      "new_latent_required": false,
+      "optional_latent": "CC",
+      "time": "post_start"
+    },
+    "E05": {
+      "sources": [
+        "N03",
+        "LOCAL-07"
+      ],
+      "support": "indirect/competing self-expansion mechanism; shared interests not enacted behavior",
+      "new_latent_required": false,
+      "optional_latent": "AE",
+      "time": "post_start"
+    },
+    "E06": {
+      "sources": [
+        "N03",
+        "N02"
+      ],
+      "support": "preference-profile transfer caveat; N02 abstract-level attraction evidence",
+      "new_latent_required": false
+    },
+    "E07": {
+      "sources": [
+        "LOCAL-06",
+        "LOCAL-14"
+      ],
+      "support": "relational conflict evidence; extension to remembered prior disposition indirect",
+      "new_latent_required": false,
+      "optional_latent": "GC",
+      "time": "T0_if_defined_as_prior_disposition"
+    }
+  },
+  "new_latent_candidates": 5,
+  "new_latents_adopted": 0,
+  "new_items_added_to_questionnaire": 0,
+  "potential_three_item_extensions": {
+    "per_person": 15,
+    "per_dyad": 30,
+    "total_psychometric_responses_if_all_added": 88
+  },
+  "new_bibliography_records": 0,
+  "catalog_records": 75,
+  "user_reading_states_changed": false,
+  "model_adopted": false,
+  "causality_identified": false,
+  "software_estimator_implemented": false,
+  "graph_changed": false,
+  "checks": {
+    "missing_local_links": [],
+    "all_source_ids_in_catalog": true,
+    "sections_E01_E07": 7
+  },
+  "notion_document_id": "431512f7-b512-8149-9556-d170505fe47e",
+  "notion_document_url": "https://app.notion.com/p/431512f7b51281499556d170505fe47e",
+  "notion_decision_id": "DEC-035",
+  "notion_decision_url": "https://app.notion.com/p/431512f7b512812bbad7c470e678dd4d",
+  "notion_writes_successful": true,
+  "notion_warnings": [],
+  "task_status_changed": false,
+  "chapter_status_changed": false
+}

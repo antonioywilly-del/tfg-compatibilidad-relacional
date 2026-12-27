@@ -1,0 +1,2207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrato relacional H/M 0.2.0-hm-draft",
+  "description": "Contrato de recogida y preparación H/M integrado desde v043 (DEC-049..067). Separa estrictamente T0 y T1; q_sem permanece sin ratificar.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relationship_id",
+    "person_h_id",
+    "person_m_id",
+    "contract_version",
+    "is_synthetic",
+    "estado_declarado",
+    "ruptura_observada",
+    "referente_satisfaccion"
+  ],
+  "properties": {
+    "relationship_id": {
+      "x-role": "CONTROL",
+      "x-block": "identidad",
+      "description": "",
+      "type": "string"
+    },
+    "person_h_id": {
+      "x-role": "CONTROL",
+      "x-block": "identidad",
+      "description": "",
+      "type": "string"
+    },
+    "person_m_id": {
+      "x-role": "CONTROL",
+      "x-block": "identidad",
+      "description": "",
+      "type": "string"
+    },
+    "contract_version": {
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": "",
+      "type": "string",
+      "enum": [
+        "0.2.0-hm-draft"
+      ]
+    },
+    "is_synthetic": {
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": "",
+      "type": "boolean"
+    },
+    "estado_declarado": {
+      "x-role": "T1_VALIDATION",
+      "x-block": "resultado",
+      "description": "",
+      "type": "string",
+      "enum": [
+        "vigente",
+        "finalizada"
+      ]
+    },
+    "ruptura_observada": {
+      "x-role": "T1_VALIDATION",
+      "x-block": "resultado",
+      "description": "",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "referente_satisfaccion": {
+      "x-role": "T1_VALIDATION",
+      "x-block": "resultado",
+      "description": "",
+      "type": "string",
+      "enum": [
+        "relacion_completa"
+      ]
+    },
+    "distancia_inicial_tramo": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 4
+    },
+    "q_sem": {
+      "x-role": "T1_CANDIDATE_Q",
+      "x-block": "resultado",
+      "description": "Pendiente de ratificación con el tutor",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "h_edad": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "Edad cumplida al inicio (>=18; null = NR)",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 18,
+      "maximum": 120
+    },
+    "h_zona": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "rural",
+        "urbana",
+        "periurbana",
+        null
+      ]
+    },
+    "h_estudios": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "sin_estudios",
+        "primaria",
+        "secundaria_obligatoria",
+        "superior_no_universitaria",
+        "grado_universitario",
+        "posgrado",
+        null
+      ]
+    },
+    "h_situacion_laboral": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "empleo_cuenta_ajena",
+        "empleo_cuenta_propia",
+        "estudiante_sin_empleo",
+        "estudiante_con_empleo",
+        "desempleo_busqueda",
+        "sin_empleo_sin_busqueda",
+        "jubilacion",
+        "otra",
+        null
+      ]
+    },
+    "h_sector_profesional": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "primario",
+        "industria",
+        "construccion",
+        "comercio_hosteleria_turismo",
+        "transporte_logistica",
+        "tecnologia_telecomunicaciones",
+        "finanzas_servicios_profesionales",
+        "educacion_investigacion",
+        "sanidad_servicios_sociales",
+        "administracion_publica",
+        "arte_cultura_ocio",
+        "otros_servicios",
+        "otro",
+        null
+      ]
+    },
+    "h_tipi_01": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_02": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_03": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_04": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_05": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_06": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_07": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_08": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_09": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_tipi_10": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_01": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_02": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_03": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_04": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_05": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_06": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_07": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_08": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_09": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_10": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_11": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ecr12_12": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_modelo_relacion": {
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "monogamia",
+        "relacion_abierta",
+        "poliamor",
+        "otro_modelo",
+        "no_decidido",
+        null
+      ]
+    },
+    "h_deseo_hijos": {
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "si",
+        "no",
+        "no_decidido",
+        null
+      ]
+    },
+    "h_actitud_matrimonio": {
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "desea_casarse",
+        "no_desea_casarse",
+        "indiferente",
+        "no_decidido",
+        null
+      ]
+    },
+    "h_ritmo_relacion": {
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "lento",
+        "moderado",
+        "rapido",
+        null
+      ]
+    },
+    "h_contacto_deseado": {
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "menos_semanal",
+        "semanal",
+        "varias_semana",
+        "diario",
+        "varias_dia",
+        null
+      ]
+    },
+    "h_encuentros_deseados": {
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 7
+    },
+    "h_independencia_deseada": {
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_contacto_habitual": {
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "menos_semanal",
+        "semanal",
+        "varias_semana",
+        "diario",
+        "varias_dia",
+        null
+      ]
+    },
+    "h_encuentros_disponibles": {
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 7
+    },
+    "h_valor_familia": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_valor_independencia": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_valor_aventura": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_valor_crecimiento_personal": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_valor_estabilidad": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_valor_salud": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_valor_situacion_economica": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_valor_vida_social": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_interes_actividades_sociales": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_cine": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_cultura": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_deporte": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_gastronomia": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_lectura": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_musica": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_naturaleza": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_ocio_nocturno": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_tecnologia": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_viajes": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_videojuegos": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_interes_mascotas": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "h_horario_vital": {
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "matutino_extremo",
+        "matutino_moderado",
+        "intermedio",
+        "vespertino_moderado",
+        "vespertino_extremo",
+        null
+      ]
+    },
+    "h_frecuencia_ocio_nocturno": {
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "nunca",
+        "menos_una_vez_mes",
+        "una_tres_veces_mes",
+        "una_vez_semana",
+        "dos_o_mas_veces_semana",
+        null
+      ]
+    },
+    "h_necesidad_autonomia": {
+      "x-role": "T0_RAW",
+      "x-block": "autonomia",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_estilo_conflicto": {
+      "x-role": "T0_RAW",
+      "x-block": "conflicto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "colaborador",
+        "competitivo",
+        "complaciente",
+        "comprometido",
+        "evitativo",
+        null
+      ]
+    },
+    "h_preferencia_edad_min": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 18,
+      "maximum": 120
+    },
+    "h_preferencia_edad_max": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 18,
+      "maximum": 120
+    },
+    "h_distancia_maxima_km": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Tramos 0..4; 5 = sin límite (DEC-064)",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 5
+    },
+    "h_preferencia_hijos": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "enum": [
+          "si",
+          "no",
+          "no_decidido"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "h_preferencia_ocio_nocturno_pareja": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "nunca",
+        "menos_una_vez_mes",
+        "una_tres_veces_mes",
+        "una_vez_semana",
+        "dos_o_mas_veces_semana",
+        null
+      ]
+    },
+    "h_preferencia_mascotas": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "desea_convivir",
+        "no_desea_convivir",
+        "indiferente",
+        "no_decidido",
+        null
+      ]
+    },
+    "h_preferencia_rutina_pareja": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "matutino_extremo",
+        "matutino_moderado",
+        "intermedio",
+        "vespertino_moderado",
+        "vespertino_extremo",
+        null
+      ]
+    },
+    "h_preferencia_valor_familia_pareja": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Lista de niveles 1..5 aceptados (Forms V01) o entero 1..5 (V02)",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      ]
+    },
+    "h_big_five_e": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_big_five_a": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_big_five_c": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_big_five_n": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_big_five_o": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_apego_ansiedad": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_apego_evitacion": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "h_ras7_01": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_ras7_02": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_ras7_03": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_ras7_04": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_ras7_05": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_ras7_06": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_ras7_07": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_satisfaccion_ras": {
+      "x-role": "T1_SCORE",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "h_ras_valid": {
+      "x-role": "T1_VALIDATION",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "m_edad": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "Edad cumplida al inicio (>=18; null = NR)",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 18,
+      "maximum": 120
+    },
+    "m_zona": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "rural",
+        "urbana",
+        "periurbana",
+        null
+      ]
+    },
+    "m_estudios": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "sin_estudios",
+        "primaria",
+        "secundaria_obligatoria",
+        "superior_no_universitaria",
+        "grado_universitario",
+        "posgrado",
+        null
+      ]
+    },
+    "m_situacion_laboral": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "empleo_cuenta_ajena",
+        "empleo_cuenta_propia",
+        "estudiante_sin_empleo",
+        "estudiante_con_empleo",
+        "desempleo_busqueda",
+        "sin_empleo_sin_busqueda",
+        "jubilacion",
+        "otra",
+        null
+      ]
+    },
+    "m_sector_profesional": {
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "primario",
+        "industria",
+        "construccion",
+        "comercio_hosteleria_turismo",
+        "transporte_logistica",
+        "tecnologia_telecomunicaciones",
+        "finanzas_servicios_profesionales",
+        "educacion_investigacion",
+        "sanidad_servicios_sociales",
+        "administracion_publica",
+        "arte_cultura_ocio",
+        "otros_servicios",
+        "otro",
+        null
+      ]
+    },
+    "m_tipi_01": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_02": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_03": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_04": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_05": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_06": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_07": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_08": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_09": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_tipi_10": {
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "TIPI-SPA v2 bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_01": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_02": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_03": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_04": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_05": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_06": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_07": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_08": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_09": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_10": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_11": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ecr12_12": {
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Spanish ECR-12 (orden 2023) bruto 1..7",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_modelo_relacion": {
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "monogamia",
+        "relacion_abierta",
+        "poliamor",
+        "otro_modelo",
+        "no_decidido",
+        null
+      ]
+    },
+    "m_deseo_hijos": {
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "si",
+        "no",
+        "no_decidido",
+        null
+      ]
+    },
+    "m_actitud_matrimonio": {
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "desea_casarse",
+        "no_desea_casarse",
+        "indiferente",
+        "no_decidido",
+        null
+      ]
+    },
+    "m_ritmo_relacion": {
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "lento",
+        "moderado",
+        "rapido",
+        null
+      ]
+    },
+    "m_contacto_deseado": {
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "menos_semanal",
+        "semanal",
+        "varias_semana",
+        "diario",
+        "varias_dia",
+        null
+      ]
+    },
+    "m_encuentros_deseados": {
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 7
+    },
+    "m_independencia_deseada": {
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_contacto_habitual": {
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "menos_semanal",
+        "semanal",
+        "varias_semana",
+        "diario",
+        "varias_dia",
+        null
+      ]
+    },
+    "m_encuentros_disponibles": {
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 7
+    },
+    "m_valor_familia": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_valor_independencia": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_valor_aventura": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_valor_crecimiento_personal": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_valor_estabilidad": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_valor_salud": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_valor_situacion_economica": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_valor_vida_social": {
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_interes_actividades_sociales": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_cine": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_cultura": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_deporte": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_gastronomia": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_lectura": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_musica": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_naturaleza": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_ocio_nocturno": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_tecnologia": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_viajes": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_videojuegos": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_interes_mascotas": {
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "m_horario_vital": {
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "matutino_extremo",
+        "matutino_moderado",
+        "intermedio",
+        "vespertino_moderado",
+        "vespertino_extremo",
+        null
+      ]
+    },
+    "m_frecuencia_ocio_nocturno": {
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "nunca",
+        "menos_una_vez_mes",
+        "una_tres_veces_mes",
+        "una_vez_semana",
+        "dos_o_mas_veces_semana",
+        null
+      ]
+    },
+    "m_necesidad_autonomia": {
+      "x-role": "T0_RAW",
+      "x-block": "autonomia",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_estilo_conflicto": {
+      "x-role": "T0_RAW",
+      "x-block": "conflicto",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "colaborador",
+        "competitivo",
+        "complaciente",
+        "comprometido",
+        "evitativo",
+        null
+      ]
+    },
+    "m_preferencia_edad_min": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 18,
+      "maximum": 120
+    },
+    "m_preferencia_edad_max": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 18,
+      "maximum": 120
+    },
+    "m_distancia_maxima_km": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Tramos 0..4; 5 = sin límite (DEC-064)",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 5
+    },
+    "m_preferencia_hijos": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "enum": [
+          "si",
+          "no",
+          "no_decidido"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "m_preferencia_ocio_nocturno_pareja": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "nunca",
+        "menos_una_vez_mes",
+        "una_tres_veces_mes",
+        "una_vez_semana",
+        "dos_o_mas_veces_semana",
+        null
+      ]
+    },
+    "m_preferencia_mascotas": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "desea_convivir",
+        "no_desea_convivir",
+        "indiferente",
+        "no_decidido",
+        null
+      ]
+    },
+    "m_preferencia_rutina_pareja": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "matutino_extremo",
+        "matutino_moderado",
+        "intermedio",
+        "vespertino_moderado",
+        "vespertino_extremo",
+        null
+      ]
+    },
+    "m_preferencia_valor_familia_pareja": {
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Lista de niveles 1..5 aceptados (Forms V01) o entero 1..5 (V02)",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      ]
+    },
+    "m_big_five_e": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_big_five_a": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_big_five_c": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_big_five_n": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_big_five_o": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_apego_ansiedad": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_apego_evitacion": {
+      "x-role": "T0_SCORE",
+      "x-block": "escalas_t0",
+      "description": "Media T0 calculada sin imputación",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "m_ras7_01": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_ras7_02": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_ras7_03": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_ras7_04": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_ras7_05": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_ras7_06": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_ras7_07": {
+      "x-role": "T1_RAW",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_satisfaccion_ras": {
+      "x-role": "T1_SCORE",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 1,
+      "maximum": 5
+    },
+    "m_ras_valid": {
+      "x-role": "T1_VALIDATION",
+      "x-block": "satisfaccion",
+      "description": "",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  }
+}

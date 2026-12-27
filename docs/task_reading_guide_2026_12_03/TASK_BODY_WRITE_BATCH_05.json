@@ -1,0 +1,58 @@
+[
+  {
+    "id": "42a512f7b51281408791df68fe411745",
+    "title": "F10.01 — Integrar memoria, resultados y reproducibilidad para depósito",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"42a512f7-b512-8140-8791-df68fe411745\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "42a512f7b51281e992e4cfffa7f83914",
+    "title": "F10.02 — Confirmar trámites de convocatoria y preparar la defensa",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"42a512f7-b512-81e9-92e4-cfffa7f83914\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "3ea512f7b5128145a23ecd4ebefa2885",
+    "title": "Revisar críticamente la bibliografía aportada",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"3ea512f7-b512-8145-a23e-cd4ebefa2885\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "3ea512f7b51281e5a704e7a39933ccbc",
+    "title": "Verificar pipeline tabular con datos sintéticos",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"3ea512f7-b512-81e5-a704-e7a39933ccbc\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+]

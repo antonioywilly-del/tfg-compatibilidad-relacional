@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-24",
+  "files": [
+    {
+      "file": "output\\ethics_uma\\2026-11-24\\expediente\\00_Guia_y_consulta_preparada_UMA.pdf",
+      "pages": 4,
+      "sha256": "143813b8305e751110274cade7703cbd7290ebfcbe132faba6731eeab767b2c5",
+      "render_folder": "tmp\\ethics_uma_2026-11-24\\generated_render\\00_Guia_y_consulta_preparada_UMA",
+      "visual_review": "pass_all_pages",
+      "visual_reviewer": "root"
+    },
+    {
+      "file": "output\\ethics_uma\\2026-11-24\\expediente\\05_Memoria_y_anexos_UMA_BORRADOR.pdf",
+      "pages": 14,
+      "sha256": "857d2242e9ed2c4f71087a6e3fce3f605e440e7de4d4bb1440cd203327a286ce",
+      "render_folder": "tmp\\ethics_uma_2026-11-24\\generated_render\\05_Memoria_y_anexos_UMA_BORRADOR",
+      "visual_review": "pass_all_pages",
+      "visual_reviewer": "independent_agent"
+    }
+  ],
+  "generated_signatures": false,
+  "submission_sent": false,
+  "submission_ready": false,
+  "visual_qa_complete": true
+}

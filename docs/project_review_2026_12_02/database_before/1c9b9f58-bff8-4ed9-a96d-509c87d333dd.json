@@ -1,0 +1,63 @@
+{
+  "source": "collection://1c9b9f58-bff8-4ed9-a96d-509c87d333dd",
+  "title": "Registro Semanal TFG",
+  "captured_date": "2026-12-02",
+  "count": 5,
+  "records": [
+    {
+      "date:Fecha inicio:start": "2026-11-23",
+      "date:Fecha inicio:is_datetime": 0,
+      "Próximo objetivo": "En paralelo: especificaciónSEM e ítems, expedienteUMA y prototipo bilateral con casos ficticios. Después versiónreal, comprobación/piloto e importación; no reclutar aún.",
+      "date:Fecha fin:start": "2026-11-29",
+      "date:Fecha fin:is_datetime": 0,
+      "Problemas": "Pendientes modeloSEM, pool/criterio de selección, copia/clave de escalas, ventanaT1, cómputo temporal y condiciones institucionales. v0.1legado no admite casos reales.",
+      "Estado general": "Acta consolidada:12decisiones y8tareas nuevas;21referencias añadidas (63total). F1:19Completado y7abiertas/26. F1/F2En progreso, sin datos ni modelos reales.",
+      "Semana": "23–29 de noviembre de 2026 — acta y ampliación (corte23-11)",
+      "url": "https://app.notion.com/p/421512f7b5128125bc8aca89f28bd598"
+    },
+    {
+      "date:Fecha inicio:start": "2026-11-02",
+      "date:Fecha inicio:is_datetime": 0,
+      "Próximo objetivo": "Preparar F1.09 y discutir con el tutor T0/T1, instrumentos y condiciones de piloto. Sin fecha de reunión ni horas reales acordadas.",
+      "date:Fecha fin:start": "2026-11-08",
+      "date:Fecha fin:is_datetime": 0,
+      "Problemas": "Pendientes significado de T1, anclajes/precisión A-B, adaptación instrumental y protocolo. Igual longitud no prueba equivalencia de estados; recuerdos no son medidas prospectivas.",
+      "Estado general": "F1/F2 En progreso. F1.06 completada como propuesta documental; ventanas y PROV-005 abiertas. Sin cambio operativo v0.1.",
+      "Semana": "2–8 de noviembre de 2026 — F1.06 (corte 02-11)",
+      "url": "https://app.notion.com/p/40c512f7b51281dc8e44e2f1b1d2b5cf"
+    },
+    {
+      "date:Fecha inicio:start": "2026-10-26",
+      "date:Fecha inicio:is_datetime": 0,
+      "Próximo objetivo": "Preparar F1.06 y F1.09; discutir con el tutor la propuesta condicional de Q y sensibilidad. Sin fecha de reunión ni horas reales acordadas.",
+      "date:Fecha fin:start": "2026-11-01",
+      "date:Fecha fin:is_datetime": 0,
+      "Problemas": "Pendientes estimando definitivo, escala/copia, omisiones, referencia temporal, regla principal y protocolo. Comparar fórmulas no valida el constructo ni cierra el acuerdo del tutor.",
+      "Estado general": "F1/F2 En progreso. F1.05 completada como comparación de Q; PROV-001 matizada y abierta, H operativa preservada.",
+      "Semana": "26 de octubre–1 de noviembre de 2026 — F1.05 (corte 26-10)",
+      "url": "https://app.notion.com/p/405512f7b512815489fcfb767ab483b0"
+    },
+    {
+      "date:Fecha inicio:start": "2026-10-19",
+      "date:Fecha inicio:is_datetime": 0,
+      "Próximo objetivo": "Preparar F1.06 (instrucciones T0/ventanas T1), F1.09 (auditoría semántica de variables) y F1.05 (alternativas Q); están Siguiente. Sin fechas u horas reales acordadas.",
+      "date:Fecha fin:start": "2026-10-25",
+      "date:Fecha fin:is_datetime": 0,
+      "Problemas": "Pendientes: selección/versiones de escalas, instrucciones T0, faltantes, población, Q, ventana T1 y protocolo. No hay nuevos acuerdos del tutor registrados.",
+      "Estado general": "F1/F2 En progreso. F1.01, F1.02, F1.03, F1.04 y F1.10 completadas como entregas documentales; acuerdos metodológicos pendientes del tutor.",
+      "Semana": "19–25 de octubre de 2026 — avance de F1 (corte 24-10)",
+      "url": "https://app.notion.com/p/403512f7b512810e8abde80e6de5bce9"
+    },
+    {
+      "date:Fecha inicio:start": "2026-09-28",
+      "date:Fecha inicio:is_datetime": 0,
+      "Próximo objetivo": "Elegir con el investigador el siguiente paso al terminar la estructura.",
+      "date:Fecha fin:start": "2026-10-04",
+      "date:Fecha fin:is_datetime": 0,
+      "Problemas": "Configuraciones nativas de Status y plantillas no expuestas por el conector; alternativa funcional documentada.",
+      "Estado general": "Organización de la gestión del TFG en Notion",
+      "Semana": "Semana del 28 de septiembre al 4 de octubre de 2026",
+      "url": "https://app.notion.com/p/3ea512f7b512814e998fd56a4117c855"
+    }
+  ]
+}

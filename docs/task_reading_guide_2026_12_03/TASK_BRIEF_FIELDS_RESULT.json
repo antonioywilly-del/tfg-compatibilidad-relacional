@@ -1,0 +1,925 @@
+{
+  "date": "2026-12-03",
+  "status": "PASS",
+  "scope": "Solo las cuatro propiedades nuevas de las43tareas existentes; no cuerpos, estados o relaciones",
+  "plan_file": "TASK_METADATA_PLAN.json",
+  "successful_writes": 43,
+  "attempted_writes": 43,
+  "fields_updated": [
+    "Resultado breve",
+    "Abrir entrega",
+    "Revisar con",
+    "Qué revisar"
+  ],
+  "human_review_claimed": false,
+  "Revisado_assigned_count": 0,
+  "verification": {
+    "planned_matches": true,
+    "mismatches": [],
+    "unrelated_unchanged": true,
+    "unrelated_differences": [],
+    "total": 43,
+    "has_more": false,
+    "query_mode": "view",
+    "task_states": {
+      "Pendiente tutor": 1,
+      "En progreso": 1,
+      "Completado": 23,
+      "Backlog": 2,
+      "Bloqueado": 10,
+      "Siguiente": 6
+    },
+    "review_routes": {
+      "Tutor": 5,
+      "UMA": 1,
+      "Solo consulta": 19,
+      "Después": 16,
+      "Tú": 2
+    },
+    "max_result_chars": 97
+  },
+  "views": {
+    "review": {
+      "url": "view://42b512f7-b512-8199-9a82-000c21979b74",
+      "count": 8,
+      "has_more": false,
+      "isError": false
+    },
+    "delivered": {
+      "url": "view://42b512f7-b512-8180-b954-000c4c821b9d",
+      "count": 23,
+      "has_more": false,
+      "isError": false
+    },
+    "next": {
+      "url": "view://42b512f7-b512-8136-86f9-000c9bfb7af1",
+      "count": 7,
+      "has_more": false,
+      "isError": false
+    }
+  },
+  "pending_ids": [],
+  "warnings": [],
+  "writes": [
+    {
+      "id": "3ea512f7b51281449b04fe4926e8b855",
+      "title": "Cerrar target y ventana T1 de relaciones finalizadas",
+      "properties": {
+        "Resultado breve": "Pendiente de acuerdo final: propuestas y fuentes están preparadas.",
+        "Abrir entrega": "https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25",
+        "Revisar con": "Tutor",
+        "Qué revisar": "Revisar §§2–3: fijar copia, anclajes y clave de RAS/apego y cotejar etiquetas TIPI; registrar versión final."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8144-9b04-fe4926e8b855\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281459d0cc8185a1ed6cc",
+      "title": "Confirmar requisitos éticos y protocolo UMA",
+      "properties": {
+        "Resultado breve": "Expediente y anexos preparados; no consta resolución favorable en los recursos revisados.",
+        "Abrir entrega": "https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed",
+        "Revisar con": "UMA",
+        "Qué revisar": "Mediante el tutor/IP: completar P01–P22, banco actualizado, privacidad y firmas; confirmar cauce y guardar respuesta."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8145-9d0c-c8185a1ed6cc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281a3ba10ea5b8c6862e1",
+      "title": "Crear estructura inicial de gestión en Notion",
+      "properties": {
+        "Resultado breve": "Bases, relaciones y vistas de gestión creadas.",
+        "Abrir entrega": "https://app.notion.com/p/3ea512f7b5128130a6c5ead120c9b352",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81a3-ba10-ea5b8c6862e1\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b5128107b4c1ee1d8b68aa0e",
+      "title": "Evaluar predictor y ablaciones con datos reales",
+      "properties": {
+        "Resultado breve": "Pendiente: modelos, ablaciones y sesgos con datos reales; métricas actuales solo sintéticas.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8107-b4c1-ee1d8b68aa0e\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281368fa4dbbe887fc736",
+      "title": "F1.01 — Preparar la matriz de constructos y momentos T0/T1",
+      "properties": {
+        "Resultado breve": "Matriz de constructos T0/T1 y correspondencia de 225 variables preparada.",
+        "Abrir entrega": "https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8136-8fa4-dbbe887fc736\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281ad9c9ed27073310107",
+      "title": "F1.02 — Comparar instrumentos españoles de personalidad",
+      "properties": {
+        "Resultado breve": "Comparación de personalidad entregada. TIPI de 10 ítems sustituyó después a BFI-2-S.",
+        "Abrir entrega": "https://app.notion.com/p/403512f7b51281168a3ce1e7542d03d9",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81ad-9c9e-d27073310107\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128187b94fc67bc7f47507",
+      "title": "F1.03 — Comparar instrumentos españoles de apego",
+      "properties": {
+        "Resultado breve": "Comparación de apego entregada; referente y copia exacta siguen por cerrar.",
+        "Abrir entrega": "https://app.notion.com/p/403512f7b51281448191e92ff1f3c2c8",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8187-b94f-c67bc7f47507\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128192a8e3e3a69047aaf4",
+      "title": "F1.04 — Comparar instrumentos españoles de satisfacción",
+      "properties": {
+        "Resultado breve": "Comparación de satisfacción entregada. Se mantiene la línea RAS7; copia y clave pendientes.",
+        "Abrir entrega": "https://app.notion.com/p/403512f7b512819f8260cc0264ca0ac0",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8192-a8e3-e3a69047aaf4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128169ba2bd0ff71b9c25c",
+      "title": "F1.05 — Preparar alternativas para calcular el target Q",
+      "properties": {
+        "Resultado breve": "Alternativas de agregación comparadas; son antecedentes de la dirección posterior SEM.",
+        "Abrir entrega": "https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8169-ba2b-d0ff71b9c25c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281bfa3cedcdd94aac43f",
+      "title": "F1.06 — Proponer instrucciones T0 y ventanas T1 comparables",
+      "properties": {
+        "Resultado breve": "Instrucciones T0 y alternativas T1 documentadas; F1.20 concreta después los 30 días.",
+        "Abrir entrega": "https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81bf-a3ce-dcdd94aac43f\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281e2bc3af160fb2f0aea",
+      "title": "F1.07 — Concretar población, unidad de registro y reglas de inclusión",
+      "properties": {
+        "Resultado breve": "Población, unidad de relación y reglas de inclusión documentadas.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b51281da98bdc0f9cdff3c28",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81e2-bc3a-f160fb2f0aea\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281018ac6f21c57c6ffcc",
+      "title": "F1.08 — Diseñar identificación de personas y particiones sin solapamiento",
+      "properties": {
+        "Resultado breve": "Identificación privada y particiones por componentes de personas documentadas.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b51281909619d91491995867",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8101-8ac6-f21c57c6ffcc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128105afaede37933293c4",
+      "title": "F1.09 — Revisar variables y características del par frente a T0",
+      "properties": {
+        "Resultado breve": "Auditoría de 225 variables y derivados terminada; el contrato real aún debe migrarse.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b512811dafbccccee0ed02ad",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8105-afae-de37933293c4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512810c90fcc4b9d68be37f",
+      "title": "F1.10 — Sintetizar el estado del arte por preguntas del proyecto",
+      "properties": {
+        "Resultado breve": "Estado del arte redactado como borrador; distingue evidencia, hipótesis y límites.",
+        "Abrir entrega": "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-810c-90fc-c4b9d68be37f\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281958306d3c7b776e62c",
+      "title": "F1.11 — Relacionar preguntas, hipótesis y experimentos",
+      "properties": {
+        "Resultado breve": "Preguntas, hipótesis y comparadores enlazados en una matriz de experimentos.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b51281f98258ee90d6227c01",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8195-8306-d3c7b776e62c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512816c9bd6cd974cb42cab",
+      "title": "F1.12 — Especificar evaluación, incertidumbre y prevención de fugas",
+      "properties": {
+        "Resultado breve": "Evaluación, incertidumbre y prevención de fugas especificadas; ejecución real pendiente.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b5128116949ade50d5b3f881",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-816c-9bd6-cd974cb42cab\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128157be64e70104412979",
+      "title": "F1.13 — Documentar sesgos y límites de generalización",
+      "properties": {
+        "Resultado breve": "Mapa de sesgos y límites terminado; no acredita generalización a desconocidos.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b51281f9a3a3f45e417deca6",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8157-be64-e70104412979\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512813eb196f51d348e3b61",
+      "title": "F1.14 — Delimitar las preguntas de visual, ranking y Modern Hopfield",
+      "properties": {
+        "Resultado breve": "Preguntas de visión, recomendación y Hopfield delimitadas; implementación pendiente.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b512816a8f33fd06a6148a5c",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-813e-b196-f51d348e3b61\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512814abe80d6d9fbd95e3e",
+      "title": "F1.15 — Preparar el borrador de privacidad y gestión de datos",
+      "properties": {
+        "Resultado breve": "Borrador de privacidad y gestión de datos preparado; requiere cierre operativo.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b512815db372d212f64edaa4",
+        "Revisar con": "Tutor",
+        "Qué revisar": "Revisar consentimiento, privacidad A/B, proveedor, custodia, conservación y retirada; dejar reglas concretas."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-814a-be80-d6d9fbd95e3e\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512810baad9c94b8fffcd21",
+      "title": "F1.16 — Consolidar acuerdos del tutor en el diseño metodológico",
+      "properties": {
+        "Resultado breve": "Acta y aclaraciones incorporadas al diseño, conservando procedencia y pendientes.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-810b-aad9-c94b8fffcd21\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512810fababfc88d1a6f259",
+      "title": "F1.17 — Verificar el cierre de F1 y el traspaso a F2",
+      "properties": {
+        "Resultado breve": "Paquete de traspaso preparado, pero F1 no está cerrado: faltan acuerdos y condiciones UMA.",
+        "Abrir entrega": "https://app.notion.com/p/421512f7b51281beb8bcdb936e4423ca",
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-810f-abab-fc88d1a6f259\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b512810e8e18dc89bb45581a",
+      "title": "F1.18 — Especificar y comprobar la viabilidad del modelo de medida SEM",
+      "properties": {
+        "Resultado breve": "Propuesta SEM y comprobaciones algebraicas preparadas; Q aún no está ratificado.",
+        "Abrir entrega": "https://app.notion.com/p/429512f7b51281f6aeecde6d9adb84e0",
+        "Revisar con": "Tutor",
+        "Qué revisar": "Abrir la ficha visual: acordar qué significa Q, sus restricciones, puntuación y contingencia antes de implementarlo."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-810e-8e18-dc89bb45581a\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281f5b03bc5b7f4ab46c3",
+      "title": "F1.19 — Definir TIPI y el protocolo de selección empírica de ítems",
+      "properties": {
+        "Resultado breve": "TIPI y protocolo de selección documentados; pool condicionado de 29 ítems por persona.",
+        "Abrir entrega": "https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25",
+        "Revisar con": "Tutor",
+        "Qué revisar": "Revisar §§1 y 4–7: qué se reduce, cobertura de constructos y selección/calibración dentro de entrenamiento."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81f5-b03b-c5b7f4ab46c3\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281539bacd2e47d98ca81",
+      "title": "F1.20 — Concretar T1 y la aplicación de los filtros de 3 y 12 meses",
+      "properties": {
+        "Resultado breve": "T1 de 30 días y reglas 3/12 especificadas como propuesta; aplicación final por formalizar.",
+        "Abrir entrega": "https://app.notion.com/p/429512f7b51281aea28df517d3391cfb",
+        "Revisar con": "Tutor",
+        "Qué revisar": "Revisar los casos del anexo: R0/E, extremos de meses, fechas inciertas y reconciliaciones; mantener la opción de 30 días elegida."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8153-9bac-d2e47d98ca81\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281ceb2a7f4eee0ac8be0",
+      "title": "F2.01 — Prototipar autorrespuesta bilateral y privacidad en Google Forms",
+      "properties": {
+        "Resultado breve": "Pendiente: prototipo privado de autorrespuesta bilateral con casos ficticios.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81ce-b2a7-f4eee0ac8be0\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281ffb79bd9b9176cd0c4",
+      "title": "F2.02 — Predefinir controles de calidad e integridad de las respuestas",
+      "properties": {
+        "Resultado breve": "Pendiente: reglas de calidad e integridad antes de recoger datos.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81ff-b79b-d9b9176cd0c4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281b8a573ddf47ffb891a",
+      "title": "F2.03 — Migrar el contrato de ingeniería al protocolo real versionado",
+      "properties": {
+        "Resultado breve": "Pendiente: migrar el contrato al protocolo real tras cerrar decisiones y proteger la CLI.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81b8-a573-ddf47ffb891a\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b512819984cce18ad3d915cf",
+      "title": "F3.01 — Diseñar captación, estratos y seguimiento de pérdidas",
+      "properties": {
+        "Resultado breve": "Pendiente: plan de captación y seguimiento de pérdidas de ambos miembros.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8199-84cc-e18ad3d915cf\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "42a512f7b51281e0b8d1fa610badb280",
+      "title": "F4.01 — Consolidar Git y aislar la CLI sintética antes de migrar",
+      "properties": {
+        "Resultado breve": "Pendiente: crear historial local Git y evitar sobrescrituras por la CLI sintética.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"42a512f7-b512-81e0-b8d1-fa610badb280\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "42a512f7b51281b4b1f8e5a2ef8d098d",
+      "title": "F6.01 — Implementar y evaluar el experimento visual acotado",
+      "properties": {
+        "Resultado breve": "Pendiente: implementación y evaluación visual con protocolo y datos autorizados.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"42a512f7-b512-81b4-b1f8-e5a2ef8d098d\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "421512f7b51281acb472d8062a57055f",
+      "title": "F7.01 — Precisar el comparador genético y su problema objetivo",
+      "properties": {
+        "Resultado breve": "Pendiente: definir el problema y los comparadores del algoritmo genético.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81ac-b472-d8062a57055f\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "42a512f7b512814fa4b5e8da551c0b68",
+      "title": "F7.02 — Comparar ranking, asignación e integración con el genético",
+      "properties": {
+        "Resultado breve": "Pendiente: implementar comparaciones justas de ranking, asignación y genético.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"42a512f7-b512-814f-a4b5-e8da551c0b68\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "42a512f7b512814eaa3bf55c650c56a2",
+      "title": "F8.01 — Implementar y evaluar Modern Hopfield frente a ranking directo",
+      "properties": {
+        "Resultado breve": "Pendiente: implementar Modern Hopfield y compararlo con ranking directo.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"42a512f7-b512-814e-aa3b-f55c650c56a2\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "42a512f7b512812a96b3c0d7e415aeb4",
+      "title": "F9.01 — Construir la demo Streamlit y verificar el recorrido completo",
+      "properties": {
+        "Resultado breve": "Pendiente: construir y comprobar la demo Streamlit.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"42a512f7-b512-812a-96b3-c0d7e415aeb4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "42a512f7b51281408791df68fe411745",
+      "title": "F10.01 — Integrar memoria, resultados y reproducibilidad para depósito",
+      "properties": {
+        "Resultado breve": "Existen cuatro borradores parciales; la memoria completa aún no está integrada.",
+        "Abrir entrega": "https://app.notion.com/p/5d867743f728412a86d602ff674e8e60",
+        "Revisar con": "Tú",
+        "Qué revisar": "Comprobar el índice y las ideas principales de los cuatro borradores; señalar lagunas sin revisar todavía cada cita."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"42a512f7-b512-8140-8791-df68fe411745\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "42a512f7b51281e992e4cfffa7f83914",
+      "title": "F10.02 — Confirmar trámites de convocatoria y preparar la defensa",
+      "properties": {
+        "Resultado breve": "Calendario confirmado; trámites personales y preparación de defensa pendientes.",
+        "Abrir entrega": "https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc",
+        "Revisar con": "Tú",
+        "Qué revisar": "Confirmar requisitos personales de convocatoria, estado externo del expediente y horas semanales disponibles."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"42a512f7-b512-81e9-92e4-cfffa7f83914\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281bb9c80ddd7107f7d69",
+      "title": "Implementar importación real y auditoría de identidades",
+      "properties": {
+        "Resultado breve": "Pendiente: importador del contrato real y auditoría de identidades, fechas y faltantes.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81bb-9c80-ddd7107f7d69\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b512817c8b5ddbf30902060c",
+      "title": "Organizar estructura, documentación y contrato técnico",
+      "properties": {
+        "Resultado breve": "Estructura y contrato de ingeniería sintética disponibles; migración al protocolo real pendiente.",
+        "Abrir entrega": "https://app.notion.com/p/3ea512f7b51281aaaf85e58362abdf60",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-817c-8b5d-dbf30902060c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281e4b3ecf549d7a451da",
+      "title": "Preparar formulario definitivo y scoring versionado",
+      "properties": {
+        "Resultado breve": "Pendiente de cierre metodológico e institucional; no hay formulario final publicado.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81e4-b3ec-f549d7a451da\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281d99e91c683108e17db",
+      "title": "Realizar piloto del formulario",
+      "properties": {
+        "Resultado breve": "Pendiente de formulario estable y condiciones institucionales; sin resultado de piloto.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81d9-9e91-c683108e17db\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281e0b1d0cad641982c26",
+      "title": "Recoger relaciones históricas válidas",
+      "properties": {
+        "Resultado breve": "Pendiente: recogida bilateral autorizada. El objetivo sigue siendo 250–400 relaciones.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81e0-b1d0-cad641982c26\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b5128145a23ecd4ebefa2885",
+      "title": "Revisar críticamente la bibliografía aportada",
+      "properties": {
+        "Resultado breve": "Auditoría y fichas críticas disponibles; el catálogo conserva niveles reales de lectura.",
+        "Abrir entrega": "https://app.notion.com/p/3fa512f7b5128128a068d54a3298f376",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8145-a23e-cd4ebefa2885\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281e5a704e7a39933ccbc",
+      "title": "Verificar pipeline tabular con datos sintéticos",
+      "properties": {
+        "Resultado breve": "Ingeniería comprobada con 300 relaciones artificiales; no valida predicción en personas.",
+        "Abrir entrega": "https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81e5-a704-e7a39933ccbc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ]
+}

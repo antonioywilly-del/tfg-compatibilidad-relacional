@@ -1,0 +1,2105 @@
+{
+  "date": "2026-12-02",
+  "task": "Actualización de propiedades/relaciones de Tareas y Roadmap y síntesis de fases",
+  "status": "complete_verified",
+  "source_views": {
+    "tasks": "view://3968ca07-be9e-472b-82bb-92d4620b4903",
+    "filters": "none",
+    "rows": 43,
+    "has_more": false
+  },
+  "constraints": {
+    "SQL_used": false,
+    "rows_mode_used": false,
+    "new_tasks_created": false,
+    "deleted_task_restored": false,
+    "scientific_tasks_newly_completed": 0,
+    "planned_hours_preserved": [
+      35,
+      30,
+      40,
+      40,
+      25,
+      30,
+      20,
+      30,
+      21,
+      25
+    ],
+    "actual_hours_modified": false,
+    "completed_task_bodies_changed_except_synthetic": false,
+    "other_resources_modified": false
+  },
+  "calendar": {
+    "submission_start": "2027-02-08",
+    "submission_end": "2027-02-19",
+    "tutor_report_due": "2027-02-23",
+    "defense_start": "2027-03-08",
+    "defense_end": "2027-03-18",
+    "individual_defense_day": null,
+    "weekly_available_hours": null
+  },
+  "mutations": [
+    {
+      "id": "3ea512f7b51281449b04fe4926e8b855",
+      "title": "Cerrar target y ventana T1 de relaciones finalizadas",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Resolver comparabilidad y composición de Q antes de recogida.<br /><br />23-11-2026 — Acta incorporada: Precisar estimando/indicadores/viabilidad SEM y ventana T1 compatible; no confundir con filtros ya fijados de3meses/12meses. Acordar calibración, puntuación y contingencia. Informe: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "properties": {
+        "Notas": "Cierre activo que concentra los pendientes de instrumentos y resultado: copia/clave/instrucciones/omisiones/carga, estimandoSEM, Q y temporalidad. F1.18–20 están documentados; falta ratificación, operativización ycomparabilidad, sin activar A/H por defecto.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8144-9b04-fe4926e8b855\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281459d0cc8185a1ed6cc",
+      "title": "Confirmar requisitos éticos y protocolo UMA",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "No hay autorización institucional registrada.<br /><br />23-11-2026 — Acta incorporada: Preparar expediente y consulta del cauce UMA/Subcomité de Investigación Humana, con tutor y documentación de datos/consentimiento/entrega. Verificar competencia antes de reclutar; solicitud y respuesta pendientes. Informe: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention><br /><br />24-11-2026 — Preparados cuatro PDF oficiales interactivos (19p/68campos), guía/consulta y seis anexos. Confirmados España,18+enambosmomentos y ausencia de reclutamiento/piloto. IPformal=tutor segúnNormasUMA. No firmado/presentado ni aprobado; faltan campos y validación institucional. <mention url=\"https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed\">Expediente ético UMA — Solicitud preparada y pasos de presentación</mention>"
+      },
+      "properties": {
+        "Notas": "ExpedienteUMA preparado:4PDF oficiales/19p/68 campos y6 anexos, sin firma, presentación o aprobación registradas. Tutor=IPformal; 18+ en ambos momentos yEspaña confirmados. Completar pendientes, privacidad/cauce yrevisión antes de piloto/reclutamiento.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention> · <mention url=\"https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed\">Expediente ético UMA — Solicitud preparada y pasos de presentación</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8145-9d0c-c8185a1ed6cc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281a3ba10ea5b8c6862e1",
+      "title": "Crear estructura inicial de gestión en Notion",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Estructura funcional verificada: 15 bases, 31 vistas específicas y 11 vistas enlazadas. Alternativas documentadas: Estado de selección y plantillas como páginas reutilizables; configuración nativa pendiente de UI."
+      },
+      "properties": {
+        "Notas": "Bases y vistas iniciales creadas; continuar sobre las existentes sin duplicarlas. Plantillas reutilizables y alternativas de gestión documentadas; la estructura no acredita avance científico o cierre de fases."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81a3-ba10-ea5b8c6862e1\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b5128107b4c1ee1d8b68aa0e",
+      "title": "Evaluar predictor y ablaciones con datos reales",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "No extraer conclusiones científicas de datos sintéticos.",
+        "Fase": "[\"https://app.notion.com/p/3ea512f7b51281c69f49f6fa3f2856b2\"]",
+        "Qué hay que hacer": "Comparar los modelos con relaciones reales y comprobar qué cambia al retirar bloques de variables. Mantener personas separadas entre entrenamiento y prueba y documentar resultados e incertidumbre."
+      },
+      "properties": {
+        "Notas": "Trabajo real pendiente compartidoF4/F5: baselines, incluidoXGBoost previsto, RAW/PAIR, ablaciones, interpretabilidad ysesgos con incertidumbre. Splits person-disjoint y selección/calibración solo en entrenamiento; los sintéticos solo verifican ingeniería.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281c69f49f6fa3f2856b2",
+          "https://app.notion.com/p/3ea512f7b5128114ab79ff0c2b705005"
+        ],
+        "Qué hay que hacer": "Comparar baselines y representaciones RAW/PAIR con datos reales, estudiar ablaciones, interpretabilidad ysesgos ydocumentar incertidumbre. Mantener personas disjuntas y todo ajuste, selección ycalibraciónQ dentro de train; los sintéticos solo validan ingeniería."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8107-b4c1-ee1d8b68aa0e\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281368fa4dbbe887fc736",
+      "title": "F1.01 — Preparar la matriz de constructos y momentos T0/T1",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. OBJ-01/02; Q01–Q05, Q09 y Q15; PROV-001–005<br /><br />24-10-2026: F1.01 completada y verificada. Matriz de 33 filas y anexo de 225 variables con tiempos de referencia/recogida, uso, fuentes, objetivos y puntos Q/PROV. T0 reconstruido ≠ prospectivo; T1 excluido de entradas. Sin cambiar instrumentos, Q, ventanas o contrato. Informe: <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention>. Anexo/CSV: <mention url=\"https://app.notion.com/p/403512f7b512818d992cd3856fa9bc53\">Anexo F1.01 — Correspondencia de las 225 variables</mention>"
+      },
+      "properties": {
+        "Notas": "Matriz y anexo completados:33 filas conceptuales/225 variables, con tiempo, unidad, uso y linaje T0 de72 derivados. Es un inventario documental, no validación de instrumentos; desarrollos posteriores enF1.18–20.\n\nEvidencia: <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention> · <mention url=\"https://app.notion.com/p/403512f7b512818d992cd3856fa9bc53\">Anexo F1.01 — Correspondencia de las 225 variables</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8136-8fa4-dbbe887fc736\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281ad9c9ed27073310107",
+      "title": "F1.02 — Comparar instrumentos españoles de personalidad",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. Q01; DT03; PROV-002<br /><br />24-10-2026: comparación entregada con informe completo en subpágina de F1.02. Se mantiene BFI-2-S español (30 ítems/cinco dominios) como candidato; XS/TIPI alternativas por carga y completo si cabe. Evidencia, claves, uso, faltantes y retrospectividad documentados; posible incidencia de facetas y sintaxis no recuperada señaladas. PROV-002 sigue abierta y cierre de instrumentos Pendiente tutor."
+      },
+      "properties": {
+        "Notas": "Comparación documental completada. BFI-2-S es antecedente; la dirección vigente es TIPI-SPA 10 por persona/20 por díada. Copia/instrucciones/anclajes y omisiones finales requieren cierre; reducción y uso retrospectivo no heredan validación."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81ad-9c9e-d27073310107\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128187b94fc67bc7f47507",
+      "title": "F1.03 — Comparar instrumentos españoles de apego",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. Q02; DT03; PROV-003<br /><br />24-10-2026: comparación F1.03 completada; informe accesible al inicio y como subpágina. Prioridad documental Spanish ECR-12 si el constructo es romántico y previo; ECR-RS general9 alternativa amplia, distinta del global compuesto. Se documentan población, claves, inversiones, faltantes, condiciones y límites T0. PROV-003 abierta; cierre de instrumentos Pendiente tutor. Informe: <mention url=\"https://app.notion.com/p/403512f7b51281448191e92ff1f3c2c8\">Informe F1.03 — Comparación de instrumentos españoles de apego</mention>"
+      },
+      "properties": {
+        "Notas": "Comparación documental completada: ECR-12 romántico previo candidato; ECR-RS general9 alternativa de distinto referente. Ansiedad/evitación continuas. Versión/copia, referente y adaptación T0 pendientes de cierre.\n\nEvidencia: <mention url=\"https://app.notion.com/p/403512f7b51281448191e92ff1f3c2c8\">Informe F1.03 — Comparación de instrumentos españoles de apego</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8187-b94f-c67bc7f47507\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128192a8e3e3a69047aaf4",
+      "title": "F1.04 — Comparar instrumentos españoles de satisfacción",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. Q03/Q04; DT01; PROV-004<br /><br />23-10-2026: comparación F1.04 entregada y comprobada. Recomendación provisional: priorizar la línea española de RAS de siete ítems para discusión/piloto; CSI-4 alternativa. Versiones RAS de 5/7 ítems y 5/7 categorías diferenciadas; evidencia CSI-4 española de 2025–2026 acotada. Incluye puntuación, faltantes y retrospectividad. Elección de escala, ventana T1 y Q siguen abiertas; cierre de instrumentos Pendiente tutor."
+      },
+      "properties": {
+        "Notas": "Comparación completada; se mantiene la línea española RAS 7. La copia/rango/clave ejecutables y las instrucciones/ancla siguen pendientes; no mezclar versiones5/7 categorías. Q se estudia mediante SEM; CSI queda como antecedente."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8192-a8e3-e3a69047aaf4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128169ba2bd0ff71b9c25c",
+      "title": "F1.05 — Preparar alternativas para calcular el target Q",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. Q03–Q05; DT01; PROV-001/004; OBJ-03<br /><br />24-10-2026 — Actualización de seguimiento: Bloqueado → Siguiente. F1.04, única dependencia registrada, está completada y su informe está disponible. Se puede preparar la comparación de alternativas Q; no se ha iniciado ni completado F1.05 y la fórmula definitiva sigue pendiente del tutor.<br /><br />26-10-2026: F1.05 completada como comparación documental; tres criterios verificados. Propuesta A si el estimando es satisfacción media bilateral, H/G/mínimo como sensibilidad. H operativa v0.1 y PROV-001 abierta. 14 pares ficticios/64 cálculos, sin entrenamientos o datos reales. Informe: <mention url=\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\">Informe F1.05 — Definición y alternativas del target Q</mention>. Anexo/CSV: <mention url=\"https://app.notion.com/p/405512f7b51281159972d8770d8f5f90\">Anexo F1.05 — Ejemplos de agregación y normalización</mention>"
+      },
+      "properties": {
+        "Notas": "Cuatro agregadores y64 cálculos ficticios documentados. A era propuesta condicional para satisfacción media; la dirección posterior estudia SEM. H permanece solo en v0.1 legado. No elegir Q por menor error ni imputar satisfacción.\n\nEvidencia: <mention url=\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\">Informe F1.05 — Definición y alternativas del target Q</mention> · <mention url=\"https://app.notion.com/p/405512f7b51281159972d8770d8f5f90\">Anexo F1.05 — Ejemplos de agregación y normalización</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8169-ba2b-d0ff71b9c25c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281bfa3cedcdd94aac43f",
+      "title": "F1.06 — Proponer instrucciones T0 y ventanas T1 comparables",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. Q09/Q15; DT02; PROV-005; OBJ-01<br /><br />24-10-2026: Bloqueado → Siguiente al completarse F1.01, única dependencia registrada. Usar la matriz y su anexo; la tarea no se inicia ni completa por habilitarla. Informe: <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention><br /><br />02-11-2026: Siguiente → En progreso → Completado como propuesta documental F1.06, tres criterios verificados. T0 previo/recordado y no recuerdo; cuatro alternativas T1; 30 días pre-final solo candidato. Q09/Q15 y PROV-005 abiertas; v0.1 conservada. Informe: <mention url=\"https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e\">Informe F1.06 — Instrucciones T0 y ventanas T1</mention>. Ficha tutor: <mention url=\"https://app.notion.com/p/40c512f7b512817fadace39fcfbf9e4a\">F1.06 — Ficha breve de decisiones temporales</mention>."
+      },
+      "properties": {
+        "Notas": "Instrucciones T0 y alternativas temporales documentadas. T0 anterior al inicio y recordado. El investigador eligió después30 días comunes por estado como propuesta de trabajo (F1.20); reglas finales/comparabilidad siguen por cerrar.\n\nEvidencia: <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention> · <mention url=\"https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e\">Informe F1.06 — Instrucciones T0 y ventanas T1</mention> · <mention url=\"https://app.notion.com/p/40c512f7b512817fadace39fcfbf9e4a\">F1.06 — Ficha breve de decisiones temporales</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81bf-a3ce-dcdd94aac43f\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281e2bc3af160fb2f0aea",
+      "title": "F1.07 — Concretar población, unidad de registro y reglas de inclusión",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. Q10/Q13/Q14; DT04; PROV-006; OBJ-01<br /><br />23-11-2026: entregable documental completado,3criterios verificados y revisión independiente PASS. <mention url=\"https://app.notion.com/p/421512f7b51281da98bdc0f9cdff3c28\">Informe F1.07 — Inclusión, población y captación</mention>. Parámetros científicos/institucionales pendientes identificados; sin recogida o entrenamiento real."
+      },
+      "properties": {
+        "Notas": "Población e inclusión documentadas: ambos informantes, una observación por par, 18+ al inicio y respuesta, España; duración≥3 meses y ruptura≤12 meses confirmadas. Captación/episodios y reglas operativas requieren aplicación versionada; no hay recogida.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281da98bdc0f9cdff3c28\">Informe F1.07 — Inclusión, población y captación</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81e2-bc3a-f160fb2f0aea\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281018ac6f21c57c6ffcc",
+      "title": "F1.08 — Diseñar identificación de personas y particiones sin solapamiento",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. Q11; DT05; PROV-008; DEC-027; OBJ-01/03<br /><br />23-11-2026: entregable documental completado,3criterios verificados y revisión independiente PASS. <mention url=\"https://app.notion.com/p/421512f7b51281909619d91491995867\">Informe F1.08 — Identidad y particiones por personas</mention>. Parámetros científicos/institucionales pendientes identificados; sin recogida o entrenamiento real."
+      },
+      "properties": {
+        "Notas": "Protocolo de identidad y componentes person-disjoint documentado: códigos estables privados, duplicados/identidad incierta y auditoría de componentes. El número de folds depende de viabilidad; IDs no son predictores.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281909619d91491995867\">Informe F1.08 — Identidad y particiones por personas</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8101-8ac6-f21c57c6ffcc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128105afaede37933293c4",
+      "title": "F1.09 — Revisar variables y características del par frente a T0",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. OBJ-02/04; DEC-014/017/018; PROV-009<br /><br />24-10-2026: Bloqueado → Siguiente al completarse F1.01, única dependencia registrada. Usar la matriz y su anexo; la tarea no se inicia ni completa por habilitarla. Informe: <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention><br /><br />23-11-2026 — Inventario de 225 campos, 199 entradas candidatas y 26 exclusiones; 44 comprobaciones superadas y 17 hallazgos. Criterios documentales cubiertos; no se han seleccionado escalas, ventanas, pesos ni fórmula de Q. Informe: <mention url=\"https://app.notion.com/p/421512f7b512811dafbccccee0ed02ad\">Informe F1.09 — Auditoría de variables y derivados</mention>"
+      },
+      "properties": {
+        "Notas": "Auditoría completada:225 campos, 199 entradas candidatas/26 exclusiones, 44 checks y17 hallazgos. Linaje T0 sin desenlace; rasgos/distancias/preferencias direccionales diferenciados. Pesos iguales siguen hipótesis; migración real pendiente.\n\nEvidencia: <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention> · <mention url=\"https://app.notion.com/p/421512f7b512811dafbccccee0ed02ad\">Informe F1.09 — Auditoría de variables y derivados</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8105-afae-de37933293c4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512810c90fcc4b9d68be37f",
+      "title": "F1.10 — Sintetizar el estado del arte por preguntas del proyecto",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. F1; OBJ-01–06; revisión dirigida de 42 referencias y repaso guiado de 34<br /><br />23-10-2026: F1.10 completada con síntesis crítica citada de 42 referencias y matrices de contrastes/lagunas. Resultado en Estado del arte (Borrador). No cierra F1 ni las decisiones científicas abiertas."
+      },
+      "properties": {
+        "Notas": "Síntesis temática completada y capítulo en Borrador: distingue satisfacción/calidad, atractivo/interés bilateral y recuperación/ranking/asignación. Fuentes, lecturas reales y lagunas conservadas; no revisión sistemática o resultados reales."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-810c-90fc-c4b9d68be37f\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281958306d3c7b776e62c",
+      "title": "F1.11 — Relacionar preguntas, hipótesis y experimentos",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. OBJ-03–06; EXP-001–009<br /><br />23-11-2026 — Matriz de OBJ-01–06 y EXP-001–009, integrada con F1.09. Se completa la especificación documental; el acta posterior requiere concretar SEM y selección de ítems antes de ejecutar. Informe: <mention url=\"https://app.notion.com/p/421512f7b51281f98258ee90d6227c01\">Informe F1.11 — Preguntas, hipótesis y experimentos</mention>"
+      },
+      "properties": {
+        "Notas": "Matriz OBJ01–06/EXP001–009 completada documentalmente. Comparadores y etiquetas independientes trazados; SEM y selección requieren sus versiones operativas antes de experimentar. No se han ejecutado modelos reales.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281f98258ee90d6227c01\">Informe F1.11 — Preguntas, hipótesis y experimentos</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8195-8306-d3c7b776e62c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b512816c9bd6cd974cb42cab",
+      "title": "F1.12 — Especificar evaluación, incertidumbre y prevención de fugas",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. DEC-027; OBJ-03/04; EXP-001–006<br /><br />23-11-2026 — Plan person-disjoint, ajuste solo en train, incertidumbre y congelación preparado. La selección empírica de ítems acordada después se incorpora al circuito de desarrollo; el checklist sigue no ejecutable y F1 no se cierra. Informe: <mention url=\"https://app.notion.com/p/421512f7b5128116949ade50d5b3f881\">Informe F1.12 — Evaluación, incertidumbre y congelación</mention>"
+      },
+      "properties": {
+        "Notas": "Evaluación e incertidumbre documentadas: personas disjuntas, transformaciones/selección y Q aprendido dentro de cada entrenamiento interno, evaluación externa y congelación. K/calibración y umbrales reales pendientes; folds no son réplicas independientes.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b5128116949ade50d5b3f881\">Informe F1.12 — Evaluación, incertidumbre y congelación</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-816c-9bd6-cd974cb42cab\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "400512f7b5128157be64e70104412979",
+      "title": "F1.13 — Documentar sesgos y límites de generalización",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. OBJ-04; Q15; DEC-007/009/012<br /><br />23-11-2026 — Mapa de sesgos, mitigaciones y límites preparado con fuentes del proyecto. El diseño sigue retrospectivo y de conveniencia; no hay datos reales ni validación del traslado a desconocidos. Informe: <mention url=\"https://app.notion.com/p/421512f7b51281f9a3a3f45e417deca6\">Informe F1.13 — Sesgos y límites de generalización</mention>"
+      },
+      "properties": {
+        "Notas": "Mapa de sesgos y mitigaciones completado: conveniencia, participación bilateral, supervivencia, recuerdo y generalización. Los filtros3/12 no validan recuerdos; no hay evidencia de traslado a desconocidos o causalidad.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281f9a3a3f45e417deca6\">Informe F1.13 — Sesgos y límites de generalización</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8157-be64-e70104412979\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "400512f7b512813eb196f51d348e3b61",
+      "title": "F1.14 — Delimitar las preguntas de visual, ranking y Modern Hopfield",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. OBJ-05/06; DT08; Q08/Q12; EXP-007–009<br /><br />23-11-2026 — Preguntas, señales, etiquetas independientes y comparadores de los experimentos complementarios documentados. No se elige arquitectura, operador de fusión ni nuevo experimento genético. Informe: <mention url=\"https://app.notion.com/p/421512f7b512816a8f33fd06a6148a5c\">Informe F1.14 — Visual, ranking y Modern Hopfield</mention>"
+      },
+      "properties": {
+        "Notas": "Preguntas de visión, reciprocidad, ranking/asignación y Hopfield documentadas. Etiquetas independientes y comparadores necesarios; arquitecturas/fusión pendientes. El comparador genético se concreta enF7.01, sin asumir mejora.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b512816a8f33fd06a6148a5c\">Informe F1.14 — Visual, ranking y Modern Hopfield</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-813e-b196-f51d348e3b61\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "400512f7b512814abe80d6d9fbd95e3e",
+      "title": "F1.15 — Preparar el borrador de privacidad y gestión de datos",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. Q07; DT06; OBJ-01/05; ENT-01<br /><br />23-11-2026 — Borrador de información, consentimiento, custodia y retirada; comprobaciones de Google Forms e itinerario institucional pendientes. Consulta institucional preparada, sin envío. No autoriza recogida ni cierra base jurídica, roles o retención. Informe: <mention url=\"https://app.notion.com/p/421512f7b512815db372d212f64edaa4\">Informe F1.15 — Protocolo de datos y consulta institucional</mention>"
+      },
+      "properties": {
+        "Notas": "Borrador de consentimiento/custodia/retirada y consulta institucional documentado; expediente UMA preparado después. Privacidad de Forms y formalización pendientes. Sin datos personales/fotos en Git/Notion; no autorización por tener documentos.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b512815db372d212f64edaa4\">Informe F1.15 — Protocolo de datos y consulta institucional</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-814a-be80-d6d9fbd95e3e\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "400512f7b512810baad9c94b8fffcd21",
+      "title": "F1.16 — Consolidar acuerdos del tutor en el diseño metodológico",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. DT01–DT08; Q01–Q15; PROV-001–009<br /><br />23-11-2026 — Acta consolidada,12decisionesDEC032–043 y8tareas nuevas. Fuente y aclaraciones explícitas registradas; documentos y Notion actualizados. Se retiran las dependencias de cierres como requisito para registrar acuerdos parciales; esos cierres pasan a F1.17. Completar esta tarea de consolidación no cierra F1 ni instrumentos/SEM/ventana/protocolo. <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "properties": {
+        "Notas": "Acta y aclaraciones consolidadas con procedencia. TIPI 10, selección, SEM y 3/12 orientan el desarrollo; F1.18–20 son propuestas documentales completas. F1.17 sigue bloqueado por los cierres efectivos, sin recogida ni modelos reales.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-810b-aad9-c94b8fffcd21\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "400512f7b512810fababfc88d1a6f259",
+      "title": "F1.17 — Verificar el cierre de F1 y el traspaso a F2",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Desglose de F1. La creación de esta tarea no completa el trabajo científico. F1→F2; OBJ-01–06; ENT-01/04<br /><br />23-11-2026 — Paquete preparatorio enlazado tras el acta. F1.17 continúa Bloqueado: instrumentos/pool, SEM/Q, ventanaT1 e institución no están cerrados. F1 y F2 siguen En progreso. Informe: <mention url=\"https://app.notion.com/p/421512f7b51281beb8bcdb936e4423ca\">F1.17 — Paquete de traspaso y cierres pendientes</mention>",
+        "Dependencias": "[\"https://app.notion.com/p/3ea512f7b5128145a23ecd4ebefa2885\",\"https://app.notion.com/p/400512f7b512810baad9c94b8fffcd21\",\"https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799\",\"https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855\",\"https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc\",\"https://app.notion.com/p/421512f7b512810e8e18dc89bb45581a\",\"https://app.notion.com/p/421512f7b51281f5b03bc5b7f4ab46c3\",\"https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81\"]"
+      },
+      "properties": {
+        "Notas": "Traspaso todavía bloqueado: comprobar copias/clave/instrucciones/carga, estimandoQ y protocolo temporal, condiciones UMA y checklist versionado. F1.18–20 documentados no equivalen a implementación o autorización; no se cierra F1.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281beb8bcdb936e4423ca\">F1.17 — Paquete de traspaso y cierres pendientes</mention>",
+        "Dependencias": [
+          "https://app.notion.com/p/3ea512f7b5128145a23ecd4ebefa2885",
+          "https://app.notion.com/p/400512f7b512810baad9c94b8fffcd21",
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/421512f7b512810e8e18dc89bb45581a",
+          "https://app.notion.com/p/421512f7b51281f5b03bc5b7f4ab46c3",
+          "https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81"
+        ]
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-810f-abab-fc88d1a6f259\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "421512f7b512810e8e18dc89bb45581a",
+      "title": "F1.18 — Especificar y comprobar la viabilidad del modelo de medida SEM",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas; DEC-035/032–043. 01-12:3criterios documentales completos con diagrama, CFA bilateral yQcompartido restringido, identificación/escala/WLSMV/EAPpropuestos, faltantes/dependencia y calibración/contingencia.7rangos+11checks ficticiosPASS; sin SEMordinal/personas ni targetaprobado. Informe: <mention url=\"https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f\">Informe F1.18 — Modelo SEM de Q, identificación y viabilidad</mention>; fichaTutor: <mention url=\"https://app.notion.com/p/429512f7b51281f6aeecde6d9adb84e0\">Ficha F1.18 — Explicar Q y revisar con el tutor</mention>. Pendientescopias/T1,F1.20,ratificación,backend ydatos. F1/F2siguenEnprogreso."
+      },
+      "properties": {
+        "Notas": "Especificación SEM completa y7 rangos/11 checks ficticiosPASS. CFA bilateral y Q compartido restringido son candidatos; sin SEM ordinal real o target ratificado. F1.20 ya documenta30 días; faltan copia/ancla RAS, backend/calibración y validación.\n\nEvidencia: <mention url=\"https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f\">Informe F1.18 — Modelo SEM de Q, identificación y viabilidad</mention> · <mention url=\"https://app.notion.com/p/429512f7b51281f6aeecde6d9adb84e0\">Ficha F1.18 — Explicar Q y revisar con el tutor</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-810e-8e18-dc89bb45581a\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "421512f7b51281f5b03bc5b7f4ab46c3",
+      "title": "F1.19 — Definir TIPI y el protocolo de selección empírica de ítems",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F1.19; dirección registrada en DEC-032–043. 25-11: especificación documental completada y3criterios cubiertos; TIPI10 y claves, pool29/persona58/díada condicionado, M/P/Y, selección interna/calibración y versiónexperimental. VerificaciónPASS con ejemplos ficticios; sin selección real ni congelación. Informe: <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">Informe F1.19 — TIPI, pool y selección empírica de ítems</mention>; anexos y evidencia local docs/f1\\_19/. F1.18,Q/T1,copias y ética siguen pendientes."
+      },
+      "properties": {
+        "Notas": "TIPI-SPA 10 y protocolo de selección documentados. Pool29/persona58/díada condicionado, 44 T0/14 T1; RAS sin copia/clave ejecutable. Selección y calibraciónSEM por entrenamiento interno propuestas, no ejecutadas; F1.18/F1.20 ya documentados, no implantados.\n\nEvidencia: <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">Informe F1.19 — TIPI, pool y selección empírica de ítems</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81f5-b03b-c5b7f4ab46c3\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "421512f7b51281539bacd2e47d98ca81",
+      "title": "F1.20 — Concretar T1 y la aplicación de los filtros de 3 y 12 meses",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "01-12: especificación documental completa,3criterios; investigador elige últimos30días comunes por estado como propuesta de trabajo. Calendario3/12, R0pré-T1, fechas individuales y aproximadas, episodios/conflictos,17textos/35casos.32casos/18checksPASS. Informe: <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">Informe F1.20 — T1 de 30 días y reglas temporales 3/12</mention>; anexo: <mention url=\"https://app.notion.com/p/429512f7b51281aea28df517d3391cfb\">Anexo F1.20 — Textos de Forms y 35 casos de decisión</mention>. Sin Formsreal/contrato/datos. Reglas/copiaRAS/Q/privacidad/validación siguen por cerrar; PROV005Provisional."
+      },
+      "properties": {
+        "Notas": "Protocolo temporal documentado:30 días comunes elegidos como propuesta de trabajo; 3/12 confirmados. Calendario, R0 previo, fechasA/B e incertidumbre propuestos, 32 casos/18 checksPASS. Sin Forms real, migración o validación del recuerdo; PROV-005 global provisional.\n\nEvidencia: <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">Informe F1.20 — T1 de 30 días y reglas temporales 3/12</mention> · <mention url=\"https://app.notion.com/p/429512f7b51281aea28df517d3391cfb\">Anexo F1.20 — Textos de Forms y 35 casos de decisión</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8153-9bac-d2e47d98ca81\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "421512f7b51281ceb2a7f4eee0ac8be0",
+      "title": "F2.01 — Prototipar autorrespuesta bilateral y privacidad en Google Forms",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      },
+      "properties": {
+        "Notas": "Siguiente preparación con casos ficticios: autorrespuesta bilateral privada, códigos/enlace y tarjetaR0 común antes deT1, fechas individuales y permisos de acceso. No publicar o reclutar por este prototipo."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81ce-b2a7-f4eee0ac8be0\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "421512f7b51281ffb79bd9b9176cd0c4",
+      "title": "F2.02 — Predefinir controles de calidad e integridad de las respuestas",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.02; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      },
+      "properties": {
+        "Notas": "Predefinir controles y conteos de calidad con casos ficticios: separar aviso/revisión de exclusión justificada; no excluir por desacuerdo A/B ni por Q. Congelar reglas antes de datos/resultados."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81ff-b79b-d9b9176cd0c4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "421512f7b51281b8a573ddf47ffb891a",
+      "title": "F2.03 — Migrar el contrato de ingeniería al protocolo real versionado",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.03; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita.",
+        "Dependencias": "[\"https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799\",\"https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855\",\"https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc\"]"
+      },
+      "properties": {
+        "Notas": "Migración pendiente del protocolo real: ítems/versiones privados, scoring y Q ratificados, metadatosT1 y reglas3/12. Esperar cierre activo y condicionesUMA; aislar primero CLIv0.1 para no sobrescribir esquema/datos/evidencia.",
+        "Dependencias": [
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/42a512f7b51281e0b8d1fa610badb280"
+        ]
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81b8-a573-ddf47ffb891a\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "421512f7b512819984cce18ad3d915cf",
+      "title": "F3.01 — Diseñar captación, estratos y seguimiento de pérdidas",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F3.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      },
+      "properties": {
+        "Notas": "Diseñar captación y pérdidas antes de reclutar: relaciones/personas/díadas completas y grupos definidos a priori. Participación bilateral y conveniencia limitan la muestra; componentes personales priman sobre estratos en evaluación."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8199-84cc-e18ad3d915cf\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "421512f7b51281acb472d8062a57055f",
+      "title": "F7.01 — Precisar el comparador genético y su problema objetivo",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F7.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      },
+      "properties": {
+        "Notas": "Dirección genética registrada; falta concretar si optimiza ranking o asignación, fitness, restricciones y baselines que resuelvan la misma tarea. No hay algoritmo implementado ni objetivo ampliado."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81ac-b472-d8062a57055f\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281bb9c80ddd7107f7d69",
+      "title": "Implementar importación real y auditoría de identidades",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Definir formato del formulario, tokens estables y exclusiones.<br /><br />23-11-2026 — Importar la versión real acordada, enlazar autorrespuestas y auditar identidad, duplicados, reglas3/12meses y scoring. No usar el contrato legado v0.1 para admitir casos. Consolidación: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "properties": {
+        "Notas": "Bloqueada hasta formulario y contrato real versionados. Importar autorrespuestas, enlazar episodios y auditar IDs/duplicados, 3/12, fechas, faltantes yscoring; no admitir datos reales mediante v0.1 legado.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81bb-9c80-ddd7107f7d69\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b512817c8b5ddbf30902060c",
+      "title": "Organizar estructura, documentación y contrato técnico",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Trabajo completado en la iteración 001 del repositorio."
+      },
+      "properties": {
+        "Notas": "Estructura y documentación iniciales completadas. Contrato v0.1 es legado sintético; banco/scoring, metadatos y protocolo real requieren migración versionada, conservando evidencia histórica."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-817c-8b5d-dbf30902060c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281e4b3ecf549d7a451da",
+      "title": "Preparar formulario definitivo y scoring versionado",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Depende de instrumentos, target y protocolo; existe borrador.<br /><br />23-11-2026 — Construir el formulario definitivo y scoring solo después de instrumentos, SEM/Q, ventanaT1 y condiciones institucionales. Usar resultados de prototipo bilateral, calidad y migración del contrato. Consolidación: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>",
+        "Dependencias": "[\"https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799\",\"https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855\",\"https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc\",\"https://app.notion.com/p/421512f7b51281ceb2a7f4eee0ac8be0\",\"https://app.notion.com/p/421512f7b51281ffb79bd9b9176cd0c4\",\"https://app.notion.com/p/421512f7b51281b8a573ddf47ffb891a\"]"
+      },
+      "properties": {
+        "Notas": "Bloqueado hasta copias/instrucciones, estimandoQ/T1 y protocolo UMA. Integrar autorrespuesta privada, calidad y contrato nuevo; el borrador ylas propuestas F1.18–20 no son un Forms publicado o validado.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>",
+        "Dependencias": [
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/421512f7b51281ceb2a7f4eee0ac8be0",
+          "https://app.notion.com/p/421512f7b51281ffb79bd9b9176cd0c4",
+          "https://app.notion.com/p/421512f7b51281b8a573ddf47ffb891a"
+        ]
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81e4-b3ec-f549d7a451da\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281d99e91c683108e17db",
+      "title": "Realizar piloto del formulario",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Requiere formulario y protocolo resueltos; no se fija fecha.<br /><br />23-11-2026 — Comprobar comprensión y funcionamiento con un piloto autorizado de la versión final. «Puede que no sea necesario» no cancela el piloto comprometido; alcance y condiciones aún por acordar. Consolidación: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "properties": {
+        "Notas": "Pendiente de versión definitiva y condiciones institucionales. Comprobar comprensión, navegación, carga yprivacidad; no valida por sí solo memoria o equivalencia psicométrica. Alcance del piloto por acordar, sin fecha inventada.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81d9-9e91-c683108e17db\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281e0b1d0cad641982c26",
+      "title": "Recoger relaciones históricas válidas",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Pendiente de protocolo y piloto; objetivo 250–400 relaciones.<br /><br />23-11-2026 — Recoger aproximadamente250–400relaciones válidas con ambos informantes y protocolo autorizado: duraciónmínima3meses; finalizadas≤12meses desde ruptura; una observación por par. Esperar versión final, piloto e importación. Consolidación: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "properties": {
+        "Notas": "Recogida bloqueada por protocolo, piloto e importación. Objetivo aproximado250–400 relaciones, ambas autorrespuestas, una observación por par, 18+ y España, duración≥3 meses yruptura≤12 meses. Registrar captación, pérdidas ycomponentes; no hay autorización inferida.\n\nEvidencia: <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81e0-b1d0-cad641982c26\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b5128145a23ecd4ebefa2885",
+      "title": "Revisar críticamente la bibliografía aportada",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "Auditoría dirigida del 15-10-2026 entregada: 15 originales conservados, 35 candidatos cribados, 27 seleccionados; 42 fichas. Método/resultados/discusión de los originales revisados de forma focalizada. Ocho PDF y lecturas íntegras pendientes; revisar decisiones de instrumentos/target, sin cerrar F1 por esta entrega."
+      },
+      "properties": {
+        "Notas": "Auditoría, fichas y síntesis integradas; niveles reales de lectura y lagunas se conservan en cada fuente. El cierre documental no declara revisión sistemática ni decide instrumentos/Q; las ampliaciones posteriores mantienen trazabilidad."
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8145-a23e-cd4ebefa2885\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281e5a704e7a39933ccbc",
+      "title": "Verificar pipeline tabular con datos sintéticos",
+      "kind": "task_properties",
+      "before": {
+        "Notas": "38 pruebas y 180 ajustes sintéticos verificados en la iteración 001. No cierra el baseline real.",
+        "Estado": "Backlog"
+      },
+      "properties": {
+        "Notas": "Ingeniería verificada:38 casos cubiertos (37PASS+1error temporal; test afectado repetidoPASS), corrida histórica300 relaciones/180 ajustes/10.800OOF y 36 métricas consistentes. Sin entrenamiento real ovalidación psicológica; no completa F4 científica.",
+        "Estado": "Completado"
+      },
+      "scope": "properties_only",
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81e5-a704-e7a39933ccbc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b512810a91cbed9408429ab9",
+      "title": "F10 — Evaluación y memoria",
+      "kind": "phase_properties",
+      "before": {
+        "Estado": "Sin empezar"
+      },
+      "properties": {
+        "Estado": "En progreso"
+      },
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-810a-91cb-ed9408429ab9\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281a3b7fcf8a81a9222aa",
+      "title": "F1 — Revisión bibliográfica y diseño metodológico",
+      "kind": "phase_properties",
+      "before": {
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b512817c8b5ddbf30902060c",
+          "https://app.notion.com/p/3ea512f7b51281a3ba10ea5b8c6862e1",
+          "https://app.notion.com/p/3ea512f7b5128145a23ecd4ebefa2885",
+          "https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736",
+          "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+          "https://app.notion.com/p/400512f7b5128187b94fc67bc7f47507",
+          "https://app.notion.com/p/400512f7b5128192a8e3e3a69047aaf4",
+          "https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c",
+          "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f",
+          "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea",
+          "https://app.notion.com/p/400512f7b51281018ac6f21c57c6ffcc",
+          "https://app.notion.com/p/400512f7b5128105afaede37933293c4",
+          "https://app.notion.com/p/400512f7b512810c90fcc4b9d68be37f",
+          "https://app.notion.com/p/400512f7b51281958306d3c7b776e62c",
+          "https://app.notion.com/p/400512f7b512816c9bd6cd974cb42cab",
+          "https://app.notion.com/p/400512f7b5128157be64e70104412979",
+          "https://app.notion.com/p/400512f7b512813eb196f51d348e3b61",
+          "https://app.notion.com/p/400512f7b512814abe80d6d9fbd95e3e",
+          "https://app.notion.com/p/400512f7b512810baad9c94b8fffcd21",
+          "https://app.notion.com/p/400512f7b512810fababfc88d1a6f259",
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+          "https://app.notion.com/p/421512f7b512810e8e18dc89bb45581a",
+          "https://app.notion.com/p/421512f7b51281f5b03bc5b7f4ab46c3",
+          "https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81"
+        ],
+        "Objetivo": "Revisar literatura y cerrar el diseño metodológico.<br /><br />23-11-2026 — Acta incorporada: TIPI10/persona, selección empírica, desarrolloSEM, elegibilidad3/12meses; cierres de medida, ventana e institución abiertos. <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "properties": {
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b512817c8b5ddbf30902060c",
+          "https://app.notion.com/p/3ea512f7b51281a3ba10ea5b8c6862e1",
+          "https://app.notion.com/p/3ea512f7b5128145a23ecd4ebefa2885",
+          "https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736",
+          "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+          "https://app.notion.com/p/400512f7b5128187b94fc67bc7f47507",
+          "https://app.notion.com/p/400512f7b5128192a8e3e3a69047aaf4",
+          "https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c",
+          "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f",
+          "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea",
+          "https://app.notion.com/p/400512f7b51281018ac6f21c57c6ffcc",
+          "https://app.notion.com/p/400512f7b5128105afaede37933293c4",
+          "https://app.notion.com/p/400512f7b512810c90fcc4b9d68be37f",
+          "https://app.notion.com/p/400512f7b51281958306d3c7b776e62c",
+          "https://app.notion.com/p/400512f7b512816c9bd6cd974cb42cab",
+          "https://app.notion.com/p/400512f7b5128157be64e70104412979",
+          "https://app.notion.com/p/400512f7b512813eb196f51d348e3b61",
+          "https://app.notion.com/p/400512f7b512814abe80d6d9fbd95e3e",
+          "https://app.notion.com/p/400512f7b512810baad9c94b8fffcd21",
+          "https://app.notion.com/p/400512f7b512810fababfc88d1a6f259",
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/421512f7b512810e8e18dc89bb45581a",
+          "https://app.notion.com/p/421512f7b51281f5b03bc5b7f4ab46c3",
+          "https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81"
+        ],
+        "Objetivo": "Revisar literatura y cerrar un diseño metodológico trazable: T0 recordado, TIPI 10/selección, Q y temporalidad/instrumentos con sus condiciones pendientes."
+      },
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81a3-b7fc-f8a81a9222aa\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281b796eded2b2b747f59",
+      "title": "F2 — Diseño del formulario",
+      "kind": "phase_properties",
+      "before": {
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/3ea512f7b51281e4b3ecf549d7a451da",
+          "https://app.notion.com/p/3ea512f7b51281d99e91c683108e17db",
+          "https://app.notion.com/p/421512f7b51281ceb2a7f4eee0ac8be0",
+          "https://app.notion.com/p/421512f7b51281ffb79bd9b9176cd0c4",
+          "https://app.notion.com/p/421512f7b51281b8a573ddf47ffb891a"
+        ],
+        "Objetivo": "Preparar formulario por pareja y protocolo experimental.<br /><br />23-11-2026 — Acta incorporada: TIPI10/persona, selección empírica, desarrolloSEM, elegibilidad3/12meses; cierres de medida, ventana e institución abiertos. <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>"
+      },
+      "properties": {
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/3ea512f7b51281e4b3ecf549d7a451da",
+          "https://app.notion.com/p/3ea512f7b51281d99e91c683108e17db",
+          "https://app.notion.com/p/421512f7b51281ceb2a7f4eee0ac8be0",
+          "https://app.notion.com/p/421512f7b51281ffb79bd9b9176cd0c4",
+          "https://app.notion.com/p/421512f7b51281b8a573ddf47ffb891a"
+        ],
+        "Objetivo": "Implementar un formulario bilateral privado, tarjeta temporal, scoring y contrato versionados y piloto autorizado, tras los cierres de medida y protocolo."
+      },
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81b7-96ed-ed2b2b747f59\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281e5a704e7a39933ccbc",
+      "title": "Verificar pipeline tabular con datos sintéticos",
+      "kind": "synthetic_task_body",
+      "before_chars": 0,
+      "after_body": "## Objetivo\n\nVerificar la ingeniería tabular v0.1 con datos completamente artificiales, preservando la separación T0/T1, personas disjuntas y reproducibilidad.\n\n## Criterios verificados\n\n- [x] Contrato y features: validación, faltantes, linaje exclusivamente T0, exclusión de controles/T1/visión y retirada de derivados afectados por ablación comprobados.\n- [x] Particiones y modelos: personas disjuntas por componentes, preprocesado ajustado en train y simetría A/B de los cuatro baselines comprobados con fixtures artificiales.\n- [x] Evidencia reproducible:38 casos existentes cubiertos; corrida histórica de300 relaciones, 180 ajustes y10.800 predicciones OOF verificada sin reentrenar, con36 métricas agregadas recalculadas y coincidentes.\n\n## Evidencia y límites\n\nLa ejecución completa del 2-12 obtuvo37 PASS y1 error de permisos al preparar un temporal; solo el test afectado se repitió con temporal escribible y pasó. No se presenta la primera orden como una suite íntegra verde.\n\n<mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n\nArtefactos locales: `experiments/synthetic_summary.md`, `docs/project_review_2026_12_02/TECHNICAL_AUDIT.md` y JSON asociado. Se completa esta tarea de ingeniería; no la evaluación real de F4/F5, el protocolo de recogida o los módulos visión/Hopfield/demo. Los resultados sintéticos no son evidencia psicológica o rendimiento en participantes. El contrato v0.1 sigue legado y requiere migración antes de datos reales.",
+      "criteria_checked": 3,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81e5-a704-e7a39933ccbc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b512810a91cbed9408429ab9",
+      "title": "F10 — Evaluación y memoria",
+      "kind": "phase_body",
+      "before_chars": 528,
+      "after_chars": 1957,
+      "after_body": "## Objetivo\n\nIntegrar evaluación y documentar el TFG.\n\n## Estado vigente\n\nEn progreso por cuatro borradores sustantivos: Estado del arte, Metodología, Diseño del dataset y Modelo de compatibilidad. Quedan integración, resultados reales si son viables, limitaciones, congelación/reproducción y revisión académica. Los borradores no equivalen a capítulos finales o revisados por el tutor.\n\n## Salida esperada\n\nEvaluación final y memoria; defensa como hito fuera de las 296 horas.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7\">Estado del arte</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b51281c8afe1fede8b5b64f0\">Metodología</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b512810ca4eac053acdcb4fc\">Diseño del dataset</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b512813e88ddcebd10b66db4\">Modelo de compatibilidad</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b51281408791df68fe411745\">F10.01 — Memoria y reproducibilidad para depósito</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b51281e992e4cfffa7f83914\">F10.02 — Trámites y defensa</mention>\n\n## Presupuesto y planificación\n\n25 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.\n\nVentanas confirmadas: entrega <date start=\"2027-02-08\" end=\"2027-02-19\" />; informe del tutor hasta <date start=\"2027-02-23\" />; defensa <date start=\"2027-03-08\" end=\"2027-03-18\" />. No hay día individual de defensa asignado.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b512810a91cbed9408429ab9.json",
+      "source_tags_preserved": 1,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-810a-91cb-ed9408429ab9\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b5128114ab79ff0c2b705005",
+      "title": "F5 — Análisis de variables y sesgos",
+      "kind": "phase_body",
+      "before_chars": 503,
+      "after_chars": 1431,
+      "after_body": "## Objetivo\n\nAnalizar contribución de variables, sesgos y limitaciones.\n\n## Estado vigente\n\nSin empezar. Hay auditoría de variables/linaje y plan de sesgos; todavía no hay ablaciones, interpretabilidad o análisis de subgrupos con participantes. La tarea de evaluación existente comparte F4/F5; no se crea otra. No inferir causalidad, independencia de folds o generalización a desconocidos.\n\n## Salida esperada\n\nAblaciones, análisis de subgrupos e interpretabilidad.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b5128107b4c1ee1d8b68aa0e\">Evaluación real,ablaciones e interpretabilidad</mention>\n- <mention url=\"https://app.notion.com/p/421512f7b512811dafbccccee0ed02ad\">Informe F1.09 — Variables y derivados</mention>\n- <mention url=\"https://app.notion.com/p/421512f7b51281f9a3a3f45e417deca6\">Informe F1.13 — Sesgos y límites</mention>\n\n## Presupuesto y planificación\n\n25 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b5128114ab79ff0c2b705005.json",
+      "source_tags_preserved": 1,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8114-ab79-ff0c2b705005\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b512811ba7add307aec42dd7",
+      "title": "F3 — Recogida y preparación de datos",
+      "kind": "phase_body",
+      "before_chars": 506,
+      "after_chars": 1402,
+      "after_body": "## Objetivo\n\nRecoger y preparar relaciones históricas válidas.\n\n## Estado vigente\n\nSin empezar. No hay recogida real registrada. Preparar captación/pérdidas e importación, y esperar versión autorizada, piloto y resolución institucional antes de invitar. Ambos responden, una observación por par, adultos18+ al inicio y al responder, España, duración mínima3 meses y ruptura máxima12 meses. Mantener custodia seudonimizada privada y definir la preparación anonimizada de entrega.\n\n## Salida esperada\n\nDataset definitivo de aproximadamente 250–400 relaciones.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/421512f7b512819984cce18ad3d915cf\">F3.01 — Captación,estratos y pérdidas</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b51281bb9c80ddd7107f7d69\">Importación real y auditoría de identidades</mention>\n\n## Presupuesto y planificación\n\n40 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b512811ba7add307aec42dd7.json",
+      "source_tags_preserved": 1,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-811b-a7ad-d307aec42dd7\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b5128145b8b4e0e91f950ed6",
+      "title": "F9 — Aplicación demostradora",
+      "kind": "phase_body",
+      "before_chars": 470,
+      "after_chars": 1097,
+      "after_body": "## Objetivo\n\nConstruir una demo sencilla de resultados experimentales.\n\n## Estado vigente\n\nSin empezar. No hay aplicación funcional. Construir Streamlit sobre componentes evaluados, con datos sintéticos por defecto y candidatos ordenados; comprobar el recorrido completo y el significado de las salidas. No presentar el score como probabilidad de éxito.\n\n## Salida esperada\n\nAplicación funcional.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b512812a96b3c0d7e415aeb4\">F9.01 — Demo Streamlit</mention>\n\n## Presupuesto y planificación\n\n21 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b5128145b8b4e0e91f950ed6.json",
+      "source_tags_preserved": 1,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8145-b8b4-e0e91f950ed6\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281559101ead1a97cbe9c",
+      "title": "F8 — Redes de Hopfield",
+      "kind": "phase_body",
+      "before_chars": 491,
+      "after_chars": 1199,
+      "after_body": "## Objetivo\n\nComparar Modern Hopfield con ranking directo.\n\n## Estado vigente\n\nSin empezar. Modern Hopfield sigue reservado, sin arquitectura o memorias ejecutables. Comparar con ranking directo en la misma tarea y señales, con relevancia independiente y control de información del test. La reciprocidad motiva estudiar el problema, no demuestra superioridad de Hopfield ni convierte atractores en atracción humana.\n\n## Salida esperada\n\nHopfield evaluado sin asumir superioridad.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b512814eaa3bf55c650c56a2\">F8.01 — Hopfield frente a ranking directo</mention>\n\n## Presupuesto y planificación\n\n30 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b51281559101ead1a97cbe9c.json",
+      "source_tags_preserved": 1,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8155-9101-ead1a97cbe9c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281a3b7fcf8a81a9222aa",
+      "title": "F1 — Revisión bibliográfica y diseño metodológico",
+      "kind": "phase_body",
+      "before_chars": 12810,
+      "after_chars": 5013,
+      "after_body": "## Objetivo\n\nRevisar literatura y cerrar un diseño metodológico trazable: T0 recordado, TIPI 10/selección, Q y temporalidad/instrumentos con sus condiciones pendientes.\n\n## Estado vigente\n\nEn progreso. Hay revisión, matriz temporal y especificaciones F1.18–20; instrumentos/copias, estimando Q, reglas operativas y condiciones institucionales aún requieren cierre. TIPI 10 y filtros3/12 son dirección confirmada; SEM y ventana de30 días son desarrollo candidato y opción de trabajo elegida. No se cierra F1 por completar documentos.\n\n## Salida esperada\n\nRevisión bibliográfica y diseño documentados.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a\">F1.16 — Acuerdos del acta y dirección del proyecto</mention>\n- <mention url=\"https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f\">Informe F1.18 — Modelo SEM de Q, identificación y viabilidad</mention>\n- <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">Informe F1.19 — TIPI, pool y selección empírica de ítems</mention>\n- <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">Informe F1.20 — T1 de30 días y reglas3/12</mention>\n- <mention url=\"https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e\">Informe F1.06 — Instrucciones T0 y ventanas T1</mention>\n- <mention url=\"https://app.notion.com/p/40c512f7b512816080a5fc5a72fef883\">PROV-005</mention>\n- <mention url=\"https://app.notion.com/p/40c512f7b51281dc8e44e2f1b1d2b5cf\">2–8 de noviembre de 2026 — F1.06 (corte 02-11)</mention>\n- <mention url=\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\">Informe F1.05 — Definición y alternativas del target Q</mention>\n- <mention url=\"https://app.notion.com/p/405512f7b51281159972d8770d8f5f90\">Anexo F1.05 — Ejemplos de agregación y normalización</mention>\n- <mention url=\"https://app.notion.com/p/405512f7b51281e7b49dca345f305814\">PROV-001</mention>\n- <mention url=\"https://app.notion.com/p/405512f7b512815489fcfb767ab483b0\">26 de octubre–1 de noviembre de 2026 — F1.05 (corte 26-10)</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b512818d992cd3856fa9bc53\">Anexo F1.01 — Correspondencia de las 225 variables</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b512810e8abde80e6de5bce9\">19–25 de octubre de 2026 — avance de F1 (corte 24-10)</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b51281168a3ce1e7542d03d9\">Informe F1.02 — Comparación de instrumentos españoles de personalidad</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b51281448191e92ff1f3c2c8\">Informe F1.03 — Comparación de instrumentos españoles de apego</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b512819f8260cc0264ca0ac0\">Informe F1.04 — Comparación de instrumentos españoles de satisfacción</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7\">Estado del arte</mention>\n- <mention url=\"https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736\">F1.01 — Preparar la matriz de constructos y momentos T0/T1</mention>\n- <mention url=\"https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c\">F1.05 — Preparar alternativas para calcular el target Q</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b51281c58b38c3bec835b7db\">PROV-002</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b512815bbea1e460f7f6b31e\">PROV-003</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c\">PROV-004</mention>\n- <mention url=\"https://app.notion.com/p/400512f7b51281ad9c9ed27073310107\">F1.02 — Comparar instrumentos españoles de personalidad</mention>\n- <mention url=\"https://app.notion.com/p/400512f7b512810c90fcc4b9d68be37f\">F1.10 — Sintetizar el estado del arte por preguntas del proyecto</mention>\n- <mention url=\"https://app.notion.com/p/429512f7b51281f6aeecde6d9adb84e0\">Ficha F1.18 — Explicar Q y revisar con el tutor</mention>\n- <mention url=\"https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81\">F1.20 — Concretar T1 y la aplicación de los filtros de 3 y 12 meses</mention>\n- <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">Informe F1.20 — T1 de 30 días y reglas temporales 3/12</mention>\n- <mention url=\"https://app.notion.com/p/429512f7b51281aea28df517d3391cfb\">Anexo F1.20 — Textos de Forms y 35 casos de decisión</mention>\n\n## Presupuesto y planificación\n\n35 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b51281a3b7fcf8a81a9222aa.json",
+      "source_tags_preserved": 28,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81a3-b7fc-f8a81a9222aa\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281b796eded2b2b747f59",
+      "title": "F2 — Diseño del formulario",
+      "kind": "phase_body",
+      "before_chars": 2351,
+      "after_chars": 2335,
+      "after_body": "## Objetivo\n\nImplementar un formulario bilateral privado, tarjeta temporal, scoring y contrato versionados y piloto autorizado, tras los cierres de medida y protocolo.\n\n## Estado vigente\n\nEn progreso. El diseño y textos están preparados, pero falta demostrar autorrespuesta bilateral privada, tarjeta R0 antes de ambas T1 e importación/scoring del contrato real. La copia RAS, el modelo Q, las reglas temporales/episodios y el cauce UMA deben formalizarse. Prototipo ficticio, piloto permitido y recogida son pasos distintos; todavía no hay Forms definitivo validado.\n\n## Salida esperada\n\nFormulario validado y piloto completado.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/421512f7b51281ceb2a7f4eee0ac8be0\">F2.01 — Prototipo bilateral privado</mention>\n- <mention url=\"https://app.notion.com/p/421512f7b51281b8a573ddf47ffb891a\">F2.03 — Migración versionada</mention>\n- <mention url=\"https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed\">Expediente ético UMA preparado</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855\" />\n- <mention url=\"https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855\">Cerrar target y ventana T1 de relaciones finalizadas</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc\">Confirmar requisitos éticos y protocolo UMA</mention>\n- <mention url=\"https://app.notion.com/p/403512f7b512810e8abde80e6de5bce9\">19–25 de octubre de 2026 — avance de F1 (corte 24-10)</mention>\n- <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">Informe F1.20 — T1 de 30 días y reglas temporales 3/12</mention>\n- <mention url=\"https://app.notion.com/p/429512f7b51281aea28df517d3391cfb\">Anexo F1.20 — Textos de Forms y 35 casos de decisión</mention>\n\n## Presupuesto y planificación\n\n30 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b51281b796eded2b2b747f59.json",
+      "source_tags_preserved": 7,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81b7-96ed-ed2b2b747f59\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281c69f49f6fa3f2856b2",
+      "title": "F4 — Modelo de compatibilidad",
+      "kind": "phase_body",
+      "before_chars": 498,
+      "after_chars": 1433,
+      "after_body": "## Objetivo\n\nComparar modelos para estimar calidad relacional usando T0.\n\n## Estado vigente\n\nSin empezar para el estudio con personas. La ingeniería v0.1 está verificada con sintéticos; faltan datos reales, contrato nuevo y un Q puntuable comparable. Evaluación person-disjoint, selección y calibración dentro de train y baselines adecuados, incluido XGBoost previsto, antes de concluir rendimiento.\n\n## Salida esperada\n\nBaselines y predictor evaluados con datos reales.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b51281e5a704e7a39933ccbc\">Validación tabular sintética completada</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b51281e0b8d1fa610badb280\">F4.01 — Git y CLI sintética</mention>\n- <mention url=\"https://app.notion.com/p/3ea512f7b5128107b4c1ee1d8b68aa0e\">Evaluación real,ablaciones e interpretabilidad</mention>\n\n## Presupuesto y planificación\n\n40 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b51281c69f49f6fa3f2856b2.json",
+      "source_tags_preserved": 1,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81c6-9f49-f6fa3f2856b2\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281ea9037c569b1973f25",
+      "title": "F6 — Experimento de atracción visual",
+      "kind": "phase_body",
+      "before_chars": 477,
+      "after_chars": 1149,
+      "after_body": "## Objetivo\n\nRealizar experimento independiente y estudiar transfer learning.\n\n## Estado vigente\n\nSin empezar. El módulo de visión es una reserva, sin CNN o evaluación implementada. Concretar protocolo y autorizaciones, etiqueta/identidades y comparadores; el atractivo medio no equivale a preferencia personal o interés bilateral. Experimento complementario acotado, sin asumir mejora.\n\n## Salida esperada\n\nExperimento visual evaluado.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b51281b4b1f8e5a2ef8d098d\">F6.01 — Experimento visual acotado</mention>\n\n## Presupuesto y planificación\n\n30 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b51281ea9037c569b1973f25.json",
+      "source_tags_preserved": 1,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81ea-9037-c569b1973f25\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    },
+    {
+      "id": "3ea512f7b51281eca883c7cc1a8a7fd5",
+      "title": "F7 — Integración y matching",
+      "kind": "phase_body",
+      "before_chars": 486,
+      "after_chars": 1342,
+      "after_body": "## Objetivo\n\nComparar compatibilidad, atracción y combinación.\n\n## Estado vigente\n\nSin empezar. Hay preguntas y tarea de comparador genético, pero no ranking, solver o integración implementados. Precisar objetivo, fitness y restricciones; comparar métodos que resuelvan la misma tarea sobre candidatos/señales iguales y relevancia independiente. Ranking y asignación global son problemas distintos; matching bipartito solo cuando proceda.\n\n## Salida esperada\n\nEvaluación de integración y matching.\n\n## Evidencias y referencias\n\n- <mention url=\"https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6\">Anteproyecto presentado — alcance de referencia</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Estado vigente del TFG — Revisión integral y plan de entrega</mention>\n- <mention url=\"https://app.notion.com/p/421512f7b51281acb472d8062a57055f\">F7.01 — Objetivo del comparador genético</mention>\n- <mention url=\"https://app.notion.com/p/42a512f7b512814fa4b5e8da551c0b68\">F7.02 — Ranking,asignación e integración</mention>\n\n## Presupuesto y planificación\n\n20 horas previstas del anteproyecto, dentro de 296. No se han aportado horas realizadas, horas restantes o disponibilidad semanal. Las fechas individuales de esta fase no se inventan; preparación de presentación y defensa queda fuera de las296 horas.",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/3ea512f7b51281eca883c7cc1a8a7fd5.json",
+      "source_tags_preserved": 1,
+      "child_media_tags_preserved": 0,
+      "ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81ec-a883-c7cc1a8a7fd5\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "resumed_on": "2026-12-03"
+    }
+  ],
+  "new7tasks_phase_reciprocity": "already_present_verified_no_mutation_needed",
+  "warnings": [],
+  "resumed_on": "2026-12-03",
+  "audit_cutoff": "2026-12-02",
+  "interruption": {
+    "action": "F1.12 Notas update",
+    "executed": false,
+    "cause": "Automatic approval review could not complete because of usage limit; explicitly not an unsafe-action determination",
+    "recovery": "Limit resolved;15 prior successful writes verified against current view, no repeats"
+  },
+  "progress": {
+    "task_properties_done": 36,
+    "phase_properties_done": 3,
+    "phase_bodies_done": 10,
+    "synthetic_body_done": true
+  },
+  "final_verification": {
+    "audit_cutoff": "2026-12-02",
+    "verified_on": "2026-12-03",
+    "tasks": 43,
+    "has_more": false,
+    "phases": 10,
+    "successful_mutations": 50,
+    "task_property_updates": 36,
+    "phase_property_updates": 3,
+    "phase_body_updates": 10,
+    "synthetic_body_updates": 1,
+    "task_properties_saved_match": true,
+    "task_property_mismatches": [],
+    "deleted_task_in_active_rows": false,
+    "dependencies_to_deleted": 0,
+    "missing_dependency_targets": [],
+    "cycles": [],
+    "graph_acyclic": true,
+    "task_status_deltas": [
+      {
+        "id": "3ea512f7b51281e5a704e7a39933ccbc",
+        "title": "Verificar pipeline tabular con datos sintéticos",
+        "from": "Backlog",
+        "to": "Completado"
+      }
+    ],
+    "phase_status_deltas": [
+      {
+        "id": "3ea512f7b512810a91cbed9408429ab9",
+        "title": "F10 — Evaluación y memoria",
+        "from": "Sin empezar",
+        "to": "En progreso"
+      }
+    ],
+    "hours_original": [
+      35,
+      30,
+      40,
+      40,
+      25,
+      30,
+      20,
+      30,
+      21,
+      25
+    ],
+    "hours_sum": 296,
+    "hours_unchanged": true,
+    "real_hours_still_unfilled": true,
+    "phase_deleted_task_links": [],
+    "phase_child_media_preserved": true,
+    "synthetic_status": "Completado",
+    "synthetic_checks": 3,
+    "synthetic_review_link": true,
+    "new7_reciprocal": true,
+    "new7_relations": [
+      {
+        "id": "42a512f7b51281e0b8d1fa610badb280",
+        "reciprocal": true
+      },
+      {
+        "id": "42a512f7b51281b4b1f8e5a2ef8d098d",
+        "reciprocal": true
+      },
+      {
+        "id": "42a512f7b512814fa4b5e8da551c0b68",
+        "reciprocal": true
+      },
+      {
+        "id": "42a512f7b512814eaa3bf55c650c56a2",
+        "reciprocal": true
+      },
+      {
+        "id": "42a512f7b512812a96b3c0d7e415aeb4",
+        "reciprocal": true
+      },
+      {
+        "id": "42a512f7b51281408791df68fe411745",
+        "reciprocal": true
+      },
+      {
+        "id": "42a512f7b51281e992e4cfffa7f83914",
+        "reciprocal": true
+      }
+    ],
+    "migration_has_git_prerequisite": true,
+    "eval_real_phases": [
+      "3ea512f7b51281c69f49f6fa3f2856b2",
+      "3ea512f7b5128114ab79ff0c2b705005"
+    ],
+    "topological_order": [
+      "400512f7b5128192a8e3e3a69047aaf4",
+      "400512f7b5128169ba2bd0ff71b9c25c",
+      "400512f7b51281368fa4dbbe887fc736",
+      "400512f7b51281bfa3cedcdd94aac43f",
+      "400512f7b5128105afaede37933293c4",
+      "400512f7b51281958306d3c7b776e62c",
+      "421512f7b512810e8e18dc89bb45581a",
+      "400512f7b51281e2bc3af160fb2f0aea",
+      "421512f7b51281539bacd2e47d98ca81",
+      "3ea512f7b51281449b04fe4926e8b855",
+      "400512f7b51281018ac6f21c57c6ffcc",
+      "400512f7b512814abe80d6d9fbd95e3e",
+      "3ea512f7b51281459d0cc8185a1ed6cc",
+      "3ea512f7b51281a3ba10ea5b8c6862e1",
+      "421512f7b51281ceb2a7f4eee0ac8be0",
+      "400512f7b5128157be64e70104412979",
+      "421512f7b51281ffb79bd9b9176cd0c4",
+      "42a512f7b51281e0b8d1fa610badb280",
+      "421512f7b51281b8a573ddf47ffb891a",
+      "3ea512f7b51281e4b3ecf549d7a451da",
+      "3ea512f7b51281d99e91c683108e17db",
+      "3ea512f7b51281bb9c80ddd7107f7d69",
+      "3ea512f7b51281e0b1d0cad641982c26",
+      "3ea512f7b5128107b4c1ee1d8b68aa0e",
+      "400512f7b51281ad9c9ed27073310107",
+      "400512f7b5128187b94fc67bc7f47507",
+      "400512f7b512810c90fcc4b9d68be37f",
+      "400512f7b512816c9bd6cd974cb42cab",
+      "400512f7b512813eb196f51d348e3b61",
+      "400512f7b512810baad9c94b8fffcd21",
+      "3ea512f7b5128145a23ecd4ebefa2885",
+      "421512f7b51281f5b03bc5b7f4ab46c3",
+      "400512f7b512810fababfc88d1a6f259",
+      "421512f7b512819984cce18ad3d915cf",
+      "42a512f7b51281b4b1f8e5a2ef8d098d",
+      "421512f7b51281acb472d8062a57055f",
+      "42a512f7b512814fa4b5e8da551c0b68",
+      "42a512f7b512814eaa3bf55c650c56a2",
+      "42a512f7b512812a96b3c0d7e415aeb4",
+      "42a512f7b51281408791df68fe411745",
+      "42a512f7b51281e992e4cfffa7f83914",
+      "3ea512f7b512817c8b5ddbf30902060c",
+      "3ea512f7b51281e5a704e7a39933ccbc"
+    ]
+  },
+  "completed_on": "2026-12-03",
+  "pending_mutations": [],
+  "phase_F5_property_write_skipped": "Reciprocidad automática verificada tras enlazar la tarea de evaluación a F5; no se repite",
+  "final_task_graph": [
+    {
+      "id": "3ea512f7b51281449b04fe4926e8b855",
+      "title": "Cerrar target y ventana T1 de relaciones finalizadas",
+      "status": "Pendiente tutor",
+      "phase_ids": [
+        "3ea512f7b51281b796eded2b2b747f59",
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b5128192a8e3e3a69047aaf4",
+        "400512f7b5128169ba2bd0ff71b9c25c",
+        "400512f7b51281bfa3cedcdd94aac43f",
+        "421512f7b512810e8e18dc89bb45581a",
+        "421512f7b51281539bacd2e47d98ca81"
+      ]
+    },
+    {
+      "id": "3ea512f7b51281459d0cc8185a1ed6cc",
+      "title": "Confirmar requisitos éticos y protocolo UMA",
+      "status": "En progreso",
+      "phase_ids": [
+        "3ea512f7b51281b796eded2b2b747f59",
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281e2bc3af160fb2f0aea",
+        "400512f7b51281018ac6f21c57c6ffcc",
+        "400512f7b512814abe80d6d9fbd95e3e"
+      ]
+    },
+    {
+      "id": "3ea512f7b51281a3ba10ea5b8c6862e1",
+      "title": "Crear estructura inicial de gestión en Notion",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "3ea512f7b5128107b4c1ee1d8b68aa0e",
+      "title": "Evaluar predictor y ablaciones con datos reales",
+      "status": "Backlog",
+      "phase_ids": [
+        "3ea512f7b51281c69f49f6fa3f2856b2",
+        "3ea512f7b5128114ab79ff0c2b705005"
+      ],
+      "dependency_ids": [
+        "3ea512f7b51281e0b1d0cad641982c26"
+      ]
+    },
+    {
+      "id": "400512f7b51281368fa4dbbe887fc736",
+      "title": "F1.01 — Preparar la matriz de constructos y momentos T0/T1",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b51281ad9c9ed27073310107",
+      "title": "F1.02 — Comparar instrumentos españoles de personalidad",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b5128187b94fc67bc7f47507",
+      "title": "F1.03 — Comparar instrumentos españoles de apego",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b5128192a8e3e3a69047aaf4",
+      "title": "F1.04 — Comparar instrumentos españoles de satisfacción",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b5128169ba2bd0ff71b9c25c",
+      "title": "F1.05 — Preparar alternativas para calcular el target Q",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b5128192a8e3e3a69047aaf4"
+      ]
+    },
+    {
+      "id": "400512f7b51281bfa3cedcdd94aac43f",
+      "title": "F1.06 — Proponer instrucciones T0 y ventanas T1 comparables",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281368fa4dbbe887fc736"
+      ]
+    },
+    {
+      "id": "400512f7b51281e2bc3af160fb2f0aea",
+      "title": "F1.07 — Concretar población, unidad de registro y reglas de inclusión",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b51281018ac6f21c57c6ffcc",
+      "title": "F1.08 — Diseñar identificación de personas y particiones sin solapamiento",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281e2bc3af160fb2f0aea"
+      ]
+    },
+    {
+      "id": "400512f7b5128105afaede37933293c4",
+      "title": "F1.09 — Revisar variables y características del par frente a T0",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281368fa4dbbe887fc736"
+      ]
+    },
+    {
+      "id": "400512f7b512810c90fcc4b9d68be37f",
+      "title": "F1.10 — Sintetizar el estado del arte por preguntas del proyecto",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b51281958306d3c7b776e62c",
+      "title": "F1.11 — Relacionar preguntas, hipótesis y experimentos",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b5128169ba2bd0ff71b9c25c",
+        "400512f7b51281bfa3cedcdd94aac43f",
+        "400512f7b5128105afaede37933293c4"
+      ]
+    },
+    {
+      "id": "400512f7b512816c9bd6cd974cb42cab",
+      "title": "F1.12 — Especificar evaluación, incertidumbre y prevención de fugas",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281018ac6f21c57c6ffcc",
+        "400512f7b51281958306d3c7b776e62c"
+      ]
+    },
+    {
+      "id": "400512f7b5128157be64e70104412979",
+      "title": "F1.13 — Documentar sesgos y límites de generalización",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b512813eb196f51d348e3b61",
+      "title": "F1.14 — Delimitar las preguntas de visual, ranking y Modern Hopfield",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b512814abe80d6d9fbd95e3e",
+      "title": "F1.15 — Preparar el borrador de privacidad y gestión de datos",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "400512f7b512810baad9c94b8fffcd21",
+      "title": "F1.16 — Consolidar acuerdos del tutor en el diseño metodológico",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281e2bc3af160fb2f0aea",
+        "400512f7b51281018ac6f21c57c6ffcc",
+        "400512f7b5128105afaede37933293c4",
+        "400512f7b51281958306d3c7b776e62c",
+        "400512f7b512816c9bd6cd974cb42cab",
+        "400512f7b5128157be64e70104412979",
+        "400512f7b512813eb196f51d348e3b61",
+        "400512f7b512814abe80d6d9fbd95e3e"
+      ]
+    },
+    {
+      "id": "400512f7b512810fababfc88d1a6f259",
+      "title": "F1.17 — Verificar el cierre de F1 y el traspaso a F2",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "3ea512f7b5128145a23ecd4ebefa2885",
+        "400512f7b512810baad9c94b8fffcd21",
+        "3ea512f7b51281449b04fe4926e8b855",
+        "3ea512f7b51281459d0cc8185a1ed6cc",
+        "421512f7b512810e8e18dc89bb45581a",
+        "421512f7b51281f5b03bc5b7f4ab46c3",
+        "421512f7b51281539bacd2e47d98ca81"
+      ]
+    },
+    {
+      "id": "421512f7b512810e8e18dc89bb45581a",
+      "title": "F1.18 — Especificar y comprobar la viabilidad del modelo de medida SEM",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b5128169ba2bd0ff71b9c25c",
+        "400512f7b51281958306d3c7b776e62c"
+      ]
+    },
+    {
+      "id": "421512f7b51281f5b03bc5b7f4ab46c3",
+      "title": "F1.19 — Definir TIPI y el protocolo de selección empírica de ítems",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281ad9c9ed27073310107",
+        "400512f7b5128187b94fc67bc7f47507",
+        "400512f7b5128192a8e3e3a69047aaf4",
+        "400512f7b512816c9bd6cd974cb42cab"
+      ]
+    },
+    {
+      "id": "421512f7b51281539bacd2e47d98ca81",
+      "title": "F1.20 — Concretar T1 y la aplicación de los filtros de 3 y 12 meses",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281bfa3cedcdd94aac43f",
+        "400512f7b51281e2bc3af160fb2f0aea"
+      ]
+    },
+    {
+      "id": "421512f7b51281ceb2a7f4eee0ac8be0",
+      "title": "F2.01 — Prototipar autorrespuesta bilateral y privacidad en Google Forms",
+      "status": "Siguiente",
+      "phase_ids": [
+        "3ea512f7b51281b796eded2b2b747f59"
+      ],
+      "dependency_ids": [
+        "400512f7b51281018ac6f21c57c6ffcc",
+        "400512f7b512814abe80d6d9fbd95e3e"
+      ]
+    },
+    {
+      "id": "421512f7b51281ffb79bd9b9176cd0c4",
+      "title": "F2.02 — Predefinir controles de calidad e integridad de las respuestas",
+      "status": "Siguiente",
+      "phase_ids": [
+        "3ea512f7b51281b796eded2b2b747f59"
+      ],
+      "dependency_ids": [
+        "400512f7b5128157be64e70104412979",
+        "400512f7b5128105afaede37933293c4"
+      ]
+    },
+    {
+      "id": "421512f7b51281b8a573ddf47ffb891a",
+      "title": "F2.03 — Migrar el contrato de ingeniería al protocolo real versionado",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b51281b796eded2b2b747f59"
+      ],
+      "dependency_ids": [
+        "3ea512f7b51281449b04fe4926e8b855",
+        "3ea512f7b51281459d0cc8185a1ed6cc",
+        "42a512f7b51281e0b8d1fa610badb280"
+      ]
+    },
+    {
+      "id": "421512f7b512819984cce18ad3d915cf",
+      "title": "F3.01 — Diseñar captación, estratos y seguimiento de pérdidas",
+      "status": "Siguiente",
+      "phase_ids": [
+        "3ea512f7b512811ba7add307aec42dd7"
+      ],
+      "dependency_ids": [
+        "400512f7b51281e2bc3af160fb2f0aea",
+        "400512f7b5128157be64e70104412979"
+      ]
+    },
+    {
+      "id": "42a512f7b51281e0b8d1fa610badb280",
+      "title": "F4.01 — Consolidar Git y aislar la CLI sintética antes de migrar",
+      "status": "Siguiente",
+      "phase_ids": [
+        "3ea512f7b51281c69f49f6fa3f2856b2"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "42a512f7b51281b4b1f8e5a2ef8d098d",
+      "title": "F6.01 — Implementar y evaluar el experimento visual acotado",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b51281ea9037c569b1973f25"
+      ],
+      "dependency_ids": [
+        "3ea512f7b51281459d0cc8185a1ed6cc"
+      ]
+    },
+    {
+      "id": "421512f7b51281acb472d8062a57055f",
+      "title": "F7.01 — Precisar el comparador genético y su problema objetivo",
+      "status": "Backlog",
+      "phase_ids": [
+        "3ea512f7b51281eca883c7cc1a8a7fd5"
+      ],
+      "dependency_ids": [
+        "400512f7b512813eb196f51d348e3b61"
+      ]
+    },
+    {
+      "id": "42a512f7b512814fa4b5e8da551c0b68",
+      "title": "F7.02 — Comparar ranking, asignación e integración con el genético",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b51281eca883c7cc1a8a7fd5"
+      ],
+      "dependency_ids": [
+        "421512f7b51281acb472d8062a57055f",
+        "3ea512f7b5128107b4c1ee1d8b68aa0e"
+      ]
+    },
+    {
+      "id": "42a512f7b512814eaa3bf55c650c56a2",
+      "title": "F8.01 — Implementar y evaluar Modern Hopfield frente a ranking directo",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b51281559101ead1a97cbe9c"
+      ],
+      "dependency_ids": [
+        "421512f7b51281acb472d8062a57055f"
+      ]
+    },
+    {
+      "id": "42a512f7b512812a96b3c0d7e415aeb4",
+      "title": "F9.01 — Construir la demo Streamlit y verificar el recorrido completo",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b5128145b8b4e0e91f950ed6"
+      ],
+      "dependency_ids": [
+        "3ea512f7b5128107b4c1ee1d8b68aa0e"
+      ]
+    },
+    {
+      "id": "42a512f7b51281408791df68fe411745",
+      "title": "F10.01 — Integrar memoria, resultados y reproducibilidad para depósito",
+      "status": "Siguiente",
+      "phase_ids": [
+        "3ea512f7b512810a91cbed9408429ab9"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "42a512f7b51281e992e4cfffa7f83914",
+      "title": "F10.02 — Confirmar trámites de convocatoria y preparar la defensa",
+      "status": "Siguiente",
+      "phase_ids": [
+        "3ea512f7b512810a91cbed9408429ab9"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "3ea512f7b51281bb9c80ddd7107f7d69",
+      "title": "Implementar importación real y auditoría de identidades",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b512811ba7add307aec42dd7"
+      ],
+      "dependency_ids": [
+        "3ea512f7b51281e4b3ecf549d7a451da",
+        "421512f7b51281b8a573ddf47ffb891a"
+      ]
+    },
+    {
+      "id": "3ea512f7b512817c8b5ddbf30902060c",
+      "title": "Organizar estructura, documentación y contrato técnico",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": []
+    },
+    {
+      "id": "3ea512f7b51281e4b3ecf549d7a451da",
+      "title": "Preparar formulario definitivo y scoring versionado",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b51281b796eded2b2b747f59"
+      ],
+      "dependency_ids": [
+        "3ea512f7b51281449b04fe4926e8b855",
+        "3ea512f7b51281459d0cc8185a1ed6cc",
+        "421512f7b51281ceb2a7f4eee0ac8be0",
+        "421512f7b51281ffb79bd9b9176cd0c4",
+        "421512f7b51281b8a573ddf47ffb891a"
+      ]
+    },
+    {
+      "id": "3ea512f7b51281d99e91c683108e17db",
+      "title": "Realizar piloto del formulario",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b51281b796eded2b2b747f59"
+      ],
+      "dependency_ids": [
+        "3ea512f7b51281e4b3ecf549d7a451da"
+      ]
+    },
+    {
+      "id": "3ea512f7b51281e0b1d0cad641982c26",
+      "title": "Recoger relaciones históricas válidas",
+      "status": "Bloqueado",
+      "phase_ids": [
+        "3ea512f7b512811ba7add307aec42dd7"
+      ],
+      "dependency_ids": [
+        "3ea512f7b51281d99e91c683108e17db",
+        "3ea512f7b51281bb9c80ddd7107f7d69",
+        "3ea512f7b51281459d0cc8185a1ed6cc"
+      ]
+    },
+    {
+      "id": "3ea512f7b5128145a23ecd4ebefa2885",
+      "title": "Revisar críticamente la bibliografía aportada",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281a3b7fcf8a81a9222aa"
+      ],
+      "dependency_ids": [
+        "400512f7b51281ad9c9ed27073310107",
+        "400512f7b5128187b94fc67bc7f47507",
+        "400512f7b5128192a8e3e3a69047aaf4",
+        "400512f7b512810c90fcc4b9d68be37f"
+      ]
+    },
+    {
+      "id": "3ea512f7b51281e5a704e7a39933ccbc",
+      "title": "Verificar pipeline tabular con datos sintéticos",
+      "status": "Completado",
+      "phase_ids": [
+        "3ea512f7b51281c69f49f6fa3f2856b2"
+      ],
+      "dependency_ids": []
+    }
+  ],
+  "final_phase_snapshot": [
+    {
+      "id": "3ea512f7b512810a91cbed9408429ab9",
+      "title": "F10 — Evaluación y memoria",
+      "status": "En progreso",
+      "hours": 25,
+      "related_task_ids": [
+        "42a512f7b51281408791df68fe411745",
+        "42a512f7b51281e992e4cfffa7f83914"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b512810a91cbed9408429ab9.json",
+      "source_snapshot_sha256": "7493dc038016742f3c6719b74187bf2e6a617761eae8fcfe2e8ebee6b586c715",
+      "body_sha256_before": "b1ea7c3c33e8825e8020fdfc4b7a5a4e695a9fe8c1ec50c9526d99025d5e1c1b",
+      "body_sha256_saved": "b0d8a7bfa2da7b1a2c05742c6ee32e9d021e51abfa5fa7378c39f775f66c4061",
+      "bytes_before": 536,
+      "bytes_saved": 2044
+    },
+    {
+      "id": "3ea512f7b5128114ab79ff0c2b705005",
+      "title": "F5 — Análisis de variables y sesgos",
+      "status": "Sin empezar",
+      "hours": 25,
+      "related_task_ids": [
+        "3ea512f7b5128107b4c1ee1d8b68aa0e"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b5128114ab79ff0c2b705005.json",
+      "source_snapshot_sha256": "efceb2871b088d13a754abb71f28ccc517ab0abe9e9e08da7d5a1c921741cf9d",
+      "body_sha256_before": "f5d14336c0b5e2b1b0a1a8bf79050e7e7aabf74d115b137c7cd75683432bed8c",
+      "body_sha256_saved": "979f6521e55de24be237943d17c3f40d60dcc497cb64c7e6d93ba68d342fcccf",
+      "bytes_before": 511,
+      "bytes_saved": 1485
+    },
+    {
+      "id": "3ea512f7b512811ba7add307aec42dd7",
+      "title": "F3 — Recogida y preparación de datos",
+      "status": "Sin empezar",
+      "hours": 40,
+      "related_task_ids": [
+        "3ea512f7b51281bb9c80ddd7107f7d69",
+        "3ea512f7b51281e0b1d0cad641982c26",
+        "421512f7b512819984cce18ad3d915cf"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b512811ba7add307aec42dd7.json",
+      "source_snapshot_sha256": "116278f6bb36e962c29690c13362ce07a21c7ddcd66420a9b895036c28a81721",
+      "body_sha256_before": "dca570dbf04d2fe91fc596c106d88f9a1267908f8b7dc4d565ed0ddd7cad5c9d",
+      "body_sha256_saved": "f8a6f798c7b1dc546e15a0d3394e520e9b544e91ae07b3d94bf5890156eeb248",
+      "bytes_before": 515,
+      "bytes_saved": 1468
+    },
+    {
+      "id": "3ea512f7b5128145b8b4e0e91f950ed6",
+      "title": "F9 — Aplicación demostradora",
+      "status": "Sin empezar",
+      "hours": 21,
+      "related_task_ids": [
+        "42a512f7b512812a96b3c0d7e415aeb4"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b5128145b8b4e0e91f950ed6.json",
+      "source_snapshot_sha256": "0068a0f0acc600d09ba082391961e4e72cb40d6731efa43b0f9b6eeb3f642276",
+      "body_sha256_before": "66170cf516e90d6897094ec279de89b7296c648021183ea2b2cbf613f0f438ba",
+      "body_sha256_saved": "18c166d0811f855ee905856cff9efc331fbcaf123421b6d62fa2373fb28a28d9",
+      "bytes_before": 478,
+      "bytes_saved": 1158
+    },
+    {
+      "id": "3ea512f7b51281559101ead1a97cbe9c",
+      "title": "F8 — Redes de Hopfield",
+      "status": "Sin empezar",
+      "hours": 30,
+      "related_task_ids": [
+        "42a512f7b512814eaa3bf55c650c56a2"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b51281559101ead1a97cbe9c.json",
+      "source_snapshot_sha256": "607183441440bcd1fe7c237623db0a01f1dcd6be5ebb3cb20c794409961e88dc",
+      "body_sha256_before": "72a3e578478fda862b841febb744ff9513fac339b4e2707224b9403354c772c4",
+      "body_sha256_saved": "d144b04a8022b4f62462c9ac645f0dcba92b239502b19770ad08de34352375cb",
+      "bytes_before": 498,
+      "bytes_saved": 1241
+    },
+    {
+      "id": "3ea512f7b51281a3b7fcf8a81a9222aa",
+      "title": "F1 — Revisión bibliográfica y diseño metodológico",
+      "status": "En progreso",
+      "hours": 35,
+      "related_task_ids": [
+        "3ea512f7b512817c8b5ddbf30902060c",
+        "3ea512f7b51281a3ba10ea5b8c6862e1",
+        "3ea512f7b5128145a23ecd4ebefa2885",
+        "400512f7b51281368fa4dbbe887fc736",
+        "400512f7b51281ad9c9ed27073310107",
+        "400512f7b5128187b94fc67bc7f47507",
+        "400512f7b5128192a8e3e3a69047aaf4",
+        "400512f7b5128169ba2bd0ff71b9c25c",
+        "400512f7b51281bfa3cedcdd94aac43f",
+        "400512f7b51281e2bc3af160fb2f0aea",
+        "400512f7b51281018ac6f21c57c6ffcc",
+        "400512f7b5128105afaede37933293c4",
+        "400512f7b512810c90fcc4b9d68be37f",
+        "400512f7b51281958306d3c7b776e62c",
+        "400512f7b512816c9bd6cd974cb42cab",
+        "400512f7b5128157be64e70104412979",
+        "400512f7b512813eb196f51d348e3b61",
+        "400512f7b512814abe80d6d9fbd95e3e",
+        "400512f7b512810baad9c94b8fffcd21",
+        "400512f7b512810fababfc88d1a6f259",
+        "3ea512f7b51281449b04fe4926e8b855",
+        "3ea512f7b51281459d0cc8185a1ed6cc",
+        "421512f7b512810e8e18dc89bb45581a",
+        "421512f7b51281f5b03bc5b7f4ab46c3",
+        "421512f7b51281539bacd2e47d98ca81"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b51281a3b7fcf8a81a9222aa.json",
+      "source_snapshot_sha256": "02301d163bd45b02c3ad5a6a032013f9030767850bbe4b813f49629269f75c45",
+      "body_sha256_before": "c0ba2ade0fa1ba5717c0bc4c36dcea692289b5fcccff3cae1751a53e618116af",
+      "body_sha256_saved": "7c8a8974b5b5fec9d6bb68b256fbdc12c6d1708ecaef0920a092682041f163cd",
+      "bytes_before": 13007,
+      "bytes_saved": 5119
+    },
+    {
+      "id": "3ea512f7b51281b796eded2b2b747f59",
+      "title": "F2 — Diseño del formulario",
+      "status": "En progreso",
+      "hours": 30,
+      "related_task_ids": [
+        "3ea512f7b51281449b04fe4926e8b855",
+        "3ea512f7b51281459d0cc8185a1ed6cc",
+        "3ea512f7b51281e4b3ecf549d7a451da",
+        "3ea512f7b51281d99e91c683108e17db",
+        "421512f7b51281ceb2a7f4eee0ac8be0",
+        "421512f7b51281ffb79bd9b9176cd0c4",
+        "421512f7b51281b8a573ddf47ffb891a"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b51281b796eded2b2b747f59.json",
+      "source_snapshot_sha256": "10ec303c927d7a33d42631083f683a1002a78b669c6cd91bc0941d01ed075943",
+      "body_sha256_before": "69935fa80f2e1709996a804b67c24cf25e94aec1b824f6c57448c539d7079e2e",
+      "body_sha256_saved": "128d4053dd0eda0a46fdda5dd4e12e01ec57be1ca34a37c6e778b778044069b8",
+      "bytes_before": 2382,
+      "bytes_saved": 2541
+    },
+    {
+      "id": "3ea512f7b51281c69f49f6fa3f2856b2",
+      "title": "F4 — Modelo de compatibilidad",
+      "status": "Sin empezar",
+      "hours": 40,
+      "related_task_ids": [
+        "3ea512f7b51281e5a704e7a39933ccbc",
+        "3ea512f7b5128107b4c1ee1d8b68aa0e",
+        "42a512f7b51281e0b8d1fa610badb280"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b51281c69f49f6fa3f2856b2.json",
+      "source_snapshot_sha256": "da08061c650861446adb20309e69ce4f89566accfa65845f16c3f8c9cda5abc9",
+      "body_sha256_before": "25c05e713e8af62b0260fea2c19840d3ca109c55a53d21611c8cc4575056678f",
+      "body_sha256_saved": "56d7a8579f5a9bbb57f4913282b348a4b2d4d1f4a92ecb3f7b53dcaf5bb2b1ee",
+      "bytes_before": 505,
+      "bytes_saved": 1497
+    },
+    {
+      "id": "3ea512f7b51281ea9037c569b1973f25",
+      "title": "F6 — Experimento de atracción visual",
+      "status": "Sin empezar",
+      "hours": 30,
+      "related_task_ids": [
+        "42a512f7b51281b4b1f8e5a2ef8d098d"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b51281ea9037c569b1973f25.json",
+      "source_snapshot_sha256": "597276dcc4a9588e4885eb4169fd5e82d49df31848abc69636088f0f0e259e68",
+      "body_sha256_before": "373d1332c86e9b826d62522b5d47f0501acceb56d6cc91323841eff04ab32eb5",
+      "body_sha256_saved": "423c07cafc519a9abe6e3f534e2935021f96321e1f80462f195ef810c60e0e66",
+      "bytes_before": 484,
+      "bytes_saved": 1188
+    },
+    {
+      "id": "3ea512f7b51281eca883c7cc1a8a7fd5",
+      "title": "F7 — Integración y matching",
+      "status": "Sin empezar",
+      "hours": 20,
+      "related_task_ids": [
+        "421512f7b51281acb472d8062a57055f",
+        "42a512f7b512814fa4b5e8da551c0b68"
+      ],
+      "source_snapshot": "docs\\project_review_2026_12_02\\notion_before\\3ea512f7b51281eca883c7cc1a8a7fd5.json",
+      "source_snapshot_sha256": "027cac991f5137b8021e32a454ef4b7284543a5e6bed0d85d763d5d427b9426b",
+      "body_sha256_before": "d6d9975d943fc488d54cadfef197d50ffd6aad8235bdbfad15d931b3bfac5819",
+      "body_sha256_saved": "cc29f930d1ee94f76276992865c7cfe27835207689e31a262aa23e46009a9ed5",
+      "bytes_before": 495,
+      "bytes_saved": 1415
+    }
+  ],
+  "synthetic_body_saved_sha256": "94c486c08fd5c1b8db5ca43648be5dddabfe67c1de3838b22a49552e7b99a6ba",
+  "synthetic_body_saved_bytes": 1595
+}

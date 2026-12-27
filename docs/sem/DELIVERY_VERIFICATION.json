@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-03",
+  "request": "Desarrollar un modelo SEM con los datos propuestos del TFG y explicar lo creado",
+  "model_document": "docs/SEM_MODEL.md",
+  "implementation": "src/tfg/sem/ordinal.py",
+  "synthetic_runner": "tools/run_sem_synthetic.py",
+  "synthetic_evidence": "docs/sem/SYNTHETIC_CHECK.json",
+  "tests": {
+    "command": ".venv/Scripts/python.exe -m pytest -q -o cache_dir=tmp/pytest_cache_sem --basetemp=tmp/pytest_sem_all",
+    "passed": 44,
+    "failed": 0,
+    "SEM_tests": 6,
+    "seconds": 10.49
+  },
+  "source_hashes_verified": true,
+  "local_document_links_checked": 62,
+  "broken_local_links": 0,
+  "notion": {
+    "report": "https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f",
+    "report_updated": true,
+    "existing_task_updates": [
+      {
+        "url": "https://app.notion.com/p/421512f7b51281b8a573ddf47ffb891a",
+        "content_updated": true,
+        "status_unchanged": "Bloqueado"
+      },
+      {
+        "url": "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+        "content_updated": true,
+        "status_unchanged": "Pendiente tutor"
+      }
+    ],
+    "new_databases": 0,
+    "new_task_records": 0
+  },
+  "scientific_validation": false,
+  "real_data_used": false,
+  "collection_ready": false,
+  "RAS_copy_selected": false,
+  "final_target_ratified": false,
+  "legacy_CLI_modified": false,
+  "legacy_schema_modified": false,
+  "signed_PDF_modified": false,
+  "planned_hours_unchanged": 296
+}

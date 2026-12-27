@@ -1,0 +1,177 @@
+{
+  "date": "2026-11-23",
+  "source_url": "https://app.notion.com/p/405512f7b5128167891acd7db4a12746",
+  "meeting_date": null,
+  "source_last_edited": "2026-11-23T17:13:00.364Z",
+  "rows": [
+    {
+      "topic": "R01 — Resultado y agregación",
+      "note": "Utilizar analisis estructural. Ecuaciones estructurales te permiten obtener un valor unico.",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R02 — Satisfacción exacta",
+      "note": "Correcto. Mantener propuesta actual",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R03 — Personalidad",
+      "note": "Reducir de BFI 30 a TIPI-SPA 20",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R04 — Apego",
+      "note": "Seleccionar item mas significativo dentro del estudio. Aplicar tmb a BFI",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R05 — Frontera de T0",
+      "note": "Mantener T0 como: “antes del inicio de la relación”.",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R06 — Ventanas T1 y desfase",
+      "note": "Aumentar la ventana de tiempo posterior a la ruptura. Evitar, solo desde un punto analitico",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R07 — Población y captación",
+      "note": "Sirve como filtro.\nDecidir que grupos/sesgos se deben incluir. \nGrupos con diferentes razas/edades/… pueden afectar al modelo.",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R08 — Relaciones, episodios y duplicados",
+      "note": "Una observación por par.",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R09 — Faltantes y exclusiones",
+      "note": "Nada",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R10 — Identidad estable",
+      "note": "Usar propuesta actual.",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R11 — Cauce institucional y privacidad",
+      "note": "Escribir comite de etica a la UMA",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R12 — Privacidad entre miembros",
+      "note": "Buscar alguna forma dentro de forms para que dentro de un solo formulario nos aseguremos de que cada uno responde sus preguntas",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R13 — Carga, piloto y versiones",
+      "note": "Puede que no sea necesario",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R14 — Preguntas propias y características del par",
+      "note": "Mantener actual",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R15 — Plan analítico y evaluación",
+      "note": "Mantener actual",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R16 — Sesgos y límites de las conclusiones",
+      "note": "Mantener propuesta actual",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R17 — Diseño visual",
+      "note": "Esperar",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R18 — Ranking y combinación",
+      "note": "Esperar",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R19 — Asignación global si procede",
+      "note": "Esperar",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R20 — Modern Hopfield",
+      "note": "Esperar",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R21 — Demo y nuevos usuarios",
+      "note": "Esperar",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R22 — Versión de entrega y publicación",
+      "note": "Preguntar al comite de etica.",
+      "state": "Revisado",
+      "responsible_or_date": "",
+      "evidence": ""
+    },
+    {
+      "topic": "R23 — Prioridades y cierre",
+      "note": "",
+      "state": "Pendiente",
+      "responsible_or_date": "",
+      "evidence": ""
+    }
+  ],
+  "extras": "Creación del dataset<br />Intentar reducir al maximo el numero de items dentro de personalidad, apego y satisfacción. Buscar los items más significativos y usar solo esos.<br /><br />Restricciones del formulario<br />Evitar que dos personas en una relacion de pocos meses responda → Ajustar ventana posible de una relacion. A su vez, no se admiten aquellas parejas que ya hayan finalizado desde hace más de 1 año aprox.\n\nUn formulario único que recopile la diferente casuística del problema: <br />Primero, en el caso de una pareja vigente ambos deberan rellenar sus datos T0 y el resto de variables necesarias. <br />Segundo, en caso de una pareja que haya finalizado recientemente, existen dos posibilidades: <br />1. Ambos pueden rellenar el formulario juntos (habrían variables de T1 que no se pueden rellenar)<br />2. Una sola persona rellena desde el recuerdo. Evitar!!!<br />Indicar directrices claras en el formulario para que no se rellena la información de forma unánime.\n\n<p>\nBuscar alguna forma dentro de Forms para verificar la integridad de esta restricción. Además, buscar tecnicas de validación de los datos. Para que no se rellenen instancias de forma aleatoria y descartar/limpiar. \n</p>\n\n<br />Aprender y Evaluar - Sampling estratificado.<br />Depende del sampling podemos obtener diferentes resultados. 2 formas: Computacional/ Teorico (Cosas como la edad/gustos/ …. buscar + variables)\n\n<br />Añadir: Algoritmo genetico para la clasificacion de participantes. Comparar con hopfield, ranking bipartito…\n\n<br />\n\n<p />",
+  "user_clarifications": {
+    "source": "Respuesta explícita del usuario durante la actualización del acta, 23-11-2026",
+    "personality": "TIPI-SPA 10 ítems por persona, 20 por díada",
+    "item_selection": "Seleccionar ítems estadísticamente con los datos del TFG",
+    "minimum_relationship_months": 3,
+    "maximum_months_since_breakup": 12
+  }
+}

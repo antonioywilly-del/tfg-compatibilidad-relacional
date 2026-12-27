@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-02",
+  "completed_through": 10,
+  "total": 106,
+  "records": [
+    {
+      "id": "3ea512f7b51281419948d6da92a80e3f",
+      "db": "Modelos TFG",
+      "title": "Ridge — sintético RAW + PAIR",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8141-9948-d6da92a80e3f"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128146871ce660516e2d2d",
+      "db": "Modelos TFG",
+      "title": "Dummy Regressor — sintético RAW + PAIR",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8146-871c-e660516e2d2d"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281499f9acc8f468a7b1f",
+      "db": "Modelos TFG",
+      "title": "Gradient Boosting — sintético RAW + PAIR",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8149-9f9a-cc8f468a7b1f"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281c48b9dcb2bfa02d76a",
+      "db": "Modelos TFG",
+      "title": "Random Forest — sintético RAW + PAIR",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81c4-8b9d-cb2bfa02d76a"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281cfafb8dcc3855e8fc7",
+      "db": "Variables Dataset",
+      "title": "b\\_big\\_five\\_n",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Orientación opuesta ES/N y migración pendiente, sin alterar contrato"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81cf-afb8-dcc3855e8fc7"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512812e9c15f9ed8e4aa906",
+      "db": "Variables Dataset",
+      "title": "duracion\\_relacion\\_meses",
+      "properties_changed": [
+        "Descripción",
+        "Notas"
+      ],
+      "reason": [
+        "Mínimo de 1 legado frente a mínimo de 3 confirmado; plazo de 12 meses por respuesta"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-812e-9c15-f9ed8e4aa906"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281acb7dbd86f5f278e29",
+      "db": "Variables Dataset",
+      "title": "a\\_big\\_five\\_n",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "Orientación opuesta ES/N y migración pendiente, sin alterar contrato"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81ac-b7db-d86f5f278e29"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281c48b4ceb005f6c946e",
+      "db": "Variables Dataset",
+      "title": "ventana\\_t1",
+      "properties_changed": [
+        "Descripción",
+        "Notas"
+      ],
+      "reason": [
+        "Enum legado separado de propuesta seleccionada y metadatos pendientes"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81c4-8b4c-eb005f6c946e"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281e992b5fc1ae034cf89",
+      "db": "Variables Dataset",
+      "title": "calidad\\_relacion\\_0\\_100",
+      "properties_changed": [
+        "Descripción",
+        "Notas"
+      ],
+      "reason": [
+        "Target armónico 0–100 identificado como legado; dirección SEM no implementada"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81e9-92b5-fc1ae034cf89"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281088390f47a6c4a07a8",
+      "db": "Experimentos TFG",
+      "title": "EXP-008",
+      "properties_changed": [
+        "Resultados",
+        "Conclusión"
+      ],
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8108-8390-f47a6c4a07a8"
+      },
+      "isError": false
+    }
+  ]
+}

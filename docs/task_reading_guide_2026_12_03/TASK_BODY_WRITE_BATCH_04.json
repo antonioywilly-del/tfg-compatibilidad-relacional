@@ -1,0 +1,114 @@
+[
+  {
+    "id": "421512f7b51281b8a573ddf47ffb891a",
+    "title": "F2.03 — Migrar el contrato de ingeniería al protocolo real versionado",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"421512f7-b512-81b8-a573-ddf47ffb891a\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "421512f7b512819984cce18ad3d915cf",
+    "title": "F3.01 — Diseñar captación, estratos y seguimiento de pérdidas",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"421512f7-b512-8199-84cc-e18ad3d915cf\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "42a512f7b51281e0b8d1fa610badb280",
+    "title": "F4.01 — Consolidar Git y aislar la CLI sintética antes de migrar",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"42a512f7-b512-81e0-b8d1-fa610badb280\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "42a512f7b51281b4b1f8e5a2ef8d098d",
+    "title": "F6.01 — Implementar y evaluar el experimento visual acotado",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"42a512f7-b512-81b4-b1f8-e5a2ef8d098d\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "421512f7b51281acb472d8062a57055f",
+    "title": "F7.01 — Precisar el comparador genético y su problema objetivo",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"421512f7-b512-81ac-b472-d8062a57055f\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "42a512f7b512814fa4b5e8da551c0b68",
+    "title": "F7.02 — Comparar ranking, asignación e integración con el genético",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"42a512f7-b512-814f-a4b5-e8da551c0b68\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "42a512f7b512814eaa3bf55c650c56a2",
+    "title": "F8.01 — Implementar y evaluar Modern Hopfield frente a ranking directo",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"42a512f7-b512-814e-aa3b-f55c650c56a2\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  {
+    "id": "42a512f7b512812a96b3c0d7e415aeb4",
+    "title": "F9.01 — Construir la demo Streamlit y verificar el recorrido completo",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\"page_id\":\"42a512f7-b512-812a-96b3-c0d7e415aeb4\"}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+]

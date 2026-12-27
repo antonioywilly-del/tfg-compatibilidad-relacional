@@ -1,0 +1,175 @@
+{
+  "task": "F1.19",
+  "date": "2026-11-25",
+  "kind": "documentary_delivery_and_fictitious_arithmetic",
+  "documentary_criteria_satisfied": 3,
+  "execution_ready": false,
+  "models_trained": false,
+  "real_items_selected": false,
+  "participants_used": false,
+  "real_data_read": false,
+  "legacy_scientific_code_modified": false,
+  "scientific_decisions_closed": false,
+  "report_notion_url": "https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25",
+  "criteria_evidence": [
+    {
+      "criterion": 1,
+      "evidence": [
+        "report sections2/3",
+        "TIPI_SOURCE_SPEC_2026-11-25.md/json",
+        "ATTACHMENT_SATISFACTION_POOL_2026-11-25.md/json"
+      ]
+    },
+    {
+      "criterion": 2,
+      "evidence": [
+        "report sections3/4",
+        "CANDIDATE_ITEM_BANK_2026-11-25.json"
+      ]
+    },
+    {
+      "criterion": 3,
+      "evidence": [
+        "report sections5/8",
+        "ITEM_SELECTION_PROTOCOL_2026-11-25.json",
+        "SELECTION_DESIGN_REVIEW_2026-11-25.md/json"
+      ]
+    }
+  ],
+  "verification": {
+    "status": "PASS",
+    "checks": {
+      "29_unique_positions": true,
+      "58_unique_response_columns": true,
+      "44_T0_14_T1": true,
+      "TIPI_reverse_2_4_6_8_10": true,
+      "ECR_reverse_only_11": true,
+      "RAS_unverified_not_falsely_scorable": true,
+      "no_T1_groups_enter_selector": true,
+      "no_collection_ready": true,
+      "fictitious_example_key_orientation": true,
+      "missing_not_neutral": true,
+      "invalid_not_neutral": true,
+      "max_mask_count226": true,
+      "source_pdf_hash_verified": true,
+      "relative_links_exist": true
+    },
+    "fictitious_TIPI_input": [
+      6,
+      2,
+      5,
+      2,
+      6,
+      3,
+      6,
+      2,
+      6,
+      3
+    ],
+    "fictitious_TIPI_domains": {
+      "extraversion": 5.5,
+      "agreeableness": 6.0,
+      "conscientiousness": 5.5,
+      "emotional_stability": 6.0,
+      "openness": 5.5
+    },
+    "broken_links": [],
+    "TIPI_source_specific_fixture_cases": 245
+  },
+  "files": [
+    {
+      "path": "docs/F1_19_ITEM_SELECTION_PROTOCOL.md",
+      "sha256": "c90fcb6797b575d872c7dcb657a4cbf87faf974714b37e58feaad08b4314e715",
+      "bytes": 20143
+    },
+    {
+      "path": "docs/f1_19/ATTACHMENT_SATISFACTION_POOL_2026-11-25.md",
+      "sha256": "99da33b589f1e203ffcb929725e4e4a128bc58809899c0905abfcb581491db22",
+      "bytes": 13373
+    },
+    {
+      "path": "docs/f1_19/SELECTION_DESIGN_REVIEW_2026-11-25.md",
+      "sha256": "eaa9d9474e5877383143b296cef70ac499635aed5a17f30b7e1db76678242b1b",
+      "bytes": 19032
+    },
+    {
+      "path": "docs/f1_19/TIPI_SOURCE_SPEC_2026-11-25.md",
+      "sha256": "23dc56e8b0bede618c0393b5dc854a9d4448e5113a13957fd56aab8c3e9c8d60",
+      "bytes": 9455
+    },
+    {
+      "path": "docs/f1_19/ATTACHMENT_SATISFACTION_POOL_2026-11-25.json",
+      "sha256": "1e364ce622121f437383dbf12ac5e6aadd4e49e3c0e516a7fe5b1a21982409cc",
+      "bytes": 36050
+    },
+    {
+      "path": "docs/f1_19/CANDIDATE_ITEM_BANK_2026-11-25.json",
+      "sha256": "1fbacab11f3065d8b63c775d6441627697f225ba4cf085ba50fdf935ed792050",
+      "bytes": 22415
+    },
+    {
+      "path": "docs/f1_19/F1_19_NOTION_INDEX_2026-11-25.json",
+      "sha256": "ff8766dc4b1ecfde3549f242badb915c3b12f2cae90bc4bc5e8b87ccd4c56f19",
+      "bytes": 1934
+    },
+    {
+      "path": "docs/f1_19/ITEM_SELECTION_PROTOCOL_2026-11-25.json",
+      "sha256": "ef307f3998dc34859d57d8a44678e78684fd42bc073ef793634a16005784997c",
+      "bytes": 3602
+    },
+    {
+      "path": "docs/f1_19/SELECTION_DESIGN_REVIEW_2026-11-25.json",
+      "sha256": "8b1adce1776c05cb8a657c7628a755b7944ff0c19ce16b0a3e9b2635c086c1eb",
+      "bytes": 19146
+    },
+    {
+      "path": "docs/f1_19/TIPI_SOURCE_SPEC_2026-11-25.json",
+      "sha256": "2f299b7f4075b9bac13c2599f017f1157f9437617609fd6b2c393847bfad5e71",
+      "bytes": 17391
+    }
+  ],
+  "scope_limits": [
+    "No real CV, selection, fitting, recruitment or form publication",
+    "Exact copies/anchors/omissions and permissions need final freeze",
+    "F1.18 Q and F1.20 T1 remain open",
+    "Ethics PDFs and ZIP dated2026-11-24 remain historical and unchanged"
+  ],
+  "notion_sync_verified": true,
+  "notion_index": "F1_19_NOTION_INDEX_2026-11-25.json",
+  "F1_counts_verified": {
+    "total_tasks": 37,
+    "F1_total": 26,
+    "F1_states": {
+      "Pendiente tutor": 3,
+      "En progreso": 1,
+      "Completado": 20,
+      "Bloqueado": 1,
+      "Siguiente": 1
+    }
+  },
+  "management_files_updated": [
+    "docs/DECISIONS.md",
+    "docs/ROADMAP.md",
+    "docs/F1_TASKS.md",
+    "docs/NOTION_SETUP.md",
+    "docs/F1_EXECUTION_LOG.json",
+    "docs/FORM_DESIGN.md",
+    "docs/DATASET.md",
+    "docs/EXPERIMENTS.md",
+    "docs/ANALYSIS_FREEZE_CHECKLIST.json",
+    "docs/ethics/UMA_APPLICATION_PREPARATION_2026-11-24.md",
+    "docs/bibliography/PERSONALITY_INSTRUMENT_COMPARISON.md",
+    "docs/bibliography/ATTACHMENT_INSTRUMENT_COMPARISON.md",
+    "docs/bibliography/SATISFACTION_INSTRUMENT_COMPARISON.md"
+  ],
+  "final_integrity_checks": {
+    "JSON_parse": true,
+    "single_F1_19_log_entry": true,
+    "F1_count_20_of_26": true,
+    "total_tasks_37": true,
+    "only_F1_19_state_changed": true,
+    "analysis_remains_not_executable": true,
+    "files_hashes_refreshed": true,
+    "independent_documentary_review": "PASS; see three specialist source reviews"
+  }
+}

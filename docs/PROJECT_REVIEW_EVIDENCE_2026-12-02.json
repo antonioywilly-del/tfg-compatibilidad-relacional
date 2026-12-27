@@ -1,0 +1,230 @@
+{
+  "cut_date": "2026-12-02",
+  "consolidation_and_verification_date": "2026-12-03",
+  "initial_inventory": [
+    {
+      "source": "collection://c296ee00-834c-48b3-9588-0ec52ce4f209",
+      "title": "Roadmap TFG",
+      "count": 10
+    },
+    {
+      "source": "collection://6cff3aba-d233-454a-8875-87333f23da32",
+      "title": "Tareas TFG",
+      "count": 36
+    },
+    {
+      "source": "collection://2f26bcbc-a81a-4841-b09e-6bf6f8f7fca8",
+      "title": "Decisiones TFG",
+      "count": 40
+    },
+    {
+      "source": "collection://6a0a879d-7599-4bd3-a765-007cacbbe633",
+      "title": "Hitos TFG",
+      "count": 15
+    },
+    {
+      "source": "collection://862a096c-e4a0-4e0f-86ab-c19416127371",
+      "title": "Experimentos TFG",
+      "count": 9
+    },
+    {
+      "source": "collection://b1c8b0cb-5e08-4213-aa00-3d668e56e9fc",
+      "title": "Preguntas Tutor",
+      "count": 7
+    },
+    {
+      "source": "collection://c7a77309-ddcb-49ae-8998-8811154067c0",
+      "title": "Memoria TFG",
+      "count": 12
+    },
+    {
+      "source": "collection://dbf16d1a-466e-4029-bb97-e9d497ec8f88",
+      "title": "Reuniones Tutor",
+      "count": 0
+    },
+    {
+      "source": "collection://d44f5c44-dda3-4870-a4a9-1b31a12af59c",
+      "title": "Bibliografía TFG",
+      "count": 66
+    },
+    {
+      "source": "collection://472e14bc-5807-4ffd-a27e-455095be5641",
+      "title": "Variables Dataset",
+      "count": 225
+    },
+    {
+      "source": "collection://8a5b8015-e9fc-43ad-8961-d3fffadf4d55",
+      "title": "Formulario TFG",
+      "count": 89
+    },
+    {
+      "source": "collection://1f877eda-55b0-4442-b183-60c96777d2c6",
+      "title": "Modelos TFG",
+      "count": 4
+    },
+    {
+      "source": "collection://aff7528e-b164-456d-8a83-6b365336bb9b",
+      "title": "Riesgos TFG",
+      "count": 13
+    },
+    {
+      "source": "collection://1c9b9f58-bff8-4ed9-a96d-509c87d333dd",
+      "title": "Registro Semanal TFG",
+      "count": 5
+    },
+    {
+      "source": "collection://d7e17d96-8666-42a8-b3a0-4f832d953186",
+      "title": "Recursos TFG",
+      "count": 5
+    }
+  ],
+  "final_inventory": {
+    "Roadmap TFG": 10,
+    "Tareas TFG": 43,
+    "Decisiones TFG": 41,
+    "Hitos TFG": 15,
+    "Experimentos TFG": 9,
+    "Preguntas Tutor": 7,
+    "Memoria TFG": 12,
+    "Reuniones Tutor": 0,
+    "Bibliografía TFG": 66,
+    "Variables Dataset": 225,
+    "Formulario TFG": 89,
+    "Modelos TFG": 4,
+    "Riesgos TFG": 14,
+    "Registro Semanal TFG": 6,
+    "Recursos TFG": 7
+  },
+  "final_metadata_total": 548,
+  "schema_checks": [
+    {
+      "id": "6cff3aba-d233-454a-8875-87333f23da32",
+      "schema_unchanged": true
+    },
+    {
+      "id": "c296ee00-834c-48b3-9588-0ec52ce4f209",
+      "schema_unchanged": true
+    },
+    {
+      "id": "2f26bcbc-a81a-4841-b09e-6bf6f8f7fca8",
+      "schema_unchanged": true
+    },
+    {
+      "id": "6a0a879d-7599-4bd3-a765-007cacbbe633",
+      "schema_unchanged": true
+    },
+    {
+      "id": "862a096c-e4a0-4e0f-86ab-c19416127371",
+      "schema_unchanged": true
+    },
+    {
+      "id": "b1c8b0cb-5e08-4213-aa00-3d668e56e9fc",
+      "schema_unchanged": true
+    },
+    {
+      "id": "c7a77309-ddcb-49ae-8998-8811154067c0",
+      "schema_unchanged": true
+    },
+    {
+      "id": "dbf16d1a-466e-4029-bb97-e9d497ec8f88",
+      "schema_unchanged": true
+    },
+    {
+      "id": "d44f5c44-dda3-4870-a4a9-1b31a12af59c",
+      "schema_unchanged": true
+    },
+    {
+      "id": "472e14bc-5807-4ffd-a27e-455095be5641",
+      "schema_unchanged": true
+    },
+    {
+      "id": "8a5b8015-e9fc-43ad-8961-d3fffadf4d55",
+      "schema_unchanged": true
+    },
+    {
+      "id": "1f877eda-55b0-4442-b183-60c96777d2c6",
+      "schema_unchanged": true
+    },
+    {
+      "id": "aff7528e-b164-456d-8a83-6b365336bb9b",
+      "schema_unchanged": true
+    },
+    {
+      "id": "1c9b9f58-bff8-4ed9-a96d-509c87d333dd",
+      "schema_unchanged": true
+    },
+    {
+      "id": "d7e17d96-8666-42a8-b3a0-4f832d953186",
+      "schema_unchanged": true
+    }
+  ],
+  "page_id": "42a512f7-b512-8130-b8f3-f71511d758dc",
+  "url": "https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc?pvs=204",
+  "calendar": {
+    "date": "2026-12-02",
+    "source": "Respuesta explícita del investigador en esta conversación y calendario ETSIInformática2026–27",
+    "submission_window": {
+      "start": "2027-02-08",
+      "end": "2027-02-19"
+    },
+    "tutor_report_due": "2027-02-23",
+    "defense_window": {
+      "start": "2027-03-08",
+      "end": "2027-03-18"
+    },
+    "individual_defense_date": null,
+    "weekly_available_hours": null,
+    "planned_total_hours": 296,
+    "actual_hours": null,
+    "remaining_hours": null,
+    "internal_first_full_draft_proposed": "2027-01-31",
+    "official_url": "https://www.uma.es/etsi-informatica/info/162386/calendario-tfg-2026-27/",
+    "user_clarification": "Febrero es la entrega; la defensa será en marzo.",
+    "scope_changed": false
+  },
+  "participants_or_photographs_written": false,
+  "acta_original_modified": false,
+  "signed_pdf_modified": false,
+  "scientific_code_or_config_changed": false,
+  "scientific_decisions_added": false,
+  "administrative_decision_added": "DEC-046",
+  "new_task_count": 7,
+  "bibliography_existing_preserved": 66,
+  "real_results_available": false,
+  "actual_hours": null,
+  "weekly_capacity_hours": null,
+  "verification_sources": [
+    "TASKS_AND_ROADMAP_UPDATE.json",
+    "METADATA_RECONCILIATION_RESULT.json",
+    "CLEANUP_MEMORIA_HITOS_PREGUNTAS_RECURSOS.json",
+    "CLEANUP_TECHNICAL_REPORTS.json",
+    "CLEANUP_MEMOIR_CHAPTERS.json",
+    "CLEANUP_TASK_BODIES.json",
+    "ROOT_CONSOLIDATION_FINAL.json",
+    "TECHNICAL_AUDIT.json",
+    "METHODOLOGY_AND_ETHICS_AUDIT.json"
+  ],
+  "scope_limits": [
+    "Los536metadatos iniciales no son536documentos íntegramente leídos",
+    "Solo actualización documental y de gestión; implementación científica futura conservada",
+    "No consta resolución favorable en recursos revisados; estado externo actual no inferido",
+    "No se actualizan métricas sintéticas con resultados reales ni se consideran probados los complementarios"
+  ],
+  "final_task_states": {
+    "Pendiente tutor": 1,
+    "En progreso": 1,
+    "Completado": 23,
+    "Backlog": 2,
+    "Bloqueado": 10,
+    "Siguiente": 6
+  },
+  "F1_states": {
+    "Pendiente tutor": 1,
+    "En progreso": 1,
+    "Completado": 22,
+    "Bloqueado": 1
+  },
+  "task_graph_verified": true,
+  "absent_or_deleted_dependency_targets": 0,
+  "F10_documentary_in_progress": true
+}

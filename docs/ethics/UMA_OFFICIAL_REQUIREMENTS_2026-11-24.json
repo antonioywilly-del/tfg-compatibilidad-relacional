@@ -1,0 +1,2941 @@
+{
+  "consulted_on": "2026-11-24",
+  "purpose": "Evidencia de requisitos y modelos públicos UMA para expediente TFG sin presentar",
+  "report": "docs/ethics/UMA_OFFICIAL_REQUIREMENTS_2026-11-24.md",
+  "sources": [
+    {
+      "id": "UMA-NORMAS",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/normas-generales/",
+      "reading": "Texto operativo completo; responsable/firma, plataforma, cambios y datos.",
+      "supports": [
+        "tutor_PI_TFG",
+        "team_member_can_submit",
+        "digital_signatures",
+        "complete_documents_platform",
+        "two_months_pending_user_closure",
+        "approved_changes_before_implementation"
+      ]
+    },
+    {
+      "id": "UMA-FUNCIONAMIENTO",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/funcionamiento/",
+      "reading": "Texto operativo completo; calendario y pasos.",
+      "supports": [
+        "monthly_calendar",
+        "gestor_procedure",
+        "tutor_name_email",
+        "justified_urgency_no_guarantee"
+      ]
+    },
+    {
+      "id": "UMA-INSTRUCCIONES",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/instrucciones-y-documentacion/instrucciones/",
+      "reading": "Ámbito/exclusiones y acceso documentación.",
+      "supports": [
+        "clinical_route_SICEIA",
+        "not_after_recruitment_started",
+        "not_foreign_collection"
+      ]
+    },
+    {
+      "id": "UMA-DOCUMENTACION",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/info/164366/documentacion/",
+      "reading": "Lista obligatoria/adicional y enlaces; acceso directo inicialmente falló, recuperado siguiendo enlace oficial.",
+      "supports": [
+        "four_mandatory_templates",
+        "protocol_complement",
+        "ad_hoc_instruments",
+        "external_centre_authorizations",
+        "legal_representative_conditional",
+        "prior_ethics_report_conditional",
+        "modification_template"
+      ]
+    },
+    {
+      "id": "UMA-FAQ",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/preguntas-frecuentes/",
+      "reading": "Preguntas operativas completas.",
+      "supports": [
+        "proportional_intimate_data",
+        "external_entities_authorizations",
+        "clinical_exclusion"
+      ]
+    },
+    {
+      "id": "UMA-GESTOR",
+      "url": "https://gp.uma.es/ceuma/",
+      "reading": "Página pública; sin login, nueva petición ni envío.",
+      "supports": [
+        "electronic_entry"
+      ]
+    },
+    {
+      "id": "UMA-GESTOR-INDEX",
+      "url": "https://gp.uma.es/",
+      "reading": "Árbol público de trámites del Comité Ético de Experimentación.",
+      "supports": [
+        "evaluation_projects_human_TFG",
+        "general_query_human"
+      ]
+    },
+    {
+      "id": "UMA-REGLAMENTO-REGISTRO",
+      "url": "https://www.uma.es/secretaria-general-uma/info/161890/nor1-reglamento-22026-de-22-de-abril-de-etica-e-integridad-en-la-investigacion-de-la-universidad-de-malaga/",
+      "reading": "Registro de Secretaría General y enlace PDF; fecha aprobación indicada27mayo2026.",
+      "supports": [
+        "official_title",
+        "approval_date_record",
+        "alternative_download"
+      ]
+    }
+  ],
+  "contacts": {
+    "secretariat_email": "ceuma@uma.es",
+    "phone": "952 13 42 04",
+    "address": "Pabellón de Gobierno y Paraninfo, Campus de Teatinos, Boulevard Louis Pasteur43",
+    "source": "Cabeceras de cuatro modelos obligatorios",
+    "email_presentation_substitute_verified": false,
+    "data_protection_email_in_information_sheet": "dpo@uma.es"
+  },
+  "roles": {
+    "formal_PI_for_TFG": "tutor",
+    "can_submit": "cualquier integrante del equipo",
+    "confidentiality_commitment_signatories": [
+      "persona investigadora responsable",
+      "estudiante"
+    ],
+    "organizational_data_controller_template": "Universidad de Málaga",
+    "controller_NIF_template": "Q2918001E",
+    "internal_controller_template": "IP del proyecto",
+    "source_ids": [
+      "UMA-NORMAS",
+      "05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf"
+    ]
+  },
+  "workflow": {
+    "operational_portal": "https://gp.uma.es/ceuma/",
+    "application_path": [
+      "Evaluación de proyectos",
+      "Subcomité de Investigación Humana",
+      "Trabajo Fin de Grado"
+    ],
+    "query_path": [
+      "Consulta general",
+      "Subcomité de Investigación Humana"
+    ],
+    "formal_regulation_article23": "sede electrónica dirigida al Vicerrectorado competente en investigación",
+    "integration_of_portals_verified": false
+  },
+  "calendar": {
+    "evaluation_days": "15-fin de mes",
+    "reports_processing_days": "1-15",
+    "holiday_adjustments_possible": true,
+    "individual_deadline_guaranteed": false,
+    "regulation_article23_maximum": "tres meses con excepción de Trabajos Fin de Estudios y otros casos del artículo",
+    "administrative_silence_favorable": false
+  },
+  "mandatory_files": [
+    "03_CUESTIONARIO_SIH_UMA.pdf",
+    "04_MODELO_CONSENTIMIENTO_INFORMADO_SIH_UMA.pdf",
+    "05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+    "06_MODELO_COMPROMISO_CONFIDENCIALIDAD_Y_BUENAS_PRACTICAS_SIH_UMA.pdf"
+  ],
+  "conditional_documentation": [
+    "autorizaciones de centros/entidades externas",
+    "dictamen previo de otro comité si existe",
+    "instrumentos ad hoc o no validados",
+    "documentación dispositivos/seguro si procede",
+    "documentos menores/representante/asentimiento si procede",
+    "justificación grupos sensibles/certificados cuando aplique"
+  ],
+  "user_confirmed_24nov": {
+    "no_invitation_recruitment_real_pilot": true,
+    "collection_in_Spain_only": true,
+    "age_minimum_inclusive_at_start": 18,
+    "age_minimum_inclusive_at_response": 18,
+    "source": "confirmación explícita del investigador transmitida al equipo por agente principal"
+  },
+  "template_issues": [
+    {
+      "id": "AGE-Q2",
+      "file": "03_CUESTIONARIO_SIH_UMA.pdf",
+      "page": 4,
+      "issue": "casilla literal >18; acuerdo incluye18",
+      "action": "aclarar 18 o más en texto/anexo; no cambiar silenciosamente original"
+    },
+    {
+      "id": "TRANSFER",
+      "file": "05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+      "page": 5,
+      "issue": "web dice fueraEspaña; nota del modelo define fueraEEE",
+      "action": "no equiparar territorio participantes con ubicación proveedor; resolver destinatarios/garantías reales"
+    },
+    {
+      "id": "CONSENT-MEDICAL",
+      "file": "04_MODELO_CONSENTIMIENTO_INFORMADO_SIH_UMA.pdf",
+      "page": 1,
+      "issue": "boilerplate menciona atención médica",
+      "action": "no inferir carácter clínico delTFG; revisión de adecuación del modelo"
+    },
+    {
+      "id": "DATE-REGULATION",
+      "file": "01_Reglamento.pdf",
+      "issue": "título22abril; aprobación27mayo en registro/preámbulo; BOUMA5junio",
+      "action": "conservar denominación y fechas verificadas, sin corregir original"
+    }
+  ],
+  "regulation": {
+    "official_title": "Reglamento2/2026, de22deabril, de Ética e Integridad en la Investigación de la Universidad de Málaga",
+    "official_pdf_url": "https://www.uma.es/media/files/01_Reglamento.pdf",
+    "alternative_pdf_url": "https://www.uma.es/consejo-de-gobierno/navegador_de_ficheros/SesionesConsejoGobierno/descargar/CG2026/20260527/04.pdf",
+    "approval_in_record_and_preamble": "2026-05-27",
+    "BOUMA_publication": "2026-06-05",
+    "CSV": "IVVH3SAPOFO3YRGKABH4GBCBL4",
+    "signature_cryptographically_validated": false,
+    "entry_rule": "día siguiente a publicación en BOUMA",
+    "articles_read": [
+      "19 pp13-14",
+      "23 pp17-18",
+      "25 p19",
+      "disposición final p23"
+    ]
+  },
+  "files": [
+    {
+      "file": "01_Reglamento.pdf",
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\01_Reglamento.pdf",
+      "url": "https://www.uma.es/media/files/01_Reglamento.pdf",
+      "required_initial_application": false,
+      "http_status_download": 200,
+      "bytes": 336119,
+      "sha256": "f5b107d7a6fb5f83c644032974e9d0d105cedbbb610cc769e5c7b3743929745f",
+      "pages": 35,
+      "canonical_field_count": 0,
+      "field_types": {},
+      "fields": [],
+      "widget_count": 0,
+      "widgets": [],
+      "orphan_widget_count": 0,
+      "sections": [
+        {
+          "pages": [
+            13,
+            14
+          ],
+          "section": "Competencia humana no clínica",
+          "codes": [
+            "art19"
+          ]
+        },
+        {
+          "pages": [
+            17,
+            18
+          ],
+          "section": "Solicitud e informes",
+          "codes": [
+            "art23"
+          ]
+        },
+        {
+          "pages": [
+            19
+          ],
+          "section": "Consultas",
+          "codes": [
+            "art25"
+          ]
+        },
+        {
+          "pages": [
+            23
+          ],
+          "section": "Derogación y entrada en vigor"
+        },
+        {
+          "pages": [
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          "section": "Anexo I: código ético",
+          "reading": "estructura revisada; no auditoría jurídica íntegra"
+        }
+      ],
+      "reading": "Texto extraído completo; revisión focal de apartados y conteos AcroForm. Reglamento: artículos indicados y fechas; sin auditoría jurídica íntegra.",
+      "original_modified": false
+    },
+    {
+      "file": "03_CUESTIONARIO_SIH_UMA.pdf",
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\03_CUESTIONARIO_SIH_UMA.pdf",
+      "url": "https://www.uma.es/media/files/03_CUESTIONARIO_SIH_UMA.pdf",
+      "required_initial_application": true,
+      "http_status_download": 200,
+      "bytes": 290426,
+      "sha256": "69bf119ccde3092da9f4df9df90d89520c2caf40bbb520a1fb738f93005f0a93",
+      "pages": 9,
+      "canonical_field_count": 101,
+      "field_types": {
+        "/Tx": 70,
+        "/Btn": 31
+      },
+      "fields": [
+        {
+          "name": "Text Box 2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_3",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_4",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_5",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_6",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_7",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "doctor",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_8",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Miembro",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_9",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_10",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_11",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_12",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tfe",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_13",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_14",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_15",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_16",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_17",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_18",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_19",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_20",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_21",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_22",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_23",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_24",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_25",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_26",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_27",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_28",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_29",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_30",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_31",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_32",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_33",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_34",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_35",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_36",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_37",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_38",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_39",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_40",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_41",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_42",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_43",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_44",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_45",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_46",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_47",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_48",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_2",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p2",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p1",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Edad",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Edad_2",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Edad_3",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Edad_4",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "pmenores",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "pdiver",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p3",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p4",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p5",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p41",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_3",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p6",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_4",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_5",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p7",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p8",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p9",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_6",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_7",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_8",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_9",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p105",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_10",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_11",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_12",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_13",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_14",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p11",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 2",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Hoja informativa",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Compromiso de confidencialidad y declaraci#C3#B3n responsable de buenas pr#C3#A1cticas",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 1",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 2_2",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 2_3",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 2_4",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 2_5",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 2_6",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 2_7",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_15",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_16",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_49",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_50",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_51",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_52",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_53",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_17",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        }
+      ],
+      "widget_count": 144,
+      "widgets": [
+        {
+          "page": 1,
+          "name": "Text Box 2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_16",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_7",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "doctor",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "doctor",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_8",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_15",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_9",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_10",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_11",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_12",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_13",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_14",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_17",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_23",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_18",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_19",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_20",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_21",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_22",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_24",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_25",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_26",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_27",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_28",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_29",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_30",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_31",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_32",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_33",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_34",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_35",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_36",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_37",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_38",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_39",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_40",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_41",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_42",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Miembro",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_43",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_44",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_45",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_46",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tfe",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_47",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "Text Box 2_48",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "studyname",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "studyname_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "p1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "p1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Edad",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Edad_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Edad_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Edad_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "pmenores",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "pmenores",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "pdiver",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "pdiver",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "p2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "p2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "studyname_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p41",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p41",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "studyname_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "studyname_5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "p6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "studyname_6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "p7",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "p7",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "studyname_7",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "p8",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "p8",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "studyname_8",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "p9",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "p9",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 6,
+          "name": "studyname_9",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 7,
+          "name": "studyname_10",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 7,
+          "name": "studyname_11",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 7,
+          "name": "studyname_12",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 7,
+          "name": "studyname_13",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 7,
+          "name": "p105",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 7,
+          "name": "p105",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 7,
+          "name": "studyname_14",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "studyname_15",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "p11",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "p11",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "studyname_16",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Check Box 2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Check Box 2_5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Hoja informativa",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Check Box 1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Compromiso de confidencialidad y declaraci#C3#B3n responsable de buenas pr#C3#A1cticas",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Check Box 2_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Check Box 2_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Check Box 2_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Check Box 2_6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 8,
+          "name": "Check Box 2_7",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 9,
+          "name": "studyname_17",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 9,
+          "name": "Text Box 2_53",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 9,
+          "name": "Text Box 2_49",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 9,
+          "name": "Text Box 2_50",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 9,
+          "name": "Text Box 2_51",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 9,
+          "name": "Text Box 2_52",
+          "reachable_from_fields": true
+        }
+      ],
+      "orphan_widget_count": 0,
+      "sections": [
+        {
+          "pages": [
+            1,
+            2
+          ],
+          "section": "Identificación de responsable y equipo"
+        },
+        {
+          "pages": [
+            3
+          ],
+          "section": "Título y descripción",
+          "description_max_words": 350
+        },
+        {
+          "pages": [
+            4
+          ],
+          "section": "Cuestionario",
+          "codes": [
+            "1",
+            "2",
+            "2.1",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "pages": [
+            5
+          ],
+          "section": "Cuestionario",
+          "codes": [
+            "5 continuación",
+            "6",
+            "6.1",
+            "7",
+            "8"
+          ]
+        },
+        {
+          "pages": [
+            6
+          ],
+          "section": "Cuestionario",
+          "codes": [
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "pages": [
+            7
+          ],
+          "section": "Datos personales",
+          "codes": [
+            "12.1",
+            "12.2",
+            "12.3",
+            "12.4",
+            "12.5"
+          ]
+        },
+        {
+          "pages": [
+            8
+          ],
+          "section": "Herramientas IA/digitales y checklist",
+          "codes": [
+            "13"
+          ]
+        },
+        {
+          "pages": [
+            9
+          ],
+          "section": "Compromiso y firma del responsable"
+        }
+      ],
+      "reading": "Texto extraído completo; revisión focal de apartados y conteos AcroForm. Reglamento: artículos indicados y fechas; sin auditoría jurídica íntegra.",
+      "original_modified": false
+    },
+    {
+      "file": "04_MODELO_CONSENTIMIENTO_INFORMADO_SIH_UMA.pdf",
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\04_MODELO_CONSENTIMIENTO_INFORMADO_SIH_UMA.pdf",
+      "url": "https://www.uma.es/media/files/04_MODELO_CONSENTIMIENTO_INFORMADO_SIH_UMA.pdf",
+      "required_initial_application": true,
+      "http_status_download": 200,
+      "bytes": 141466,
+      "sha256": "df2c16601c6d2220cfc476dc7a563c27f1de0c06e0faff99f80f2130a6a6159e",
+      "pages": 2,
+      "canonical_field_count": 3,
+      "field_types": {
+        "/Tx": 3
+      },
+      "fields": [
+        {
+          "name": "studyname",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        }
+      ],
+      "widget_count": 3,
+      "widgets": [
+        {
+          "page": 1,
+          "name": "studyname",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_2",
+          "reachable_from_fields": true
+        }
+      ],
+      "orphan_widget_count": 0,
+      "sections": [
+        {
+          "pages": [
+            1
+          ],
+          "section": "Identificación, información, decisiones de participación/tratamiento"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "section": "Audio/vídeo, citas/divulgación, firmas y revocación"
+        }
+      ],
+      "reading": "Texto extraído completo; revisión focal de apartados y conteos AcroForm. Reglamento: artículos indicados y fechas; sin auditoría jurídica íntegra.",
+      "original_modified": false
+    },
+    {
+      "file": "05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+      "url": "https://www.uma.es/media/files/05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+      "required_initial_application": true,
+      "http_status_download": 200,
+      "bytes": 156961,
+      "sha256": "9b95c5e9fa455bc7e46ebfd02ecd18219fd880e809efabb53b33ef02bee8314d",
+      "pages": 5,
+      "canonical_field_count": 22,
+      "field_types": {
+        "/Tx": 19,
+        "/Btn": 3
+      },
+      "fields": [
+        {
+          "name": "studyname",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 1",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 1_2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_2",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_3",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_4",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_5",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_6",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_7",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_8",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_9",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_10",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_11",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Option Button 1",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_12",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_13",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Check Box 2",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Option Button 2",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_14",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_15",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        }
+      ],
+      "widget_count": 24,
+      "widgets": [
+        {
+          "page": 1,
+          "name": "studyname",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "studyname_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "studyname_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 1_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "studyname_7",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "studyname_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "studyname_5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "studyname_6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "studyname_8",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "studyname_9",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "Text Box 2_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "studyname_10",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "studyname_11",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Option Button 1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Option Button 1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "studyname_13",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "studyname_12",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "Check Box 2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "studyname_14",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "Option Button 2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "studyname_15",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 5,
+          "name": "Option Button 2",
+          "reachable_from_fields": true
+        }
+      ],
+      "orphan_widget_count": 0,
+      "sections": [
+        {
+          "pages": [
+            1
+          ],
+          "section": "Identificación y contacto"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "section": "Introducción, voluntariedad y descripción",
+          "codes": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "pages": [
+            3
+          ],
+          "section": "Beneficios/riesgos y tratamiento",
+          "codes": [
+            "4",
+            "5"
+          ]
+        },
+        {
+          "pages": [
+            4
+          ],
+          "section": "Tratamiento y cesión",
+          "codes": [
+            "5 continuación"
+          ]
+        },
+        {
+          "pages": [
+            5
+          ],
+          "section": "Transferencia internacional"
+        }
+      ],
+      "reading": "Texto extraído completo; revisión focal de apartados y conteos AcroForm. Reglamento: artículos indicados y fechas; sin auditoría jurídica íntegra.",
+      "original_modified": false
+    },
+    {
+      "file": "06_MODELO_COMPROMISO_CONFIDENCIALIDAD_Y_BUENAS_PRACTICAS_SIH_UMA.pdf",
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\06_MODELO_COMPROMISO_CONFIDENCIALIDAD_Y_BUENAS_PRACTICAS_SIH_UMA.pdf",
+      "url": "https://www.uma.es/media/files/06_MODELO_COMPROMISO_CONFIDENCIALIDAD_Y_BUENAS_PRACTICAS_SIH_UMA.pdf",
+      "required_initial_application": true,
+      "http_status_download": 200,
+      "bytes": 128015,
+      "sha256": "be2e4159d7a199439529b14f70470ae93391fde0306ccbdc527518b5069e50a6",
+      "pages": 3,
+      "canonical_field_count": 9,
+      "field_types": {
+        "/Tx": 9
+      },
+      "fields": [
+        {
+          "name": "Text Box 2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_3",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_4",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_5",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_6",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_7",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_8",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_9",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        }
+      ],
+      "widget_count": 9,
+      "widgets": [
+        {
+          "page": 1,
+          "name": "Text Box 2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "Text Box 2_9",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "Text Box 2_8",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "Text Box 2_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "Text Box 2_5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "Text Box 2_6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "Text Box 2_7",
+          "reachable_from_fields": true
+        }
+      ],
+      "orphan_widget_count": 0,
+      "sections": [
+        {
+          "pages": [
+            1
+          ],
+          "section": "Identificación, confidencialidad, inicio buenas prácticas",
+          "codes": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "pages": [
+            2
+          ],
+          "section": "Buenas prácticas y responsabilidad",
+          "codes": [
+            "2 continuación",
+            "3"
+          ]
+        },
+        {
+          "pages": [
+            3
+          ],
+          "section": "Responsabilidad y dos firmas",
+          "codes": [
+            "3 continuación"
+          ]
+        }
+      ],
+      "reading": "Texto extraído completo; revisión focal de apartados y conteos AcroForm. Reglamento: artículos indicados y fechas; sin auditoría jurídica íntegra.",
+      "original_modified": false
+    },
+    {
+      "file": "08_MODIFICACION_SIH_UMA.pdf",
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\08_MODIFICACION_SIH_UMA.pdf",
+      "url": "https://www.uma.es/media/files/08_MODIFICACION_SIH_UMA.pdf",
+      "required_initial_application": false,
+      "http_status_download": 200,
+      "bytes": 155740,
+      "sha256": "25ea8eca5b7fe57e6b84c7b48cbb61b1cd90c5ffd277fed31d01bb91bfb13f53",
+      "pages": 4,
+      "canonical_field_count": 37,
+      "field_types": {
+        "/Tx": 20,
+        "/Btn": 17
+      },
+      "fields": [
+        {
+          "name": "studyname",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_2",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "p1",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "estado",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_2",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_3",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_4",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_5",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_6",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_7",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_8",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "doctor",
+          "type": "/Btn",
+          "flags": 49152,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_2",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_3",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_4",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_5",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_6",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_7",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_8",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_9",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_10",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_11",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_12",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_13",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "tipos_14",
+          "type": "/Btn",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_3",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_4",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_5",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 1",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_9",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_10",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_11",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_12",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "studyname_6",
+          "type": "/Tx",
+          "flags": 4096,
+          "max_length": null,
+          "options": null
+        },
+        {
+          "name": "Text Box 2_13",
+          "type": "/Tx",
+          "flags": 0,
+          "max_length": null,
+          "options": null
+        }
+      ],
+      "widget_count": 42,
+      "widgets": [
+        {
+          "page": 1,
+          "name": "Text Box 2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_7",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "Text Box 2_8",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "doctor",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "doctor",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "studyname",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "studyname_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "p1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "p1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "estado",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "estado",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "estado",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 1,
+          "name": "estado",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_8",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_2",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_9",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_10",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_11",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_12",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_13",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_7",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "tipos_14",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "studyname_3",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 2,
+          "name": "studyname_4",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "studyname_5",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 3,
+          "name": "Text Box 1",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "studyname_6",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Text Box 2_13",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Text Box 2_9",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Text Box 2_10",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Text Box 2_11",
+          "reachable_from_fields": true
+        },
+        {
+          "page": 4,
+          "name": "Text Box 2_12",
+          "reachable_from_fields": true
+        }
+      ],
+      "orphan_widget_count": 0,
+      "sections": [
+        {
+          "pages": [
+            1
+          ],
+          "section": "Identificación e informe favorable previo"
+        },
+        {
+          "pages": [
+            2
+          ],
+          "section": "Tipo, motivos e impacto",
+          "codes": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "pages": [
+            3
+          ],
+          "section": "Cambios y documentos",
+          "codes": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "pages": [
+            4
+          ],
+          "section": "Compromiso y firma del responsable"
+        }
+      ],
+      "reading": "Texto extraído completo; revisión focal de apartados y conteos AcroForm. Reglamento: artículos indicados y fechas; sin auditoría jurídica íntegra.",
+      "original_modified": false
+    }
+  ],
+  "visual_checks": [
+    {
+      "file": "03_CUESTIONARIO_SIH_UMA.pdf",
+      "page": 4,
+      "checked": "age checkbox literal >18"
+    },
+    {
+      "file": "05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+      "page": 5,
+      "checked": "transfer alternatives and outsideEEA footnote"
+    },
+    {
+      "file": "06_MODELO_COMPROMISO_CONFIDENCIALIDAD_Y_BUENAS_PRACTICAS_SIH_UMA.pdf",
+      "page": 3,
+      "checked": "separate researcher/student signature blocks"
+    }
+  ],
+  "validation": {
+    "all_downloads_http200": true,
+    "all_pdf_headers": true,
+    "no_original_changed": true,
+    "rendered_with": "Poppler pdftoppm",
+    "fields_counted_with": "pypdf",
+    "message_sent": false,
+    "petition_opened": false,
+    "signed": false,
+    "notion_written": false,
+    "recruited": false,
+    "scientific_decisions_closed": false
+  }
+}

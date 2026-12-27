@@ -1,0 +1,93 @@
+{
+  "review_cut": "2026-12-02",
+  "execution_date": "2026-12-03",
+  "completed_through": 55,
+  "total": 69,
+  "records": [
+    {
+      "id": "3ea512f7b51281cb8d75d9a369d0c29b",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué importancia tenía disponer de espacio personal propio? (1 ninguna; 3 intermedia; 5 mucha)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81cb-8d75-d9a369d0c29b"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281cdad45f60a9980f360",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué objetivo relacional preferías que tuviera una posible pareja?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81cd-ad45-f60a9980f360"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281d2b02adc6f8b2e4510",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Cuánta participación de las familias deseabas en la vida de pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81d2-b02a-dc6f8b2e4510"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281d6af09d70dc56397d7",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué importancia tenía disponer de tiempo a solas? (1 ninguna; 3 intermedia; 5 mucha)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81d6-af09-d70dc56397d7"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281d7892cec1d5c465322",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué actitud tenías hacia casarte?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81d7-892c-ec1d5c465322"
+      },
+      "isError": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-23",
+  "task_count": 37,
+  "bibliography_count": 63,
+  "old_bibliography_preserved": 42,
+  "new_bibliography": 21,
+  "duplicate_doi": [],
+  "decision_count": 38,
+  "new_decisions": 12,
+  "question_count": 7,
+  "F1_task_count": 26,
+  "F1_states": {
+    "Siguiente": 2,
+    "Pendiente tutor": 3,
+    "Completado": 19,
+    "Bloqueado": 1,
+    "En progreso": 1
+  },
+  "F1_F2": "En progreso",
+  "dependency_graph": {
+    "cycles": false,
+    "missing_targets": []
+  },
+  "source_meeting_date": null,
+  "participants_stored": false,
+  "code_scientific_modified": false,
+  "models_trained": false
+}

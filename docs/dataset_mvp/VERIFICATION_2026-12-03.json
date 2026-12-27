@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-03",
+  "design_version": "0.2-draft",
+  "notion_url": "https://app.notion.com/p/42b512f7b5128115b8fed759185290dc",
+  "decision_url": "https://app.notion.com/p/42b512f7b51281bfb02ce451e2b0e489",
+  "notion_files_read_back": 7,
+  "readbacks": [
+    {
+      "id": "3ea512f7b512818abba0c0a348247703",
+      "title": "🎓 TFG — Compatibilidad Relacional IA",
+      "has_design_link": true,
+      "root_databases": 26
+    },
+    {
+      "id": "42b512f7b512817db6a3d49213c96bc6",
+      "title": "F2.04 — Preparar el banco candidato de preguntas y su correspondencia con variables",
+      "state": "Siguiente",
+      "has_design_link": true,
+      "root_databases": 0
+    },
+    {
+      "id": "421512f7b51281b8a573ddf47ffb891a",
+      "title": "F2.03 — Migrar el contrato de ingeniería al protocolo real versionado",
+      "state": "Bloqueado",
+      "has_design_link": true,
+      "root_databases": 0
+    },
+    {
+      "id": "42b512f7b51281bfb02ce451e2b0e489",
+      "title": "DEC-047",
+      "state": "Confirmado",
+      "has_design_link": true,
+      "root_databases": 0
+    }
+  ],
+  "artifact_checks": "PASS: unique field names; 225 unique historical correspondences, 214 observed current Notion rows; 10 TIPI / 12 ECR / 7 RAS; five zero-row templates; keys and T0-only pair lineage checked.",
+  "collection_ready": false,
+  "scoring_ready": false,
+  "scientific_validation": false,
+  "legacy_contract_changed": false,
+  "source_discrepancy": {
+    "missing_current_notion": [
+      "a_apego_ansiedad",
+      "a_big_five_a",
+      "a_big_five_c",
+      "a_big_five_e",
+      "a_big_five_n",
+      "a_big_five_o",
+      "b_big_five_a",
+      "b_big_five_c",
+      "b_big_five_e",
+      "b_big_five_n",
+      "b_big_five_o"
+    ]
+  }
+}

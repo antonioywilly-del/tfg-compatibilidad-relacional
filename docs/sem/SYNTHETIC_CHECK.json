@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-03",
+  "synthetic_only": true,
+  "seed": 20261203,
+  "real_data_used": false,
+  "scientific_validation": false,
+  "collection_ready": false,
+  "estimator": "experimental ordinal probit marginal ML",
+  "n_train_dyads": 200,
+  "n_test_dyads": 100,
+  "independent_synthetic_person_components": 300,
+  "synthetic_categories": 5,
+  "RAS_copy_selected": false,
+  "measurement": {
+    "converged": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 37,
+    "nll": 4010.1715569414728,
+    "parameters": 36,
+    "nodes_per_axis": 41,
+    "max_abs_gradient": 0.00045572878237929766,
+    "at_bound": false
+  },
+  "features": [
+    "media_ansiedad",
+    "media_evitacion",
+    "media_estabilidad_emocional",
+    "diferencia_estabilidad_emocional",
+    "jaccard_intereses"
+  ],
+  "data_sha256": "d421404e2011b29cb891f1d829c8cb862405bbfc878c828e030be0924546e96f",
+  "scoring_checks": {
+    "max_AB_difference": 4.440892098500626e-15,
+    "max_EAP_change_finer_quadrature": 0.00035808724058672414,
+    "max_SD_change_finer_quadrature": 0.00038866552524929876,
+    "posterior_SD_min": 0.44598640560162167,
+    "train_NLL_per_dyad_change_finer_quadrature": 1.140986806831279e-05,
+    "max_abs_train_gradient_finer_quadrature": 0.013488527778851012,
+    "parameters_reestimated_on_test": false,
+    "numerical_precision_accepted_for_real_use": false,
+    "parameters_unchanged_after_scoring": true
+  },
+  "structural": {
+    "converged": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 34,
+    "nll": 3975.7346182104084,
+    "parameters": 41,
+    "nodes_per_axis": 41,
+    "max_abs_gradient": 0.0014288872483909643,
+    "at_bound": false,
+    "standardized_X_coefficients": {
+      "media_ansiedad": -0.26401644307800415,
+      "media_evitacion": -0.15361223162213217,
+      "media_estabilidad_emocional": 0.30924171079768475,
+      "diferencia_estabilidad_emocional": -0.20498823189822318,
+      "jaccard_intereses": 0.1249944673946999
+    },
+    "latent_intercept": 0.8328614897626627,
+    "residual_common_covariance": 0.32094798889618514,
+    "residual_individual_variance": 0.7605765329503283,
+    "loadings": [
+      1.0,
+      0.7039787572495512,
+      0.9586881793860675,
+      0.9403581047320122,
+      1.017719174533093,
+      0.8585915325349215,
+      0.9358340078444087
+    ],
+    "thresholds": [
+      [
+        0.0,
+        0.6614161383151623,
+        1.3876849400009308,
+        2.2177552578689776
+      ],
+      [
+        0.04165322775246455,
+        0.7429066408387823,
+        1.3565747057945992,
+        1.9422482012581752
+      ],
+      [
+        -0.06308421999294744,
+        0.5374230762713167,
+        1.314742848291682,
+        2.0600795318365646
+      ],
+      [
+        0.17789632431857597,
+        0.8951391495774447,
+        1.6481161501943935,
+        2.381815936380361
+      ],
+      [
+        -0.11736960906176952,
+        0.40861983732778373,
+        1.1321177390569206,
+        1.8268659913811727
+      ],
+      [
+        -0.10771974926294398,
+        0.6159146629870604,
+        1.242625883207469,
+        2.0025441874456953
+      ],
+      [
+        -0.014946251555523045,
+        0.6656034632606405,
+        1.3626325415545328,
+        2.04067673504899
+      ]
+    ],
+    "causal_interpretation": false,
+    "coefficients_are_scientific_findings": false,
+    "iid_standard_errors_reported": false,
+    "finite_T0_predictions": true,
+    "T0_conditioned_target_rejected": true
+  },
+  "source_sha256": {
+    "src\\tfg\\sem\\ordinal.py": "40523d0a0c1fb0c0fd4dd6fcc0e42860c17b27fcb487f16ffb7b6e459dbf39bc",
+    "tools\\run_sem_synthetic.py": "ac68ee16a35768a365a0abfb350cc83356eabf2aa63444b5e69ca95b19143ee5"
+  }
+}

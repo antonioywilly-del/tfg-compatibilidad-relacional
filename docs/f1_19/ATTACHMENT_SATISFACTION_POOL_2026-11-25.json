@@ -1,0 +1,1034 @@
+{
+  "schema_version": "1.0",
+  "task": "F1.19",
+  "prepared_on": "2026-11-25",
+  "scope": "Identificación de versiones candidatas e IDs; no elección definitiva ni cuestionario listo para recoger.",
+  "source_report": "D:\\TFG\\docs\\f1_19\\ATTACHMENT_SATISFACTION_POOL_2026-11-25.md",
+  "source_report_sha256": "99da33b589f1e203ffcb929725e4e4a128bc58809899c0905abfcb581491db22",
+  "global_collection_ready": false,
+  "specific_collection_scale_selected_by_this_delivery": false,
+  "models_changed": false,
+  "notion_written": false,
+  "participant_data_included": false,
+  "long_scale_text_reproduced": false,
+  "project_context": {
+    "bilateral_self_report": true,
+    "T0": "Anterior al inicio, recordado; no validado como prospectivo",
+    "T1_window": null,
+    "TIPI_count_per_person": 10,
+    "personality_item_definitions": "Entregable TIPI F1.19 del agente principal; no se redefinen aquí",
+    "empirical_selection_agreed_but_protocol_pending": true,
+    "SEM_direction_agreed_but_model_pending": true
+  },
+  "load_scenarios": [
+    {
+      "id": "candidate_29",
+      "counts": {
+        "TIPI": 10,
+        "ECR12": 12,
+        "RAS7": 7
+      },
+      "items_per_person": 29,
+      "bilateral_responses": 58,
+      "attachment_candidate_id": "ECR12_ESCL_2020_ORDER2023",
+      "satisfaction_candidate_id": "RAS7_ES_SPAIN_MOLERO_BRETANA_PENDING",
+      "adopted": false
+    },
+    {
+      "id": "alternative_26",
+      "counts": {
+        "TIPI": 10,
+        "ECRRS_general": 9,
+        "RAS7": 7
+      },
+      "items_per_person": 26,
+      "bilateral_responses": 52,
+      "attachment_candidate_id": "ECRRS_GENERAL9_AUTHOR2014_ES_PENDING",
+      "satisfaction_candidate_id": "RAS7_ES_SPAIN_MOLERO_BRETANA_PENDING",
+      "adopted": false
+    }
+  ],
+  "load_limits": "Solo bloques psicométricos candidatos, sin preguntas propias/metadatos/información/consentimiento; no minutos; no administrar ambas alternativas por defecto.",
+  "candidates": [
+    {
+      "chosen_for_collection": false,
+      "collection_ready": false,
+      "retrospective_use_validated_by_review": false,
+      "source_prorating_rule_verified": null,
+      "project_missing_rule_adopted": null,
+      "normalisation_adopted": null,
+      "Q_formula_adopted": null,
+      "id": "ECR12_ESCL_2020_ORDER2023",
+      "label": "Spanish ECR-12, selección2020/orden2023",
+      "status": "candidate_item_correspondence_verified",
+      "family": "ECR_not_ECR_R",
+      "item_count": 12,
+      "language": "es, Chile",
+      "context": "Romántico; instrucciones exactas T0 pendientes",
+      "source_ids": [
+        "ECR2020",
+        "ECR2023"
+      ],
+      "items": [
+        {
+          "id": "ECR12_ESCL_01",
+          "position": 1,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": false,
+          "original_ECR_item_number": 5,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_02",
+          "position": 2,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": 6,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_03",
+          "position": 3,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": 8,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_04",
+          "position": 4,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": false,
+          "original_ECR_item_number": 9,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_05",
+          "position": 5,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": false,
+          "original_ECR_item_number": 13,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_06",
+          "position": 6,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": false,
+          "original_ECR_item_number": 17,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_07",
+          "position": 7,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": 18,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_08",
+          "position": 8,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": 20,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_09",
+          "position": 9,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": false,
+          "original_ECR_item_number": 23,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_10",
+          "position": 10,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": 24,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_11",
+          "position": 11,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": true,
+          "original_ECR_item_number": 27,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECR12_ESCL_12",
+          "position": 12,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": 30,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        }
+      ],
+      "source_form_wording_available": true,
+      "exact_collection_copy_frozen": false,
+      "response": {
+        "raw_min": 1,
+        "raw_max": 7,
+        "raw_codes_are_unreversed": true,
+        "source_endpoints": [
+          "totalmente en desacuerdo",
+          "totalmente de acuerdo"
+        ],
+        "response_category_count": 7
+      },
+      "scoring": {
+        "avoidance_positions": [
+          1,
+          4,
+          5,
+          6,
+          9,
+          11
+        ],
+        "anxiety_positions": [
+          2,
+          3,
+          7,
+          8,
+          10,
+          12
+        ],
+        "reverse_positions": [
+          11
+        ],
+        "reverse_formula": "8 - raw_response",
+        "native_statistic": "mean_of_six_oriented_items_per_dimension",
+        "native_range": [
+          1,
+          7
+        ],
+        "sum_range_arithmetic_only": [
+          6,
+          42
+        ],
+        "single_total": false,
+        "categorical_cutoffs_adopted": false
+      },
+      "licence": {
+        "article_2020": "CC BY4.0; terceros exceptuados si se indica",
+        "article_2023_specific_licence_verified": false,
+        "instrument_copy_conditions_frozen": false
+      },
+      "pending": [
+        "Copia exacta y transcripción cotejada",
+        "Instrucciones/objeto anterior al inicio y primera relación",
+        "Omisiones",
+        "Condiciones de uso/material específico",
+        "Selección/calibración evaluadas dentro del desarrollo"
+      ]
+    },
+    {
+      "chosen_for_collection": false,
+      "collection_ready": false,
+      "retrospective_use_validated_by_review": false,
+      "source_prorating_rule_verified": null,
+      "project_missing_rule_adopted": null,
+      "normalisation_adopted": null,
+      "Q_formula_adopted": null,
+      "id": "ECRRS_GENERAL9_AUTHOR2014_ES_PENDING",
+      "label": "ECR-RS general directo9, alternativa",
+      "status": "author_key_identified_spanish_adult_general_copy_pending",
+      "family": "ECR_RS",
+      "item_count": 9,
+      "language": "Fuente original inglesa; copia española adulta general por verificar",
+      "context": "Relaciones cercanas en general; no compuesto de múltiples vínculos",
+      "source_ids": [
+        "FRALEY_RS",
+        "FRALEY_FAQ"
+      ],
+      "items": [
+        {
+          "id": "ECRRS_GENERAL9_01",
+          "position": 1,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": true,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECRRS_GENERAL9_02",
+          "position": 2,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": true,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECRRS_GENERAL9_03",
+          "position": 3,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": true,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECRRS_GENERAL9_04",
+          "position": 4,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": true,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECRRS_GENERAL9_05",
+          "position": 5,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECRRS_GENERAL9_06",
+          "position": 6,
+          "dimension": "attachment_avoidance",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECRRS_GENERAL9_07",
+          "position": 7,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECRRS_GENERAL9_08",
+          "position": 8,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "ECRRS_GENERAL9_09",
+          "position": 9,
+          "dimension": "attachment_anxiety",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        }
+      ],
+      "source_form_wording_available": true,
+      "exact_spanish_general_copy_verified": false,
+      "response": {
+        "chosen_range": null,
+        "documented_alternatives": [
+          {
+            "min": 1,
+            "max": 7,
+            "reverse_formula": "8 - raw_response"
+          },
+          {
+            "min": 1,
+            "max": 5,
+            "reverse_formula": "6 - raw_response"
+          }
+        ]
+      },
+      "scoring": {
+        "avoidance_positions": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "anxiety_positions": [
+          7,
+          8,
+          9
+        ],
+        "reverse_positions": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "native_statistic": "dimension_mean",
+        "native_range": "depends_on_unchosen_response_range",
+        "single_total": false
+      },
+      "licence": {
+        "author_noncommercial_permission_described": true,
+        "translation_invitation_described": true,
+        "specific_spanish_copy_rights_confirmed": false
+      },
+      "pending": [
+        "Acordar constructo frente a apego romántico",
+        "Copia española general adulta",
+        "Rango",
+        "Instrucción T0",
+        "Omisiones",
+        "Adecuación retrospectiva"
+      ]
+    },
+    {
+      "chosen_for_collection": false,
+      "collection_ready": false,
+      "retrospective_use_validated_by_review": false,
+      "source_prorating_rule_verified": null,
+      "project_missing_rule_adopted": null,
+      "normalisation_adopted": null,
+      "Q_formula_adopted": null,
+      "id": "RAS7_ES_SPAIN_MOLERO_BRETANA_PENDING",
+      "label": "Línea RAS7 española priorizada, formulario exacto pendiente",
+      "status": "bibliographic_candidate_identified_form_and_key_pending",
+      "family": "RAS",
+      "item_count": 7,
+      "language": "es, España, copia por obtener",
+      "context": "Satisfacción individual T1 de relación identificada",
+      "source_ids": [
+        "MOLERO2016",
+        "BRETANA2019",
+        "BRETANA2022"
+      ],
+      "items": [
+        {
+          "id": "RAS7_ES_LINE_SLOT_01",
+          "position": 1,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "administrative_slot_not_source_item_number",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "source_item_number": null
+        },
+        {
+          "id": "RAS7_ES_LINE_SLOT_02",
+          "position": 2,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "administrative_slot_not_source_item_number",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "source_item_number": null
+        },
+        {
+          "id": "RAS7_ES_LINE_SLOT_03",
+          "position": 3,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "administrative_slot_not_source_item_number",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "source_item_number": null
+        },
+        {
+          "id": "RAS7_ES_LINE_SLOT_04",
+          "position": 4,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "administrative_slot_not_source_item_number",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "source_item_number": null
+        },
+        {
+          "id": "RAS7_ES_LINE_SLOT_05",
+          "position": 5,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "administrative_slot_not_source_item_number",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "source_item_number": null
+        },
+        {
+          "id": "RAS7_ES_LINE_SLOT_06",
+          "position": 6,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "administrative_slot_not_source_item_number",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "source_item_number": null
+        },
+        {
+          "id": "RAS7_ES_LINE_SLOT_07",
+          "position": 7,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "administrative_slot_not_source_item_number",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "source_item_number": null
+        }
+      ],
+      "source_form_wording_available": false,
+      "exact_collection_copy_frozen": false,
+      "response": {
+        "reported_range_molero2016": [
+          1,
+          7
+        ],
+        "reported_range_bretana2022": [
+          1,
+          7
+        ],
+        "reported_range_bretana2019": [
+          1,
+          5
+        ],
+        "bretana2019_reported_spanish_mean": 6.13,
+        "bretana2019_internal_range_conflict": true,
+        "chosen_range": null,
+        "exact_item_anchors": null
+      },
+      "scoring": {
+        "source_reverse_item_ids": null,
+        "exact_algorithm": null,
+        "native_mean_range_reported_molero": [
+          1,
+          7
+        ],
+        "sum_range_if_seven_oriented_1_to_7_arithmetic_only": [
+          7,
+          49
+        ],
+        "reverse_formula_if_1_to_7_arithmetic_only": "8 - raw_response; apply only after actual reverse items verified",
+        "scoring_ready": false,
+        "source_order_verified": false
+      },
+      "licence": {
+        "spanish_instrument_authorisation_verified": false,
+        "article_access_is_not_general_instrument_licence": true
+      },
+      "pending": [
+        "Obtener formulario íntegro español concreto",
+        "Cotejar texto/orden/anclajes/inversiones",
+        "Resolver variación documental5/7 y contradicción interna2019",
+        "Condiciones de uso y de reducción/adaptación",
+        "Ventana T1/omisiones",
+        "No importar clavePR por defecto"
+      ]
+    },
+    {
+      "chosen_for_collection": false,
+      "collection_ready": false,
+      "retrospective_use_validated_by_review": false,
+      "source_prorating_rule_verified": null,
+      "project_missing_rule_adopted": null,
+      "normalisation_adopted": null,
+      "Q_formula_adopted": null,
+      "id": "RAS7_ES_PR_GONZALEZ2020",
+      "label": "RAS7 español puertorriqueño femenino, reserva no elegida",
+      "status": "published_method_and_key_verified_full_form_not_recovered",
+      "family": "RAS",
+      "item_count": 7,
+      "language": "es, Puerto Rico, femenino",
+      "context": "Mujeres convivientes; no se hereda como criterio del TFG",
+      "source_ids": [
+        "GONZALEZ2020"
+      ],
+      "items": [
+        {
+          "id": "RAS7_ES_PR2020_01",
+          "position": 1,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "RAS7_ES_PR2020_02",
+          "position": 2,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "RAS7_ES_PR2020_03",
+          "position": 3,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "RAS7_ES_PR2020_04",
+          "position": 4,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": true,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "RAS7_ES_PR2020_05",
+          "position": 5,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "RAS7_ES_PR2020_06",
+          "position": 6,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": false,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        },
+        {
+          "id": "RAS7_ES_PR2020_07",
+          "position": 7,
+          "dimension": "individual_relationship_satisfaction",
+          "reverse_scored": true,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false
+        }
+      ],
+      "source_form_wording_available": false,
+      "response": {
+        "raw_min": 1,
+        "raw_max": 5,
+        "raw_codes_are_unreversed": true,
+        "exact_item_anchors": null
+      },
+      "scoring": {
+        "reverse_positions": [
+          4,
+          7
+        ],
+        "reverse_formula": "6 - raw_response",
+        "native_statistic": "mean_or_sum_of_seven_oriented_items",
+        "mean_range": [
+          1,
+          5
+        ],
+        "sum_range": [
+          7,
+          35
+        ],
+        "source_key_explicit": true
+      },
+      "licence": {
+        "article": "CC BY-NC-ND4.0 en ficha editorial",
+        "instrument_adaptation_permission_verified": false
+      },
+      "pending": [
+        "Formulario español completo/anclajes",
+        "Pertinencia de femenino/contexto",
+        "Condiciones de administración/reducción/T1",
+        "Omisiones"
+      ]
+    },
+    {
+      "chosen_for_collection": false,
+      "collection_ready": false,
+      "retrospective_use_validated_by_review": false,
+      "source_prorating_rule_verified": null,
+      "project_missing_rule_adopted": null,
+      "normalisation_adopted": null,
+      "Q_formula_adopted": null,
+      "id": "RAS7_ES_MX_MORAL2008",
+      "label": "RAS7 marital español mexicano, antecedente/reserva no elegido",
+      "status": "full_form_identified_published_scoring_key_incomplete",
+      "family": "RAS",
+      "item_count": 7,
+      "language": "es, México, marital",
+      "context": "Copia de tabla1 con referencias a matrimonio/cónyuge; no versión general idéntica a Molero",
+      "source_ids": [
+        "MORAL2008",
+        "REMA_POLICY"
+      ],
+      "items": [
+        {
+          "id": "RAS7_ES_MX2008_01",
+          "position": 1,
+          "dimension": "individual_marital_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "negative_valence_by_content": false
+        },
+        {
+          "id": "RAS7_ES_MX2008_02",
+          "position": 2,
+          "dimension": "individual_marital_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "negative_valence_by_content": false
+        },
+        {
+          "id": "RAS7_ES_MX2008_03",
+          "position": 3,
+          "dimension": "individual_marital_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "negative_valence_by_content": false
+        },
+        {
+          "id": "RAS7_ES_MX2008_04",
+          "position": 4,
+          "dimension": "individual_marital_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "negative_valence_by_content": true
+        },
+        {
+          "id": "RAS7_ES_MX2008_05",
+          "position": 5,
+          "dimension": "individual_marital_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "negative_valence_by_content": false
+        },
+        {
+          "id": "RAS7_ES_MX2008_06",
+          "position": 6,
+          "dimension": "individual_marital_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "negative_valence_by_content": false
+        },
+        {
+          "id": "RAS7_ES_MX2008_07",
+          "position": 7,
+          "dimension": "individual_marital_satisfaction",
+          "reverse_scored": null,
+          "original_ECR_item_number": null,
+          "reference_kind": "source_item",
+          "item_text": null,
+          "item_text_reproduced": false,
+          "negative_valence_by_content": true
+        }
+      ],
+      "source_form_wording_available": true,
+      "response": {
+        "raw_min": 1,
+        "raw_max": 5,
+        "anchors_vary_by_item": true,
+        "anchor_location": "Tabla1, p6 del PDF; no se reproducen aquí",
+        "raw_codes_are_unreversed": true
+      },
+      "scoring": {
+        "negative_valence_positions_in_table": [
+          4,
+          7
+        ],
+        "source_reverse_instruction_found": false,
+        "reverse_positions_adopted": null,
+        "candidate_orientation_if_raw_1_to_5": "6 - raw_response for4/7; semantic derivation, not a retrieved explicit scoring instruction",
+        "reported_sum_range": [
+          7,
+          35
+        ],
+        "scoring_ready": false
+      },
+      "licence": {
+        "journal_current_policy": "CC BY-NC-ND4.0",
+        "article2008_specific_instrument_licence_verified": false
+      },
+      "bibliographic_years": {
+        "pdf_and_volume": 2008,
+        "doi_year": 2008,
+        "portal_auto_citation_year": 2012,
+        "discrepancy_preserved": true
+      },
+      "pending": [
+        "No convertir redacción marital en genérica sin documentar",
+        "Clave explícita y permisos de copia/adaptación",
+        "Omisiones",
+        "Referencia temporal",
+        "No transferir1–5 a Molero1–7"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ECR2020",
+      "title": "Guzmán-González et al.2020",
+      "doi": "10.1186/s41155-020-00145-w",
+      "url": "https://link.springer.com/article/10.1186/s41155-020-00145-w",
+      "pdf_url": "https://prc.springeropen.com/counter/pdf/10.1186/s41155-020-00145-w.pdf",
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Métodos, selección, tabla4 PDFpp8–9 y licencia; texto primario focal, no lectura lineal completa.",
+      "supports_and_limits": "Spanish ECR-12 derivado del ECR; selección e inverso27; licencia artículo CC BY4.0 con salvedad terceros.",
+      "primary": true
+    },
+    {
+      "id": "ECR2023",
+      "title": "Guzmán-González et al.2023",
+      "doi": "10.4067/S0718-48082023000100039",
+      "url": "https://www.scielo.cl/scielo.php?pid=S0718-48082023000100039&script=sci_arttext",
+      "pdf_url": "https://teps.cl/index.php/teps/article/download/592/404/2910",
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Método, tabla1 p46/PDFp8, numeración y puntuación consultados directamente; baremos no adoptados.",
+      "supports_and_limits": "Orden abreviado, dos subescalas seis ítems1–7 y medias; no nueva forma T0 validada.",
+      "primary": true
+    },
+    {
+      "id": "FRALEY_RS",
+      "title": "Fraley, página original ECR-RS",
+      "doi": null,
+      "url": "https://labs.psychology.illinois.edu/~rcfraley/measures/relstructures.htm",
+      "pdf_url": null,
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Página original: clave, general2014 vs compuesto, rangos y traducciones.",
+      "supports_and_limits": "Nueve ítems generales;1–6evitación(1–4R),7–9ansiedad; rangos1–7/1–5 sin elegir.",
+      "primary": true
+    },
+    {
+      "id": "FRALEY_FAQ",
+      "title": "Fraley, FAQ ECR-R",
+      "doi": null,
+      "url": "https://labs.psychology.illinois.edu/~rcfraley/measures/ecrr.htm",
+      "pdf_url": null,
+      "accessed_on": "2026-11-25",
+      "reading_scope": "FAQ uso no comercial/dimensionalidad; no importación de clave36 a formas breves.",
+      "supports_and_limits": "Permite investigación no comercial sin autorización adicional de autores; no verifica una copia española.",
+      "primary": true
+    },
+    {
+      "id": "MOLERO2016",
+      "title": "Molero et al.2016",
+      "doi": "10.1111/pere.12117",
+      "url": "https://doi.org/10.1111/pere.12117",
+      "pdf_url": "https://oai.e-spacio.uned.es/server/api/core/bitstreams/29258e75-3dbd-473c-91ab-8089a0b625ee/content",
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Nueva lectura focal manuscrito UNED: Relationship satisfaction p5/publicadap163, tabla1 y referenciaMoral. No lectura íntegra.",
+      "supports_and_limits": "Siete ítems y rango1–7 en uso español; formulario completo y clave no localizados.",
+      "primary": true
+    },
+    {
+      "id": "BRETANA2019",
+      "title": "Bretaña et al.2019",
+      "doi": "10.22201/fpsi.20074719e.2019.3.323",
+      "url": "https://doi.org/10.22201/fpsi.20074719e.2019.3.323",
+      "pdf_url": "https://www.psicologia.unam.mx/documentos/pdf/actas_ip/2019/articulos-c/06-Attachment.pdf",
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Método p71 y tabla1 p72 del PDF editorial leídos directamente.",
+      "supports_and_limits": "Declara cinco puntos, pero media española de satisfacción6.13>5; inconsistencia preservada, no corregida.",
+      "primary": true
+    },
+    {
+      "id": "BRETANA2022",
+      "title": "Bretaña et al.2022",
+      "doi": "10.3389/fpsyg.2021.794942",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.794942/full",
+      "pdf_url": null,
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Instrumentos y búsqueda focal de suplemento/copia, sin réplica.",
+      "supports_and_limits": "Siete ítems con categorías1–7 y ejemplo declarativo; no formulario completo cotejado.",
+      "primary": true
+    },
+    {
+      "id": "GONZALEZ2020",
+      "title": "González-Rivera2020",
+      "doi": "10.18566/infpsic.v20n1a01",
+      "url": "https://revistas.upb.edu.co/index.php/informespsicologicos/es/article/view/132",
+      "pdf_url": "https://revistas.upb.edu.co/index.php/informespsicologicos/article/download/132/47",
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Método p14/PDFp4, tablas/ficha de licencia; consulta focal, no nueva réplica.",
+      "supports_and_limits": "Variante femenina puertorriqueña:7ítems1–5,4/7R,media1–5 y suma7–35; texto completo de formulario no recuperado.",
+      "primary": true
+    },
+    {
+      "id": "MORAL2008",
+      "title": "Moral de la Rubia2008",
+      "doi": "10.17811/rema.13.1.2008.1-12",
+      "url": "https://reunido.uniovi.es/index.php/Rema/article/view/9778",
+      "pdf_url": "https://reunido.uniovi.es/index.php/Rema/article/download/9778/9521/16162",
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Método pp5–6, tabla1 p6 y metadatos leídos; no lectura lineal completa.",
+      "supports_and_limits": "Copia marital española7ítems1–5;4/7 negativos por contenido, sin instrucción explícita de inversión localizada. PDF/volumen2008 vs cita automática2012.",
+      "primary": true
+    },
+    {
+      "id": "REMA_POLICY",
+      "title": "REMA, política actual de derechos",
+      "doi": null,
+      "url": "https://reunido.uniovi.es/index.php/Rema/about/submissions",
+      "pdf_url": null,
+      "accessed_on": "2026-11-25",
+      "reading_scope": "Aviso de derechos de la revista consultado directamente.",
+      "supports_and_limits": "Política actual CC BY-NC-ND4.0; no resuelve automáticamente licencia de instrumento/copia2008.",
+      "primary": true
+    }
+  ],
+  "nonselected_not_silently_interchangeable": [
+    {
+      "instrument": "ECR-S Wei / ECR12 Lafontaine / B-ECR / ECR-R36/18",
+      "reason": "Familias/selecciones distintas; no importar clave por longitud."
+    },
+    {
+      "instrument": "ECR-RS compuesto de varios vínculos",
+      "reason": "No equivale al bloque general directo9 ni al constructo romántico de ECR12."
+    },
+    {
+      "instrument": "RAS México Oropeza2010, forma final5",
+      "reason": "F1.04 conserva que elimina4/7; no es RAS7. No nueva lectura directa hoy."
+    },
+    {
+      "instrument": "CSI4 español",
+      "reason": "Alternativa histórica F1.04; no reemplaza línea RAS ni las cuentas29/26."
+    }
+  ],
+  "pending_global": [
+    "Copia de administración exacta por instrumento",
+    "Objeto e instrucción T0",
+    "Ventanas T1 comparables",
+    "Reglas de omisiones y calidad antes de datos",
+    "Condiciones de uso de la copia y modificaciones",
+    "Selección y calibración internas con personas disjuntas",
+    "No equiparar satisfacción individual con Q bilateral",
+    "No optimizar definición de etiqueta por menor MAE de sí misma"
+  ],
+  "missing_data": {
+    "instrument_specific_prorating_rule_retrieved": false,
+    "complete_items_only_rule": "Propuesta conservadora posible para revisión; no adoptada en esta entrega",
+    "no_T1_imputation": true,
+    "no_proxy_for_other_member": true,
+    "unknown_or_refusal_is_not_zero_or_neutral": true
+  },
+  "qa": {
+    "candidate_records": 5,
+    "candidate_item_records": 42,
+    "ids_globally_unique": true,
+    "all_candidates_unselected": true,
+    "all_full_item_texts_null": true,
+    "ECR12_original_mapping": [
+      {
+        "short": 1,
+        "original": 5
+      },
+      {
+        "short": 2,
+        "original": 6
+      },
+      {
+        "short": 3,
+        "original": 8
+      },
+      {
+        "short": 4,
+        "original": 9
+      },
+      {
+        "short": 5,
+        "original": 13
+      },
+      {
+        "short": 6,
+        "original": 17
+      },
+      {
+        "short": 7,
+        "original": 18
+      },
+      {
+        "short": 8,
+        "original": 20
+      },
+      {
+        "short": 9,
+        "original": 23
+      },
+      {
+        "short": 10,
+        "original": 24
+      },
+      {
+        "short": 11,
+        "original": 27
+      },
+      {
+        "short": 12,
+        "original": 30
+      }
+    ],
+    "real_data_or_models_executed": false
+  }
+}

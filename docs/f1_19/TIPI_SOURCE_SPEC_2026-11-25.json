@@ -1,0 +1,497 @@
+{
+  "schema_version": "1.0",
+  "document_id": "F1.19-TIPI-SOURCE",
+  "checked_on": "2026-11-25",
+  "status": "source_documentation_complete_not_administration_frozen",
+  "scope": {
+    "decision": "DEC-036",
+    "item_count_per_person": 10,
+    "response_count_per_complete_dyad": 20,
+    "self_report": true,
+    "domain_count": 5,
+    "total_personality_score": false,
+    "scientific_code_changed": false,
+    "notion_changed": false,
+    "forms_created": false,
+    "participants_used": false
+  },
+  "citation": {
+    "title": "Translation and validation of the Ten-Item-Personality Inventory into Spanish and Catalan",
+    "authors": [
+      "Vanessa Renau",
+      "Ursula Oberst",
+      "Samuel D. Gosling",
+      "Jordi Rusiñol",
+      "Andrés Chamarro"
+    ],
+    "year": 2013,
+    "journal": "Aloma",
+    "volume": 31,
+    "issue": 2,
+    "pages": "85–97",
+    "doi": null,
+    "doi_status": "Not verified; do not invent",
+    "instrument_name": "TIPI-SPA",
+    "version": "v2",
+    "language": "es-ES"
+  },
+  "canonical_copy": {
+    "path": "D:/TFG/docs/f1_19/sources/Renau_2013_TIPI_SPA_CAT_DAU_licensed.pdf",
+    "url": "https://dau.url.edu/bitstream/handle/20.500.14342/2035/Renau.pdf?isAllowed=y&sequence=2",
+    "sha256": "0dbb11a825d12a15fb22451c32aac0f6379c680394e835aa3daf132a3e32dea0",
+    "bytes": 285667,
+    "pdf_pages": 13,
+    "printed_appendix_page": 97,
+    "pdf_appendix_page_one_based": 13,
+    "modified": false
+  },
+  "author_host_copy": {
+    "path": "D:/TFG/docs/f1_19/sources/Renau_2013_TIPI_SPA_CAT_original.pdf",
+    "url": "https://gosling.psy.utexas.edu/wp-content/uploads/2014/09/TIPI-SPA-CAT.pdf",
+    "sha256": "15d7a487452b22ec04f2d35eea2feb8620361784e0aadd5af068fe9f01aed9e7",
+    "bytes": 285392,
+    "pdf_pages": 13,
+    "modified": false
+  },
+  "copy_comparison": {
+    "binary_identical": false,
+    "normalized_extracted_text_equal_pages": 13,
+    "compared_pages": 13,
+    "normalization": "Collapse whitespace and trim pypdf page text; not a claim of identical bytes or metadata"
+  },
+  "rights": {
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "deed_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es",
+    "specific_article_rights_record": "https://dau.url.edu/handle/20.500.14342/2035?show=full",
+    "rights_holder_as_metadata": "Facultat de Psicologia, Ciències de l’Educació i de l’Esport – URL",
+    "permission_verified_before_archiving_full_items": true,
+    "conditions": [
+      "Attribution with source and license links",
+      "Noncommercial use",
+      "Indicate changes",
+      "Distributed adaptations retain same license",
+      "Do not imply author endorsement"
+    ],
+    "attribution": "Renau, V., Oberst, U., Gosling, S. D., Rusiñol, J., y Chamarro, A. (2013). Translation and validation of the Ten-Item-Personality Inventory into Spanish and Catalan. Aloma,31(2),85–97. DAU, Universitat Ramon Llull. CC BY-NC-SA 4.0. Copia íntegra sin modificar.",
+    "generic_journal_2021_policy_used_as_2013_proof": false,
+    "author_use_page": "https://gosling.psy.utexas.edu/scales-weve-developed/ten-item-personality-measure-tipi/",
+    "translation_author_contact": "Courtesy encouraged, not treated as mandatory permission; no contact made",
+    "public_domain_claimed": false
+  },
+  "canonical_wording": {
+    "full_exact_copy_in_archived_pdf": true,
+    "full_item_text_reproduced_in_json": false,
+    "semantic_descriptions_are_not_administration_text": true,
+    "original_instructions": "Self-description; exact wording in appendix; no retrospective relationship time anchor",
+    "administration_order": "Appendix TIPI-SPA (v2), not body Table 7 row number",
+    "version_2_changed_item_ids": [
+      2,
+      7
+    ],
+    "item_10_leading_underscore": "Visible typographic mark; log removal as cleanup if transcribed",
+    "spanish_seven_verbal_labels_present_in_appendix": false,
+    "spanish_response_anchor_labels": null,
+    "anchor_status": "Pending documented specification; do not invent exact original Spanish labels"
+  },
+  "response": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 7,
+    "levels": 7,
+    "orientation": "Agreement with paired trait description",
+    "original_missing_rule": "Not located in consulted article, appendix or official scoring page"
+  },
+  "reverse_key": {
+    "item_ids": [
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "formula": "8 - x",
+    "response_range": [
+      1,
+      7
+    ]
+  },
+  "items": [
+    {
+      "id": "TIPI-SPA-V2-01",
+      "original_position": 1,
+      "domain": "extraversion",
+      "domain_es": "Extraversión",
+      "reversed": false,
+      "operation": "x1",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Exteriorización de la interacción y energía social",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-02",
+      "original_position": 2,
+      "domain": "agreeableness",
+      "domain_es": "Afabilidad",
+      "reversed": true,
+      "operation": "8 - x2",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Conflicto interpersonal y reacción de enfado",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-03",
+      "original_position": 3,
+      "domain": "conscientiousness",
+      "domain_es": "Responsabilidad",
+      "reversed": false,
+      "operation": "x3",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Cumplimiento y regulación de la propia conducta",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-04",
+      "original_position": 4,
+      "domain": "emotional_stability",
+      "domain_es": "Estabilidad emocional",
+      "reversed": true,
+      "operation": "8 - x4",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Nerviosismo y reactividad emocional",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-05",
+      "original_position": 5,
+      "domain": "openness",
+      "domain_es": "Apertura a la experiencia",
+      "reversed": false,
+      "operation": "x5",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Exploración de experiencias y diversidad de actividades",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-06",
+      "original_position": 6,
+      "domain": "extraversion",
+      "domain_es": "Extraversión",
+      "reversed": true,
+      "operation": "8 - x6",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Contención expresiva y baja participación verbal",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-07",
+      "original_position": 7,
+      "domain": "agreeableness",
+      "domain_es": "Afabilidad",
+      "reversed": false,
+      "operation": "x7",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Trato considerado y disposición benévola",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-08",
+      "original_position": 8,
+      "domain": "conscientiousness",
+      "domain_es": "Responsabilidad",
+      "reversed": true,
+      "operation": "8 - x8",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Falta de orden y cuidado en la actividad",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-09",
+      "original_position": 9,
+      "domain": "emotional_stability",
+      "domain_es": "Estabilidad emocional",
+      "reversed": false,
+      "operation": "x9",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Calma y equilibrio de las reacciones emocionales",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    },
+    {
+      "id": "TIPI-SPA-V2-10",
+      "original_position": 10,
+      "domain": "openness",
+      "domain_es": "Apertura a la experiencia",
+      "reversed": true,
+      "operation": "8 - x10",
+      "response_range": [
+        1,
+        7
+      ],
+      "semantic_description": "Preferencia por lo conocido y menor elaboración imaginativa",
+      "description_is_administration_wording": false,
+      "exact_wording_source": "canonical_copy: printed97/pdf13 appendix TIPI-SPA (v2)"
+    }
+  ],
+  "domains": [
+    {
+      "id": "extraversion",
+      "positive_item": 1,
+      "reversed_item": 6,
+      "formula": "(x1 + 8 - x6) / 2",
+      "native_range": [
+        1,
+        7
+      ],
+      "native_increment": 0.5,
+      "required_item_count": 2
+    },
+    {
+      "id": "agreeableness",
+      "positive_item": 7,
+      "reversed_item": 2,
+      "formula": "(8 - x2 + x7) / 2",
+      "native_range": [
+        1,
+        7
+      ],
+      "native_increment": 0.5,
+      "required_item_count": 2
+    },
+    {
+      "id": "conscientiousness",
+      "positive_item": 3,
+      "reversed_item": 8,
+      "formula": "(x3 + 8 - x8) / 2",
+      "native_range": [
+        1,
+        7
+      ],
+      "native_increment": 0.5,
+      "required_item_count": 2
+    },
+    {
+      "id": "emotional_stability",
+      "positive_item": 9,
+      "reversed_item": 4,
+      "formula": "(8 - x4 + x9) / 2",
+      "native_range": [
+        1,
+        7
+      ],
+      "native_increment": 0.5,
+      "required_item_count": 2
+    },
+    {
+      "id": "openness",
+      "positive_item": 5,
+      "reversed_item": 10,
+      "formula": "(x5 + 8 - x10) / 2",
+      "native_range": [
+        1,
+        7
+      ],
+      "native_increment": 0.5,
+      "required_item_count": 2
+    }
+  ],
+  "tfg_proposals": {
+    "adopted_by_this_document": false,
+    "missingness": {
+      "status": "Proposed TFG rule; not original TIPI rule",
+      "minimum_valid_items_per_domain": 2,
+      "score_if_either_domain_item_missing": null,
+      "retain_other_complete_domains": true,
+      "midpoint_substitution": false,
+      "partner_substitution": false,
+      "single_item_prorating": false,
+      "categories_to_distinguish": [
+        "omitted",
+        "cannot_recall",
+        "prefer_not_to_answer",
+        "invalid_value"
+      ],
+      "model_x_imputation": "Separate decision inside training; not observed measurement"
+    },
+    "working_scale": {
+      "status": "Candidate TFG transformation",
+      "formula": "(native_domain_score - 1) / 6",
+      "range": [
+        0,
+        1
+      ],
+      "retain_native_score": true
+    },
+    "legacy_neuroticism_mapping": {
+      "status": "Candidate only if opposite-orientation legacy field retained; not implemented",
+      "native_formula": "8 - emotional_stability",
+      "normalized_formula": "1 - (emotional_stability - 1) / 6"
+    },
+    "temporal_adaptation": {
+      "status": "Pending separate versioned instructions",
+      "reference": "T0 before relationship start, recalled retrospectively",
+      "prospective_claimed": false,
+      "validated_by_Renau": false,
+      "exact_adapted_instructions": null,
+      "distributed_adaptation_license": "CC BY-NC-SA 4.0 with attribution and change notice; no adapted form authored here"
+    },
+    "statistical_reduction": {
+      "direction_authorized_by": "DEC-038",
+      "selected_items": null,
+      "experimental_if_items_removed": true,
+      "intact_TIPI_validity_automatically_inherited": false,
+      "validation_protocol": "Separately owned; selection cannot use test; reduced form cannot silently inherit original scale identity"
+    }
+  },
+  "limits": [
+    "Validation for Spain does not automatically cover all Spanish-speaking populations",
+    "Agreeableness limitations acknowledged",
+    "No total personality, clinical cutoff, dyadic Q or compatibility follows from this key",
+    "Retrospective pre-relationship measurement is not validated by this source",
+    "No actual TFG administration time measured"
+  ],
+  "reading_actual": [
+    {
+      "source": "Renau et al. 2013",
+      "url": "https://dau.url.edu/handle/20.500.14342/2035?show=full",
+      "scope": "Complete appendix visually inspected; focused reading of response format, v2 discussion and agreeableness; no claim of a new full-paper review"
+    },
+    {
+      "source": "Gosling official TIPI page",
+      "url": "https://gosling.psy.utexas.edu/scales-weve-developed/ten-item-personality-measure-tipi/",
+      "scope": "Use, translations, reverse key and two-item averages"
+    },
+    {
+      "source": "DAU full metadata",
+      "url": "https://dau.url.edu/handle/20.500.14342/2035?show=full",
+      "scope": "Article metadata, published-version type, rights holder and CC BY-NC-SA 4.0"
+    },
+    {
+      "source": "Creative Commons official deed",
+      "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es",
+      "scope": "Copy/adapt conditions, attribution, NC, SA and change notice; no legal opinion"
+    },
+    {
+      "source": "Historical F1.02",
+      "path": "D:/TFG/docs/bibliography/PERSONALITY_INSTRUMENT_COMPARISON.md",
+      "scope": "Copy, scoring, orientation and missingness precedent; old instrument preference superseded by DEC-036"
+    },
+    {
+      "source": "Current local scope/decisions",
+      "paths": [
+        "D:/TFG/docs/PROJECT_SCOPE.md",
+        "D:/TFG/docs/DECISIONS.md"
+      ],
+      "scope": "DEC-036/038 and anteproject constraints"
+    }
+  ],
+  "verification": {
+    "checked_on": "2026-11-25",
+    "status": "PASS",
+    "arithmetic_data": "Fictitious exhaustive 49 integer pairs per domain; no human data or model training",
+    "pending_run": false,
+    "ten_ordered_unique_item_ids": true,
+    "reverse_key_matches_source": [
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "all_ten_items_used_once_across_domains": true,
+    "arithmetic_checks": [
+      {
+        "domain": "extraversion",
+        "tested_integer_pairs": 49,
+        "range_and_increment": "PASS",
+        "normalization_roundtrip": "PASS",
+        "oriented_endpoints": "PASS",
+        "all_raw_equal_endpoints_score": 4
+      },
+      {
+        "domain": "agreeableness",
+        "tested_integer_pairs": 49,
+        "range_and_increment": "PASS",
+        "normalization_roundtrip": "PASS",
+        "oriented_endpoints": "PASS",
+        "all_raw_equal_endpoints_score": 4
+      },
+      {
+        "domain": "conscientiousness",
+        "tested_integer_pairs": 49,
+        "range_and_increment": "PASS",
+        "normalization_roundtrip": "PASS",
+        "oriented_endpoints": "PASS",
+        "all_raw_equal_endpoints_score": 4
+      },
+      {
+        "domain": "emotional_stability",
+        "tested_integer_pairs": 49,
+        "range_and_increment": "PASS",
+        "normalization_roundtrip": "PASS",
+        "oriented_endpoints": "PASS",
+        "all_raw_equal_endpoints_score": 4
+      },
+      {
+        "domain": "openness",
+        "tested_integer_pairs": 49,
+        "range_and_increment": "PASS",
+        "normalization_roundtrip": "PASS",
+        "oriented_endpoints": "PASS",
+        "all_raw_equal_endpoints_score": 4
+      }
+    ],
+    "arithmetic_cases_total": 245,
+    "source_file_hashes_and_sizes": "PASS",
+    "relative_links_checked": [
+      "../bibliography/PERSONALITY_INSTRUMENT_COMPARISON.md",
+      "sources/Renau_2013_TIPI_SPA_CAT_DAU_licensed.pdf",
+      "sources/Renau_2013_TIPI_SPA_CAT_original.pdf",
+      "TIPI_SOURCE_SPEC_2026-11-25.json"
+    ],
+    "visual_appendix_review": "Printed97/pdf13 at page scale; version, order, directions and absence of seven Spanish response labels confirmed",
+    "missingness_rule_attribution": "TFG proposal, not original TIPI rule; no model scorer implemented"
+  },
+  "remaining_before_freeze": [
+    "Specify Spanish response labels and source",
+    "Agree exact retrospective pre-relationship instructions and version/change notice",
+    "Ratify TFG missing-domain rule",
+    "Evaluate any reduction under separate validation protocol",
+    "Implement only through a separately authorized versioned change"
+  ]
+}

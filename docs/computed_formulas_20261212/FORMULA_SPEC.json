@@ -1,0 +1,234 @@
+{
+  "source_sha256": "a09e7460fac1cf8bd0f393cfc60566b54a9153e4f98122b4deb21821df9ecef1",
+  "notation": "Especificaciones textuales, no fórmulas ejecutables de Excel. A/B no equivalen automáticamente a H/M. null = no calculable o ausente; 0 es válido cuando se define.",
+  "entries": [
+    {
+      "row": 73,
+      "table": "t0_persona",
+      "name": "big_five_e",
+      "formula": "big_five_e = (tipi_01 + (8 - tipi_06)) / 2.\nTIPI-SPA v2, respuestas originales 1–7. Invertir una sola vez. \nOmisiones (propuesta conservadora): exigir los 2 ítems válidos; si falta alguno, null. Resultado 1–7. Fuente: Guía escalas §3 y §8."
+    },
+    {
+      "row": 74,
+      "table": "t0_persona",
+      "name": "big_five_a",
+      "formula": "big_five_a = ((8 - tipi_02) + tipi_07) / 2.\nTIPI-SPA v2, respuestas originales 1–7. Invertir una sola vez. \nOmisiones (propuesta conservadora): exigir los 2 ítems válidos; si falta alguno, null. Resultado 1–7. Fuente: Guía escalas §3 y §8."
+    },
+    {
+      "row": 75,
+      "table": "t0_persona",
+      "name": "big_five_c",
+      "formula": "big_five_c = (tipi_03 + (8 - tipi_08)) / 2.\nTIPI-SPA v2, respuestas originales 1–7. Invertir una sola vez. \nOmisiones (propuesta conservadora): exigir los 2 ítems válidos; si falta alguno, null. Resultado 1–7. Fuente: Guía escalas §3 y §8."
+    },
+    {
+      "row": 76,
+      "table": "t0_persona",
+      "name": "big_five_n",
+      "formula": "big_five_n = (tipi_04 + (8 - tipi_09)) / 2.\nTIPI-SPA v2, respuestas originales 1–7. Invertir una sola vez. N = neuroticismo = 8 - estabilidad emocional; mayor N = menor estabilidad. \nOmisiones (propuesta conservadora): exigir los 2 ítems válidos; si falta alguno, null. Resultado 1–7. Fuente: Guía escalas §3 y §8."
+    },
+    {
+      "row": 77,
+      "table": "t0_persona",
+      "name": "big_five_o",
+      "formula": "big_five_o = (tipi_05 + (8 - tipi_10)) / 2.\nTIPI-SPA v2, respuestas originales 1–7. Invertir una sola vez. \nOmisiones (propuesta conservadora): exigir los 2 ítems válidos; si falta alguno, null. Resultado 1–7. Fuente: Guía escalas §3 y §8."
+    },
+    {
+      "row": 78,
+      "table": "t0_persona",
+      "name": "apego_ansiedad",
+      "formula": "apego_ansiedad = (ecr12_02 + ecr12_03 + ecr12_07 + ecr12_08 + ecr12_10 + ecr12_12) / 6.\nSpanish ECR-12 (2020), orden abreviado 2023; respuestas originales 1–7. Solo el ítem 11 es inverso en esta copia.\nOmisiones (propuesta conservadora): exigir los 6 ítems de esta dimensión válidos; si falta alguno, null. Resultado 1–7. Fuente: Guía escalas §4 y §8."
+    },
+    {
+      "row": 79,
+      "table": "t0_persona",
+      "name": "apego_evitacion",
+      "formula": "apego_evitacion = (ecr12_01 + ecr12_04 + ecr12_05 + ecr12_06 + ecr12_09 + (8 - ecr12_11)) / 6.\nSpanish ECR-12 (2020), orden abreviado 2023; respuestas originales 1–7. Solo el ítem 11 es inverso en esta copia.\nOmisiones (propuesta conservadora): exigir los 6 ítems de esta dimensión válidos; si falta alguno, null. Resultado 1–7. Fuente: Guía escalas §4 y §8."
+    },
+    {
+      "row": 89,
+      "table": "t1_persona",
+      "name": "satisfaccion_ras",
+      "formula": "PENDIENTE: confirmar copia, rango y clave RAS7 antes de puntuar.\nRegla general: suma de los 7 ítems orientados / 7; inverso = L + U - respuesta (L/U = límites de la copia).\nSolo si se confirma orden con 4 y 7 negativos y rango 1–5: (ras7_01 + ras7_02 + ras7_03 + (6 - ras7_04) + ras7_05 + ras7_06 + (6 - ras7_07)) / 7.\nEn una copia 1–7 se usaría 8 - x en los inversos confirmados. Sin clave verificada: null. Propuesta de omisiones: exigir 7/7 válidos; si falta alguno, null. Fuente: Guía escalas §5 y §8."
+    },
+    {
+      "row": 105,
+      "table": "relaciones",
+      "name": "duracion_observada_dias",
+      "formula": "Con fechas exactas reconciliadas del mismo episodio: finalizada = fin_precision - inicio_precision; vigente = fecha_corte_duracion - inicio_precision, expresado en días (segundos / 86400 si hay horas).\nEl corte debe estar documentado; no usar la fecha individual de respuesta por defecto. Vigente = duración censurada.\nSi falta el corte, hay contradicción, resultado negativo o fechas aproximadas: null en este campo puntual. Conservar intervalos aparte; el esquema no contiene todos los metadatos necesarios. Fuente: F1.20 §2–6."
+    },
+    {
+      "row": 107,
+      "table": "relaciones",
+      "name": "q_sem",
+      "formula": "PENDIENTE: Q = puntuación obtenida del modelo/receta bilateral de satisfacción que se ratifique, con RAS T1 de A y B y su versión/calibrador de entrenamiento.\nTodavía no existe fórmula numérica final: mantener null. APIM no genera por sí mismo un Q único. No sustituirlo por media, suma o media armónica elegidas por defecto; no incorporar predictores T0.\nRequiere instrumento, referencia T1, validez bilateral y regla de omisiones acordados. Fuente: SEM diádico §2; F1.18/F1.20."
+    },
+    {
+      "row": 108,
+      "table": "relaciones",
+      "name": "q_status",
+      "formula": "PROPUESTA operativa de precedencia, pendiente de ratificar: si incumple de forma confirmada criterios del análisis, \"no_evaluable\"; si no hay modelo/receta Q ratificados, \"pendiente_modelo\".\nCon modelo ratificado pero datos/metadatos requeridos todavía incompletos o en revisión: \"pendiente_datos\". Solo con Q válido realmente calculado y trazable: \"calculado\".\nNo convertir datos ausentes en Q = 0. No usar como predictor. Fuente: dominio del Excel; F1.20 §5 y Dataset MVP."
+    },
+    {
+      "row": 110,
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_o",
+      "formula": "dif_abs_big_five_o = abs(big_five_o_A - big_five_o_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–6; conservar precisión completa.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 111,
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_c",
+      "formula": "dif_abs_big_five_c = abs(big_five_c_A - big_five_c_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–6; conservar precisión completa.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 112,
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_e",
+      "formula": "dif_abs_big_five_e = abs(big_five_e_A - big_five_e_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–6; conservar precisión completa.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 113,
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_a",
+      "formula": "dif_abs_big_five_a = abs(big_five_a_A - big_five_a_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–6; conservar precisión completa.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 114,
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_n",
+      "formula": "dif_abs_big_five_n = abs(big_five_n_A - big_five_n_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–6; conservar precisión completa.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 115,
+      "table": "derivados_par",
+      "name": "dif_abs_apego_ansiedad",
+      "formula": "dif_abs_apego_ansiedad = abs(apego_ansiedad_A - apego_ansiedad_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–6; conservar precisión completa.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 116,
+      "table": "derivados_par",
+      "name": "dif_abs_apego_evitacion",
+      "formula": "dif_abs_apego_evitacion = abs(apego_evitacion_A - apego_evitacion_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–6; conservar precisión completa.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 117,
+      "table": "derivados_par",
+      "name": "dif_abs_valor_familia",
+      "formula": "dif_abs_valor_familia = abs(valor_familia_A - valor_familia_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–4; diferencia de niveles ordinales, con esa limitación.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 118,
+      "table": "derivados_par",
+      "name": "dif_abs_valor_independencia",
+      "formula": "dif_abs_valor_independencia = abs(valor_independencia_A - valor_independencia_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–4; diferencia de niveles ordinales, con esa limitación.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 119,
+      "table": "derivados_par",
+      "name": "dif_abs_valor_aventura",
+      "formula": "dif_abs_valor_aventura = abs(valor_aventura_A - valor_aventura_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–4; diferencia de niveles ordinales, con esa limitación.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 120,
+      "table": "derivados_par",
+      "name": "dif_abs_valor_crecimiento_personal",
+      "formula": "dif_abs_valor_crecimiento_personal = abs(valor_crecimiento_personal_A - valor_crecimiento_personal_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–4; diferencia de niveles ordinales, con esa limitación.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 121,
+      "table": "derivados_par",
+      "name": "dif_abs_valor_estabilidad",
+      "formula": "dif_abs_valor_estabilidad = abs(valor_estabilidad_A - valor_estabilidad_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–4; diferencia de niveles ordinales, con esa limitación.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 122,
+      "table": "derivados_par",
+      "name": "dif_abs_valor_salud",
+      "formula": "dif_abs_valor_salud = abs(valor_salud_A - valor_salud_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–4; diferencia de niveles ordinales, con esa limitación.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 123,
+      "table": "derivados_par",
+      "name": "dif_abs_valor_situacion_economica",
+      "formula": "dif_abs_valor_situacion_economica = abs(valor_situacion_economica_A - valor_situacion_economica_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–4; diferencia de niveles ordinales, con esa limitación.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 124,
+      "table": "derivados_par",
+      "name": "dif_abs_valor_vida_social",
+      "formula": "dif_abs_valor_vida_social = abs(valor_vida_social_A - valor_vida_social_B).\nA/B = dos miembros distintos de la misma relación; usar puntuaciones T0 válidas en la misma escala. Si falta o es inválido algún valor: null. Rango 0–4; diferencia de niveles ordinales, con esa limitación.\nDerivado descriptivo histórico; no implica compatibilidad ni decide su inclusión en APIM/PLS. Fuente: diccionario; SEM diádico."
+    },
+    {
+      "row": 125,
+      "table": "derivados_par",
+      "name": "coincide_modelo_relacion",
+      "formula": "1 si modelo_relacion_A = modelo_relacion_B; 0 si difieren, con dos categorías válidas.\nSi falta alguna o alguna es no_decidido: null, según la regla histórica de este derivado. Conservar no_decidido en la respuesta original: no es un dato ausente. Coincidencia categórica, no calidad de la relación. Fuente: diccionario."
+    },
+    {
+      "row": 126,
+      "table": "derivados_par",
+      "name": "coincide_deseo_hijos",
+      "formula": "PENDIENTE resolver contradicción de tipo: deseo_hijos figura como categoría, pero su dominio admite conjuntos.\nSi se confirma una única categoría por persona: 1 si deseo_hijos_A = deseo_hijos_B; 0 si difieren; null si falta alguna o alguna es no_decidido, según la regla histórica del derivado.\nSi se permiten varias categorías, acordar comparación de conjuntos antes de calcular: mientras tanto null. No equiparar igualdad con intersección. Fuente: diccionario; estructura piloto §auditoría."
+    },
+    {
+      "row": 127,
+      "table": "derivados_par",
+      "name": "coincide_actitud_matrimonio",
+      "formula": "1 si actitud_matrimonio_A = actitud_matrimonio_B; 0 si difieren, con dos categorías válidas.\nSi falta alguna o alguna es no_decidido: null, según la regla histórica de este derivado. Conservar no_decidido en la respuesta original: no es un dato ausente. Coincidencia categórica, no calidad de la relación. Fuente: diccionario."
+    },
+    {
+      "row": 128,
+      "table": "derivados_par",
+      "name": "jaccard_intereses",
+      "formula": "Para los 12 interes_* enumerados en sources (excluye interes_mascotas): n_comunes = número de intereses con A = 1 y B = 1; n_union = número con A = 1 o B = 1.\njaccard_intereses = n_comunes / n_union. Resultado 0–1. Exigir los 12 valores 0/1 de cada miembro.\nSi hay un dato ausente/inválido o n_union = 0: null (no 0 ni 1). Añadir mascotas exigiría revisar y versionar sources y domain. Fuente: Dataset H/M, derivados."
+    },
+    {
+      "row": 129,
+      "table": "derivados_par",
+      "name": "ajuste_edad",
+      "formula": "Dirección A→B: 1 si preferencia_edad_min_A <= edad_B <= preferencia_edad_max_A; 0 si queda fuera.\nSi falta un dato, no es entero >= 18 o mínimo > máximo: null. Límites incluidos. A declara la preferencia y B aporta su perfil T0; para B→A se intercambian los roles. Fuente: Dataset MVP/H-M."
+    },
+    {
+      "row": 130,
+      "table": "derivados_par",
+      "name": "ajuste_distancia",
+      "formula": "Dirección A→B: 1 si distancia_aproximada_km <= distancia_maxima_km_A; 0 si la supera.\nAmbos datos deben ser finitos y >= 0; si falta alguno o la distancia está sin reconciliar: null. El límite 0 es válido. Para B→A usar distancia_maxima_km_B. Fuente: Dataset MVP; hipótesis C-E06."
+    },
+    {
+      "row": 131,
+      "table": "derivados_par",
+      "name": "ajuste_hijos",
+      "formula": "PENDIENTE confirmar significado y tipo de deseo_hijos. Si es deseo de hijos futuro, una sola categoría: A→B = 1 si deseo_hijos_B pertenece al conjunto preferencia_hijos_A; 0 si no pertenece.\nSin respuestas válidas, con tipo/semántica sin resolver o si pregunta por hijos que B ya tiene (perfil ausente): null. No comparar preferencia_hijos_A con preferencia_hijos_B. Fuente: Dataset H/M; hipótesis C-E06."
+    },
+    {
+      "row": 132,
+      "table": "derivados_par",
+      "name": "ajuste_ocio_nocturno",
+      "formula": "PENDIENTE tabla de correspondencia/aceptación entre preferencia_ocio_nocturno_pareja_A y frecuencia_ocio_nocturno_B.\nUna vez acordada: A→B = 1 si la frecuencia de B está entre las aceptadas por A; 0 si no. Sin tabla o dato válido: null. No inventar cortes para ocasional/frecuente ni comparar dos preferencias. Fuente: Dataset H/M; hipótesis C-E06."
+    },
+    {
+      "row": 133,
+      "table": "derivados_par",
+      "name": "ajuste_mascotas",
+      "formula": "PENDIENTE: definir y recoger el perfil factual de B que corresponda a preferencia_mascotas_A. Con ese perfil y regla acordados: A→B = 1 si cumple lo aceptado por A; 0 si no.\nActualmente null: dos preferencias o interes_mascotas_B no indican por sí solos tenencia/convivencia. Con datos ausentes o semántica pendiente: null. Fuente: Dataset H/M; hipótesis C-E06."
+    },
+    {
+      "row": 134,
+      "table": "derivados_par",
+      "name": "ajuste_rutina",
+      "formula": "PENDIENTE confirmar si preferencia_rutina_pareja significa cronotipo y qué categorías se aceptan.\nSolo si se confirma correspondencia exacta: A→B = 1 si horario_vital_B = preferencia_rutina_pareja_A; 0 si difieren. Mientras no se ratifique, o si falta un dato válido: null. No comparar dos preferencias ni restar códigos horarios. Fuente: hipótesis C-E06; estructura piloto S14."
+    },
+    {
+      "row": 135,
+      "table": "derivados_par",
+      "name": "ajuste_valor_familia",
+      "formula": "Dirección A→B: S_A = conjunto de niveles 1–5 aceptados en preferencia_valor_familia_pareja_A. Resultado = 1 si valor_familia_B pertenece a S_A; 0 si no pertenece.\nSi falta un dato, S_A es vacío/inválido o valor_familia_B no es un entero 1–5: null. No comparar dos preferencias. Para B→A intercambiar roles. Fuente: dominio actual; hipótesis C-E06."
+    },
+    {
+      "row": 136,
+      "table": "derivados_par",
+      "name": "ajuste_estilo_conflicto",
+      "formula": "1 si estilo_conflicto_A = estilo_conflicto_B; 0 si difieren, con dos categorías válidas; null si falta alguna respuesta o es inválida.\nEs coincidencia categórica histórica, no ajuste a una preferencia ni puntuación de calidad del conflicto. No restar códigos ni ordenar estilos. Fuente: diccionario; SEM diádico."
+    }
+  ]
+}

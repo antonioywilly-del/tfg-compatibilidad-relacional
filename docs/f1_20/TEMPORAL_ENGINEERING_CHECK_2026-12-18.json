@@ -1,0 +1,2526 @@
+{
+  "date": "2026-12-18",
+  "kind": "isolated_synthetic_calendar_engineering",
+  "rule_version": "F120-calendar-DEC-067",
+  "confirmed_thresholds_months": {
+    "minimum_duration": 3,
+    "maximum_since_breakup": 12
+  },
+  "T1_working_direction_user_selected": "relacion_completa",
+  "operational_calendar_and_endpoint_choices_proposed_not_tutor_ratified": true,
+  "fictional_cases": [
+    {
+      "id": "current_minimum_exact_anniversary",
+      "A": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-12-02",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-12-02",
+              "hi": "2025-12-02",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-02",
+              "hi": "2025-12-02",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "current_one_day_before",
+      "A": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-29",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "FAIL",
+      "result": {
+        "eligibility_cut_status": "FAIL",
+        "overall_temporal_status": "FAIL",
+        "individual": [
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "FAIL"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-29",
+              "hi": "2025-11-29",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-29",
+              "hi": "2025-11-29",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "current_different_response_days",
+      "A": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-12-15",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-12-15",
+              "hi": "2025-12-15",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-15",
+              "hi": "2025-12-15",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "current_response_day_unknown",
+      "A": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-12",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "REVIEW",
+            "reason": "response day or current status unresolved"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [
+          "unresolved individual chronology/date"
+        ],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "ended_minimum_exact_anniversary",
+      "A": {
+        "state": "ended",
+        "start": "2025-08-31",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-08-31",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "ended_minimum_one_day_short",
+      "A": {
+        "state": "ended",
+        "start": "2025-08-31",
+        "end": "2025-11-29",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-08-31",
+        "end": "2025-11-29",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "FAIL",
+      "result": {
+        "eligibility_cut_status": "FAIL",
+        "overall_temporal_status": "FAIL",
+        "individual": [
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "FAIL",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-29",
+              "hi": "2025-11-29",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "FAIL",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-29",
+              "hi": "2025-11-29",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "twelve_months_inclusive_both",
+      "A": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "late_B_cannot_use_A_response_day",
+      "A": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-02",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "FAIL",
+      "result": {
+        "eligibility_cut_status": "FAIL",
+        "overall_temporal_status": "FAIL",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "FAIL"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-02",
+              "hi": "2025-12-02",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "leap_breakup_last_allowed_day",
+      "A": {
+        "state": "ended",
+        "start": "2023-10-01",
+        "end": "2024-02-29",
+        "response": "2025-02-28",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2023-10-01",
+        "end": "2024-02-29",
+        "response": "2025-02-28",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2023-10-01",
+              "hi": "2023-10-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-02-29",
+              "hi": "2024-02-29",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-02-28",
+              "hi": "2025-02-28",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2023-10-01",
+              "hi": "2023-10-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-02-29",
+              "hi": "2024-02-29",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-02-28",
+              "hi": "2025-02-28",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "leap_breakup_day_after_cutoff",
+      "A": {
+        "state": "ended",
+        "start": "2023-10-01",
+        "end": "2024-02-29",
+        "response": "2025-02-28",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2023-10-01",
+        "end": "2024-02-29",
+        "response": "2025-03-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "FAIL",
+      "result": {
+        "eligibility_cut_status": "FAIL",
+        "overall_temporal_status": "FAIL",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2023-10-01",
+              "hi": "2023-10-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-02-29",
+              "hi": "2024-02-29",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-02-28",
+              "hi": "2025-02-28",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "FAIL"
+            },
+            "start": {
+              "lo": "2023-10-01",
+              "hi": "2023-10-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-02-29",
+              "hi": "2024-02-29",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-03-01",
+              "hi": "2025-03-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "inverse_subtraction_is_not_equivalent",
+      "A": {
+        "state": "ended",
+        "start": "2022-10-01",
+        "end": "2023-02-28",
+        "response": "2024-02-29",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2022-10-01",
+        "end": "2023-02-28",
+        "response": "2024-02-29",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "FAIL",
+      "result": {
+        "eligibility_cut_status": "FAIL",
+        "overall_temporal_status": "FAIL",
+        "individual": [
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "FAIL"
+            },
+            "start": {
+              "lo": "2022-10-01",
+              "hi": "2022-10-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2023-02-28",
+              "hi": "2023-02-28",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2024-02-29",
+              "hi": "2024-02-29",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "FAIL"
+            },
+            "start": {
+              "lo": "2022-10-01",
+              "hi": "2022-10-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2023-02-28",
+              "hi": "2023-02-28",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2024-02-29",
+              "hi": "2024-02-29",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "response_before_claimed_breakup",
+      "A": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2024-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "REVIEW",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "REVIEW"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2024-11-30",
+              "hi": "2024-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "start_after_claimed_end",
+      "A": {
+        "state": "ended",
+        "start": "2025-12-01",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-12-01",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "REVIEW",
+            "checks": {
+              "minimum_3_calendar_months": "REVIEW",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "REVIEW",
+            "checks": {
+              "minimum_3_calendar_months": "REVIEW",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "missing_date",
+      "A": {
+        "state": "ended",
+        "start": null,
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-08-31",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "REVIEW",
+            "reason": "date unresolved or invalid"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [
+          "unresolved individual chronology/date",
+          "shared anchors unresolved"
+        ],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "invalid_interval_arity",
+      "A": {
+        "state": "ended",
+        "start": [
+          "2025-08-31"
+        ],
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-08-31",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "REVIEW",
+            "reason": "date unresolved or invalid"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [
+          "unresolved individual chronology/date",
+          "shared anchors unresolved"
+        ],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "approximate_start_robust_pass",
+      "A": {
+        "state": "ended",
+        "start": "2025-08",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-08",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-01",
+              "hi": "2025-08-31",
+              "precision": "month"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-01",
+              "hi": "2025-08-31",
+              "precision": "month"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "approximate_start_crosses_minimum",
+      "A": {
+        "state": "ended",
+        "start": "2025-09",
+        "end": "2025-12-15",
+        "response": "2025-12-20",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-09",
+        "end": "2025-12-15",
+        "response": "2025-12-20",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "REVIEW",
+            "checks": {
+              "minimum_3_calendar_months": "REVIEW",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-09-01",
+              "hi": "2025-09-30",
+              "precision": "month"
+            },
+            "endpoint": {
+              "lo": "2025-12-15",
+              "hi": "2025-12-15",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-20",
+              "hi": "2025-12-20",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "REVIEW",
+            "checks": {
+              "minimum_3_calendar_months": "REVIEW",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-09-01",
+              "hi": "2025-09-30",
+              "precision": "month"
+            },
+            "endpoint": {
+              "lo": "2025-12-15",
+              "hi": "2025-12-15",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-20",
+              "hi": "2025-12-20",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "approximate_start_definitely_short",
+      "A": {
+        "state": "ended",
+        "start": "2025-10",
+        "end": "2025-12-01",
+        "response": "2025-12-02",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-10",
+        "end": "2025-12-01",
+        "response": "2025-12-02",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "FAIL",
+      "result": {
+        "eligibility_cut_status": "FAIL",
+        "overall_temporal_status": "FAIL",
+        "individual": [
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "FAIL",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-10-01",
+              "hi": "2025-10-31",
+              "precision": "month"
+            },
+            "endpoint": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-02",
+              "hi": "2025-12-02",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "FAIL",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-10-01",
+              "hi": "2025-10-31",
+              "precision": "month"
+            },
+            "endpoint": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-02",
+              "hi": "2025-12-02",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "approximate_breakup_crosses_maximum",
+      "A": {
+        "state": "ended",
+        "start": "2024-01-01",
+        "end": [
+          "2024-04-28",
+          "2024-04-30"
+        ],
+        "response": "2025-04-29",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-01-01",
+        "end": [
+          "2024-04-28",
+          "2024-04-30"
+        ],
+        "response": "2025-04-29",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "REVIEW",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "REVIEW"
+            },
+            "start": {
+              "lo": "2024-01-01",
+              "hi": "2024-01-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-04-28",
+              "hi": "2024-04-30",
+              "precision": "interval"
+            },
+            "response": {
+              "lo": "2025-04-29",
+              "hi": "2025-04-29",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "REVIEW",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "REVIEW"
+            },
+            "start": {
+              "lo": "2024-01-01",
+              "hi": "2024-01-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-04-28",
+              "hi": "2024-04-30",
+              "precision": "interval"
+            },
+            "response": {
+              "lo": "2025-04-29",
+              "hi": "2025-04-29",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "approximate_breakup_event_relative_pass",
+      "A": {
+        "state": "ended",
+        "start": "2024-01-01",
+        "end": "2025-03",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-01-01",
+        "end": "2025-03",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-01-01",
+              "hi": "2024-01-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-03-01",
+              "hi": "2025-03-31",
+              "precision": "month"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-01-01",
+              "hi": "2024-01-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-03-01",
+              "hi": "2025-03-31",
+              "precision": "month"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "approximate_different_precision_same_event",
+      "A": {
+        "state": "ended",
+        "start": "2024-01-01",
+        "end": "2025-03",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-01-01",
+        "end": [
+          "2025-03-10",
+          "2025-03-20"
+        ],
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-01-01",
+              "hi": "2024-01-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-03-01",
+              "hi": "2025-03-31",
+              "precision": "month"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-01-01",
+              "hi": "2024-01-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-03-10",
+              "hi": "2025-03-20",
+              "precision": "interval"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "approximate_event_not_confirmed",
+      "A": {
+        "state": "ended",
+        "start": "2024-01-01",
+        "end": "2025-03",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-01-01",
+        "end": "2025-03",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": false,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-01-01",
+              "hi": "2024-01-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-03-01",
+              "hi": "2025-03-31",
+              "precision": "month"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-01-01",
+              "hi": "2024-01-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-03-01",
+              "hi": "2025-03-31",
+              "precision": "month"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [
+          "same breakup event not confirmed"
+        ],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "disagreement_not_averaged_or_union_excluded",
+      "A": {
+        "state": "ended",
+        "start": "2025-08-31",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2025-09-01",
+        "end": "2025-11-30",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "FAIL",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2025-09-01",
+              "hi": "2025-09-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [
+          "start anchors incompatible; no average/union exclusion"
+        ],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "breakup_disagreement_not_union_excluded",
+      "A": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-02",
+        "response": "2025-12-02",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-02",
+              "hi": "2024-12-02",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-02",
+              "hi": "2025-12-02",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [
+          "breakup anchors incompatible; no average/union exclusion"
+        ],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "unresolved_reconciliation",
+      "A": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": true,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": true,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [
+          "reconciliation/episode unresolved"
+        ],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "selected_resumed_episode_not_cumulative_old_start",
+      "A": {
+        "state": "current",
+        "start": "2025-11-01",
+        "end": null,
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": true,
+        "episode_resolved": true
+      },
+      "B": {
+        "state": "current",
+        "start": "2025-11-01",
+        "end": null,
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": true,
+        "episode_resolved": true
+      },
+      "expected_eligibility": "FAIL",
+      "result": {
+        "eligibility_cut_status": "FAIL",
+        "overall_temporal_status": "FAIL",
+        "individual": [
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "FAIL"
+            },
+            "start": {
+              "lo": "2025-11-01",
+              "hi": "2025-11-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "FAIL"
+            },
+            "start": {
+              "lo": "2025-11-01",
+              "hi": "2025-11-01",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "state_disagreement_at_response",
+      "A": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "current",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "current",
+        "start": "2025-08-31",
+        "end": null,
+        "response": "2025-11-30",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "REVIEW",
+      "result": {
+        "eligibility_cut_status": "REVIEW",
+        "overall_temporal_status": "REVIEW",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS"
+            },
+            "start": {
+              "lo": "2025-08-31",
+              "hi": "2025-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-11-30",
+              "hi": "2025-11-30",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [
+          "relationship status inconsistent at response"
+        ],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "UTC_midnight_local_A_B",
+      "A": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-02",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false
+      },
+      "expected_eligibility": "FAIL",
+      "result": {
+        "eligibility_cut_status": "FAIL",
+        "overall_temporal_status": "FAIL",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "FAIL",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "FAIL"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-02",
+              "hi": "2025-12-02",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    },
+    {
+      "id": "different_satisfaction_not_a_temporal_disagreement",
+      "A": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false,
+        "satisfaction_fictitious": 0
+      },
+      "B": {
+        "state": "ended",
+        "start": "2024-08-31",
+        "end": "2024-12-01",
+        "response": "2025-12-01",
+        "episode_id": "fictitious-episode",
+        "event_id": "fictitious-breakup",
+        "same_episode_confirmed": true,
+        "same_event_confirmed": true,
+        "state_at_response": "ended",
+        "reconciliation": false,
+        "episode_resolved": false,
+        "satisfaction_fictitious": 1
+      },
+      "expected_eligibility": "PASS",
+      "result": {
+        "eligibility_cut_status": "PASS",
+        "overall_temporal_status": "PASS",
+        "individual": [
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          },
+          {
+            "status": "PASS",
+            "checks": {
+              "minimum_3_calendar_months": "PASS",
+              "maximum_12_calendar_months_at_own_response": "PASS"
+            },
+            "start": {
+              "lo": "2024-08-31",
+              "hi": "2024-08-31",
+              "precision": "day"
+            },
+            "endpoint": {
+              "lo": "2024-12-01",
+              "hi": "2024-12-01",
+              "precision": "day"
+            },
+            "response": {
+              "lo": "2025-12-01",
+              "hi": "2025-12-01",
+              "precision": "day"
+            },
+            "satisfaction_scope": "relacion_completa"
+          }
+        ],
+        "review_reasons": [],
+        "member_anchor_intervals_preserved": true,
+        "satisfaction_scope": "relacion_completa",
+        "memory_validated": false,
+        "full_inclusion_or_collection_authorized": false
+      }
+    }
+  ],
+  "case_count": 29,
+  "checks": {
+    "calendar_2025-01-31_3": true,
+    "calendar_2024-02-29_12": true,
+    "calendar_2023-02-28_12": true,
+    "calendar_2023-11-30_3": true,
+    "calendar_2025-05-31_3": true,
+    "calendar_2000-02-29_12": true,
+    "direct_month_anniversary_not_iterated_clipping": true,
+    "minimum_not90days": true,
+    "maximum_not365days": true,
+    "backward_month_subtraction_not_inverse": true,
+    "current_uses_own_day": true,
+    "ended_uses_breakup": true,
+    "no_fixed_window": true,
+    "timestamp_requires_offset_and_zone_Europe/Madrid": true,
+    "timestamp_requires_offset_and_zone_None": true,
+    "invalid_civil_date_not_repaired": true,
+    "duration_endpoint_classification_matches_all_days": true,
+    "recency_endpoint_classification_matches_all_days": true
+  },
+  "check_count": 18,
+  "participants_read": false,
+  "models_trained": false,
+  "legacy_code_imported_or_changed": false,
+  "recall_validated": false,
+  "collection_ready": false,
+  "timezone_in_examples": "Europe/Madrid, explicit illustrative configuration",
+  "script_sha256": "f3fbdd8ac7ef812d4cf5408ada7873cb29af01d6c1304ae49aad21071fdf1f33"
+}

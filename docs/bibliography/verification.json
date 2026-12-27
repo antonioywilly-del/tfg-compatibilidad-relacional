@@ -1,0 +1,41 @@
+{
+  "originals_preserved": 15,
+  "new_pdfs": 19,
+  "total_pdfs": 34,
+  "pending_pdf_official_links": 8,
+  "references": 42,
+  "screened_candidates": 35,
+  "doi_duplicates": 0,
+  "byte_duplicates": 0,
+  "coverage": {
+    "1": {
+      "references": 4,
+      "pdfs": 2
+    },
+    "2": {
+      "references": 5,
+      "pdfs": 5
+    },
+    "3": {
+      "references": 4,
+      "pdfs": 2
+    },
+    "4": {
+      "references": 8,
+      "pdfs": 8
+    },
+    "5": {
+      "references": 8,
+      "pdfs": 6
+    },
+    "6": {
+      "references": 5,
+      "pdfs": 3
+    },
+    "7": {
+      "references": 5,
+      "pdfs": 5
+    }
+  },
+  "source_code_unchanged": "No se modificaron src, configs ni tests en esta revisión."
+}

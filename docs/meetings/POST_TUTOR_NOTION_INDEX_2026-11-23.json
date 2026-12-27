@@ -1,0 +1,992 @@
+{
+  "date": "2026-11-23",
+  "report": {
+    "id": "421512f7-b512-81e0-8dab-fa92c2eb467a",
+    "url": "https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a?pvs=204",
+    "properties": {
+      "title": "F1.16 — Acuerdos del acta y dirección del proyecto"
+    }
+  },
+  "research": {
+    "psych": {
+      "id": "421512f7-b512-8172-8c27-e1b13ad43e78",
+      "url": "https://app.notion.com/p/421512f7b51281728c27e1b13ad43e78?pvs=204",
+      "properties": {
+        "title": "Investigación — SEM, TIPI y selección de ítems"
+      },
+      "file": "research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md"
+    },
+    "integrity": {
+      "id": "421512f7-b512-81c9-8816-e2ff23710527",
+      "url": "https://app.notion.com/p/421512f7b51281c98816e2ff23710527?pvs=204",
+      "properties": {
+        "title": "Investigación — Recogida bilateral e integridad"
+      },
+      "file": "research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md"
+    },
+    "evaluation": {
+      "id": "421512f7-b512-81f6-be52-cf7877a0c56a",
+      "url": "https://app.notion.com/p/421512f7b51281f6be52cf7877a0c56a?pvs=204",
+      "properties": {
+        "title": "Investigación — Muestreo y comparador genético"
+      },
+      "file": "research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23.md"
+    }
+  },
+  "new_decisions": [
+    {
+      "id": "421512f7-b512-8155-9a6e-f2d07601822c",
+      "url": "https://app.notion.com/p/421512f7b51281559a6ef2d07601822c?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-032",
+        "ID repositorio": "DEC-032",
+        "Decisión": "Las entradas T0 deben referirse a antes del inicio de la relación, mediante autorrespuesta retrospectiva.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R05",
+        "Justificación": "Precisa DEC-011; no transforma el diseño en prospectivo ni fija una ventana previa de meses.",
+        "Problema": "T0 anterior al inicio",
+        "Área": "Dataset",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-8158-a740-d4add087ab4b",
+      "url": "https://app.notion.com/p/421512f7b5128158a740d4add087ab4b?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-033",
+        "ID repositorio": "DEC-033",
+        "Decisión": "Cada par no ordenado A/B aporta una sola observación de relación histórica.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R08",
+        "Justificación": "Concreta DEC-003 y Q14; la precedencia ante envíos repetidos y reconciliaciones se especificará en importación.",
+        "Problema": "Una observación por par",
+        "Área": "Dataset",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-818f-87d8-d1ff62478206",
+      "url": "https://app.notion.com/p/421512f7b512818f87d8d1ff62478206?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-034",
+        "ID repositorio": "DEC-034",
+        "Decisión": "Mantener códigos personales aleatorios estables entre relaciones y custodia separada de ML; IDs excluidos de X.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R10",
+        "Justificación": "Adopta el diseño de PROV-008; emisión, recuperación, roles y soporte de Forms requieren implementación.",
+        "Problema": "Identidad estable y separada",
+        "Área": "Dataset",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-8158-a8b0-ddbed1bfc1b3",
+      "url": "https://app.notion.com/p/421512f7b5128158a8b0ddbed1bfc1b3?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-035",
+        "ID repositorio": "DEC-035",
+        "Decisión": "Desarrollar y evaluar un modelo de medida/ecuaciones estructurales como vía para obtener Q, conservando satisfacción bilateral como operacionalización de partida.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R01 y R02",
+        "Justificación": "Nueva dirección metodológica; no hay modelo identificado ni fórmula aprobada. A/H/G/mínimo quedan como antecedentes o comparadores; H solo operativa en ingeniería v0.1.",
+        "Problema": "Estudiar SEM para construir Q",
+        "Área": "Machine Learning",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-811d-bd18-eee9ebcd88aa",
+      "url": "https://app.notion.com/p/421512f7b512811dbd18eee9ebcd88aa?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-036",
+        "ID repositorio": "DEC-036",
+        "Decisión": "Cambiar la dirección de BFI-2-S30 a TIPI-SPA de diez ítems por persona (veinte por díada).",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R03 y aclaración explícita del usuario 23-11-2026",
+        "Justificación": "Sustituye la candidatura principal de PROV-002. Deben fijarse copia española, clave, omisiones e instrucciones retrospectivas; no se inventa una versión de veinte ítems por persona.",
+        "Problema": "TIPI-SPA: 10 ítems por persona",
+        "Área": "Formulario",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-8186-bcf7-e9ced740ee08",
+      "url": "https://app.notion.com/p/421512f7b5128186bcf7e9ced740ee08?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-037",
+        "ID repositorio": "DEC-037",
+        "Decisión": "Mantener la propuesta actual de RAS española de siete ítems como línea de satisfacción a integrar en el diseño.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R02 y propuesta identificada en el registro R02",
+        "Justificación": "Ratifica la dirección de PROV-004, con copia, anclajes, clave, omisiones y referencia temporal todavía por fijar. El encargo posterior de reducción no crea una RAS abreviada validada.",
+        "Problema": "Mantener la línea RAS de satisfacción",
+        "Área": "Formulario",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-8162-b73c-f7e5df544e01",
+      "url": "https://app.notion.com/p/421512f7b5128162b73cf7e5df544e01?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-038",
+        "ID repositorio": "DEC-038",
+        "Decisión": "Investigar y realizar selección estadística de ítems con los datos del TFG para reducir la carga de personalidad, apego y satisfacción.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R04, extras y aclaración explícita del usuario 23-11-2026",
+        "Justificación": "Requiere recoger un pool candidato y definir criterios; selección de predictores solo dentro de train, y desarrollo del target con calibración/validación explícita. Una forma reducida resultante será experimental.",
+        "Problema": "Selección empírica de ítems",
+        "Área": "Formulario",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-81e0-801f-dcb73a841c7c",
+      "url": "https://app.notion.com/p/421512f7b51281e0801fdcb73a841c7c?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-039",
+        "ID repositorio": "DEC-039",
+        "Decisión": "Incluir relaciones con duración mínima de tres meses; si finalizaron, máximo doce meses desde la ruptura al responder.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. Extras y aclaración explícita del usuario 23-11-2026",
+        "Justificación": "Sustituye el mínimo histórico de un mes de DEC-010. No define el periodo T1 evaluado ni elimina recall bias; el contrato v0.1 es legado y necesita migración antes de datos reales.",
+        "Problema": "Elegibilidad: tres meses y ruptura hasta doce",
+        "Área": "Dataset",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-81fa-b455-c4195a9cf6ee",
+      "url": "https://app.notion.com/p/421512f7b51281fab455c4195a9cf6ee?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-040",
+        "ID repositorio": "DEC-040",
+        "Decisión": "Mantener las preguntas propias/características del par, plan analítico y tratamiento de sesgos existentes; conservar separación T0/T1, personas disjuntas y preprocesamiento/selección dentro de entrenamiento.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R14, R15 y R16",
+        "Justificación": "Mantener la dirección no adopta automáticamente los nuevos borradores del agente ni parámetros no acordados. Estratificación se estudiará subordinada a dependencia de personas.",
+        "Problema": "Mantener bloques y garantías de evaluación",
+        "Área": "Machine Learning",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-81ca-91d9-ebe9db5a5b89",
+      "url": "https://app.notion.com/p/421512f7b51281ca91d9ebe9db5a5b89?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-041",
+        "ID repositorio": "DEC-041",
+        "Decisión": "Preparar la consulta y documentación para el cauce de investigación humana de la UMA, incluida versión de entrega y publicación.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R11 y R22",
+        "Justificación": "El acuerdo encarga una acción; no constituye aprobación ética ni autorización para recoger o publicar. La actualización no envía mensajes.",
+        "Problema": "Preparar consulta al comité UMA",
+        "Área": "Ética",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-819f-86a0-c674f2bed011",
+      "url": "https://app.notion.com/p/421512f7b512819f86a0c674f2bed011?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-042",
+        "ID repositorio": "DEC-042",
+        "Decisión": "Esperar para concretar visión, ranking/fusión, asignación, Modern Hopfield y demo; retomarlos en sus fases una vez estabilizada la recogida principal.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. R17–R21",
+        "Justificación": "No se eliminan OBJ-05/06/07 ni F6–F9 del anteproyecto; siguen 296 horas previstas y arquitecturas abiertas.",
+        "Problema": "Diferir experimentos complementarios",
+        "Área": "Anteproyecto",
+        "date:Fecha:start": "2026-11-23"
+      }
+    },
+    {
+      "id": "421512f7-b512-8110-8a19-d852d2ff68da",
+      "url": "https://app.notion.com/p/421512f7b51281108a19d852d2ff68da?pvs=204",
+      "properties": {
+        "DEC-ID": "DEC-043",
+        "ID repositorio": "DEC-043",
+        "Decisión": "Incorporar el algoritmo genético como comparador por especificar en la línea de recomendación/asignación, frente a ranking/Hopfield y matching cuando corresponda.",
+        "Estado": "Confirmado",
+        "Fuente": "Acta rellenada R01–R22 y aclaraciones explícitas del usuario, registro 23-11-2026. Acción extra del acta",
+        "Justificación": "No se interpreta automáticamente «clasificación» como una tarea supervisada ni se selecciona un genético. Antes: objetivo, representación, restricciones, datos, presupuesto y baseline común.",
+        "Problema": "Añadir estudio comparativo genético",
+        "Área": "Matching",
+        "date:Fecha:start": "2026-11-23"
+      }
+    }
+  ],
+  "new_tasks": [
+    {
+      "id": "421512f7-b512-810e-8e18-dc89bb45581a",
+      "url": "https://app.notion.com/p/421512f7b512810e8e18dc89bb45581a?pvs=204",
+      "properties": {
+        "Tarea": "F1.18 — Especificar y comprobar la viabilidad del modelo de medida SEM",
+        "Estado": "Siguiente",
+        "Prioridad": "Alta",
+        "Área": "Machine Learning",
+        "Qué hay que hacer": "Dibujar qué significa Q, qué ítems T1 lo miden y cómo se conservarán las respuestas de ambos. Definir identificación, puntuación, calibración fuera de muestra y qué hacer si el modelo no es viable.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa"
+        ],
+        "Dependencias": [
+          "https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c",
+          "https://app.notion.com/p/400512f7b51281958306d3c7b776e62c"
+        ],
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F1.18; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      }
+    },
+    {
+      "id": "421512f7-b512-81f5-b03b-c5b7f4ab46c3",
+      "url": "https://app.notion.com/p/421512f7b51281f5b03bc5b7f4ab46c3?pvs=204",
+      "properties": {
+        "Tarea": "F1.19 — Definir TIPI y el protocolo de selección empírica de ítems",
+        "Estado": "Siguiente",
+        "Prioridad": "Alta",
+        "Área": "Formulario",
+        "Qué hay que hacer": "Preparar TIPI-SPA de 10 preguntas por persona y el conjunto candidato de apego/satisfacción. Explicar qué criterio seleccionará ítems con los datos del TFG y cómo se evaluará sin mirar el test.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa"
+        ],
+        "Dependencias": [
+          "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+          "https://app.notion.com/p/400512f7b5128187b94fc67bc7f47507",
+          "https://app.notion.com/p/400512f7b5128192a8e3e3a69047aaf4",
+          "https://app.notion.com/p/400512f7b512816c9bd6cd974cb42cab"
+        ],
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F1.19; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      }
+    },
+    {
+      "id": "421512f7-b512-8153-9bac-d2e47d98ca81",
+      "url": "https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81?pvs=204",
+      "properties": {
+        "Tarea": "F1.20 — Concretar T1 y la aplicación de los filtros de 3 y 12 meses",
+        "Estado": "Pendiente tutor",
+        "Prioridad": "Alta",
+        "Área": "Dataset",
+        "Qué hay que hacer": "Escribir qué periodo de satisfacción responde cada miembro, cómo se cuentan los 3 meses mínimos y los 12 meses desde la ruptura y cómo se resuelven respuestas con fechas o ventanas distintas.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa"
+        ],
+        "Dependencias": [
+          "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f",
+          "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea"
+        ],
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F1.20; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      }
+    },
+    {
+      "id": "421512f7-b512-81ce-b2a7-f4eee0ac8be0",
+      "url": "https://app.notion.com/p/421512f7b51281ceb2a7f4eee0ac8be0?pvs=204",
+      "properties": {
+        "Tarea": "F2.01 — Prototipar autorrespuesta bilateral y privacidad en Google Forms",
+        "Estado": "Siguiente",
+        "Prioridad": "Alta",
+        "Área": "Formulario",
+        "Qué hay que hacer": "Probar con datos ficticios cómo usar un único cuestionario para obtener las respuestas individuales de ambos y unirlas en una relación. Comprobar navegación, códigos y quién puede ver o cambiar respuestas.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59"
+        ],
+        "Dependencias": [
+          "https://app.notion.com/p/400512f7b51281018ac6f21c57c6ffcc",
+          "https://app.notion.com/p/400512f7b512814abe80d6d9fbd95e3e"
+        ],
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      }
+    },
+    {
+      "id": "421512f7-b512-81ff-b79b-d9b9176cd0c4",
+      "url": "https://app.notion.com/p/421512f7b51281ffb79bd9b9176cd0c4?pvs=204",
+      "properties": {
+        "Tarea": "F2.02 — Predefinir controles de calidad e integridad de las respuestas",
+        "Estado": "Siguiente",
+        "Prioridad": "Alta",
+        "Área": "Formulario",
+        "Qué hay que hacer": "Preparar reglas para detectar respuestas descuidadas, duplicados o incoherencias. Separar avisos para revisar de exclusiones justificadas y probarlas con casos ficticios.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59"
+        ],
+        "Dependencias": [
+          "https://app.notion.com/p/400512f7b5128157be64e70104412979",
+          "https://app.notion.com/p/400512f7b5128105afaede37933293c4"
+        ],
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.02; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      }
+    },
+    {
+      "id": "421512f7-b512-81b8-a573-ddf47ffb891a",
+      "url": "https://app.notion.com/p/421512f7b51281b8a573ddf47ffb891a?pvs=204",
+      "properties": {
+        "Tarea": "F2.03 — Migrar el contrato de ingeniería al protocolo real versionado",
+        "Estado": "Bloqueado",
+        "Prioridad": "Alta",
+        "Área": "Dataset",
+        "Qué hay que hacer": "Preparar la versión de datos que aplicará 3 meses y 12 meses, conservará ítems y versiones en privado y calculará las puntuaciones acordadas. El contrato antiguo no debe admitir datos reales.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59"
+        ],
+        "Dependencias": [
+          "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc"
+        ],
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F2.03; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      }
+    },
+    {
+      "id": "421512f7-b512-8199-84cc-e18ad3d915cf",
+      "url": "https://app.notion.com/p/421512f7b512819984cce18ad3d915cf?pvs=204",
+      "properties": {
+        "Tarea": "F3.01 — Diseñar captación, estratos y seguimiento de pérdidas",
+        "Estado": "Siguiente",
+        "Prioridad": "Alta",
+        "Área": "Dataset",
+        "Qué hay que hacer": "Definir a quién intentaremos llegar y qué grupos tienen sentido describir. Contar invitaciones y pérdidas cuando proceda, manteniendo personas disjuntas en la evaluación.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b512811ba7add307aec42dd7"
+        ],
+        "Dependencias": [
+          "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea",
+          "https://app.notion.com/p/400512f7b5128157be64e70104412979"
+        ],
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F3.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      }
+    },
+    {
+      "id": "421512f7-b512-81ac-b472-d8062a57055f",
+      "url": "https://app.notion.com/p/421512f7b51281acb472d8062a57055f?pvs=204",
+      "properties": {
+        "Tarea": "F7.01 — Precisar el comparador genético y su problema objetivo",
+        "Estado": "Backlog",
+        "Prioridad": "Media",
+        "Área": "Matching",
+        "Qué hay que hacer": "Antes de programar el genético, aclarar qué optimiza: selección de candidatos, ranking o asignación. Preparar una comparación justa con los métodos que resuelvan el mismo problema.",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281eca883c7cc1a8a7fd5"
+        ],
+        "Dependencias": [
+          "https://app.notion.com/p/400512f7b512813eb196f51d348e3b61"
+        ],
+        "Notas": "Acta revisada23-11 y aclaraciones explícitas. F7.01; dirección registrada en DEC-032–043. Trabajo pendiente, sin ejecución implícita."
+      }
+    }
+  ],
+  "new_bibliography": [
+    {
+      "id": "421512f7-b512-81a2-b0d3-fe518b6ed263",
+      "url": "https://app.notion.com/p/421512f7b51281a2b0d3fe518b6ed263?pvs=204",
+      "properties": {
+        "Título": "The common fate model for dyadic data: Variations of a theoretically important but underutilized model",
+        "Autores": "Thomas Ledermann; David A. Kenny",
+        "Año": 2012,
+        "DOI": "10.1037/a0026624",
+        "userDefined:URL": "https://doi.org/10.1037/a0026624",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "03. Modelo de datos y variables",
+        "Subtemas": [
+          "Datos diádicos",
+          "Calidad relacional",
+          "Psicometría y cuestionarios"
+        ],
+        "Resumen": "Artículo metodológico que desarrolla modelos diádicos de destino común y variaciones para representar influencias compartidas, distinguiéndolos de APIM.",
+        "Cómo aporta al TFG": "Modelo diádico compartido y distinción respecto de APIM; referencia central para concretar R01.",
+        "Hallazgos relevantes": "No define el Q del TFG ni convierte diferencias individuales en error irrelevante. Identificación y puntuación deben comprobarse en el modelo elegido.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «La parte compartida de dos respuestas no agota la calidad de una relación.». Aporte al TFG: Modelo diádico compartido y distinción respecto de APIM; referencia central para concretar R01. Límite: No define el Q del TFG ni convierte diferencias individuales en error irrelevante. Identificación y puntuación deben comprobarse en el modelo elegido. Lectura: Resumen, planteamiento y diagramas indexados del autor; sin lectura íntegra.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-81f2-b38d-c79111bd4816",
+      "url": "https://app.notion.com/p/421512f7b51281f2b38dc79111bd4816?pvs=204",
+      "properties": {
+        "Título": "Psychometric and Machine Learning Approaches to Reduce the Length of Scales",
+        "Autores": "Oscar Gonzalez",
+        "Año": 2021,
+        "DOI": "10.1080/00273171.2020.1781585",
+        "userDefined:URL": "https://doi.org/10.1080/00273171.2020.1781585",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Psicometría y cuestionarios",
+          "Validación cruzada",
+          "Optimización combinatoria"
+        ],
+        "Resumen": "Compara e ilustra selección psicométrica y métodos de ML para abreviar medidas, distinguiendo precisión del constructo y predicción del total.",
+        "Cómo aporta al TFG": "Distingue estimar un constructo de recuperar un total y ejemplifica selección, validación y estabilidad de ítems.",
+        "Hallazgos relevantes": "El ejemplo no estudia relaciones románticas retrospectivas ni determina un mínimo universal. No se adopta IRT, CAT o genético por citarlo.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Medir un constructo y reproducir su total son objetivos diferentes.». Aporte al TFG: Distingue estimar un constructo de recuperar un total y ejemplifica selección, validación y estabilidad de ítems. Límite: El ejemplo no estudia relaciones románticas retrospectivas ni determina un mínimo universal. No se adopta IRT, CAT o genético por citarlo. Lectura: Texto focalizado de métodos, procedimiento y discusión; sin suplementos.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-81ec-9210-e92d516af93f",
+      "url": "https://app.notion.com/p/421512f7b51281ec9210e92d516af93f?pvs=204",
+      "properties": {
+        "Título": "An evaluation of the consequences of using short measures of the Big Five personality traits",
+        "Autores": "Marcus Credé; Peter D. Harms; Sarah Niehorster; Andrea Gaye-Valentine",
+        "Año": 2012,
+        "DOI": "10.1037/a0027403",
+        "userDefined:URL": "https://doi.org/10.1037/a0027403",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Big Five",
+          "Personalidad",
+          "Psicometría y cuestionarios"
+        ],
+        "Resumen": "Estudio con dos muestras sobre consecuencias de usar medidas Big Five muy breves; encuentra costes especialmente relevantes con indicadores únicos.",
+        "Cómo aporta al TFG": "Evidencia de costes de medidas Big Five muy breves, especialmente de un ítem, para evaluar la reducción solicitada.",
+        "Hallazgos relevantes": "No demuestra que todo ítem único sea inválido ni estima el rendimiento de TIPI retrospectivo en este TFG.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Una pregunta puede ahorrar carga y perder información del rasgo.». Aporte al TFG: Evidencia de costes de medidas Big Five muy breves, especialmente de un ítem, para evaluar la reducción solicitada. Límite: No demuestra que todo ítem único sea inválido ni estima el rendimiento de TIPI retrospectivo en este TFG. Lectura: Resumen institucional de autores y metadatos; sin texto íntegro.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8174-89ed-c90755ac0a95",
+      "url": "https://app.notion.com/p/421512f7b512817489edc90755ac0a95?pvs=204",
+      "properties": {
+        "Título": "A two-study validation of a single-item measure of relationship satisfaction: RAS-1",
+        "Autores": "Flóra Fülöp; Beáta Bőthe; Éva Gál; Julie Youko Anne Cachia; Zsolt Demetrovics; Gábor Orosz",
+        "Año": 2022,
+        "DOI": "10.1007/s12144-020-00727-y",
+        "userDefined:URL": "https://doi.org/10.1007/s12144-020-00727-y",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Satisfacción de pareja",
+          "Psicometría y cuestionarios"
+        ],
+        "Resumen": "Dos estudios transversales examinan una versión de un ítem de RAS frente a siete preguntas y sus asociaciones con otros constructos.",
+        "Cómo aporta al TFG": "Antecedente específico para diseñar selección propia de satisfacción y examinar contenido además de estadísticas.",
+        "Hallazgos relevantes": "Diseño transversal, solapamiento ítem/total y supuestos de fiabilidad. No valida la futura reducción española retrospectiva del TFG.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Reducir satisfacción a un ítem exige estudiar contenido y error.». Aporte al TFG: Antecedente específico para diseñar selección propia de satisfacción y examinar contenido además de estadísticas. Límite: Diseño transversal, solapamiento ítem/total y supuestos de fiabilidad. No valida la futura reducción española retrospectiva del TFG. Lectura: Texto focalizado de medidas, análisis y limitaciones; sin réplica.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8136-8a74-e47843e94c7d",
+      "url": "https://app.notion.com/p/421512f7b51281368a74e47843e94c7d?pvs=204",
+      "properties": {
+        "Título": "Psychometric Evaluation of Single-Item Relationship Satisfaction, Love, Conflict, and Commitment Measures",
+        "Autores": "Sylvia Niehuis; Karsen Davis; Alan Reifman; Kenzi Callaway; Ali Luempert; C. Rebecca Oldham; Jayla Head; Emma Willis-Grossmann",
+        "Año": 2024,
+        "DOI": "10.1177/01461672221133693",
+        "userDefined:URL": "https://doi.org/10.1177/01461672221133693",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Satisfacción de pareja",
+          "Datos diádicos",
+          "Psicometría y cuestionarios"
+        ],
+        "Resumen": "Dos estudios evalúan medidas relacionales de un ítem; el primero sigue parejas en tres ocasiones y el segundo es una encuesta transversal.",
+        "Cómo aporta al TFG": "Evidencia relacional de medidas de un ítem, incluyendo un estudio longitudinal con ambos miembros de parejas.",
+        "Hallazgos relevantes": "Faltan ítems/análisis íntegros; resultados de población joven no validan recuerdo ni la forma española TFG. No añade amor o compromiso al target.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Un ítem puede funcionar en un contexto sin quedar validado para todos.». Aporte al TFG: Evidencia relacional de medidas de un ítem, incluyendo un estudio longitudinal con ambos miembros de parejas. Límite: Faltan ítems/análisis íntegros; resultados de población joven no validan recuerdo ni la forma española TFG. No añade amor o compromiso al target. Lectura: Resumen editorial y metadatos; cuerpo restringido, sin anexos.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8140-9548-efa0de3d14dc",
+      "url": "https://app.notion.com/p/421512f7b51281409548efa0de3d14dc?pvs=204",
+      "properties": {
+        "Título": "Sample Size Requirements for Structural Equation Models: An Evaluation of Power, Bias, and Solution Propriety",
+        "Autores": "Erika J. Wolf; Kelly M. Harrington; Shaunna L. Clark; Mark W. Miller",
+        "Año": 2013,
+        "DOI": "10.1177/0013164413495237",
+        "userDefined:URL": "https://doi.org/10.1177/0013164413495237",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "06. Evaluación y validación",
+        "Subtemas": [
+          "Muestras pequeñas e incertidumbre",
+          "Psicometría y cuestionarios",
+          "Datos diádicos"
+        ],
+        "Resumen": "Simulaciones Monte Carlo estudian cómo estructura, cargas, efectos y faltantes afectan potencia, sesgo y soluciones admisibles de SEM.",
+        "Cómo aporta al TFG": "Muestra por simulación la dependencia de necesidades de N respecto de estructura, cargas, efectos y faltantes.",
+        "Hallazgos relevantes": "No garantiza que 250–400 relaciones basten para el SEM aún no definido ni sustituye análisis de dependencia diádica.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «El tamaño necesario depende del modelo, no de una cifra universal.». Aporte al TFG: Muestra por simulación la dependencia de necesidades de N respecto de estructura, cargas, efectos y faltantes. Límite: No garantiza que 250–400 relaciones basten para el SEM aún no definido ni sustituye análisis de dependencia diádica. Lectura: Resumen y secciones indexadas de resultados/discusión; sin tablas completas.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8118-8e72-d8aeac213370",
+      "url": "https://app.notion.com/p/421512f7b51281188e72d8aeac213370?pvs=204",
+      "properties": {
+        "Título": "Computing and evaluating factor scores",
+        "Autores": "James W. Grice",
+        "Año": 2001,
+        "DOI": "10.1037/1082-989X.6.4.430",
+        "userDefined:URL": "https://doi.org/10.1037/1082-989X.6.4.430",
+        "Tipo": "Artículo",
+        "Prioridad": "Media",
+        "Tema": "03. Modelo de datos y variables",
+        "Subtemas": [
+          "Psicometría y cuestionarios",
+          "Calidad relacional"
+        ],
+        "Resumen": "Examina la indeterminación y los procedimientos de puntuación factorial y propone evaluar los scores antes de reutilizarlos estadísticamente.",
+        "Cómo aporta al TFG": "Advierte sobre determinación y evaluación de puntuaciones factoriales antes de reutilizarlas en otros análisis.",
+        "Hallazgos relevantes": "Su enfoque no proporciona un scorer diádico ni valida el target TFG; detalles de estimación deben revisarse íntegramente.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Obtener un score factorial no lo convierte en una etiqueta natural.». Aporte al TFG: Advierte sobre determinación y evaluación de puntuaciones factoriales antes de reutilizarlas en otros análisis. Límite: Su enfoque no proporciona un scorer diádico ni valida el target TFG; detalles de estimación deben revisarse íntegramente. Lectura: Resumen original indexado y metadatos; texto íntegro no recuperado.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-81b2-9c9f-ee5ca54ce8eb",
+      "url": "https://app.notion.com/p/421512f7b51281b29c9fee5ca54ce8eb?pvs=204",
+      "properties": {
+        "Título": "A very brief measure of the Big-Five personality domains",
+        "Autores": "Samuel D. Gosling; Peter J. Rentfrow; William B. Swann Jr.",
+        "Año": 2003,
+        "DOI": "10.1016/S0092-6566(03)00046-1",
+        "userDefined:URL": "https://gosling.psy.utexas.edu/wp-content/uploads/2014/09/JRP-03-tipi.pdf",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Big Five",
+          "Personalidad",
+          "Psicometría y cuestionarios"
+        ],
+        "Resumen": "Desarrolla y evalúa un inventario Big Five ultrabreve de diez ítems, dos por dominio, con un compromiso explícito entre brevedad y propiedades de medida.",
+        "Cómo aporta al TFG": "Diez ítems, cinco dominios y límites de la brevedad",
+        "Hallazgos relevantes": "No valida retrospectividad ni un subconjunto experimental",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «TIPI son diez ítems por persona y veinte respuestas por relación.». Aporte al TFG: Diez ítems, cinco dominios y límites de la brevedad Límite: No valida retrospectividad ni un subconjunto experimental Lectura: Resumen, construcción de Study 2 y consistencia/contenido; consulta focalizada.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-81ff-9d14-d8c694330101",
+      "url": "https://app.notion.com/p/421512f7b51281ff9d14d8c694330101?pvs=204",
+      "properties": {
+        "Título": "Translation and validation of the Ten-Item-Personality Inventory into Spanish and Catalan",
+        "Autores": "Vanessa Renau; Ursula Oberst; Samuel D. Gosling; Jordi Rusiñol; Andrés Chamarro",
+        "Año": 2013,
+        "DOI": "",
+        "userDefined:URL": "https://gosling.psy.utexas.edu/wp-content/uploads/2014/09/TIPI-SPA-CAT.pdf",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Big Five",
+          "Personalidad",
+          "Psicometría y cuestionarios"
+        ],
+        "Resumen": "Traduce y evalúa TIPI en castellano y catalán; identifica versiones españolas diferentes y una castellana revisada v2 con material de puntuación.",
+        "Cómo aporta al TFG": "Versiones españolas, diez ítems por persona y elección de copia reproducible",
+        "Hallazgos relevantes": "No mezclar traducciones ni transferir validez al encuadre T0 recordado",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «La copia y traducción elegidas importan tanto como el nombre TIPI.». Aporte al TFG: Versiones españolas, diez ítems por persona y elección de copia reproducible Límite: No mezclar traducciones ni transferir validez al encuadre T0 recordado Lectura: Resumen y método reconsultados; apéndice/clave identificados en F1.02.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8134-b2d4-e30060e3b06a",
+      "url": "https://app.notion.com/p/421512f7b5128134b2d4e30060e3b06a?pvs=204",
+      "properties": {
+        "Título": "Measuring personality traits with ultra-short scales: A study of the Ten Item Personality Inventory (TIPI) in a Spanish sample",
+        "Autores": "Estrella Romero; Paula Villar; J. Antonio Gómez-Fraguela; Laura López-Romero",
+        "Año": 2012,
+        "DOI": "10.1016/j.paid.2012.03.035",
+        "userDefined:URL": "https://doi.org/10.1016/j.paid.2012.03.035",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Big Five",
+          "Personalidad",
+          "Psicometría y cuestionarios"
+        ],
+        "Resumen": "Evalúa TIPI en 1.181 adultos españoles, con convergencia y submuestras para estabilidad y acuerdo entre informantes.",
+        "Cómo aporta al TFG": "Adaptación española distinta que exige identificar la copia",
+        "Hallazgos relevantes": "Sus resultados no pertenecen a la traducción de Renau",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Dos adaptaciones españolas de TIPI no son la misma versión.». Aporte al TFG: Adaptación española distinta que exige identificar la copia Límite: Sus resultados no pertenecen a la traducción de Renau Lectura: Resumen editorial y metadatos; sin texto íntegro.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8151-a9d3-de2075d65e7a",
+      "url": "https://app.notion.com/p/421512f7b5128151a9d3de2075d65e7a?pvs=204",
+      "properties": {
+        "Título": "Selection Bias in Web Surveys",
+        "Autores": "Jelke Bethlehem",
+        "Año": 2010,
+        "DOI": "10.1111/j.1751-5823.2010.00112.x",
+        "userDefined:URL": "https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2010.00112.x",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "07. Ética / privacidad / sesgos",
+        "Subtemas": [
+          "Sesgos y equidad",
+          "Muestras pequeñas e incertidumbre"
+        ],
+        "Resumen": "Artículo metodológico sobre sesgos de cobertura y autoselección en encuestas web y condiciones de posibles correcciones.",
+        "Cómo aporta al TFG": "Distingue cobertura y autoselección; examina correcciones de encuestas web.",
+        "Hallazgos relevantes": "No evalúa este formulario ni colaboración bilateral. No inferir representatividad por cuotas ni estimar magnitudes actuales de cobertura digital desde 2010.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Las cuotas no convierten una captación voluntaria en muestra probabilística.». Aporte al TFG: Distingue cobertura y autoselección; examina correcciones de encuestas web. Límite: No evalúa este formulario ni colaboración bilateral. No inferir representatividad por cuotas ni estimar magnitudes actuales de cobertura digital desde 2010. Lectura: Resumen editorial y metadatos; sin texto íntegro.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-81f3-aed2-d2c5f5d441cb",
+      "url": "https://app.notion.com/p/421512f7b51281f3aed2d2c5f5d441cb?pvs=204",
+      "properties": {
+        "Título": "Recalling Experiences: Looking at Momentary, Retrospective and Global Assessments of Relationship Satisfaction",
+        "Autores": "Caroline Zygar-Hoffmann; Felix D. Schönbrodt",
+        "Año": 2020,
+        "DOI": "10.1525/collabra.278",
+        "userDefined:URL": "https://online.ucpress.edu/collabra/article/6/1/7/113053/Recalling-Experiences-Looking-at-Momentary",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Satisfacción de pareja",
+          "Calidad relacional",
+          "Psicometría y cuestionarios"
+        ],
+        "Resumen": "Compara evaluaciones momentáneas, retrospectivas y globales de satisfacción en relaciones existentes durante periodos breves.",
+        "Cómo aporta al TFG": "Compara ESM, evaluación global y retrospectiva durante dos/cuatro semanas; diferencia patrones según ítem y satisfacción concurrente.",
+        "Hallazgos relevantes": "Relaciones existentes y periodos breves; no valida recuerdo T0 de exparejas ni umbral de doce meses. No exige añadir ESM al TFG.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Lo recordado, lo global y lo vivido momento a momento pueden diferir.». Aporte al TFG: Compara ESM, evaluación global y retrospectiva durante dos/cuatro semanas; diferencia patrones según ítem y satisfacción concurrente. Límite: Relaciones existentes y periodos breves; no valida recuerdo T0 de exparejas ni umbral de doce meses. No exige añadir ESM al TFG. Lectura: Resumen, métodos focales y resultados RQ2/RQ3; sin suplementos.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8103-8b59-d99c0df403ab",
+      "url": "https://app.notion.com/p/421512f7b51281038b59d99c0df403ab?pvs=204",
+      "properties": {
+        "Título": "A genetic algorithm for the generalised assignment problem",
+        "Autores": "P. C. Chu; J. E. Beasley",
+        "Año": 1997,
+        "DOI": "10.1016/S0305-0548(96)00032-9",
+        "userDefined:URL": "https://www.sciencedirect.com/science/article/pii/S0305054896000329",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "05. Recomendación y emparejamiento",
+        "Subtemas": [
+          "Optimización combinatoria",
+          "Reproducibilidad"
+        ],
+        "Resumen": "Presenta un algoritmo genético para el problema de asignación generalizada con capacidades y recursos de benchmark del autor.",
+        "Cómo aporta al TFG": "Antecedente genético para asignación con capacidades, factibilidad y mejora local; recurso de benchmark del autor.",
+        "Hallazgos relevantes": "Asignación generalizada, distinta del matching romántico uno-a-uno; resultados de optimización no acreditan satisfacción o interés humanos.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Una buena asignación matemática no demuestra compatibilidad humana.». Aporte al TFG: Antecedente genético para asignación con capacidades, factibilidad y mejora local; recurso de benchmark del autor. Límite: Asignación generalizada, distinta del matching romántico uno-a-uno; resultados de optimización no acreditan satisfacción o interés humanos. Lectura: Resumen indexado y página OR-Library del autor; artículo completo no leído.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8154-b10c-f655b52ab22e",
+      "url": "https://app.notion.com/p/421512f7b5128154b10cf655b52ab22e?pvs=204",
+      "properties": {
+        "Título": "Identifying Careless Responses in Survey Data",
+        "Autores": "Adam W. Meade; S. Bartholomew Craig",
+        "Año": 2012,
+        "DOI": "10.1037/a0028085",
+        "userDefined:URL": "https://doi.org/10.1037/a0028085",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Psicometría y cuestionarios",
+          "Sesgos y equidad"
+        ],
+        "Resumen": "Investiga detección de respuestas descuidadas y el comportamiento de distintos indicadores de calidad de respuesta.",
+        "Cómo aporta al TFG": "Fundamenta distinguir patrones e indicadores de descuido; velocidad o autodeclaración aisladas dejan casos sin detectar.",
+        "Hallazgos relevantes": "No valida filtros de TIPI ni estima pérdida en el TFG. No importar tasas, cortes o recogida nominal por recomendación del artículo.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Ningún indicador aislado identifica toda respuesta descuidada.». Aporte al TFG: Fundamenta distinguir patrones e indicadores de descuido; velocidad o autodeclaración aisladas dejan casos sin detectar. Límite: No valida filtros de TIPI ni estima pérdida en el TFG. No importar tasas, cortes o recogida nominal por recomendación del artículo. Lectura: Texto focalizado de resumen, métodos y recomendaciones; sin réplica.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-813e-8e3d-d1c4a70aaa42",
+      "url": "https://app.notion.com/p/421512f7b512813e8e3dd1c4a70aaa42?pvs=204",
+      "properties": {
+        "Título": "Caring about carelessness: Participant inattention and its effects on research",
+        "Autores": "Michael R. Maniaci; Ronald D. Rogge",
+        "Año": 2014,
+        "DOI": "10.1016/j.jrp.2013.09.008",
+        "userDefined:URL": "https://doi.org/10.1016/j.jrp.2013.09.008",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Psicometría y cuestionarios",
+          "Sesgos y equidad"
+        ],
+        "Resumen": "Examina inatención y sus consecuencias analíticas, distinguiéndola de deseabilidad social y considerando estrategias de cribado.",
+        "Cómo aporta al TFG": "Distingue inatención y deseabilidad social; muestra efectos analíticos y cautela al combinar índices de cribado.",
+        "Hallazgos relevantes": "No adoptar sus escalas, tasas o cortes sin evaluación. Agregar más filtros no asegura mayor calidad o potencia.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Descuido y deseabilidad social son problemas distintos.». Aporte al TFG: Distingue inatención y deseabilidad social; muestra efectos analíticos y cautela al combinar índices de cribado. Límite: No adoptar sus escalas, tasas o cortes sin evaluación. Agregar más filtros no asegura mayor calidad o potencia. Lectura: Texto focalizado de métodos y discusión; sin lectura exhaustiva.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-810b-bfa2-feb8ed3e7bd5",
+      "url": "https://app.notion.com/p/421512f7b512810bbfa2feb8ed3e7bd5?pvs=204",
+      "properties": {
+        "Título": "Response Speed and Response Consistency as Mutually Validating Indicators of Data Quality in Online Samples",
+        "Autores": "Dustin Wood; P. D. Harms; Graham H. Lowman; Justin A. DeSimone",
+        "Año": 2017,
+        "DOI": "10.1177/1948550617703168",
+        "userDefined:URL": "https://journals.sagepub.com/doi/10.1177/1948550617703168",
+        "Tipo": "Artículo",
+        "Prioridad": "Media",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Psicometría y cuestionarios",
+          "Reproducibilidad"
+        ],
+        "Resumen": "Estudia velocidad y consistencia como indicadores complementarios de calidad de datos en muestras online.",
+        "Cómo aporta al TFG": "Relaciona velocidad/consistencia y posible distorsión de asociaciones; recurso para profundizar antes de diseñar filtros.",
+        "Hallazgos relevantes": "El resultado de un segundo por ítem no se importa como umbral TFG. Timestamps de envío de Forms no miden duración.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «La marca de envío no mide el tiempo que alguien tardó en responder.». Aporte al TFG: Relaciona velocidad/consistencia y posible distorsión de asociaciones; recurso para profundizar antes de diseñar filtros. Límite: El resultado de un segundo por ítem no se importa como umbral TFG. Timestamps de envío de Forms no miden duración. Lectura: Resumen editorial y metadatos; texto completo restringido.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-81aa-89fd-ef274af701ea",
+      "url": "https://app.notion.com/p/421512f7b51281aa89fdef274af701ea?pvs=204",
+      "properties": {
+        "Título": "Evaluating the Construct Validity of Instructional Manipulation Checks as Measures of Careless Responding to Surveys",
+        "Autores": "Mark C. Ramsey; Nathan A. Bowling; Preston S. Menke",
+        "Año": 2024,
+        "DOI": "10.1177/01466216241284293",
+        "userDefined:URL": "https://journals.sagepub.com/doi/10.1177/01466216241284293",
+        "Tipo": "Artículo",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Psicometría y cuestionarios",
+          "Sesgos y equidad"
+        ],
+        "Resumen": "Evalúa la validez de constructo de comprobaciones de instrucciones como indicadores de respuestas descuidadas.",
+        "Cómo aporta al TFG": "Evidencia crítica sobre validez de instructional manipulation checks como cribado; matiza adoptar preguntas trampa como solución automática.",
+        "Hallazgos relevantes": "Resultados sobre el tipo de comprobación estudiado, no todos los controles breves posibles ni este formulario.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Una pregunta trampa también necesita evidencia de validez.». Aporte al TFG: Evidencia crítica sobre validez de instructional manipulation checks como cribado; matiza adoptar preguntas trampa como solución automática. Límite: Resultados sobre el tipo de comprobación estudiado, no todos los controles breves posibles ni este formulario. Lectura: Resumen editorial y metadatos; sin texto íntegro.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-8128-aa94-e84132f2be68",
+      "url": "https://app.notion.com/p/421512f7b5128128aa94e84132f2be68?pvs=204",
+      "properties": {
+        "Título": "Show questions based on answers",
+        "Autores": "Google, Google Docs Editors Help",
+        "DOI": "",
+        "userDefined:URL": "https://support.google.com/docs/answer/141062",
+        "Tipo": "Documentación",
+        "Prioridad": "Alta",
+        "Tema": "02. Diseño del dataset",
+        "Subtemas": [
+          "Datos diádicos",
+          "Reproducibilidad"
+        ],
+        "Resumen": "Ayuda oficial de Forms sobre dirigir respuestas de opción múltiple o desplegable a distintas secciones.",
+        "Cómo aporta al TFG": "Documenta ramificación por opción múltiple/desplegable hacia secciones.",
+        "Hallazgos relevantes": "La ramificación no se documenta como autenticación ni control privado de acceso entre miembros. Debe probarse el flujo real.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Ramificar el formulario no autentica quién responde.». Aporte al TFG: Documenta ramificación por opción múltiple/desplegable hacia secciones. Límite: La ramificación no se documenta como autenticación ni control privado de acceso entre miembros. Debe probarse el flujo real. Lectura: Ayuda oficial pertinente; flujo de cuenta real no probado.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-81f7-b7fc-d8e2f13cac62",
+      "url": "https://app.notion.com/p/421512f7b51281f7b7fcd8e2f13cac62?pvs=204",
+      "properties": {
+        "Título": "Class FormResponse",
+        "Autores": "Google for Developers, Apps Script",
+        "DOI": "",
+        "userDefined:URL": "https://developers.google.com/apps-script/reference/forms/form-response",
+        "Tipo": "Documentación",
+        "Prioridad": "Alta",
+        "Tema": "07. Ética / privacidad / sesgos",
+        "Subtemas": [
+          "Privacidad y consentimiento",
+          "Datos diádicos",
+          "Reproducibilidad"
+        ],
+        "Resumen": "Referencia oficial de Apps Script para ID, marcas de envío, correo y enlaces precargados o de edición de respuestas.",
+        "Cómo aporta al TFG": "Distingue enlace precargado, enlace de edición, ID de respuesta y marca de envío.",
+        "Hallazgos relevantes": "Precarga no acredita identidad. Compartir enlace de edición puede permitir cambios según acceso; el correo puede pasar al editor. Verificar en cuenta real con casos ficticios.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Un enlace precargado y un enlace de edición dan capacidades distintas.». Aporte al TFG: Distingue enlace precargado, enlace de edición, ID de respuesta y marca de envío. Límite: Precarga no acredita identidad. Compartir enlace de edición puede permitir cambios según acceso; el correo puede pasar al editor. Verificar en cuenta real con casos ficticios. Lectura: Métodos y advertencias oficiales pertinentes; sin implementación.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-819a-b172-e327e36921ef",
+      "url": "https://app.notion.com/p/421512f7b512819ab172e327e36921ef?pvs=204",
+      "properties": {
+        "Título": "Subcomité de Investigación Humana: Funcionamiento",
+        "Autores": "Universidad de Málaga, Subcomité de Investigación Humana",
+        "DOI": "",
+        "userDefined:URL": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/funcionamiento/",
+        "Tipo": "Documentación",
+        "Prioridad": "Alta",
+        "Tema": "07. Ética / privacidad / sesgos",
+        "Subtemas": [
+          "Privacidad y consentimiento",
+          "Documentación de datos y modelos"
+        ],
+        "Resumen": "Guía oficial sobre funcionamiento y cauce de solicitudes del Subcomité de Investigación Humana de la Universidad de Málaga.",
+        "Cómo aporta al TFG": "Localiza cauce TFG mediante Gestor de Peticiones y datos de tutor, firma y evaluación.",
+        "Hallazgos relevantes": "No demuestra trámite presentado, competencia confirmada o informe favorable. No promete plazo de resolución.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «Preparar la solicitud no equivale a obtener un informe favorable.». Aporte al TFG: Localiza cauce TFG mediante Gestor de Peticiones y datos de tutor, firma y evaluación. Límite: No demuestra trámite presentado, competencia confirmada o informe favorable. No promete plazo de resolución. Lectura: Cuerpo oficial pertinente; sin expediente ni Gestor autenticado.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    },
+    {
+      "id": "421512f7-b512-81c1-8313-f650a6d86a0e",
+      "url": "https://app.notion.com/p/421512f7b51281c18313f650a6d86a0e?pvs=204",
+      "properties": {
+        "Título": "Subcomité de Investigación Humana: Instrucciones",
+        "Autores": "Universidad de Málaga, Subcomité de Investigación Humana",
+        "DOI": "",
+        "userDefined:URL": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/instrucciones-y-documentacion/instrucciones/",
+        "Tipo": "Documentación",
+        "Prioridad": "Alta",
+        "Tema": "07. Ética / privacidad / sesgos",
+        "Subtemas": [
+          "Privacidad y consentimiento",
+          "Documentación de datos y modelos"
+        ],
+        "Resumen": "Instrucciones oficiales sobre competencia y condiciones de revisión previa del Subcomité de Investigación Humana de la UMA.",
+        "Cómo aporta al TFG": "Permite comprobar competencia antes de solicitar: excluye proyectos con reclutamiento iniciado y otros supuestos.",
+        "Hallazgos relevantes": "No resuelve la ruta concreta del TFG ni clasifica automáticamente instrumentos psicológicos como clínicos. Confirmar captación territorial y contenido final.",
+        "Estado lectura": "Leyendo",
+        "NOTAS": "Idea para recordar: «La ruta de revisión se aclara antes de iniciar reclutamiento.». Aporte al TFG: Permite comprobar competencia antes de solicitar: excluye proyectos con reclutamiento iniciado y otros supuestos. Límite: No resuelve la ruta concreta del TFG ni clasifica automáticamente instrumentos psicológicos como clínicos. Confirmar captación territorial y contenido final. Lectura: Cuerpo oficial; articulado del reglamento enlazado no recuperado.",
+        "Sección de memoria": [
+          "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+        ]
+      }
+    }
+  ],
+  "weekly": {
+    "id": "421512f7-b512-8125-bc8a-ca89f28bd598",
+    "url": "https://app.notion.com/p/421512f7b5128125bc8aca89f28bd598?pvs=204",
+    "properties": {
+      "Semana": "23–29 de noviembre de 2026 — acta y ampliación (corte23-11)",
+      "Estado general": "Acta consolidada:12decisiones y8tareas nuevas;21referencias añadidas (63total). F1:19Completado y7abiertas/26. F1/F2En progreso, sin datos ni modelos reales.",
+      "Problemas": "Pendientes modeloSEM, pool/criterio de selección, copia/clave de escalas, ventanaT1, cómputo temporal y condiciones institucionales. v0.1legado no admite casos reales.",
+      "Próximo objetivo": "En paralelo: especificaciónSEM e ítems, expedienteUMA y prototipo bilateral con casos ficticios. Después versiónreal, comprobación/piloto e importación; no reclutar aún.",
+      "date:Fecha inicio:start": "2026-11-23",
+      "date:Fecha fin:start": "2026-11-29"
+    }
+  },
+  "documentary_reports": {
+    "f107": {
+      "id": "421512f7-b512-81da-98bd-c0f9cdff3c28",
+      "url": "https://app.notion.com/p/421512f7b51281da98bdc0f9cdff3c28",
+      "file": "INCLUSION_AND_RECRUITMENT_PROPOSAL.md"
+    },
+    "f108": {
+      "id": "421512f7-b512-8190-9619-d91491995867",
+      "url": "https://app.notion.com/p/421512f7b51281909619d91491995867",
+      "file": "IDENTITY_AND_SPLIT_PROTOCOL.md"
+    },
+    "f109": {
+      "id": "421512f7-b512-811d-afbc-cccee0ed02ad",
+      "url": "https://app.notion.com/p/421512f7b512811dafbccccee0ed02ad?pvs=204",
+      "file": "VARIABLE_PAIR_FEATURE_AUDIT.md"
+    },
+    "f113": {
+      "id": "421512f7-b512-81f9-a3a3-f45e417deca6",
+      "url": "https://app.notion.com/p/421512f7b51281f9a3a3f45e417deca6?pvs=204",
+      "file": "BIAS_AND_GENERALIZATION_PLAN.md"
+    },
+    "f114": {
+      "id": "421512f7-b512-816a-8f33-fd06a6148a5c",
+      "url": "https://app.notion.com/p/421512f7b512816a8f33fd06a6148a5c?pvs=204",
+      "file": "VISUAL_RANKING_HOPFIELD_QUESTIONS.md"
+    },
+    "f115": {
+      "id": "421512f7-b512-815d-b372-d212f64edaa4",
+      "url": "https://app.notion.com/p/421512f7b512815db372d212f64edaa4?pvs=204",
+      "file": "DATA_MANAGEMENT_PROTOCOL_DRAFT.md"
+    },
+    "f111": {
+      "id": "421512f7-b512-81f9-8258-ee90d6227c01",
+      "url": "https://app.notion.com/p/421512f7b51281f98258ee90d6227c01?pvs=204",
+      "file": "RESEARCH_EXPERIMENT_MATRIX.md"
+    },
+    "f112": {
+      "id": "421512f7-b512-8116-949a-de50d5b3f881",
+      "url": "https://app.notion.com/p/421512f7b5128116949ade50d5b3f881?pvs=204",
+      "file": "EVALUATION_AND_FREEZE_PLAN.md"
+    },
+    "f116": {
+      "id": "421512f7-b512-81e0-8dab-fa92c2eb467a",
+      "url": "https://app.notion.com/p/421512f7b51281e08dabfa92c2eb467a?pvs=204",
+      "file": "POST_TUTOR_PROJECT_UPDATE_2026-11-23.md"
+    },
+    "f117": {
+      "id": "421512f7-b512-81be-b8bc-db936e4423ca",
+      "url": "https://app.notion.com/p/421512f7b51281beb8bcdb936e4423ca?pvs=204",
+      "file": "F2_HANDOFF_DRAFT.md"
+    }
+  }
+}

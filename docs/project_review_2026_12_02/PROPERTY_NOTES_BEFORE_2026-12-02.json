@@ -1,0 +1,792 @@
+{
+  "date": "2026-12-02",
+  "scope": "Fresh per-page properties before assigned mutations; source database_before snapshots remain unchanged",
+  "records": [
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b512810ca4eac053acdcb4fc",
+      "title": "Diseño del dataset",
+      "properties": {
+        "Capítulo": "Diseño del dataset",
+        "Estado": "Borrador",
+        "Experimentos": [
+          "https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23"
+        ],
+        "Notas": "02-11-2026: aporte parcial F1.06 sobre temporalidad retrospectiva y alternativas T1, pendiente del tutor. <mention url=\"https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e\">Informe F1.06 — Instrucciones T0 y ventanas T1</mention>.<br /><br />Historial conservado:<br />24-10-2026: aporte parcial de F1.01 — Constructos, variables y roles del dataset. Matriz de 33 filas y correspondencia de 225 variables disponibles. Borrador parcial, pendiente de redacción completa y revisión del tutor. Informe: <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention><br /><br />Historial de configuración:<br />Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 4,
+        "Tareas relacionadas": [
+          "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+          "https://app.notion.com/p/3ea512f7b51281e4b3ecf549d7a451da",
+          "https://app.notion.com/p/3ea512f7b51281d99e91c683108e17db",
+          "https://app.notion.com/p/3ea512f7b51281bb9c80ddd7107f7d69",
+          "https://app.notion.com/p/3ea512f7b51281e0b1d0cad641982c26",
+          "https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736",
+          "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+          "https://app.notion.com/p/400512f7b5128187b94fc67bc7f47507",
+          "https://app.notion.com/p/400512f7b5128192a8e3e3a69047aaf4",
+          "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f",
+          "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea",
+          "https://app.notion.com/p/400512f7b51281018ac6f21c57c6ffcc",
+          "https://app.notion.com/p/400512f7b5128105afaede37933293c4",
+          "https://app.notion.com/p/400512f7b512814abe80d6d9fbd95e3e"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512810ca4eac053acdcb4fc"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b512811bae73d0e031cbf0be",
+      "title": "Matching y Hopfield",
+      "properties": {
+        "Capítulo": "Matching y Hopfield",
+        "Estado": "Sin empezar",
+        "Experimentos": [
+          "https://app.notion.com/p/3ea512f7b51281088390f47a6c4a07a8",
+          "https://app.notion.com/p/3ea512f7b51281d8869fec01bfcecb93"
+        ],
+        "Notas": "Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 7,
+        "Referencias": [
+          "https://app.notion.com/p/3ea512f7b51281a1a8c0f7eb252ccd2a",
+          "https://app.notion.com/p/3ea512f7b512812d852dd6a090bd1e19",
+          "https://app.notion.com/p/3ea512f7b51281bcaf5ffff40497309f",
+          "https://app.notion.com/p/3ea512f7b51281399b8efebddf429fbf",
+          "https://app.notion.com/p/3ea512f7b51281678082e28aafbf8cc8",
+          "https://app.notion.com/p/3ea512f7b51281cd9b3aea132d632e6a",
+          "https://app.notion.com/p/3ea512f7b5128166b24febf6ceed42a6"
+        ],
+        "Tareas relacionadas": [
+          "https://app.notion.com/p/400512f7b512813eb196f51d348e3b61"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512811bae73d0e031cbf0be"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b512812bbb8bcbd898948911",
+      "title": "Limitaciones",
+      "properties": {
+        "Capítulo": "Limitaciones",
+        "Estado": "Sin empezar",
+        "Experimentos": [
+          "https://app.notion.com/p/3ea512f7b51281a9b43cd63bdf4ff354",
+          "https://app.notion.com/p/3ea512f7b51281608a79d58b901199df",
+          "https://app.notion.com/p/3ea512f7b51281a0ab2dd1ced7bc9a3c"
+        ],
+        "Notas": "Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 11,
+        "Tareas relacionadas": [
+          "https://app.notion.com/p/400512f7b5128157be64e70104412979"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512812bbb8bcbd898948911"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b512813e88ddcebd10b66db4",
+      "title": "Modelos de compatibilidad",
+      "properties": {
+        "Capítulo": "Modelos de compatibilidad",
+        "Estado": "Borrador",
+        "Experimentos": [
+          "https://app.notion.com/p/3ea512f7b51281a89a2efdcddb83f087",
+          "https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23",
+          "https://app.notion.com/p/3ea512f7b51281e783d1d2dc1543744a"
+        ],
+        "Notas": "26-10-2026: aporte parcial de F1.05, definición de Q y sensibilidad. Propuesta condicional A; H operativa v0.1 preservada, sin selección aprobada ni nuevos entrenamientos. Informe: <mention url=\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\">Informe F1.05 — Definición y alternativas del target Q</mention><br /><br />Historial conservado:<br />Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 5,
+        "Tareas relacionadas": [
+          "https://app.notion.com/p/3ea512f7b51281e5a704e7a39933ccbc",
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b5128107b4c1ee1d8b68aa0e",
+          "https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512813e88ddcebd10b66db4"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b5128155a51cea74e94172cf",
+      "title": "Experimento visual",
+      "properties": {
+        "Capítulo": "Experimento visual",
+        "Estado": "Sin empezar",
+        "Experimentos": [
+          "https://app.notion.com/p/3ea512f7b51281ee8078cbe4f61f6fac"
+        ],
+        "Notas": "Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 6,
+        "Referencias": [
+          "https://app.notion.com/p/3ea512f7b5128144b055c4df9d282b9c"
+        ],
+        "Tareas relacionadas": [
+          "https://app.notion.com/p/400512f7b512813eb196f51d348e3b61"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b5128155a51cea74e94172cf"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b5128173a085f1d02a860265",
+      "title": "Aplicación",
+      "properties": {
+        "Capítulo": "Aplicación",
+        "Estado": "Sin empezar",
+        "Notas": "Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 8,
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b5128173a085f1d02a860265"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b5128180904be28afae5a5c7",
+      "title": "Estado del arte",
+      "properties": {
+        "Capítulo": "Estado del arte",
+        "Estado": "Borrador",
+        "Notas": "Estado vigente al 24-10-2026: capítulo Borrador con síntesis F1.10 y ampliaciones focalizadas de F1.02, F1.03 y F1.04 entregadas. Pendiente de revisión académica y del tutor. Registro de trazabilidad: <mention url=\"https://app.notion.com/p/403512f7b512810e8abde80e6de5bce9\">19–25 de octubre de 2026 — avance de F1 (corte 24-10)</mention><br /><br />Historial conservado de configuración y entrega:<br />Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.<br /><br />Actualización 23-10-2026: síntesis F1.10 entregada, con citas a las 42 referencias, comparación de diseños y lagunas de evidencia. Texto de trabajo pendiente de revisión académica; no se registra revisión del tutor.",
+        "Orden": 2,
+        "Referencias": [
+          "https://app.notion.com/p/3ea512f7b5128144b055c4df9d282b9c",
+          "https://app.notion.com/p/3ea512f7b51281a1a8c0f7eb252ccd2a",
+          "https://app.notion.com/p/3ea512f7b512812d852dd6a090bd1e19",
+          "https://app.notion.com/p/3ea512f7b51281bcaf5ffff40497309f",
+          "https://app.notion.com/p/3ea512f7b51281399b8efebddf429fbf",
+          "https://app.notion.com/p/3ea512f7b51281678082e28aafbf8cc8",
+          "https://app.notion.com/p/3ea512f7b51281cd9b3aea132d632e6a",
+          "https://app.notion.com/p/3ea512f7b5128166b24febf6ceed42a6",
+          "https://app.notion.com/p/3fa512f7b51281d28efadc57e6698405",
+          "https://app.notion.com/p/3fa512f7b51281ffa93bc4b71b46ff97",
+          "https://app.notion.com/p/3fa512f7b5128107a4cac310a1c787d8",
+          "https://app.notion.com/p/3fa512f7b512817a87b0d962ebfd4de1",
+          "https://app.notion.com/p/3fa512f7b51281cf8e10dc1a4ca485ab",
+          "https://app.notion.com/p/3fa512f7b51281d1979efab6f9835fb9",
+          "https://app.notion.com/p/3fa512f7b51281d0b6e3c8d244426e96",
+          "https://app.notion.com/p/3fa512f7b5128167b518ca19278057e3",
+          "https://app.notion.com/p/3fa512f7b5128167bc05c3e88f877c7c",
+          "https://app.notion.com/p/3fa512f7b5128132ab99e838747aaa88",
+          "https://app.notion.com/p/3fa512f7b512815e84d1ddb0d88a53fb",
+          "https://app.notion.com/p/3fa512f7b51281ff87bbe443ed5b94af",
+          "https://app.notion.com/p/3fa512f7b51281128c0dc5b713d0c58f",
+          "https://app.notion.com/p/3fa512f7b512811d938cc746ebfeb729",
+          "https://app.notion.com/p/3fa512f7b512816f9b36f3ea46ee7ff3",
+          "https://app.notion.com/p/3fa512f7b5128101beb1dc53a23da04f",
+          "https://app.notion.com/p/3fa512f7b512816bbd50c386456582f0",
+          "https://app.notion.com/p/3fa512f7b51281b594e0d2681a142706",
+          "https://app.notion.com/p/3fa512f7b51281799df8d90585459a53",
+          "https://app.notion.com/p/3fa512f7b51281a9bd0de691777aeaea",
+          "https://app.notion.com/p/3fa512f7b51281ef88a6f613eaaf8af5",
+          "https://app.notion.com/p/3fa512f7b5128145a0c5d65cb69b0914",
+          "https://app.notion.com/p/3fa512f7b5128123837bcc10a9aaf63b",
+          "https://app.notion.com/p/3fa512f7b51281b98e1ef6a8e5a59adf",
+          "https://app.notion.com/p/3fa512f7b51281b29468caa134382f7d",
+          "https://app.notion.com/p/3fa512f7b51281edbfa1c86eb104e6de",
+          "https://app.notion.com/p/3fa512f7b51281269ee9e6c7a278df07",
+          "https://app.notion.com/p/3fa512f7b512813285e9e8c3c63b770a",
+          "https://app.notion.com/p/3fa512f7b512812f913bda4fe33432a5",
+          "https://app.notion.com/p/3fa512f7b512819282beff3deee64c38",
+          "https://app.notion.com/p/3fa512f7b51281b3b424e3e88091e3db",
+          "https://app.notion.com/p/3fa512f7b51281989bfbfb2a66c816b6",
+          "https://app.notion.com/p/3fa512f7b512817fbc36e53e58c17afd",
+          "https://app.notion.com/p/3fa512f7b51281be9e54db4d08a3bc0a",
+          "https://app.notion.com/p/421512f7b51281a2b0d3fe518b6ed263",
+          "https://app.notion.com/p/421512f7b51281f2b38dc79111bd4816",
+          "https://app.notion.com/p/421512f7b51281ec9210e92d516af93f",
+          "https://app.notion.com/p/421512f7b512817489edc90755ac0a95",
+          "https://app.notion.com/p/421512f7b51281368a74e47843e94c7d",
+          "https://app.notion.com/p/421512f7b51281409548efa0de3d14dc",
+          "https://app.notion.com/p/421512f7b51281188e72d8aeac213370",
+          "https://app.notion.com/p/421512f7b51281b29c9fee5ca54ce8eb",
+          "https://app.notion.com/p/421512f7b51281ff9d14d8c694330101",
+          "https://app.notion.com/p/421512f7b5128134b2d4e30060e3b06a",
+          "https://app.notion.com/p/421512f7b5128151a9d3de2075d65e7a",
+          "https://app.notion.com/p/421512f7b51281f3aed2d2c5f5d441cb",
+          "https://app.notion.com/p/421512f7b51281038b59d99c0df403ab",
+          "https://app.notion.com/p/421512f7b5128154b10cf655b52ab22e",
+          "https://app.notion.com/p/421512f7b512813e8e3dd1c4a70aaa42",
+          "https://app.notion.com/p/421512f7b512810bbfa2feb8ed3e7bd5",
+          "https://app.notion.com/p/421512f7b51281aa89fdef274af701ea",
+          "https://app.notion.com/p/421512f7b5128128aa94e84132f2be68",
+          "https://app.notion.com/p/421512f7b51281f7b7fcd8e2f13cac62",
+          "https://app.notion.com/p/421512f7b512819ab172e327e36921ef",
+          "https://app.notion.com/p/421512f7b51281c18313f650a6d86a0e"
+        ],
+        "Tareas relacionadas": [
+          "https://app.notion.com/p/3ea512f7b5128145a23ecd4ebefa2885",
+          "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+          "https://app.notion.com/p/400512f7b5128187b94fc67bc7f47507",
+          "https://app.notion.com/p/400512f7b5128192a8e3e3a69047aaf4",
+          "https://app.notion.com/p/400512f7b512810c90fcc4b9d68be37f"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b51281898df4cec9f2025cae",
+      "title": "Discusión",
+      "properties": {
+        "Capítulo": "Discusión",
+        "Estado": "Sin empezar",
+        "Experimentos": [
+          "https://app.notion.com/p/3ea512f7b51281e783d1d2dc1543744a",
+          "https://app.notion.com/p/3ea512f7b51281a9b43cd63bdf4ff354",
+          "https://app.notion.com/p/3ea512f7b51281608a79d58b901199df",
+          "https://app.notion.com/p/3ea512f7b51281a0ab2dd1ced7bc9a3c"
+        ],
+        "Notas": "Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 10,
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281898df4cec9f2025cae"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b51281c49f7ff38daaa405d4",
+      "title": "Conclusiones",
+      "properties": {
+        "Capítulo": "Conclusiones",
+        "Estado": "Sin empezar",
+        "Notas": "Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 12,
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281c49f7ff38daaa405d4"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b51281c8afe1fede8b5b64f0",
+      "title": "Metodología",
+      "properties": {
+        "Capítulo": "Metodología",
+        "Estado": "Borrador",
+        "Notas": "02-11-2026: aporte parcial F1.06 sobre temporalidad retrospectiva y alternativas T1, pendiente del tutor. <mention url=\"https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e\">Informe F1.06 — Instrucciones T0 y ventanas T1</mention>.<br /><br />Historial conservado:<br />26-10-2026: aporte parcial de F1.05, definición de Q y sensibilidad. Propuesta condicional A; H operativa v0.1 preservada, sin selección aprobada ni nuevos entrenamientos. Informe: <mention url=\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\">Informe F1.05 — Definición y alternativas del target Q</mention><br /><br />Historial conservado:<br />24-10-2026: aporte parcial de F1.01 — Marco temporal, unidad de análisis y uso permitido de información. Matriz de 33 filas y correspondencia de 225 variables disponibles. Borrador parcial, pendiente de redacción completa y revisión del tutor. Informe: <mention url=\"https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665\">Informe F1.01 — Matriz de constructos y momentos T0/T1</mention><br /><br />Historial de configuración:<br />Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 3,
+        "Tareas relacionadas": [
+          "https://app.notion.com/p/3ea512f7b512817c8b5ddbf30902060c",
+          "https://app.notion.com/p/3ea512f7b51281a3ba10ea5b8c6862e1",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736",
+          "https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c",
+          "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f",
+          "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea",
+          "https://app.notion.com/p/400512f7b51281018ac6f21c57c6ffcc",
+          "https://app.notion.com/p/400512f7b5128105afaede37933293c4",
+          "https://app.notion.com/p/400512f7b51281958306d3c7b776e62c",
+          "https://app.notion.com/p/400512f7b512816c9bd6cd974cb42cab",
+          "https://app.notion.com/p/400512f7b5128157be64e70104412979",
+          "https://app.notion.com/p/400512f7b512814abe80d6d9fbd95e3e",
+          "https://app.notion.com/p/400512f7b512810baad9c94b8fffcd21",
+          "https://app.notion.com/p/400512f7b512810fababfc88d1a6f259"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281c8afe1fede8b5b64f0"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b51281ef95c7df9867638d60",
+      "title": "Introducción",
+      "properties": {
+        "Capítulo": "Introducción",
+        "Estado": "Sin empezar",
+        "Notas": "Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 1,
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281ef95c7df9867638d60"
+      }
+    },
+    {
+      "family": "Memoria",
+      "id": "3ea512f7b51281fe872cf29ef6b5b7d1",
+      "title": "Experimentos y resultados",
+      "properties": {
+        "Capítulo": "Experimentos y resultados",
+        "Estado": "Sin empezar",
+        "Experimentos": [
+          "https://app.notion.com/p/3ea512f7b51281a89a2efdcddb83f087",
+          "https://app.notion.com/p/3ea512f7b51281c0829af4cccdf57b23",
+          "https://app.notion.com/p/3ea512f7b51281e783d1d2dc1543744a",
+          "https://app.notion.com/p/3ea512f7b51281a9b43cd63bdf4ff354",
+          "https://app.notion.com/p/3ea512f7b51281608a79d58b901199df",
+          "https://app.notion.com/p/3ea512f7b51281a0ab2dd1ced7bc9a3c",
+          "https://app.notion.com/p/3ea512f7b51281ee8078cbe4f61f6fac",
+          "https://app.notion.com/p/3ea512f7b51281088390f47a6c4a07a8",
+          "https://app.notion.com/p/3ea512f7b51281d8869fec01bfcecb93"
+        ],
+        "Notas": "Estructura inicial; no se ha redactado este capítulo ni existe revisión del tutor registrada.",
+        "Orden": 9,
+        "Tareas relacionadas": [
+          "https://app.notion.com/p/400512f7b51281958306d3c7b776e62c",
+          "https://app.notion.com/p/400512f7b512816c9bd6cd974cb42cab"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "date:Revisión tutor:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281fe872cf29ef6b5b7d1"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b512812197b3e69d7504baf0",
+      "title": "Experimentos de compatibilidad completados",
+      "properties": {
+        "Entregable asociado": "Experimentos de compatibilidad completados",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281c69f49f6fa3f2856b2"
+        ],
+        "Hito": "Experimentos de compatibilidad completados",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b5128107b4c1ee1d8b68aa0e"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512812197b3e69d7504baf0"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b512812e93f5c86a2fc7b34e",
+      "title": "Integración multimodal completada",
+      "properties": {
+        "Entregable asociado": "Integración multimodal completada",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281eca883c7cc1a8a7fd5"
+        ],
+        "Hito": "Integración multimodal completada",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512812e93f5c86a2fc7b34e"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b512813fb6b6d808e0816ac6",
+      "title": "Anteproyecto entregado",
+      "properties": {
+        "Entregable asociado": "Anteproyecto presentado V2.1",
+        "Estado": "Completado",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa"
+        ],
+        "Hito": "Anteproyecto entregado",
+        "Notas": "Cumplimiento confirmado por el usuario en comunicación del 2026-10-15. No se infiere fecha exacta de presentación ni aprobación administrativa. Documento firmado conservado localmente; marco en la página Anteproyecto presentado — alcance de referencia.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512813fb6b6d808e0816ac6"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b51281529ae7ea439ecf5f59",
+      "title": "100 relaciones recopiladas",
+      "properties": {
+        "Entregable asociado": "100 relaciones recopiladas",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b512811ba7add307aec42dd7"
+        ],
+        "Hito": "100 relaciones recopiladas",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281529ae7ea439ecf5f59"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b51281718ba8fa20ff7c85cb",
+      "title": "Piloto completado",
+      "properties": {
+        "Entregable asociado": "Piloto completado",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59"
+        ],
+        "Hito": "Piloto completado",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b51281d99e91c683108e17db"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281718ba8fa20ff7c85cb"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b5128173b141ccf0fd182e09",
+      "title": "Formulario validado",
+      "properties": {
+        "Entregable asociado": "Formulario validado",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281b796eded2b2b747f59"
+        ],
+        "Hito": "Formulario validado",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+          "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+          "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+          "https://app.notion.com/p/3ea512f7b51281e4b3ecf549d7a451da"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b5128173b141ccf0fd182e09"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b512817faf88ceaf5c83b331",
+      "title": "Aplicación funcional",
+      "properties": {
+        "Entregable asociado": "Aplicación funcional",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b5128145b8b4e0e91f950ed6"
+        ],
+        "Hito": "Aplicación funcional",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512817faf88ceaf5c83b331"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b5128189a43ac6f08f0f29d8",
+      "title": "Hopfield evaluado",
+      "properties": {
+        "Entregable asociado": "Hopfield evaluado",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281559101ead1a97cbe9c"
+        ],
+        "Hito": "Hopfield evaluado",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b5128189a43ac6f08f0f29d8"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b512819f9362c91bec992d09",
+      "title": "Dataset definitivo",
+      "properties": {
+        "Entregable asociado": "Dataset definitivo",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b512811ba7add307aec42dd7"
+        ],
+        "Hito": "Dataset definitivo",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b51281bb9c80ddd7107f7d69"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b512819f9362c91bec992d09"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b51281cf9e85ff1622e7a4bc",
+      "title": "Baseline completado",
+      "properties": {
+        "Entregable asociado": "Baseline completado",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281c69f49f6fa3f2856b2"
+        ],
+        "Hito": "Baseline completado",
+        "Notas": "Pendiente baseline con datos reales. Existe verificación sintética; no cierra este hito.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281cf9e85ff1622e7a4bc"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b51281d7ab26de0d826b9322",
+      "title": "250 relaciones recopiladas",
+      "properties": {
+        "Entregable asociado": "250 relaciones recopiladas",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b512811ba7add307aec42dd7"
+        ],
+        "Hito": "250 relaciones recopiladas",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "Tareas": [
+          "https://app.notion.com/p/3ea512f7b51281e0b1d0cad641982c26"
+        ],
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281d7ab26de0d826b9322"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b51281da8389e687dae34974",
+      "title": "Experimento visual completado",
+      "properties": {
+        "Entregable asociado": "Experimento visual completado",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b51281ea9037c569b1973f25"
+        ],
+        "Hito": "Experimento visual completado",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281da8389e687dae34974"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b51281dfadb6c111f0dfee9d",
+      "title": "Memoria final",
+      "properties": {
+        "Entregable asociado": "Memoria final",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b512810a91cbed9408429ab9"
+        ],
+        "Hito": "Memoria final",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281dfadb6c111f0dfee9d"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b51281e685a5d70ea0343e5d",
+      "title": "Defensa",
+      "properties": {
+        "Entregable asociado": "Defensa",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b512810a91cbed9408429ab9"
+        ],
+        "Hito": "Defensa",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281e685a5d70ea0343e5d"
+      }
+    },
+    {
+      "family": "Hitos",
+      "id": "3ea512f7b51281eaabe5f6b24de07774",
+      "title": "Primer borrador de memoria",
+      "properties": {
+        "Entregable asociado": "Primer borrador de memoria",
+        "Estado": "Pendiente",
+        "Fase": [
+          "https://app.notion.com/p/3ea512f7b512810a91cbed9408429ab9"
+        ],
+        "Hito": "Primer borrador de memoria",
+        "Notas": "Fecha objetivo y cumplimiento pendientes de confirmar.",
+        "date:Fecha objetivo:is_datetime": 0,
+        "url": "https://app.notion.com/p/3ea512f7b51281eaabe5f6b24de07774"
+      }
+    },
+    {
+      "family": "Preguntas",
+      "id": "3ea512f7b512811eab2cd126d3246f1c",
+      "title": "¿Cuál debería ser la longitud máxima razonable del formulario?",
+      "properties": {
+        "Decisión resultante": [
+          "https://app.notion.com/p/403512f7b51281c58b38c3bec835b7db",
+          "https://app.notion.com/p/403512f7b512815bbea1e460f7f6b31e",
+          "https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c"
+        ],
+        "Estado": "Pendiente",
+        "Pregunta": "¿Cuál debería ser la longitud máxima razonable del formulario?",
+        "Respuesta": "Se acuerda reducir estadísticamente ítems con datos del TFG (DEC-038), pero no se ha fijado tiempo máximo ni pool/criterio. TIPI10porpersona confirmado. La carga inicial incluye el pool candidato; desarrollo de F1.19 pendiente.",
+        "date:Fecha creación:is_datetime": 0,
+        "date:Fecha creación:start": "2026-09-29",
+        "url": "https://app.notion.com/p/3ea512f7b512811eab2cd126d3246f1c",
+        "Área": "Formulario"
+      }
+    },
+    {
+      "family": "Preguntas",
+      "id": "3ea512f7b51281518cd4f3659a108ff4",
+      "title": "¿Qué requisitos éticos/formales exige la UMA?",
+      "properties": {
+        "Estado": "Pendiente",
+        "Pregunta": "¿Qué requisitos éticos/formales exige la UMA?",
+        "Respuesta": "24-11-2026 — Fuentes oficiales verificadas: tutor como IP/firma; cuatro modelosPDF preparados; [contactoceuma@uma.es](mailto:contactoceuma@uma.es),952134204 y GestorCEUMA; [DPDdpo@uma.es](mailto:DPDdpo@uma.es). Usuario confirma España,18+enambosmomentos y no reclutamiento/piloto. Expediente y consulta preparados; competencia concreta/cuenta/custodia/instrumentos/firmas/presentación/respuesta pendientes. <mention url=\"https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed\">Expediente ético UMA — Solicitud preparada y pasos de presentación</mention>",
+        "date:Fecha creación:is_datetime": 0,
+        "date:Fecha creación:start": "2026-09-29",
+        "url": "https://app.notion.com/p/3ea512f7b51281518cd4f3659a108ff4",
+        "Área": "Ética"
+      }
+    },
+    {
+      "family": "Preguntas",
+      "id": "3ea512f7b5128180b16ce6fcaf7ed235",
+      "title": "¿Utilizar solo satisfacción como target o también compromiso y confianza?",
+      "properties": {
+        "Decisión resultante": [
+          "https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c",
+          "https://app.notion.com/p/405512f7b51281e7b49dca345f305814"
+        ],
+        "Estado": "Respondida",
+        "Pregunta": "¿Utilizar solo satisfacción como target o también compromiso y confianza?",
+        "Respuesta": "R01/R02 mantienen satisfacción bilateral como operacionalización de partida y encargan estudiar SEM para Q (DEC-035/037). No se acuerda añadir compromiso/confianza; permanecen reservas inactivas. Modelo de medida exacto pendiente en F1.18.",
+        "date:Fecha creación:is_datetime": 0,
+        "date:Fecha creación:start": "2026-09-29",
+        "url": "https://app.notion.com/p/3ea512f7b5128180b16ce6fcaf7ed235",
+        "Área": "Machine Learning"
+      }
+    },
+    {
+      "family": "Preguntas",
+      "id": "3ea512f7b512819e9dcdef245229c016",
+      "title": "¿Qué instrumento breve utilizar para apego?",
+      "properties": {
+        "Decisión resultante": [
+          "https://app.notion.com/p/403512f7b512815bbea1e460f7f6b31e"
+        ],
+        "Estado": "Pendiente",
+        "Pregunta": "¿Qué instrumento breve utilizar para apego?",
+        "Respuesta": "R04 y aclaración del usuario encargan selección estadística de ítems con datosTFG; no identifican todavía instrumento/pool de apego, constructo ni regla de selección. F1.19 lo especificará, con evaluación reservada.",
+        "date:Fecha creación:is_datetime": 0,
+        "date:Fecha creación:start": "2026-09-29",
+        "url": "https://app.notion.com/p/3ea512f7b512819e9dcdef245229c016",
+        "Área": "Formulario"
+      }
+    },
+    {
+      "family": "Preguntas",
+      "id": "3ea512f7b51281a18e5eddd2667b135d",
+      "title": "¿Qué escala usar para satisfacción relacional?",
+      "properties": {
+        "Decisión resultante": [
+          "https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c"
+        ],
+        "Estado": "Respondida",
+        "Pregunta": "¿Qué escala usar para satisfacción relacional?",
+        "Respuesta": "R02 mantiene la propuesta identificada en el registro: línea española RAS7 (DEC-037). Copia exacta, anclajes, clave, omisiones y ventana son implementación pendiente en cierre de instrumentos; reducción posterior será experimental.",
+        "date:Fecha creación:is_datetime": 0,
+        "date:Fecha creación:start": "2026-09-29",
+        "url": "https://app.notion.com/p/3ea512f7b51281a18e5eddd2667b135d",
+        "Área": "Formulario"
+      }
+    },
+    {
+      "family": "Preguntas",
+      "id": "3ea512f7b51281e89f69de6fc5d83f7f",
+      "title": "¿Cómo construir exactamente la variable objetivo?",
+      "properties": {
+        "Decisión resultante": [
+          "https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c",
+          "https://app.notion.com/p/405512f7b51281e7b49dca345f305814"
+        ],
+        "Estado": "Pendiente",
+        "Pregunta": "¿Cómo construir exactamente la variable objetivo?",
+        "Respuesta": "R01 cambia la dirección a desarrollo de modelo de medida/SEM (DEC-035), sin fórmula ni indicadores/restricciones definidos. F1.18 debe comprobar identificación, dependencia A/B, calibración y validación; A/H/G/mínimo siguen como comparadores.",
+        "date:Fecha creación:is_datetime": 0,
+        "date:Fecha creación:start": "2026-09-29",
+        "url": "https://app.notion.com/p/3ea512f7b51281e89f69de6fc5d83f7f",
+        "Área": "Machine Learning"
+      }
+    },
+    {
+      "family": "Preguntas",
+      "id": "3ea512f7b51281fa9c74f773c22bb287",
+      "title": "¿Qué arquitectura concreta de Modern Hopfield utilizar?",
+      "properties": {
+        "Estado": "Pendiente",
+        "Pregunta": "¿Qué arquitectura concreta de Modern Hopfield utilizar?",
+        "Respuesta": "R20 acuerda esperar: arquitectura Hopfield diferida a F8, sin eliminar el objetivo experimental. Primero definir tarea, banco, relevancia independiente y baseline; DEC-042.",
+        "date:Fecha creación:is_datetime": 0,
+        "date:Fecha creación:start": "2026-09-29",
+        "url": "https://app.notion.com/p/3ea512f7b51281fa9c74f773c22bb287",
+        "Área": "Hopfield"
+      }
+    },
+    {
+      "family": "Recursos",
+      "id": "3fa512f7b51281e0a007c2300af7dc89",
+      "title": "Anteproyecto presentado V2.1 — marco del proyecto",
+      "properties": {
+        "Descripción": "Fuente principal de alcance: siete objetivos, cuatro entregables, diez fases, 296 horas y stack. PDF firmado conservado íntegro en Entregables local, sin subir firmas. Adopción comunicada por el usuario el 2026-10-15.",
+        "Estado": "Disponible",
+        "Recurso": "Anteproyecto presentado V2.1 — marco del proyecto",
+        "Tipo": "Documentación",
+        "url": "https://app.notion.com/p/3fa512f7b51281e0a007c2300af7dc89",
+        "userDefined:URL": "https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6?pvs=204",
+        "Área": "Anteproyecto"
+      }
+    },
+    {
+      "family": "Recursos",
+      "id": "3ea512f7b512813c8e14fd5dab62b845",
+      "title": "Repositorio local del TFG",
+      "properties": {
+        "Descripción": "D:TFG. Código, tests, configuraciones y scripts. No hay URL GitHub confirmada.",
+        "Estado": "Disponible",
+        "Recurso": "Repositorio local del TFG",
+        "Tipo": "Repositorio",
+        "url": "https://app.notion.com/p/3ea512f7b512813c8e14fd5dab62b845",
+        "userDefined:URL": "",
+        "Área": "Documentación"
+      }
+    },
+    {
+      "family": "Recursos",
+      "id": "3ea512f7b51281aaaf85e58362abdf60",
+      "title": "Contrato y linaje de variables v0.1",
+      "properties": {
+        "Descripción": "configs/relationship.schema.json y configs/feature\\_registry.json. 153 campos y 72 derivados; no contiene registros de participantes.",
+        "Estado": "Disponible",
+        "Recurso": "Contrato y linaje de variables v0.1",
+        "Tipo": "Documentación",
+        "url": "https://app.notion.com/p/3ea512f7b51281aaaf85e58362abdf60",
+        "userDefined:URL": "",
+        "Área": "Dataset"
+      }
+    },
+    {
+      "family": "Recursos",
+      "id": "3ea512f7b51281b8969ed0f4379e34dc",
+      "title": "Bibliografía local aportada",
+      "properties": {
+        "Descripción": "Ocho PDF en D:TFGBibliografía. Se registran metadatos de lectura; no se redistribuyen archivos automáticamente.",
+        "Estado": "Disponible",
+        "Recurso": "Bibliografía local aportada",
+        "Tipo": "Paper",
+        "url": "https://app.notion.com/p/3ea512f7b51281b8969ed0f4379e34dc",
+        "userDefined:URL": "",
+        "Área": "Bibliografía"
+      }
+    },
+    {
+      "family": "Recursos",
+      "id": "3ea512f7b51281fdbb68def9e99aef28",
+      "title": "Documentación metodológica local",
+      "properties": {
+        "Descripción": "D:TFGdocs: decisiones, dataset, formulario, arquitectura, ética y experimentos. Fuente de verdad técnica versionable.",
+        "Estado": "Disponible",
+        "Recurso": "Documentación metodológica local",
+        "Tipo": "Documentación",
+        "url": "https://app.notion.com/p/3ea512f7b51281fdbb68def9e99aef28",
+        "userDefined:URL": "",
+        "Área": "Documentación"
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "review_cut": "2026-12-02",
+  "execution_date": "2026-12-03",
+  "completed_through": 10,
+  "total": 69,
+  "records": [
+    {
+      "id": "3ea512f7b512815cad25c9ae0fac7e1f",
+      "db": "Formulario TFG",
+      "title": "Persona B — Consentimiento informado individual",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Fuente",
+        "Notas"
+      ],
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-815c-ad25-c9ae0fac7e1f"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512815d928fc8b326dafaa2",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué distancia máxima aproximada entre residencias aceptarías al iniciar una relación? (km; no responde si no puedes concretarlo)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-815d-928f-c8b326dafaa2"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512815e98aad07fdd220157",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué importancia tenía conservar tus amistades propias? (1 ninguna; 3 intermedia; 5 mucha)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-815e-98aa-d07fdd220157"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128162acc3cfdf7438c7a9",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Cuál era la edad mínima que preferías para una posible pareja adulta?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8162-acc3-cfdf7438c7a9"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b5128165a7cee19dcc20aaad",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Tienes 18 años o más?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Fuente",
+        "Pregunta",
+        "Notas"
+      ],
+      "reason": [
+        "Vigencia y condición de diseño legado",
+        "Mayoría de edad en ambos momentos ya confirmada"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8165-a7ce-e19dcc20aaad"
+      },
+      "isError": false
+    }
+  ]
+}

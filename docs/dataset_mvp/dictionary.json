@@ -1,0 +1,3986 @@
+{
+  "design_version": "0.2-draft",
+  "date": "2026-12-03",
+  "collection_ready": false,
+  "scoring_ready": false,
+  "core_is_validated_reduction": false,
+  "sources": [
+    "https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665",
+    "https://app.notion.com/p/403512f7b512818d992cd3856fa9bc53"
+  ],
+  "counts": {
+    "legacy_variables": 225,
+    "current_notion_annex_rows": 214,
+    "t0_core_source_fields_per_person": 60,
+    "t0_core_question_groups_if_multiselect": 49,
+    "ras_items_per_person": 7,
+    "psychometric_items_per_person": 29,
+    "extension_source_fields_per_person": 20
+  },
+  "primary_keys": {
+    "relaciones": [
+      "relationship_id"
+    ],
+    "control_respuesta": [
+      "relationship_id",
+      "person_id"
+    ],
+    "t0_persona": [
+      "relationship_id",
+      "person_id"
+    ],
+    "t1_persona": [
+      "relationship_id",
+      "person_id"
+    ],
+    "derivados_par": [
+      "relationship_id",
+      "feature_version"
+    ]
+  },
+  "fields": [
+    {
+      "table": "t0_persona",
+      "name": "relationship_id",
+      "role": "KEY",
+      "dtype": "string",
+      "description": "Código seudónimo de relación; nunca predictor",
+      "tier": "core",
+      "nullable": false,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t0_persona",
+      "name": "person_id",
+      "role": "KEY",
+      "dtype": "string",
+      "description": "Código personal estable; nunca predictor",
+      "tier": "core",
+      "nullable": false,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t0_persona",
+      "name": "edad",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: edad",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:edad"
+      ],
+      "domain": ">=18, sin techo poblacional fijado",
+      "unit": "años cumplidos antes del inicio",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "zona",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: zona",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:zona"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "estudios",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: estudios",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:estudios"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "situacion_laboral",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: situacion_laboral",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:situacion_laboral"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "sector_profesional",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: sector_profesional",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:sector_profesional"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "modelo_relacion",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: modelo_relacion",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:modelo_relacion"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "objetivo_relacional",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: objetivo_relacional",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:objetivo_relacional"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "deseo_hijos",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: deseo_hijos",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:deseo_hijos"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "actitud_matrimonio",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: actitud_matrimonio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:actitud_matrimonio"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ritmo_relacion",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: ritmo_relacion",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:ritmo_relacion"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "contacto_deseado",
+      "role": "T0_RAW",
+      "dtype": "ordered_category",
+      "description": "Autorrespuesta referida a antes del inicio: contacto_deseado",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:contacto_deseado"
+      ],
+      "domain": [
+        "menos_semanal",
+        "semanal",
+        "varias_semana",
+        "diario",
+        "varias_dia"
+      ],
+      "unit": "categorías homólogas de frecuencia, propuesta",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "encuentros_deseados",
+      "role": "T0_RAW",
+      "dtype": "number",
+      "description": "Autorrespuesta referida a antes del inicio: encuentros_deseados",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:encuentros_deseados"
+      ],
+      "domain": "0..7, propuesta",
+      "unit": "días/semana",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "independencia_deseada",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: independencia_deseada",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:independencia_deseada"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_familia",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_familia",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_familia"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_independencia",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_independencia",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_independencia"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_actividades_sociales",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_actividades_sociales"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_cine",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_cine"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_cultura",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_cultura"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_deporte",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_deporte"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_gastronomia",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_gastronomia"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_lectura",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_lectura"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_musica",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_musica"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_naturaleza",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_naturaleza"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_ocio_nocturno",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_ocio_nocturno"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_tecnologia",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_tecnologia"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_viajes",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_viajes"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "interes_videojuegos",
+      "role": "T0_RAW",
+      "dtype": "boolean",
+      "description": "Selección de afición previa; null si bloque omitido",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:interes_videojuegos"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_rutina",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_rutina",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_rutina"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "frecuencia_ocio_nocturno",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: frecuencia_ocio_nocturno",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:frecuencia_ocio_nocturno"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "necesidad_autonomia",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: necesidad_autonomia",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:necesidad_autonomia"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "estilo_conflicto",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: estilo_conflicto",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:estilo_conflicto"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_edad_min",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_edad_min",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_edad_min"
+      ],
+      "domain": ">=18; mínimo <= máximo cuando ambos están declarados",
+      "unit": "años",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_edad_max",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_edad_max",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_edad_max"
+      ],
+      "domain": ">=18; mínimo <= máximo cuando ambos están declarados",
+      "unit": "años",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "distancia_maxima_km",
+      "role": "T0_RAW",
+      "dtype": "number",
+      "description": "Autorrespuesta referida a antes del inicio: distancia_maxima_km",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:distancia_maxima_km"
+      ],
+      "domain": ">=0; indiferencia separada de ausente",
+      "unit": "km",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_hijos",
+      "role": "T0_RAW",
+      "dtype": "category_set",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_hijos",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_hijos"
+      ],
+      "domain": "Conjunto de categorías aceptadas de la variable propia homóloga; cualquiera explícito",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_objetivo_relacional",
+      "role": "T0_RAW",
+      "dtype": "category_set",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_objetivo_relacional",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_objetivo_relacional"
+      ],
+      "domain": "Conjunto de categorías aceptadas de la variable propia homóloga; cualquiera explícito",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "centralidad_trabajo",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: centralidad_trabajo",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:centralidad_trabajo"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "espacio_personal",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: espacio_personal",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:espacio_personal"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "flexibilidad",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: flexibilidad",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:flexibilidad"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "horario_vital",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: horario_vital",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:horario_vital"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "integracion_familiar",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: integracion_familiar",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:integracion_familiar"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "limites_amistades",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: limites_amistades",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:limites_amistades"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "limites_tiempo_individual",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: limites_tiempo_individual",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:limites_tiempo_individual"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "movilidad_geografica",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: movilidad_geografica",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:movilidad_geografica"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_mascotas",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_mascotas",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_mascotas"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_ocio_nocturno_pareja",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_ocio_nocturno_pareja",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_ocio_nocturno_pareja"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_rutina_pareja",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_rutina_pareja",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_rutina_pareja"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "preferencia_valor_familia_pareja",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: preferencia_valor_familia_pareja",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:preferencia_valor_familia_pareja"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "privacidad_deseada",
+      "role": "T0_RAW",
+      "dtype": "category",
+      "description": "Autorrespuesta referida a antes del inicio: privacidad_deseada",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:privacidad_deseada"
+      ],
+      "domain": "Categorías propias pendientes de redacción/congelación",
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_aventura",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_aventura",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_aventura"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_carrera",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_carrera",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_carrera"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_crecimiento_personal",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_crecimiento_personal",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_crecimiento_personal"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_estabilidad",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_estabilidad",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_estabilidad"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_salud",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_salud",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_salud"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_situacion_economica",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_situacion_economica",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_situacion_economica"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "valor_vida_social",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Autorrespuesta referida a antes del inicio: valor_vida_social",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "F1.01:valor_vida_social"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "contacto_habitual_previo",
+      "role": "T0_RAW",
+      "dtype": "ordered_category",
+      "description": "Pregunta propia nueva, candidata: frecuencia habitual previa de contacto en vínculos cercanos",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "peticion_2026-12-03:propuesta"
+      ],
+      "domain": [
+        "menos_semanal",
+        "semanal",
+        "varias_semana",
+        "diario",
+        "varias_dia"
+      ],
+      "unit": "categorías homólogas de frecuencia, propuesta",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "encuentros_disponibles_previo",
+      "role": "T0_RAW",
+      "dtype": "number",
+      "description": "Pregunta propia nueva, candidata: disponibilidad previa para encuentros de pareja; no conducta realizada",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "peticion_2026-12-03:propuesta"
+      ],
+      "domain": "0..7, propuesta",
+      "unit": "días/semana",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_01",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 1; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_02",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 2; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_03",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 3; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_04",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 4; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_05",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 5; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_06",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 6; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_07",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 7; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_08",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 8; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_09",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 9; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "tipi_10",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 10; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "TIPI-SPA_v2"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_01",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 1; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_02",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 2; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_03",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 3; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_04",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 4; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_05",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 5; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_06",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 6; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_07",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 7; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_08",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 8; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_09",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 9; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_10",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 10; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_11",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 11; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "ecr12_12",
+      "role": "T0_RAW",
+      "dtype": "integer",
+      "description": "Ítem original 12; no puntuado ni invertido en origen",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "Spanish_ECR12_2020_orden2023"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t0_persona",
+      "name": "big_five_e",
+      "role": "T0_SCORE",
+      "dtype": "number",
+      "description": "Score completo derivado; reglas 2/2 o 6/6 propuestas, copia pendiente",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "tipi_01",
+        "tipi_06"
+      ],
+      "domain": [
+        1,
+        7
+      ],
+      "unit": null,
+      "formula": "mean(tipi_01,8-tipi_06)",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t0_persona",
+      "name": "big_five_a",
+      "role": "T0_SCORE",
+      "dtype": "number",
+      "description": "Score completo derivado; reglas 2/2 o 6/6 propuestas, copia pendiente",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "tipi_02",
+        "tipi_07"
+      ],
+      "domain": [
+        1,
+        7
+      ],
+      "unit": null,
+      "formula": "mean(8-tipi_02,tipi_07)",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t0_persona",
+      "name": "big_five_c",
+      "role": "T0_SCORE",
+      "dtype": "number",
+      "description": "Score completo derivado; reglas 2/2 o 6/6 propuestas, copia pendiente",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "tipi_03",
+        "tipi_08"
+      ],
+      "domain": [
+        1,
+        7
+      ],
+      "unit": null,
+      "formula": "mean(tipi_03,8-tipi_08)",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t0_persona",
+      "name": "big_five_n",
+      "role": "T0_SCORE",
+      "dtype": "number",
+      "description": "Score completo derivado; reglas 2/2 o 6/6 propuestas, copia pendiente",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "tipi_04",
+        "tipi_09"
+      ],
+      "domain": [
+        1,
+        7
+      ],
+      "unit": null,
+      "formula": "8-mean(8-tipi_04,tipi_09)",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t0_persona",
+      "name": "big_five_o",
+      "role": "T0_SCORE",
+      "dtype": "number",
+      "description": "Score completo derivado; reglas 2/2 o 6/6 propuestas, copia pendiente",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "tipi_05",
+        "tipi_10"
+      ],
+      "domain": [
+        1,
+        7
+      ],
+      "unit": null,
+      "formula": "mean(tipi_05,8-tipi_10)",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t0_persona",
+      "name": "apego_ansiedad",
+      "role": "T0_SCORE",
+      "dtype": "number",
+      "description": "Score completo derivado; reglas 2/2 o 6/6 propuestas, copia pendiente",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "ecr12_02",
+        "ecr12_03",
+        "ecr12_07",
+        "ecr12_08",
+        "ecr12_10",
+        "ecr12_12"
+      ],
+      "domain": [
+        1,
+        7
+      ],
+      "unit": null,
+      "formula": "mean(ecr12_02,ecr12_03,ecr12_07,ecr12_08,ecr12_10,ecr12_12)",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t0_persona",
+      "name": "apego_evitacion",
+      "role": "T0_SCORE",
+      "dtype": "number",
+      "description": "Score completo derivado; reglas 2/2 o 6/6 propuestas, copia pendiente",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "ecr12_01",
+        "ecr12_04",
+        "ecr12_05",
+        "ecr12_06",
+        "ecr12_09",
+        "ecr12_11"
+      ],
+      "domain": [
+        1,
+        7
+      ],
+      "unit": null,
+      "formula": "mean(ecr12_01,ecr12_04,ecr12_05,ecr12_06,ecr12_09,8-ecr12_11)",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t1_persona",
+      "name": "relationship_id",
+      "role": "KEY",
+      "dtype": "string",
+      "description": "Código seudónimo de relación; nunca predictor",
+      "tier": "core",
+      "nullable": false,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t1_persona",
+      "name": "person_id",
+      "role": "KEY",
+      "dtype": "string",
+      "description": "Código personal estable; nunca predictor",
+      "tier": "core",
+      "nullable": false,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t1_persona",
+      "name": "ras7_01",
+      "role": "T1_INDICATOR",
+      "dtype": "integer",
+      "description": "Posición administrativa RAS7; copia, rango y clave pendientes",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "RAS7_linea_espanola"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ras7_02",
+      "role": "T1_INDICATOR",
+      "dtype": "integer",
+      "description": "Posición administrativa RAS7; copia, rango y clave pendientes",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "RAS7_linea_espanola"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ras7_03",
+      "role": "T1_INDICATOR",
+      "dtype": "integer",
+      "description": "Posición administrativa RAS7; copia, rango y clave pendientes",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "RAS7_linea_espanola"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ras7_04",
+      "role": "T1_INDICATOR",
+      "dtype": "integer",
+      "description": "Posición administrativa RAS7; copia, rango y clave pendientes",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "RAS7_linea_espanola"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ras7_05",
+      "role": "T1_INDICATOR",
+      "dtype": "integer",
+      "description": "Posición administrativa RAS7; copia, rango y clave pendientes",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "RAS7_linea_espanola"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ras7_06",
+      "role": "T1_INDICATOR",
+      "dtype": "integer",
+      "description": "Posición administrativa RAS7; copia, rango y clave pendientes",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "RAS7_linea_espanola"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ras7_07",
+      "role": "T1_INDICATOR",
+      "dtype": "integer",
+      "description": "Posición administrativa RAS7; copia, rango y clave pendientes",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "RAS7_linea_espanola"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ajuste_contacto_vivido",
+      "role": "T1_OPTIONAL",
+      "dtype": "integer",
+      "description": "Adecuación percibida durante T1; pregunta propia opcional, fuera de Q y X",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "propuesta_2026-12-03"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ajuste_encuentros_vivido",
+      "role": "T1_OPTIONAL",
+      "dtype": "integer",
+      "description": "Adecuación percibida durante T1; pregunta propia opcional, fuera de Q y X",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "propuesta_2026-12-03"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "ajuste_autonomia_vivido",
+      "role": "T1_OPTIONAL",
+      "dtype": "integer",
+      "description": "Adecuación percibida durante T1; pregunta propia opcional, fuera de Q y X",
+      "tier": "extension",
+      "nullable": true,
+      "sources": [
+        "propuesta_2026-12-03"
+      ],
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "t1_persona",
+      "name": "satisfaccion_ras",
+      "role": "T1_SCORE",
+      "dtype": "number",
+      "description": "Score nativo condicionado a copia verificada; separado por persona",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "ras7_01",
+        "ras7_02",
+        "ras7_03",
+        "ras7_04",
+        "ras7_05",
+        "ras7_06",
+        "ras7_07"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "PENDIENTE: receta de la copia elegida",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t1_persona",
+      "name": "ras_valid",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Validez y versión de puntuación; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "t1_persona",
+      "name": "scoring_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Validez y versión de puntuación; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "relationship_id",
+      "role": "KEY",
+      "dtype": "string",
+      "description": "Código seudónimo de relación; nunca predictor",
+      "tier": "core",
+      "nullable": false,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "person_id",
+      "role": "KEY",
+      "dtype": "string",
+      "description": "Código personal estable; nunca predictor",
+      "tier": "core",
+      "nullable": false,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "consentimiento",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Declaración individual; no predictor",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "respuesta_propia",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Declaración individual; no predictor",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "mayor_edad_inicio",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Declaración individual; no predictor",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "mayor_edad_respuesta",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Declaración individual; no predictor",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "participacion_espana",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Declaración individual; no predictor",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "referencia_t0_confirmada",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Declaración individual; no predictor",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "referencia_t1_confirmada",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Declaración individual; no predictor",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "response_id",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "form_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "consent_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "tipi_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "ecr12_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "ras7_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "t0_instruction_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "t1_instruction_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "window_card_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "fecha_respuesta",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "estado_declarado",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "eligibility_status",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "reference_status",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "review_reason",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Metadato individual de origen/revisión; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "inicio_declarado_lower",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Fecha/intervalo aportado por esta persona; no inventar precisión",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "inicio_declarado_upper",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Fecha/intervalo aportado por esta persona; no inventar precisión",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "inicio_declarado_precision",
+      "role": "CONTROL",
+      "dtype": "category",
+      "description": "Fecha/intervalo aportado por esta persona; no inventar precisión",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "fin_declarado_lower",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Fecha/intervalo aportado por esta persona; no inventar precisión",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "fin_declarado_upper",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Fecha/intervalo aportado por esta persona; no inventar precisión",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "fin_declarado_precision",
+      "role": "CONTROL",
+      "dtype": "category",
+      "description": "Fecha/intervalo aportado por esta persona; no inventar precisión",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "distancia_t0_declarada_km",
+      "role": "CONTROL",
+      "dtype": "number",
+      "description": "Informe original de distancia del par, antes de reconciliar; no promediar discrepancias sin regla",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": "km",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "control_respuesta",
+      "name": "missing_reasons",
+      "role": "CONTROL",
+      "dtype": "json_object",
+      "description": "Mapa campo->motivo; referencia de tabla/campo y motivos explícitos",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": [
+        "no_recuerdo",
+        "prefiero_no_responder",
+        "no_aplica",
+        "no_recogido",
+        "error_tecnico",
+        "invalido"
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "relationship_id",
+      "role": "KEY",
+      "dtype": "string",
+      "description": "Código seudónimo de relación; nunca predictor",
+      "tier": "core",
+      "nullable": false,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "person_a_id",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "person_b_id",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "episode_id",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "design_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "temporal_rule_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "reference_anchor_kind",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "reference_status",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "eligibility_status",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "review_reason",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Identidad/control; A/B arbitrarios, personas distintas y mismo episodio",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "inicio_lower",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "inicio_upper",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "inicio_precision",
+      "role": "CONTROL",
+      "dtype": "category",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "fin_lower",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "fin_upper",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "fin_precision",
+      "role": "CONTROL",
+      "dtype": "category",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "reference_anchor_lower",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "reference_anchor_upper",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "reference_anchor_precision",
+      "role": "CONTROL",
+      "dtype": "category",
+      "description": "Referencia reconciliada con precisión declarada; null mientras exista contradicción",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "window_start_lower",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia temporal documentada y versionada; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "window_start_upper",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia temporal documentada y versionada; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "window_end_exclusive_lower",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia temporal documentada y versionada; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "window_end_exclusive_upper",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia temporal documentada y versionada; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "fecha_corte_duracion",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia temporal documentada y versionada; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "fecha_estado_observado",
+      "role": "CONTROL",
+      "dtype": "date",
+      "description": "Referencia temporal documentada y versionada; nunca X",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "distancia_aproximada_km",
+      "role": "T0_RAW",
+      "dtype": "number",
+      "description": "Distancia entre residencias previas; dato factual reconciliado",
+      "tier": "core",
+      "nullable": true,
+      "sources": [
+        "control_respuesta.distancia_t0_declarada_km"
+      ],
+      "domain": ">=0",
+      "unit": "km",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": "control_respuesta.missing_reasons"
+    },
+    {
+      "table": "relaciones",
+      "name": "estado_en_ancla",
+      "role": "T1_SECONDARY",
+      "dtype": "category",
+      "description": "Estado referido al ancla o al responder; preservar informes distintos",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": [
+        "vigente",
+        "finalizada",
+        "revision"
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "estado_actual_a",
+      "role": "T1_SECONDARY",
+      "dtype": "category",
+      "description": "Estado referido al ancla o al responder; preservar informes distintos",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": [
+        "vigente",
+        "finalizada",
+        "revision"
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "estado_actual_b",
+      "role": "T1_SECONDARY",
+      "dtype": "category",
+      "description": "Estado referido al ancla o al responder; preservar informes distintos",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": [
+        "vigente",
+        "finalizada",
+        "revision"
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "estado_actual_reconciliado",
+      "role": "T1_SECONDARY",
+      "dtype": "category",
+      "description": "Estado referido al ancla o al responder; preservar informes distintos",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": [
+        "vigente",
+        "finalizada",
+        "revision"
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "duracion_observada_dias",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "duracion_observada_dias_lower",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "duracion_observada_dias_upper",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "dias_desde_ruptura_a",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "dias_desde_ruptura_b",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "dias_desde_ruptura_a_lower",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "dias_desde_ruptura_a_upper",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "dias_desde_ruptura_b_lower",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "dias_desde_ruptura_b_upper",
+      "role": "T1_SECONDARY",
+      "dtype": "number",
+      "description": "Derivado temporal; valor puntual solo con fechas exactas, rango si inciertas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "inicio/fin/fecha_corte_duracion",
+        "control_respuesta.fecha_respuesta"
+      ],
+      "domain": null,
+      "unit": "días",
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "ruptura_observada",
+      "role": "T1_SECONDARY",
+      "dtype": "boolean",
+      "description": "Indicador de evento; vigentes censuradas, no duración final",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "q_sem",
+      "role": "TARGET",
+      "dtype": "number",
+      "description": "Q o procedencia de su cálculo; receta/modelo pendientes; ningún valor producido",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t1_persona.ras7_01..07 de A y B"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "q_status",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Q o procedencia de su cálculo; receta/modelo pendientes; ningún valor producido",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "measurement_model_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Q o procedencia de su cálculo; receta/modelo pendientes; ningún valor producido",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "relaciones",
+      "name": "calibration_id",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Q o procedencia de su cálculo; receta/modelo pendientes; ningún valor producido",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "relationship_id",
+      "role": "KEY",
+      "dtype": "string",
+      "description": "Código seudónimo de relación; nunca predictor",
+      "tier": "core",
+      "nullable": false,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "feature_version",
+      "role": "CONTROL",
+      "dtype": "string",
+      "description": "Versión del linaje y operaciones",
+      "tier": "core",
+      "nullable": true,
+      "sources": [],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_o",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.big_five_o",
+        "t0_persona.b.big_five_o"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_c",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.big_five_c",
+        "t0_persona.b.big_five_c"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_e",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.big_five_e",
+        "t0_persona.b.big_five_e"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_a",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.big_five_a",
+        "t0_persona.b.big_five_a"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_big_five_n",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.big_five_n",
+        "t0_persona.b.big_five_n"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_apego_ansiedad",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.apego_ansiedad",
+        "t0_persona.b.apego_ansiedad"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_apego_evitacion",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.apego_evitacion",
+        "t0_persona.b.apego_evitacion"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_valor_familia",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.valor_familia",
+        "t0_persona.b.valor_familia"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_valor_independencia",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.valor_independencia",
+        "t0_persona.b.valor_independencia"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_preferencia_rutina",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.preferencia_rutina",
+        "t0_persona.b.preferencia_rutina"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "dif_abs_frecuencia_ocio_nocturno",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Diferencia absoluta; no una valoración de compatibilidad",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.frecuencia_ocio_nocturno",
+        "t0_persona.b.frecuencia_ocio_nocturno"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "abs(A-B); ordinal con significado acordado",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "coincide_modelo_relacion",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Coincidencia categórica solo con dos respuestas válidas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.modelo_relacion",
+        "t0_persona.b.modelo_relacion"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "1[A=B]; null si falta/no decidido",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "coincide_objetivo_relacional",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Coincidencia categórica solo con dos respuestas válidas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.objetivo_relacional",
+        "t0_persona.b.objetivo_relacional"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "1[A=B]; null si falta/no decidido",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "coincide_deseo_hijos",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Coincidencia categórica solo con dos respuestas válidas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.deseo_hijos",
+        "t0_persona.b.deseo_hijos"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "1[A=B]; null si falta/no decidido",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "coincide_actitud_matrimonio",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Coincidencia categórica solo con dos respuestas válidas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.actitud_matrimonio",
+        "t0_persona.b.actitud_matrimonio"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "1[A=B]; null si falta/no decidido",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "coincide_estilo_conflicto",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Coincidencia categórica solo con dos respuestas válidas",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.estilo_conflicto",
+        "t0_persona.b.estilo_conflicto"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "1[A=B]; null si falta/no decidido",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "jaccard_intereses",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Solapamiento de intereses, null si falta bloque o unión vacía",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.interes_actividades_sociales",
+        "t0_persona.a.interes_cine",
+        "t0_persona.a.interes_cultura",
+        "t0_persona.a.interes_deporte",
+        "t0_persona.a.interes_gastronomia",
+        "t0_persona.a.interes_lectura",
+        "t0_persona.a.interes_musica",
+        "t0_persona.a.interes_naturaleza",
+        "t0_persona.a.interes_ocio_nocturno",
+        "t0_persona.a.interes_tecnologia",
+        "t0_persona.a.interes_viajes",
+        "t0_persona.a.interes_videojuegos",
+        "t0_persona.b.interes_actividades_sociales",
+        "t0_persona.b.interes_cine",
+        "t0_persona.b.interes_cultura",
+        "t0_persona.b.interes_deporte",
+        "t0_persona.b.interes_gastronomia",
+        "t0_persona.b.interes_lectura",
+        "t0_persona.b.interes_musica",
+        "t0_persona.b.interes_naturaleza",
+        "t0_persona.b.interes_ocio_nocturno",
+        "t0_persona.b.interes_tecnologia",
+        "t0_persona.b.interes_viajes",
+        "t0_persona.b.interes_videojuegos"
+      ],
+      "domain": [
+        0,
+        1
+      ],
+      "unit": null,
+      "formula": "size(intersection)/size(union)",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajuste_edad_a_b",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Perfil de receptor satisface preferencia declarada por emisor; null si no evaluable",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.preferencia_edad_min",
+        "t0_persona.a.preferencia_edad_max",
+        "t0_persona.b.edad"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "intervalo / limite / pertenencia a categorías aceptadas según componente",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajuste_distancia_a_b",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Perfil de receptor satisface preferencia declarada por emisor; null si no evaluable",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.distancia_maxima_km",
+        "relaciones.distancia_aproximada_km"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "intervalo / limite / pertenencia a categorías aceptadas según componente",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajuste_hijos_a_b",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Perfil de receptor satisface preferencia declarada por emisor; null si no evaluable",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.preferencia_hijos",
+        "t0_persona.b.deseo_hijos"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "intervalo / limite / pertenencia a categorías aceptadas según componente",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajuste_objetivo_a_b",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Perfil de receptor satisface preferencia declarada por emisor; null si no evaluable",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.preferencia_objetivo_relacional",
+        "t0_persona.b.objetivo_relacional"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "intervalo / limite / pertenencia a categorías aceptadas según componente",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "brecha_contacto_a_b",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Conducta/disponibilidad del receptor menos deseo del emisor; no T1",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.contacto_deseado",
+        "t0_persona.b.contacto_habitual_previo"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "offer-want; contacto solo distancia ordinal propuesta",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "brecha_encuentros_a_b",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Conducta/disponibilidad del receptor menos deseo del emisor; no T1",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.a.encuentros_deseados",
+        "t0_persona.b.encuentros_disponibles_previo"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "offer-want; contacto solo distancia ordinal propuesta",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "n_criterios_desajuste_a_b",
+      "role": "T0_DERIVED",
+      "dtype": "integer",
+      "description": "Número de fallos; null si falta cualquiera de cuatro criterios",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "ajuste_edad_a_b",
+        "ajuste_distancia_a_b",
+        "ajuste_hijos_a_b",
+        "ajuste_objetivo_a_b"
+      ],
+      "domain": [
+        0,
+        4
+      ],
+      "unit": null,
+      "formula": "sum(1-ajuste_c) con 4/4 válidos",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajuste_edad_b_a",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Perfil de receptor satisface preferencia declarada por emisor; null si no evaluable",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.b.preferencia_edad_min",
+        "t0_persona.b.preferencia_edad_max",
+        "t0_persona.a.edad"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "intervalo / limite / pertenencia a categorías aceptadas según componente",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajuste_distancia_b_a",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Perfil de receptor satisface preferencia declarada por emisor; null si no evaluable",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.b.distancia_maxima_km",
+        "relaciones.distancia_aproximada_km"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "intervalo / limite / pertenencia a categorías aceptadas según componente",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajuste_hijos_b_a",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Perfil de receptor satisface preferencia declarada por emisor; null si no evaluable",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.b.preferencia_hijos",
+        "t0_persona.a.deseo_hijos"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "intervalo / limite / pertenencia a categorías aceptadas según componente",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajuste_objetivo_b_a",
+      "role": "T0_DERIVED",
+      "dtype": "boolean",
+      "description": "Perfil de receptor satisface preferencia declarada por emisor; null si no evaluable",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.b.preferencia_objetivo_relacional",
+        "t0_persona.a.objetivo_relacional"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "intervalo / limite / pertenencia a categorías aceptadas según componente",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "brecha_contacto_b_a",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Conducta/disponibilidad del receptor menos deseo del emisor; no T1",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.b.contacto_deseado",
+        "t0_persona.a.contacto_habitual_previo"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "offer-want; contacto solo distancia ordinal propuesta",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "brecha_encuentros_b_a",
+      "role": "T0_DERIVED",
+      "dtype": "number",
+      "description": "Conducta/disponibilidad del receptor menos deseo del emisor; no T1",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "t0_persona.b.encuentros_deseados",
+        "t0_persona.a.encuentros_disponibles_previo"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": "offer-want; contacto solo distancia ordinal propuesta",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "n_criterios_desajuste_b_a",
+      "role": "T0_DERIVED",
+      "dtype": "integer",
+      "description": "Número de fallos; null si falta cualquiera de cuatro criterios",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "ajuste_edad_b_a",
+        "ajuste_distancia_b_a",
+        "ajuste_hijos_b_a",
+        "ajuste_objetivo_b_a"
+      ],
+      "domain": [
+        0,
+        4
+      ],
+      "unit": null,
+      "formula": "sum(1-ajuste_c) con 4/4 válidos",
+      "status": "design_candidate",
+      "missing_reasons": null
+    },
+    {
+      "table": "derivados_par",
+      "name": "ajustes_bilaterales_completos",
+      "role": "CONTROL",
+      "dtype": "boolean",
+      "description": "Cobertura del cálculo; no incluir en X por defecto",
+      "tier": "computed",
+      "nullable": true,
+      "sources": [
+        "ajuste_edad_a_b",
+        "ajuste_distancia_a_b",
+        "ajuste_hijos_a_b",
+        "ajuste_objetivo_a_b",
+        "ajuste_edad_b_a",
+        "ajuste_distancia_b_a",
+        "ajuste_hijos_b_a",
+        "ajuste_objetivo_b_a"
+      ],
+      "domain": null,
+      "unit": null,
+      "formula": null,
+      "status": "design_candidate",
+      "missing_reasons": null
+    }
+  ]
+}

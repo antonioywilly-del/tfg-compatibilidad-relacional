@@ -1,0 +1,149 @@
+{
+  "task": "F1.20",
+  "date": "2026-12-01",
+  "version": "F120-calendar-proposal-0.1.0",
+  "status": "documentary_operational_proposal_checked_on_fictitious_cases",
+  "execution_ready_for_real_data": false,
+  "legacy_contract_changed": false,
+  "notion_written": false,
+  "confirmed_user_thresholds": {
+    "minimum_relationship_months": 3,
+    "maximum_months_since_breakup": 12,
+    "source": "explicit researcher clarification23Nov"
+  },
+  "working_T1_direction_user_selected": {
+    "selected_on": "2026-12-01",
+    "days": 30,
+    "current": "up to a common reference date",
+    "ended": "up to the breakup event",
+    "status": "working proposal selected by user, not tutor/copy/pilot validation"
+  },
+  "proposed_operational_choices": {
+    "month_operation": "direct original-date anniversary add; clamp missing target day to last valid day",
+    "minimum_inclusive": true,
+    "maximum_inclusive": true,
+    "current_duration_endpoint": "preissued commonR0",
+    "ended_duration_endpoint": "E",
+    "ended_recency_checks": [
+      "response_day_A",
+      "response_day_B"
+    ],
+    "half_open_windows": {
+      "current": "[R0-30days,R0)",
+      "ended": "[E-30days,E)"
+    },
+    "calendar_days_not_hours": true,
+    "three_months_not90days": true,
+    "twelve_months_not365days": true,
+    "iterative_month_addition_allowed": false,
+    "reverse_month_subtraction_equivalent": false,
+    "timezone_default_adopted": false,
+    "example_timezone": "Europe/Madrid"
+  },
+  "R0_workflow": {
+    "known_to_each_member_before_T1": true,
+    "final_submission_day_used": false,
+    "earliest_response_substituted_afterwards": false,
+    "card_version_required": true,
+    "implemented_in_Forms": false,
+    "state_change_after_R0": "REVIEW without moving reference"
+  },
+  "interval_rules": {
+    "representation": "inclusive civil-date bounds plus precision/source",
+    "minimum_PASS": "H_lo >= add3(I_hi)",
+    "minimum_FAIL_if_chronology_coherent": "H_hi < add3(I_lo)",
+    "recency_PASS": "r_hi <= add12(E_lo)",
+    "recency_FAIL_if_chronology_coherent": "r_lo > add12(E_hi)",
+    "otherwise": "REVIEW",
+    "invalid_or_uncertain_chronology": "REVIEW, not score or fraud label",
+    "midpoint_created": false,
+    "worst_case_PASS_required": true
+  },
+  "bilateral_reconciliation": {
+    "same_episode_and_reference_required": true,
+    "individual_estimates_preserved": true,
+    "overlapping_approximate_dates_same_confirmed_event": "can PASS if each robust cut and30day recognition pass",
+    "incompatible_anchor_dates": "REVIEW before automatic exclusion",
+    "average_dates": false,
+    "intersection_as_true_date": false,
+    "union_for_exclusion": false,
+    "one_late_member_after_common_valid_anchors": "temporal cut FAIL under proposed rule",
+    "satisfaction_consensus_required": false,
+    "satisfaction_used_by_verifier": false,
+    "reconciliation_unresolved": "REVIEW",
+    "cumulative_old_episode_duration_assumed": false
+  },
+  "event_relative_window": {
+    "exact_day_required_if_ended": false,
+    "same_event_confirmation_required": true,
+    "previous30days_identified_by_each_required": true,
+    "expression": "[E-30days,E)",
+    "possible_start_bounds": "[E_lo-30,E_hi-30]",
+    "possible_end_bounds": "[E_lo,E_hi]",
+    "bounds_are_one_longer_window": false,
+    "may_invent_single_E": false,
+    "coverage_within_episode_required": true,
+    "equivalence_or_memory_validation_claimed": false
+  },
+  "response_timestamps": {
+    "retain_raw_stamp_and_offset": true,
+    "document_zone_for_conversion": true,
+    "naive_or_missing_zone": "REVIEW",
+    "individual_A_B_dates": true
+  },
+  "metadata_proposed": [
+    "private person/pair/episode linkage",
+    "state atreference/response",
+    "I/E interval andprecision bymember",
+    "sameepisode/event declaration",
+    "R0/cardversion and shown-before-T1 evidence",
+    "rawresponse timestamp andoffset/zone/civilday",
+    "30day reference expression andrecognition",
+    "reconciliation resolution source",
+    "calendar/instructions/instrumentversions",
+    "percut andjoint outcome/reasons/review history"
+  ],
+  "status_dimensions": [
+    "eligibility_cut_status",
+    "reference_compatibility_status",
+    "overall_temporal_status"
+  ],
+  "not_a_full_inclusion_engine": [
+    "18+ start/response",
+    "Spain",
+    "consent",
+    "ownresponse",
+    "instrument/missingness/Q",
+    "identity/duplicate policy"
+  ],
+  "verification": {
+    "script": "tools/verify_f1_20_temporal_rules.py",
+    "evidence": "docs/f1_20/TEMPORAL_ENGINEERING_CHECK_2026-12-01.json",
+    "case_count": 32,
+    "check_count": 18,
+    "all_expected_case_results_passed": true,
+    "all_checks_passed": true,
+    "participant_data_read": false,
+    "models_trained": false,
+    "legacy_code_imported": false
+  },
+  "sources": [
+    {
+      "type": "scope",
+      "path": "docs/PROJECT_SCOPE.md",
+      "use": "separate proposal obligations and later explicit changes"
+    },
+    {
+      "type": "prior_temporal_proposal",
+      "path": "docs/TEMPORAL_PROTOCOL_PROPOSAL.md",
+      "use": "T0 retrospective, administration vs reference, dates/recall limits",
+      "current_update": "user selected last30day working direction1Dec; earlier pending-choice statements are historical"
+    },
+    {
+      "type": "user_update",
+      "date": "2026-12-01",
+      "use": "working30day direction transmitted by root; operational calendar still proposal"
+    }
+  ],
+  "report_sha256": "d2d67f4ed12cf3f43477a524b50f03ab6ab55e1e1e8a2f4bb200c96c0cc5188a"
+}

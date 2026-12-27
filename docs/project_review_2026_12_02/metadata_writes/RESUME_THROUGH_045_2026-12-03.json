@@ -1,0 +1,93 @@
+{
+  "review_cut": "2026-12-02",
+  "execution_date": "2026-12-03",
+  "completed_through": 45,
+  "total": 69,
+  "records": [
+    {
+      "id": "3ea512f7b51281b0bff8eae1aee17de9",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81b0-bff8-eae1aee17de9"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281b299adfbb17368ece4",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Deseabas tener hijos en algún momento?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81b2-99ad-fbb17368ece4"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281b7b74fe11bef235b48",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Cuánto preferías una rutina cotidiana previsible? (1 muy poco; 3 intermedio; 5 mucho)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81b7-b74f-e11bef235b48"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281b89c0af2e05a6490b0",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué patrón de actividad diaria describía mejor tus horarios habituales?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81b8-9c0a-f2e05a6490b0"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281bc81a2e60132cacc67",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Cuánto contacto remoto deseabas? (1 menos de semanal; 2 semanal; 3 varios días/semana; 4 diario; 5 varias veces/día)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-81bc-81a2-e60132cacc67"
+      },
+      "isError": false
+    }
+  ]
+}

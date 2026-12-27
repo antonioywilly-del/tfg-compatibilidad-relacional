@@ -1,0 +1,911 @@
+{
+  "schema_version": "1.0",
+  "prepared_on": "2026-11-24",
+  "version": "draft_0.1",
+  "status": "draft_not_ready_for_distribution_or_submission",
+  "source_markdown": "D:\\TFG\\docs\\ethics\\UMA_PARTICIPANT_AND_PROTOCOL_DRAFTS_2026-11-24.md",
+  "source_markdown_sha256": "2e1605fd89ca7229a01f56b7030a909ce82133154916ad5109a025c75678d428",
+  "purpose": "Contenido estructurado de seis anexos para trasladar a PDF nativos/expediente; no sustituye modelos oficiales, validación, firmas o revisión institucional.",
+  "confirmed_facts": {
+    "source": "Aclaraciones explícitas del usuario del 24-11-2026, acuerdos DEC-032–043 y fuentes oficiales verificadas; no inferidos por el redactor.",
+    "student": {
+      "name": "Antonio Vera Bermán",
+      "email": "a.vera.3@uma.es",
+      "degree": "Grado en Ingeniería Informática (Plan 2010)",
+      "university": "Universidad de Málaga",
+      "centre": "E.T.S. de Ingeniería Informática"
+    },
+    "principal_investigator": {
+      "name": "Francisco de Asís Fernández Navarro",
+      "role": "Tutor académico e investigador responsable",
+      "email": "fafernandez@uma.es",
+      "phone": "952132905",
+      "department": "Departamento de Lenguajes y Ciencias de la Computación",
+      "centre": "E.T.S. de Ingeniería Informática",
+      "validation_and_operational_allocation": "pending"
+    },
+    "organisational_controller": {
+      "name": "Universidad de Málaga",
+      "nif": "Q2918001E",
+      "address": "Avenida de Cervantes 2, 29016 Málaga",
+      "source": "Hoja oficial 05, p. 3; IP responsable interno. Validación de cláusula específica pendiente."
+    },
+    "dpo_contact_from_official_template": "dpo@uma.es",
+    "country_of_collection": "España",
+    "minimum_age_at_relationship_start": 18,
+    "minimum_age_at_response": 18,
+    "age_boundary_inclusive": true,
+    "real_invitations_issued": false,
+    "recruitment_started": false,
+    "real_pilot_done": false,
+    "both_members_self_report": true,
+    "relationship_minimum_months": 3,
+    "ended_relationship_maximum_months_since_breakup": 12,
+    "month_computation_and_boundary": "pending",
+    "one_observation_per_unordered_pair": true,
+    "personality_direction": "TIPI-SPA de 10 ítems por persona; 20 por díada; copia, clave, instrucciones T0 y omisiones pendientes.",
+    "satisfaction_direction": "Línea española RAS de 7 ítems mantenida como referente contextual; copia, anclajes, omisiones y T1 pendientes.",
+    "empirical_item_selection_agreed": true,
+    "sem_measurement_development_agreed": true,
+    "specific_sem_selected": false,
+    "target_relationships_approximately": [
+      250,
+      400
+    ],
+    "target_is_power_calculation": false,
+    "photos_or_audio_or_video_included": false,
+    "actual_matchmaking_service_included": false
+  },
+  "residual_pending_fields": [
+    {
+      "id": "P01_RESPONSABLE_ESTUDIO",
+      "status": "partially_confirmed_residual_pending",
+      "description": "IP/tutor confirmado: Francisco de Asís Fernández Navarro, fafernandez@uma.es, 952132905, LCC/ETSII UMA. Pendiente validación del expediente por IP y reparto operativo de funciones"
+    },
+    {
+      "id": "P02_RESPONSABLE_TRATAMIENTO",
+      "status": "partially_confirmed_residual_pending",
+      "description": "Hoja oficial: UMA, Q2918001E, Avenida de Cervantes 2, 29016 Málaga; IP responsable interno. Pendiente identificación específica del tratamiento y validación de cláusula"
+    },
+    {
+      "id": "P03_ACCESOS_CUSTODIA",
+      "status": "pending",
+      "description": "Personas/roles autorizados, custodio del enlace, administrador de Forms, analista, supervisión y continuidad al cierre"
+    },
+    {
+      "id": "P04_CONTACTO_ESTUDIO",
+      "status": "partially_confirmed_residual_pending",
+      "description": "Contactos confirmados: Antonio Vera Bermán, a.vera.3@uma.es; IP fafernandez@uma.es. Pendiente concretar disponibilidad y circuito de incidencias/retirada"
+    },
+    {
+      "id": "P05_PRIVACIDAD_DERECHOS",
+      "status": "partially_confirmed_residual_pending",
+      "description": "Modelo oficial: DPD UMA, dpo@uma.es; vía postal UMA, Avenida de Cervantes 2, 29016 Málaga. Pendiente verificar redacción/procedimiento final y autoridad/canal de reclamación"
+    },
+    {
+      "id": "P06_BASE_JURIDICA",
+      "status": "partially_confirmed_residual_pending",
+      "description": "Hoja oficial: consentimiento expreso/libre, arts. 6.1.a y 9.2.a RGPD. Pendiente verificar aplicación al inventario, necesidad de categorías especiales y cláusula exacta con IP/cauce institucional; no se inventa otra base"
+    },
+    {
+      "id": "P07_POBLACION_CAPTACION",
+      "status": "partially_confirmed_residual_pending",
+      "description": "Confirmados 18 años o más al inicio y al responder y recogida solo en España. Pendientes comprensión lingüística, canales, entidades/autorizaciones y cobertura; sin menores"
+    },
+    {
+      "id": "P08_REFERENCIAS_TEMPORALES",
+      "status": "pending",
+      "description": "Instrucciones T0 por bloque, ventanas T1 vigente/finalizada, compatibilidad y desfase A/B permitido"
+    },
+    {
+      "id": "P09_ELEGIBILIDAD_EPISODIO",
+      "status": "pending",
+      "description": "Cómputo/fronteras de tres y doce meses, precisión, inicio/final, episodio elegido, duplicados y reconciliaciones"
+    },
+    {
+      "id": "P10_INSTRUMENTOS_POOL",
+      "status": "pending",
+      "description": "Copias españolas exactas, uso/licencia, pool, clave, anclajes, omisiones y listado de preguntas propias autorizado"
+    },
+    {
+      "id": "P11_FLUJO_FORMS",
+      "status": "pending",
+      "description": "Cuenta, acceso, una o varias sesiones/envíos, evidencia de aceptación, edición, recibos, borradores y privacidad comprobada"
+    },
+    {
+      "id": "P12_ENTORNO_DATOS",
+      "status": "pending",
+      "description": "Proveedor/cuenta habilitados, ubicaciones, acuerdos, transferencias y garantías que procedan; dispositivos y copias autorizados"
+    },
+    {
+      "id": "P13_CONSERVACION",
+      "status": "pending",
+      "description": "Plazo o criterio por conjunto, copias y modelos; acciones de cierre, responsables y evidencia de eliminación"
+    },
+    {
+      "id": "P14_RETIRADA",
+      "status": "pending",
+      "description": "Verificación proporcionada, destino de parciales y del par, derivados/modelos, anonimización y límites que se comunicarán"
+    },
+    {
+      "id": "P15_ENTREGA_DIFUSION",
+      "status": "pending",
+      "description": "Destinatarios, modalidad de entrega anonimizada, evaluación de riesgo, condiciones de acceso y publicación"
+    },
+    {
+      "id": "P16_TRAMITE_ETICO",
+      "status": "pending",
+      "description": "Órgano competente, modelos vigentes, revisión, firmas, referencia y resultado cuando exista"
+    },
+    {
+      "id": "P17_CALENDARIO_PARADA",
+      "status": "pending",
+      "description": "Calendario autorizado y criterio de parada/revisión de viabilidad; no hay fechas de recogida fijadas"
+    },
+    {
+      "id": "P18_CARGA",
+      "status": "pending",
+      "description": "Número final de preguntas, tiempo individual/total comprobado y necesidades de accesibilidad"
+    },
+    {
+      "id": "P19_COMPENSACION",
+      "status": "pending",
+      "description": "Financiación, costes para participante, compensación/incentivos o ausencia de estos, confirmados"
+    },
+    {
+      "id": "P20_ACREDITACION",
+      "status": "pending",
+      "description": "Forma mínima válida de aceptación individual, registro de versión y soporte/firma requerido, sin datos identificadores adicionales por defecto"
+    },
+    {
+      "id": "P21_INCIDENCIAS_MALESTAR",
+      "status": "pending",
+      "description": "Persona/canal de gestión de malestar, protocolo de suspensión y escalado de incidencias de privacidad"
+    },
+    {
+      "id": "P22_MAPA_DATOS",
+      "status": "pending",
+      "description": "Inventario final, datos imprescindibles/opcionales, sensibilidad, exclusiones y finalidad de cada campo"
+    }
+  ],
+  "documents": [
+    {
+      "id": "A1",
+      "kind": "protocol",
+      "audience": "reviewers",
+      "title": "Protocolo y memoria de método y riesgos",
+      "status": "draft_not_for_distribution",
+      "sections": [
+        {
+          "id": "A1.1",
+          "title": "Identificación, finalidad y alcance",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Se prepara para valoración el componente tabular del TFG identificado, con Francisco de Asís Fernández Navarro como investigador responsable y Antonio Vera Bermán como estudiante. Validación del expediente y trámite: [P01_RESPONSABLE_ESTUDIO] y [P16_TRAMITE_ETICO]. Su finalidad es estudiar la predicción de satisfacción/calidad relacional operacionalizada a partir de información anterior al inicio de relaciones reales, recordada por sus miembros, y desarrollar herramientas experimentales de aprendizaje automático. El objetivo previsto de recogida es aproximadamente 250–400 relaciones; no constituye un cálculo de potencia ni una garantía de viabilidad."
+            },
+            {
+              "type": "paragraph",
+              "text": "Este expediente se limita a cuestionarios tabulares bilaterales. No incluye fotografías, evaluaciones de atractivo, identificación visual ni un servicio de emparejamiento real. Las líneas visual, ranking/fusión, asignación, Hopfield y demo permanecen dentro del anteproyecto, diferidas por DEC-042; cualquier recogida adicional requiere su propia definición y revisión antes de incorporarse. No se amplían por esta solicitud el alcance, población, cohortes o categorías sensibles."
+            },
+            {
+              "type": "paragraph",
+              "text": "El estudio es observacional y retrospectivo. No hay asignación experimental de parejas ni intervención terapéutica. Se investigan asociaciones y rendimiento predictivo; no se atribuye causalidad ni se afirma que datos de parejas observadas validen recomendaciones entre desconocidos. La herramienta no se presenta como diagnóstico, terapia o garantía de éxito relacional."
+            }
+          ]
+        },
+        {
+          "id": "A1.2",
+          "title": "Población, unidad y criterios",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "La recogida se realizará exclusivamente en España, con personas de 18 años o más tanto al inicio de la relación como al responder, por confirmación explícita del usuario del 24-11-2026. No se incorporan menores. Las vías de acceso y demás aspectos de cobertura se completarán en [P07_POBLACION_CAPTACION]. No se establecen restricciones de género, orientación o composición de pareja no acordadas. Se exigirá capacidad de comprender y autorresponder la versión finalmente definida."
+            },
+            {
+              "type": "paragraph",
+              "text": "La unidad analítica es una relación histórica de un par no ordenado. Cada miembro acepta participar y responde personalmente sobre sí y su satisfacción. A/B son etiquetas administrativas. Una observación no equivale a dos casos independientes; puede haber personas que hayan formado parte de más de un par. Se mantendrá identidad personal estable para reconocer esa dependencia."
+            },
+            {
+              "type": "paragraph",
+              "text": "Son condiciones vigentes la duración mínima de tres meses y, para finalizadas, que no hayan transcurrido más de doce meses desde la ruptura al responder. El cómputo, fronteras e incertidumbre se especificarán en [P09_ELEGIBILIDAD_EPISODIO]. Una ruptura reciente no define la ventana T1. Cada par aporta una observación; la precedencia ante reenvíos, duplicados o reconciliaciones debe fijarse sin escoger por resultado favorable."
+            },
+            {
+              "type": "paragraph",
+              "text": "La inclusión principal requiere ambos consentimientos/autorrespuestas, satisfacciones válidas y referencias compatibles. Una respuesta por la expareja no sustituye a la ausente. Falta de participación no se interpreta como rechazo ni calidad baja. El destino de datos parciales se resolverá en [P14_RETIRADA]; no se crea una nueva rama de informante único."
+            }
+          ]
+        },
+        {
+          "id": "A1.3",
+          "title": "Procedimiento de captación y participación",
+          "blocks": [
+            {
+              "type": "numbered",
+              "items": [
+                "Obtener revisión del contenido, cauce institucional y autorizaciones pertinentes antes de reclutar. Completar los campos pendientes; adaptar los anexos a modelos oficiales y firmas exigibles.",
+                "Realizar ensayos técnicos con personas/datos ficticios para acceso, privacidad, enlace e importación. Estos ensayos no son evidencia de comprensión por participantes reales. El piloto con participantes y su autorización se concretarán sin darlo por cancelado.",
+                "Difundir únicamente el texto y canales autorizados de A4. Evitar presión por relaciones personales, académicas o por parte de la pareja. No pedir a un miembro datos de contacto de la expareja para abordarla automáticamente.",
+                "Facilitar A2, posibilidad real de dudas por [P04_CONTACTO_ESTUDIO] y aceptación individual A3. Negarse o abandonar no implica penalización académica, personal o de acceso a servicios del estudio.",
+                "Cada persona cumplimenta sus propias preguntas con privacidad, sin acordar sus valoraciones con la otra. El instrumento común de Forms puede ensayar envíos independientes enlazados u otra solución compatible; [P11_FLUJO_FORMS] recogerá la decisión y las pruebas. No se adopta aquí una arquitectura de dos envíos.",
+                "Comprobar elegibilidad y concordancia administrativa sin revelar respuestas privadas. No forzar consenso sobre satisfacción. La duración prevista de participación se completará en [P18_CARGA]; calendario y parada en [P17_CALENDARIO_PARADA]."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "No se promete que una cuenta Google, un código o una casilla verifiquen quién responde. Deben describirse los controles reales y su límite. La captación de exparejas solo es admisible si cada persona desea participar; no se exige contactar a alguien cuando resulte incómodo, inseguro o no deseado."
+            }
+          ]
+        },
+        {
+          "id": "A1.4",
+          "title": "Datos, instrumentos y tiempo",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Se prepara la recogida individual de personalidad, apego y los bloques propios ya previstos de valores, hábitos, intereses, autonomía/conflicto, proyecto vital, expectativas y preferencias, junto a metadatos necesarios y satisfacción posterior propia. El inventario final [P22_MAPA_DATOS] debe justificar cada campo; las plantillas históricas no son una autorización para administrar todas las preguntas."
+            },
+            {
+              "type": "paragraph",
+              "text": "T0 se refiere a antes del inicio de la relación, reconstruido retrospectivamente. Se utilizarán instrucciones por bloque y opciones de no recuerdo/no respuesta conforme a [P08_REFERENCIAS_TEMPORALES] y [P10_INSTRUMENTOS_POOL]. No se pedirán respuestas inferidas a partir de cómo terminó la relación. T1 se recogerá individualmente durante la referencia [P08_REFERENCIAS_TEMPORALES]; no se rellenará con «último mes» por defecto. Los controles de estado, duración y recuerdo quedan fuera de las entradas T0 del predictor."
+            },
+            {
+              "type": "paragraph",
+              "text": "La dirección aceptada es TIPI-SPA de diez ítems por persona, veinte por díada, y mantener la línea española RAS de siete ítems para satisfacción. Apego y las copias, claves, anclajes, condiciones de uso y omisiones exactas siguen pendientes en [P10_INSTRUMENTOS_POOL]. No se reproducen ítems en este anexo ni se mezclan traducciones. Toda instrucción retrospectiva o futura reducción se documentará como aplicación experimental cuya equivalencia no se presupone."
+            },
+            {
+              "type": "paragraph",
+              "text": "Se recogerá el pool previamente acordado antes de seleccionar estadísticamente ítems con los datos del TFG. La selección busca evaluar contenido/medida o predicción según el objetivo especificado; no reduce automáticamente la primera administración. El estudio de Q mediante modelo de medida/SEM conserva ambos informes, con identificación, indicadores, calibración y puntuación todavía por definir. No se adopta una fórmula A/H ni un factor concreto."
+            }
+          ]
+        },
+        {
+          "id": "A1.5",
+          "title": "Análisis y calidad",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Se conservarán ítems, versiones y linaje de forma privada; se estudiarán descriptivos, omisiones y cobertura antes de comparaciones tabulares. La selección de ítems, preprocesamiento y ajuste aprendidos se realizarán en el circuito de desarrollo/calibración con evaluación reservada y reglas reproducibles. Las relaciones conectadas por una misma persona permanecerán en un grupo para evitar solapamiento personal entre entrenamiento y prueba. El número de particiones y la viabilidad dependen de los datos reales."
+            },
+            {
+              "type": "paragraph",
+              "text": "Se mantendrán baselines, comparación RAW/PAIR, incertidumbre y límites de la muestra de conveniencia. No se promete potencia para subgrupos ni conclusiones de equidad con celdas pequeñas. Los sintéticos validan ingeniería, no conclusiones sobre personas. Identidad, duración, estado, canales y controles posteriores no se convierten por conveniencia en predictores T0."
+            },
+            {
+              "type": "paragraph",
+              "text": "Los controles de calidad se especificarán antes de analizar resultados: formato, códigos, duplicados, temporalidad y omisiones; las banderas se distinguen de las exclusiones. Una satisfacción extrema, desacuerdo A/B, perfil homogéneo o mal ajuste de un modelo no demuestran descuido. No se imputará T1 ausente ni se cribará por maximizar rendimiento. Las marcas de envío de Forms no miden duración de cumplimentación; cualquier medición adicional requiere justificación y configuración propia."
+            }
+          ]
+        },
+        {
+          "id": "A1.6",
+          "title": "Riesgos y medidas propuestas",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "No se atribuye riesgo nulo ni una clasificación formal de riesgo aún no emitida. La suficiencia de las medidas y el riesgo residual deben ser valorados en el expediente."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Riesgo plausible",
+                "Medidas propuestas, pendientes de comprobar cuando dependen de implementación",
+                "Riesgo residual y actuación"
+              ],
+              "rows": [
+                [
+                  "Malestar al recordar conflictos o ruptura",
+                  "Información previa, posibilidad de omitir/no recordar, parar y abandonar; preguntas pertinentes y tono neutral",
+                  "Puede haber tristeza o incomodidad. Detener la participación si se desea; gestionar solicitud/incidencia mediante P21 sin convertir el estudio en atención clínica"
+                ],
+                [
+                  "Presión por pareja, expareja o vínculo académico",
+                  "Aceptación individual, invitación neutral, sin obligación de contactar a la otra persona y alternativa de no participar",
+                  "No puede garantizarse ausencia de presión fuera del formulario; no insistir ni revelar quién declinó"
+                ],
+                [
+                  "Exposición entre miembros",
+                  "Comprobar sesiones, navegación, borradores, resumen, recibos, enlaces de edición y canal de comunicación",
+                  "Dispositivo/cuenta compartida o enlace reenviado puede comprometer privacidad; suspender el flujo si falla"
+                ],
+                [
+                  "Acceso no autorizado o reidentificación",
+                  "Minimización, tokens aleatorios, enlace separado, permisos, almacenamiento/cifrado y revisión de agregados según entorno aprobado",
+                  "Seudonimización no equivale a anonimato; combinaciones y grafo pueden identificar. Revisar incidencia y futuras entregas"
+                ],
+                [
+                  "Recuerdo o interpretación retrospectiva incorrectos",
+                  "Instrucciones temporales, no recuerdo, precisión y análisis descriptivo del desfase",
+                  "No se recupera T0 verdadero; sesgo de memoria y dependencia del estado persisten"
+                ],
+                [
+                  "Estigma o sobreinterpretación del resultado",
+                  "Sin devolución de diagnósticos, ranking personal o puntuación a la pareja; difusión contextualizada",
+                  "Una puntuación experimental no define valor personal ni éxito futuro; prevenir celdas identificables y lenguaje causal"
+                ],
+                [
+                  "Exclusión diferencial y pérdida bilateral",
+                  "Registrar flujo, faltantes y límites; reglas previas sin seleccionar por Q",
+                  "Colaboración de ambas personas puede sesgar muestra, especialmente finalizadas; no prometer representatividad"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Los beneficios esperados son de conocimiento y formación investigadora. No se garantiza beneficio personal, mejora de pareja o devolución individual. Financiación, costes, compensación y posibles conflictos se completarán en [P19_COMPENSACION]. La duración y accesibilidad reales deben comprobarse; no se asegura una carga por tiempos históricos no medidos."
+            }
+          ]
+        },
+        {
+          "id": "A1.7",
+          "title": "Protección, retirada y cierre",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A5 concreta inventario, acceso, conservación, derechos, retirada y difusión. Las aceptaciones se obtendrán por separado y no habilitan tratamiento de fotografías u otra finalidad. No se almacenan participantes, fotos, tokens reales o predicciones individuales en Git/Notion. La versión de entrega prevista se evaluará para anonimización y destinatarios; no se deduce publicación abierta del anteproyecto."
+            },
+            {
+              "type": "paragraph",
+              "text": "El reclutamiento y el piloto con personas no se iniciarán bajo este borrador. Las instrucciones UMA requieren comprobar competencia antes de solicitar y excluyen proyectos con reclutamiento iniciado; esta preparación no acredita aprobación. Se completarán [P16_TRAMITE_ETICO], versiones y condiciones antes de avanzar conforme al cauce aplicable. Las 296 horas son presupuesto global del anteproyecto, no cronograma autorizado de participantes."
+            }
+          ]
+        },
+        {
+          "id": "A1.8",
+          "title": "Herramientas digitales e inteligencia artificial",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "El desarrollo analítico prevé Python y bibliotecas locales de aprendizaje automático/estadística del stack del anteproyecto, incluidas NumPy/Pandas, scikit-learn y XGBoost según la fase. Los modelos son experimentales; no emitirán decisiones clínicas ni recomendaciones reales a participantes. Entorno, accesos y método SEM exactos se completarán sin presentar instalaciones o modelos como ya validados."
+            },
+            {
+              "type": "paragraph",
+              "text": "Google Forms figura como recurso de recogida, con cuenta/plan, proveedor y configuración [P11_FLUJO_FORMS]/[P12_ENTORNO_DATOS] pendientes. Notion se usa para seguimiento documental y Codex como asistencia de investigación, redacción e ingeniería con documentos del proyecto y ejemplos ficticios; no se han introducido datos de participantes. Tipo de cuenta/plan, condiciones y usos autorizados deben verificarse y declararse; no se presumen licencias institucionales. No se transferirán respuestas reales a herramientas de asistencia documental no previstas en el protocolo."
+            },
+            {
+              "type": "paragraph",
+              "text": "La pregunta 13 del cuestionario oficial, página 8, solicita herramientas, usos y cuenta/plan. Esta declaración permite completarla con transparencia; no habilita servicios externos ni sustituye la comprobación institucional."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "kind": "participant_information",
+      "audience": "participants",
+      "title": "Hoja de información a la persona participante",
+      "status": "draft_not_for_distribution",
+      "sections": [
+        {
+          "id": "A2.1",
+          "title": "Invitación y finalidad",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Te invitamos a participar voluntariamente en el TFG **«Predicción de Compatibilidad Relacional y Recomendación de Emparejamientos mediante Aprendizaje Automático Multimodal»**. Lo desarrolla Antonio Vera Bermán, estudiante de Grado en Ingeniería Informática (Plan 2010) de la Universidad de Málaga, con Francisco de Asís Fernández Navarro como tutor e investigador responsable. Puedes plantear dudas a Antonio Vera Bermán, a.vera.3@uma.es, o al investigador responsable, fafernandez@uma.es, teléfono 952132905. El circuito de atención se completará en [P04_CONTACTO_ESTUDIO]. Versión de esta información: [P20_ACREDITACION]."
+            },
+            {
+              "type": "paragraph",
+              "text": "Queremos estudiar si características que recuerdas de antes de una relación ayudan a investigar la satisfacción posterior. Analizaremos respuestas de ambos miembros con métodos estadísticos y de aprendizaje automático, incluyendo el estudio de cómo medir el resultado y qué preguntas aportan información. Los resultados son experimentales; no ofrecen diagnóstico, terapia ni garantía sobre relaciones futuras."
+            }
+          ]
+        },
+        {
+          "id": "A2.2",
+          "title": "Quién participa y qué se solicita",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Para participar debes tener 18 años o más ahora y haberlos tenido al inicio de la relación. La recogida se realiza solo en España. Las demás condiciones de comprensión y acceso se completarán en [P07_POBLACION_CAPTACION]. La relación debe haber durado al menos tres meses. Si terminó, no deben haber pasado más de doce meses desde la ruptura; el cómputo aplicable se explica en [P09_ELEGIBILIDAD_EPISODIO]. Se admite una observación por par. No debes responder por otra persona ni aceptar en su nombre."
+            },
+            {
+              "type": "paragraph",
+              "text": "Cada miembro decide y responde personalmente. Te preguntaremos por tus características anteriores al inicio, por la relación seleccionada y por tu satisfacción durante [P08_REFERENCIAS_TEMPORALES]. No tienes que deducir cómo eras a partir de cómo terminó. Podrás indicar no recuerdo, no aplica o preferencia por no responder donde corresponda. Las preguntas imprescindibles para participar y las consecuencias de no contestar se identificarán en [P22_MAPA_DATOS]. Si falta la respuesta necesaria de un miembro, la relación no podrá formar el resultado bilateral principal."
+            },
+            {
+              "type": "paragraph",
+              "text": "Utilizaremos el flujo [P11_FLUJO_FORMS], diseñado para respuestas individuales privadas. No acordéis vuestras valoraciones ni compartáis enlaces de edición o copias. Si no puedes responder con privacidad, puedes parar y preguntar por el canal del estudio. No tienes obligación de contactar a una expareja. Tampoco tienes que explicar a la otra persona por qué decides no participar."
+            },
+            {
+              "type": "paragraph",
+              "text": "Tu participación requerirá aproximadamente [P18_CARGA]. Los posibles costes o compensación, si los hubiera, son [P19_COMPENSACION]. No se solicitan fotografías ni se te inscribe en un servicio de emparejamiento con este estudio. Cualquier futura invitación distinta requerirá información y decisión propias."
+            }
+          ]
+        },
+        {
+          "id": "A2.3",
+          "title": "Voluntariedad, molestias y beneficios",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Puedes no participar, omitir lo permitido o abandonar, sin penalización académica, personal o de acceso a servicios del estudio. Si una pregunta necesaria queda sin responder, explicaremos su efecto en la inclusión sin presionarte para contestar. Recordar una relación o ruptura puede causar tristeza o incomodidad. Puedes detenerte; para comunicar malestar relacionado con la participación, utiliza [P21_INCIDENCIAS_MALESTAR]. Este estudio no presta atención clínica ni garantiza ausencia de malestar."
+            },
+            {
+              "type": "paragraph",
+              "text": "No se garantiza beneficio personal o mejora de la relación. Se busca aportar conocimiento académico. Tus respuestas individuales y puntuaciones no se devolverán a la pareja ni se emplearán para decirte si debéis mantener o iniciar una relación; esta protección debe estar comprobada en el flujo final antes de utilizar esta hoja."
+            }
+          ]
+        },
+        {
+          "id": "A2.4",
+          "title": "Tus datos y su uso",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Se recogerán [P22_MAPA_DATOS], junto con códigos de enlace y los metadatos necesarios para comprobar referencia temporal, participación y calidad. No incluyas nombres, contactos o relatos identificables de terceras personas en las respuestas. Los datos de trabajo tendrán códigos y seguirán siendo seudonimizados mientras puedan enlazarse contigo; no se presentan como anónimos por quitar nombres."
+            },
+            {
+              "type": "paragraph",
+              "text": "La organización responsable es Universidad de Málaga, NIF Q2918001E, Avenida de Cervantes 2, 29016 Málaga; el responsable interno es el investigador responsable Francisco de Asís Fernández Navarro. Identificación específica del tratamiento: [P02_RESPONSABLE_TRATAMIENTO]. Finalidades y cláusula de consentimiento expreso de la hoja oficial aplicable al estudio: [P06_BASE_JURIDICA]. Acceso autorizado y destinatarios: [P03_ACCESOS_CUSTODIA] y [P15_ENTREGA_DIFUSION]. Cuenta, proveedor, ubicación y transferencias/garantías, si proceden: [P12_ENTORNO_DATOS]. Plazo o criterios de conservación: [P13_CONSERVACION]. La información final debe completar estos datos antes de solicitar tu aceptación."
+            },
+            {
+              "type": "paragraph",
+              "text": "Se prepararán resultados agregados y la versión anonimizada de entrega bajo [P15_ENTREGA_DIFUSION]. No se publicarán respuestas individuales, fotos o claves de enlace en Git/Notion. La versión anonimizada y su forma de acceso requieren revisión; no se promete difusión pública del dataset. El análisis experimental no se utiliza para tomar decisiones reales sobre ti o tu relación ni para prestarte un servicio de recomendación."
+            }
+          ]
+        },
+        {
+          "id": "A2.5",
+          "title": "Dudas, retirada y derechos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Puedes comunicar que deseas dejar de participar o solicitar revisión/retirada por [P04_CONTACTO_ESTUDIO], indicando [P14_RETIRADA: forma proporcionada de localizar tu registro]. Te explicaremos qué se puede hacer en esa fase y qué límites existen para copias, modelos o resultados ya difundidos. No pediremos a tu pareja que apruebe tu decisión ni revelaremos sus respuestas para tramitarla. La retirada puede impedir usar el resultado bilateral; el destino del otro informe se rige por el protocolo confirmado, sin borrado o conservación automática por defecto."
+            },
+            {
+              "type": "paragraph",
+              "text": "El procedimiento y límites antes/después de una anonimización irreversible son [P14_RETIRADA]. No se promete localizar un registro tras perder de forma irreversible el enlace ni borrar instantáneamente toda influencia de análisis previos. La versión final debe explicar estas condiciones concretas antes de participar."
+            },
+            {
+              "type": "paragraph",
+              "text": "Para protección de datos y ejercicio de derechos, la plantilla oficial indica DPD UMA, dpo@uma.es, y vía postal Universidad de Málaga, Avenida de Cervantes 2, 29016 Málaga. El procedimiento final aplicable se completará en [P05_PRIVACIDAD_DERECHOS]. Se explicarán acceso, rectificación, supresión, limitación, oposición y portabilidad según sus condiciones de aplicación, y la retirada del consentimiento y sus efectos sin afectar a la licitud previa. Podrás reclamar ante [P05_PRIVACIDAD_DERECHOS: autoridad y canal]. Aceptar participar no supone renunciar a tus derechos ni autoriza cualquier uso futuro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "kind": "individual_consent",
+      "audience": "participants",
+      "title": "Consentimiento individual de participación",
+      "status": "draft_not_for_distribution",
+      "sections": [
+        {
+          "id": "A3.1",
+          "title": "Identificación de la versión y aceptación",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Estudio: **Predicción de Compatibilidad Relacional y Recomendación de Emparejamientos mediante Aprendizaje Automático Multimodal**. Hoja informativa recibida: [P20_ACREDITACION: versión/fecha/soporte]. Contacto para dudas: [P04_CONTACTO_ESTUDIO]. Referencia individual: [P20_ACREDITACION: identificador mínimo autorizado]. Esta aceptación corresponde a una persona; cada miembro debe realizar la suya."
+            },
+            {
+              "type": "paragraph",
+              "text": "La siguiente declaración se trasladará al modelo institucional y soporte de acreditación que se confirmen. El modelo oficial contiene identificación nominal y firma de participante e investigador; ese registro se custodiará separado de ML o se acordará una adaptación online institucionalmente validada. No se añaden identificadores adicionales para aparentar verificación de autorrespuesta ni se describe la recogida como anónima."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                "He leído y comprendido la información y las condiciones de participación; he tenido una vía para plantear dudas y obtener respuesta antes de decidir.",
+                "Comprendo que participar es voluntario y que puedo no participar, omitir lo permitido o abandonar sin penalización.",
+                "Comprendo que se me pide responder personalmente sobre mí y mi satisfacción con la relación seleccionada, sin sustituir a la otra persona ni consensuar valoraciones.",
+                "Comprendo que las preguntas anteriores al inicio se contestan mediante recuerdo; puedo indicar que no recuerdo y no debo deducirlas por el desenlace.",
+                "Conozco las posibles molestias al recordar la relación, la ausencia de beneficio personal garantizado y el canal para parar o comunicar una incidencia.",
+                "He recibido información sobre datos, usos, personas con acceso, conservación, entrega prevista y procedimiento y límites de retirada/derechos en la versión completa.",
+                "Comprendo que este consentimiento no incluye fotografías, una evaluación clínica o un servicio de emparejamiento real."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "**Decisión individual:** «Acepto participar en este estudio conforme a la hoja informativa indicada» / «No acepto participar». Ninguna opción estará premarcada. La negativa terminará la ruta sin solicitar respuestas del estudio; el registro técnico mínimo de esa negativa, si existe, dependerá del protocolo autorizado."
+            }
+          ]
+        },
+        {
+          "id": "A3.2",
+          "title": "Registro y consentimiento de tratamiento, cuando proceda",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Modo de acreditación, constancia de versión/fecha y firmas exigibles: [P20_ACREDITACION]. Se preservan sin rellenar firmas, DNI y fechas reales de aceptación. El apartado oficial de grabaciones, audio/vídeo y testimonios no aplica al procedimiento tabular, que no los solicita; se explicará su no aplicabilidad sin marcar consentimientos en nombre de nadie. Cualquier adaptación online debe confirmarse."
+            },
+            {
+              "type": "paragraph",
+              "text": "La hoja oficial establece tratamiento con consentimiento expreso y libre y cita los arts. 6.1.a y 9.2.a RGPD. Este anexo no sustituye esa cláusula ni selecciona otra base; se verificará su aplicación al inventario final y las declaraciones específicas que correspondan en [P06_BASE_JURIDICA]. No sustituir esa revisión por una autorización genérica para «cualquier investigación» ni condicionar participación a usos opcionales no justificados."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "kind": "recruitment",
+      "audience": "potential_participants",
+      "title": "Texto de captación para revisión",
+      "status": "draft_not_for_distribution",
+      "sections": [
+        {
+          "id": "A4.1",
+          "title": "Invitación propuesta",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "¿Quieres contribuir a un TFG sobre relaciones y aprendizaje automático?"
+            },
+            {
+              "type": "paragraph",
+              "text": "Antonio Vera Bermán, estudiante de Ingeniería Informática de la Universidad de Málaga, con Francisco de Asís Fernández Navarro como tutor e investigador responsable, prepara un estudio académico para investigar características recordadas de antes de una relación y satisfacción posterior. Buscamos participación voluntaria de ambos miembros de relaciones actuales o finalizadas, respondiendo cada persona por sí misma y con privacidad."
+            },
+            {
+              "type": "paragraph",
+              "text": "La recogida se realiza solo en España. Cada participante debe tener 18 años o más ahora y al inicio de la relación. La relación debe haber durado al menos tres meses y, si terminó, la ruptura debe situarse dentro de los últimos doce meses, según las reglas del estudio. Condiciones completas de participación: [P07_POBLACION_CAPTACION] y [P09_ELEGIBILIDAD_EPISODIO]. Tiempo previsto y posibles costes/compensación: [P18_CARGA] y [P19_COMPENSACION]."
+            },
+            {
+              "type": "paragraph",
+              "text": "No tienes obligación de contactar a una expareja ni de explicar tu decisión a la otra persona. Recordar una relación puede resultar incómodo; puedes decidir no participar. No se solicitan fotos ni se ofrecen diagnósticos, consejos de pareja o emparejamientos. Antes de aceptar tendrás la información completa y una vía de preguntas."
+            },
+            {
+              "type": "paragraph",
+              "text": "Información y contacto: Antonio Vera Bermán, a.vera.3@uma.es; investigador responsable Francisco de Asís Fernández Navarro, fafernandez@uma.es. Circuito de atención: [P04_CONTACTO_ESTUDIO]. Acceso a la información del estudio: [P11_FLUJO_FORMS: enlace final aprobado]. Referencia de revisión institucional, si corresponde: [P16_TRAMITE_ETICO]."
+            }
+          ]
+        },
+        {
+          "id": "A4.2",
+          "title": "Condiciones de difusión",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Borrador sin enlace activo ni envío. Completar y autorizar texto, canales y uso de identidad institucional antes de difundir. No anunciar aprobación mientras no exista, reclamar representatividad o presentar participación como obligación. No solicitar respuestas sensibles en comentarios públicos ni listas de exparejas; la administración de contacto seguirá el cauce autorizado. Si la captación utiliza entidades o vínculos académicos, documentar permisos y medidas frente a influencia indebida."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "kind": "data_management",
+      "audience": "reviewers_and_team",
+      "title": "Plan de protección, custodia y retirada",
+      "status": "draft_not_for_distribution",
+      "sections": [
+        {
+          "id": "A5.1",
+          "title": "Responsabilidad y mapa de datos",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "La organización responsable es UMA, Q2918001E, Avenida de Cervantes 2, 29016 Málaga, según hoja oficial; el IP Francisco de Asís Fernández Navarro es responsable interno. La validación específica de fines/cláusula, proveedores y controles se completará en [P02_RESPONSABLE_TRATAMIENTO]/[P06_BASE_JURIDICA]. Los accesos [P03_ACCESOS_CUSTODIA] se documentarán por función; no se concede acceso a sistemas por aparecer nombrado en el anteproyecto. La cuenta Forms y destinos serán [P12_ENTORNO_DATOS]."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Conjunto",
+                "Finalidad y separación propuestas",
+                "Plazo/criterio pendiente"
+              ],
+              "rows": [
+                [
+                  "Información/aceptación y versiones",
+                  "Acreditación mínima individual; separada de respuestas y acceso limitado",
+                  "P13_CONSERVACION"
+                ],
+                [
+                  "Enlace personal/relación y contacto justificado",
+                  "Identidad estable, enlace y retirada; custodio separado; no derivar códigos de nombre/correo sin revisión",
+                  "P13_CONSERVACION"
+                ],
+                [
+                  "Respuestas originales y metadatos",
+                  "Fuente privada versionada para análisis autorizado y auditoría; solo campos necesarios",
+                  "P13_CONSERVACION"
+                ],
+                [
+                  "Dataset de trabajo y derivados",
+                  "Seudonimizado, sin claves/contactos; conservar procedencia, particiones y reglas",
+                  "P13_CONSERVACION"
+                ],
+                [
+                  "Modelos, predicciones y diagnósticos",
+                  "Artefactos de investigación restringidos; pueden revelar información individual",
+                  "P13_CONSERVACION"
+                ],
+                [
+                  "Copias, exportaciones y registros operativos",
+                  "Recuperación/gestión justificada; inventario de todas las ubicaciones",
+                  "P13_CONSERVACION"
+                ],
+                [
+                  "Entrega anonimizada y resultados agregados",
+                  "Preparación según riesgo/destinatario y P15, sin asumir acceso público",
+                  "P13_CONSERVACION/P15_ENTREGA_DIFUSION"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "El inventario [P22_MAPA_DATOS] especificará necesidad, opcionalidad y sensibilidad. No se añaden raza/origen, salud o fotos por el ejemplo de una bibliografía. Revisar lo que puedan revelar creencias, preferencias u otros campos; quitar nombres no elimina esa consideración. No recoger relatos identificables de no participantes. Si el contenido final precisa otra base/condición o ruta institucional, resolverlo antes de administrarlo."
+            }
+          ]
+        },
+        {
+          "id": "A5.2",
+          "title": "Acceso y seguridad propuesta",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Usar cuentas individuales autorizadas, permisos mínimos por función y autenticación que establezca la institución; no compartir contraseñas. Separar enlace/contactos de datos de análisis y registrar accesos/cambios necesarios sin copiar respuestas a logs públicos. Concretar cifrado, gestión de claves, dispositivos, copias y recuperación en [P12_ENTORNO_DATOS]; no se afirma que estén activos. Revisar permisos tanto del Form como de la hoja y exportaciones."
+            },
+            {
+              "type": "paragraph",
+              "text": "No almacenar participantes, fotografías, códigos reales, enlaces sensibles o predicciones individuales en Git/Notion. No introducir datos reales en servicios externos no previstos en el protocolo. Los materiales de desarrollo compartibles utilizarán ejemplos inequívocamente ficticios y agregados revisados. El autoguardado del proveedor no fija el plazo de conservación del estudio."
+            },
+            {
+              "type": "paragraph",
+              "text": "Comprobar privacidad entre miembros: sin resúmenes de respuestas, copias compartidas o feedback individual; controlar navegación, cuenta/dispositivo compartido, enlaces y edición. Si una medida falla, detener esa ruta y revisar antes de continuar, sin describirla como protección implementada. Ubicación de participantes/captación y transferencias del proveedor son asuntos distintos; ambos deben aclararse, sin inferir uno del otro por ser online."
+            }
+          ]
+        },
+        {
+          "id": "A5.3",
+          "title": "Retirada y derechos: secuencia operativa propuesta",
+          "blocks": [
+            {
+              "type": "numbered",
+              "items": [
+                "Recibir solicitud por [P04_CONTACTO_ESTUDIO]/[P05_PRIVACIDAD_DERECHOS]; registrar mínimo necesario y aplicar [P14_RETIRADA], sin pedir aceptación de la pareja.",
+                "Verificar el vínculo de forma proporcionada con el procedimiento aprobado. Si se pierde el código o hay ambigüedad, no adivinar la identidad ni pedir documentación excesiva por iniciativa del analista.",
+                "Localizar envíos, versiones, relaciones, hojas, exportaciones, copias y derivados bajo custodia. Revisar si procede suspender usos pendientes mientras se resuelve, sin comunicar el contenido a la pareja.",
+                "Aplicar la resolución que corresponda a la solicitud y base jurídica; documentar destino de originales, parciales y resultado bilateral. La retirada de A puede impedir usar Q del par; no resuelve automáticamente el destino jurídico de B.",
+                "Revisar modelos/corridas, diagnósticos y copias según [P14_RETIRADA]/[P13_CONSERVACION]. No prometer reentrenamiento, borrado inmediato o desaparición de toda influencia si no existe regla y capacidad verificadas.",
+                "Comunicar resultado y límites al solicitante, sin revelar respuestas ajenas; mantener constancia mínima conforme al criterio autorizado. Actualizar versiones analíticas y disponibilidad para futuras corridas."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "La retirada de participación y el ejercicio de derechos no se confunden con una promesa absoluta de supresión. El texto final debe explicar efectos por fase, condiciones legales y anonimización irreversible antes de aceptar. No destruir el enlace hasta que las condiciones autorizadas permitan hacerlo y se haya evaluado cómo afecta a derechos, dependencia personal y entrega."
+            }
+          ]
+        },
+        {
+          "id": "A5.4",
+          "title": "Incidencias, conservación y entrega",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Ante malestar: permitir parar sin justificarlo, no insistir ni debatir la veracidad de experiencias; canalizar por [P21_INCIDENCIAS_MALESTAR]. Ante exposición: contener accesos afectados, avisar al canal institucional designado, delimitar alcance/copias y documentar medidas. Las obligaciones de notificación y actuaciones se determinarán por el responsable; no se inventa una incidencia real o plazo específico en esta propuesta."
+            },
+            {
+              "type": "paragraph",
+              "text": "Completar por conjunto P13 con evento de inicio, plazo/criterio, motivo, custodio, copias, revisión y eliminación/archivo. La desvinculación Form–Sheet no elimina datos previos ni borrar uno elimina el otro. Mantener inventario y evidencia de cierre en todos los destinos autorizados. No conservar parciales o contenidos sin consentimiento por interés analítico no acordado."
+            },
+            {
+              "type": "paragraph",
+              "text": "Antes de entregar: revisar identificadores directos e indirectos, precisión temporal, combinaciones raras, celdas pequeñas, topología de relaciones y artefactos. Definir supresión/generalización, destinatarios y acceso en [P15_ENTREGA_DIFUSION]. Una versión seudonimizada no se renombra como anonimizada. Si no puede cumplirse una entrega segura conforme al marco, elevar la incompatibilidad para acuerdo; no publicar por defecto."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "kind": "forms_checklist",
+      "audience": "technical_team",
+      "title": "Lista de comprobación de Google Forms",
+      "status": "draft_not_for_distribution",
+      "sections": [
+        {
+          "id": "A6.1",
+          "title": "Configuración y evidencia antes de uso",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Todas las comprobaciones están pendientes; no hay formulario inspeccionado con este anexo. Registrar por prueba versión, cuenta/rol ficticio, pasos, resultado observado, fallo y decisión. No incluir datos reales en las capturas del expediente."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "ID",
+                "Comprobación y criterio de salida",
+                "Estado"
+              ],
+              "rows": [
+                [
+                  "GF01",
+                  "Cuenta, propietario, colaboradores, entorno y autorización institucional confirmados en P12/P03",
+                  "Pendiente"
+                ],
+                [
+                  "GF02",
+                  "Hoja A2 completa y consentimiento individual A3 antes de preguntas; negativa termina ruta y no fuerza datos sensibles",
+                  "Pendiente"
+                ],
+                [
+                  "GF03",
+                  "Mismo instrumento/versiones y referencias para ambos; decidir flujo solo tras comparar privacidad y carga",
+                  "Pendiente"
+                ],
+                [
+                  "GF04",
+                  "Acceso/login/límite de respuesta compatibles con persona repetida entre relaciones y criterio de par; distinguir cuenta de identidad",
+                  "Pendiente"
+                ],
+                [
+                  "GF05",
+                  "Códigos precargados/editados/inexistentes/reutilizados y reenvíos detectables en registro privado; formato no se toma por autenticación",
+                  "Pendiente"
+                ],
+                [
+                  "GF06",
+                  "Ramificación vigente/finalizada y filtros tres/doce aplican regla exacta; incertidumbre/frontera no se convierte en fecha inventada",
+                  "Pendiente"
+                ],
+                [
+                  "GF07",
+                  "Separación T0/T1, instrucciones, no recuerdo y omisiones correctas; puntuación/rango no sustituyen copia validada",
+                  "Pendiente"
+                ],
+                [
+                  "GF08",
+                  "Probar navegación, borradores, reanudación, sesión/cuenta/dispositivo compartido; sin acceso involuntario a respuestas ajenas",
+                  "Pendiente"
+                ],
+                [
+                  "GF09",
+                  "Resumen de resultados, confirmación y recibos no exponen datos propios/ajenos o claves sensibles al otro miembro",
+                  "Pendiente"
+                ],
+                [
+                  "GF10",
+                  "Enlaces de edición y cambios de respuesta mantienen privacidad, precedencia y versión; no se comparten entre miembros",
+                  "Pendiente"
+                ],
+                [
+                  "GF11",
+                  "Recogida de correo/archivos solo si justificada; sin fotografía o subida de ficheros por defecto en este estudio tabular",
+                  "Pendiente"
+                ],
+                [
+                  "GF12",
+                  "Campos requeridos diferenciados de opcionales; no bloquear salida o convertir negativa/no recuerdo en una respuesta sustantiva",
+                  "Pendiente"
+                ],
+                [
+                  "GF13",
+                  "Form/Sheet/exportaciones tienen permisos coherentes; importar sin filtrar tokens a X o logs compartidos",
+                  "Pendiente"
+                ],
+                [
+                  "GF14",
+                  "Dos autorrespuestas/aceptaciones, miembro ausente, envío repetido, par duplicado y referencia incompatible se gestionan sin imputar T1",
+                  "Pendiente"
+                ],
+                [
+                  "GF15",
+                  "Persona en dos pares conserva identidad y componente de evaluación; no crear dos IDs para eludir un límite de Forms",
+                  "Pendiente"
+                ],
+                [
+                  "GF16",
+                  "Metadatos documentan envíos; no se calcula duración con createTime/lastSubmittedTime. Si se mide tiempo, su método está justificado",
+                  "Pendiente"
+                ],
+                [
+                  "GF17",
+                  "Ensayo ficticio de retirada recorre Form, Sheet, exportaciones y derivados; identifica qué no puede eliminarse/localizarse",
+                  "Pendiente"
+                ],
+                [
+                  "GF18",
+                  "Revisión final de accesibilidad/carga y autorización de prueba con participantes; calendario, instrumentos y privacidad cerrados antes de reclutar",
+                  "Pendiente"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "A6.2",
+          "title": "Puerta de salida del borrador",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Completar campos P01–P22, revisión institucional aplicable, inventario final de instrumentos/pool y referencias temporales; documentar pruebas ficticias y correcciones. Transferir a los modelos oficiales que correspondan y revisar consistencia entre protocolo, información y aceptación. Si hay cambios materiales, versionar y tramitar lo que proceda antes de uso. Ninguna casilla se marca completada por haber escrito el anexo."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "institutional_template_notes": {
+    "03_question13_page8": "Declarar Python ML local, Google Forms con cuenta/plan pendiente, Codex/Notion para asistencia documental sin datos de participantes; verificar usos/cuentas y distinguir modelos ML de plataformas externas.",
+    "04_audio_video_testimonials": "No aplica al procedimiento tabular; explicar no aplicabilidad sin marcar consentimiento o negativa en nombre del participante.",
+    "04_nominal_record_and_signature": "Identificación/firma oficial separadas de ML; adaptación online requiere validación; DNI, firmas y fechas reales quedan vacíos.",
+    "05_roles": "UMA organización responsable; IP interno=tutor conforme a Normas Generales. No implica accesos a sistemas autorizados.",
+    "05_explicit_consent_clause": "El modelo prevé arts. 6.1.a/9.2.a; verificar aplicación al inventario final. No se elige otra base jurídica ni se omite la cláusula oficial.",
+    "age_form_literal": "La memoria precisa 18 o más en ambos momentos, confirmado por el usuario; no falsear literalidad de casilla mayores de 18.",
+    "final_form_flow": "Instrumento común de Forms por probar; no adopta definitivamente dos envíos."
+  },
+  "templates_read": [
+    {
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\03_CUESTIONARIO_SIH_UMA.pdf",
+      "sha256": "69bf119ccde3092da9f4df9df90d89520c2caf40bbb520a1fb738f93005f0a93",
+      "modified_by_this_delivery": false
+    },
+    {
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\04_MODELO_CONSENTIMIENTO_INFORMADO_SIH_UMA.pdf",
+      "sha256": "df2c16601c6d2220cfc476dc7a563c27f1de0c06e0faff99f80f2130a6a6159e",
+      "modified_by_this_delivery": false
+    },
+    {
+      "path": "D:\\TFG\\output\\ethics_uma\\2026-11-24\\plantillas_oficiales\\05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+      "sha256": "9b95c5e9fa455bc7e46ebfd02ecd18219fd880e809efabb53b33ef02bee8314d",
+      "modified_by_this_delivery": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "SIH_GENERAL",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/normas-generales/",
+      "accessed_on": "2026-11-24",
+      "reading": "Cuerpo oficial, especialmente responsabilidad del tutor en TFG, firmas y revisión previa; no expediente autenticado."
+    },
+    {
+      "id": "SIH_INSTRUCTIONS",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/instrucciones-y-documentacion/instrucciones/",
+      "accessed_on": "2026-11-24",
+      "reading": "Competencia y exclusión de reclutamiento iniciado leídas directamente."
+    },
+    {
+      "id": "SIH_DOCUMENTATION",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/info/164366/documentacion/",
+      "accessed_on": "2026-11-24",
+      "reading": "Listado de documentación leído el 23-11 y reabierto el 24-11 por enlace; modelos 03 p. 8, 04 p. 2 y 05 pp. 3–4 leídos por extracción de páginas completas. Sin cumplimentación ni revisión visual de PDF en esta entrega."
+    },
+    {
+      "id": "UMA_PRIVACY",
+      "url": "https://www.uma.es/secretaria-general-uma/info/133115/informacion-basica-sobre-proteccion-de-datos/",
+      "accessed_on": "2026-11-24",
+      "reading": "Información general leída y complementada con hoja05 específica. No se presume autorización de proveedor/cuenta."
+    },
+    {
+      "id": "GDPR",
+      "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807",
+      "accessed_on": "2026-11-24",
+      "reading": "Lectura focal información, derechos y condiciones; sin dictamen jurídico exhaustivo ni base alternativa seleccionada."
+    },
+    {
+      "id": "COLLECTION_RESEARCH",
+      "path": "docs/research/COLLECTION_INTEGRITY_POST_TUTOR_2026-11-23.md",
+      "reading": "Reutiliza revisión dirigida del 23-11, Google oficial y calidad; no se ha inspeccionado un formulario real."
+    },
+    {
+      "id": "PSYCHOMETRICS_RESEARCH",
+      "path": "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+      "reading": "Reutiliza evidencia local con nivel de consulta declarado; no se copia escala ni se elige SEM."
+    }
+  ],
+  "execution": {
+    "notion_written": false,
+    "emails_sent": false,
+    "committee_contacted": false,
+    "real_forms_created": false,
+    "data_collected": false,
+    "pdfs_created_or_modified_by_this_delivery": false,
+    "signatures_or_acceptances_filled": false,
+    "approval_inferred": false
+  },
+  "qa": {
+    "documents": 6,
+    "registered_pending_fields": 22,
+    "undefined_pending_references": [],
+    "broken_local_links": [],
+    "forms_checks": 18,
+    "forms_checks_all_pending": true,
+    "risk_free_claim": false,
+    "fixed_T1_window_adopted": false,
+    "exact_instrument_items_reproduced": false,
+    "fictional_tests_executed_by_this_delivery": false
+  }
+}

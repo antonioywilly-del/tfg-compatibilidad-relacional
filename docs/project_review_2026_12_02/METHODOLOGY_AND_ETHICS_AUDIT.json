@@ -1,0 +1,325 @@
+{
+  "audit_date": "2026-12-02",
+  "scope": "Independent methodology/decisions/ethics audit; documentation only",
+  "overall_verdict": "Coherent methodological direction with unresolved operational blockers; full February outcome not established",
+  "scientific_decisions_added": false,
+  "protocol_frozen": false,
+  "real_execution_authorized_by_this_audit": false,
+  "notion_modified": false,
+  "catalogue_modified": false,
+  "tests_rerun": false,
+  "current_official_defense_date": null,
+  "actual_hours": null,
+  "remaining_hours": null,
+  "planned_original_hours": 296,
+  "agreements": [
+    {
+      "id": "SCOPE",
+      "status": "confirmed_framework",
+      "source": "docs/PROJECT_SCOPE.md",
+      "fact": "250–400 relaciones históricas; siete objetivos, cuatro entregables, diez fases,296 horas planificadas; defensa fuera del presupuesto."
+    },
+    {
+      "id": "BILATERAL_T0",
+      "status": "confirmed_user_or_acta",
+      "source": "DEC006/032/033/034",
+      "fact": "Ambos autorresponden; T0 previo recordado; un par una observación; IDs estables."
+    },
+    {
+      "id": "MEASUREMENT",
+      "status": "confirmed_direction_not_exact_model",
+      "source": "DEC035/036/037/038",
+      "fact": "SEM para Q; TIPI10; línea RAS7; reducción empírica. Copias y modelo no congelados."
+    },
+    {
+      "id": "ELIGIBILITY",
+      "status": "confirmed_user",
+      "source": "DEC039/044/045",
+      "fact": "3 meses de duración;12 meses postruptura a cada respuesta;18+ al inicio/respuesta;España."
+    },
+    {
+      "id": "WINDOW_30",
+      "status": "user_selected_working_proposal",
+      "source": "docs/f1_20/USER_WINDOW_SELECTION_2026-12-01.json",
+      "fact": "Últimos 30 días hasta R0 común o ruptura; no ratificación/freeze/validación/permiso."
+    },
+    {
+      "id": "ETHICS_STATUS",
+      "status": "unknown_at_review",
+      "source": "docs/ethics/UMA_APPLICATION_PREPARATION_2026-11-24.md",
+      "last_known": "2026-11-24 paquete preparado sin firma/presentación; no reclutamiento declarado en ese corte",
+      "current_submission": null,
+      "current_approval": null
+    }
+  ],
+  "findings": [
+    {
+      "id": "M01",
+      "priority": "critical_path",
+      "topic": "RAS copia",
+      "finding": "Siete slots RAS no son formulario administrable; diferencias de rango/clave no resueltas.",
+      "proposed_action_not_adopted": "Recuperar copia primaria legítima, cotejar versión/clave/anclajes/permisos y cerrar con IP.",
+      "local_basis": "F1.19 §3; pool adjunto"
+    },
+    {
+      "id": "M02",
+      "priority": "critical_path",
+      "topic": "SEM ordinal",
+      "finding": "Identificación continua ficticia no acredita backend WLSMV/EAP/recuperación ordinal ni dependencia.",
+      "proposed_action_not_adopted": "Prueba acotada de capacidad, recuperación/coste y decisión de viabilidad antes de ejecutar receta.",
+      "local_basis": "F1.18 §§5–9"
+    },
+    {
+      "id": "M03",
+      "priority": "critical_path",
+      "topic": "Ética actual",
+      "finding": "No puede inferirse el estado de hoy a partir de borradores24 de noviembre.",
+      "proposed_action_not_adopted": "Verificar justificante, versión enviada, condiciones o pendientes con investigador/IP.",
+      "local_basis": "Ethics24 de noviembre + páginasUMA02dic"
+    },
+    {
+      "id": "M04",
+      "priority": "high",
+      "topic": "Generalización",
+      "finding": "Datos de parejas formadas no validan por sí solos recomendación entre desconocidos.",
+      "proposed_action_not_adopted": "Limitar conclusión al estimando/muestra observada y definir etiquetas independientes para recomendar.",
+      "local_basis": "PROJECT_SCOPE; plan sesgos"
+    },
+    {
+      "id": "M05",
+      "priority": "high",
+      "topic": "Retrospectividad",
+      "finding": "T0 semántico no elimina memoria condicionada por estado/desenlace.",
+      "proposed_action_not_adopted": "Instrucciones previas, no recuerdo, metadatos y límites; sin afirmar predicción prospectiva.",
+      "local_basis": "DEC032; F1.20; plan sesgos"
+    },
+    {
+      "id": "M06",
+      "priority": "high",
+      "topic": "Selección bilateral",
+      "finding": "Dos respuestas y14 respuestas T1 completas pueden reducir cobertura y sesgar finalizadas.",
+      "proposed_action_not_adopted": "Denominadores/motivos, voluntariedad y muestra evaluable; no proxy deB ni cuotas/tasas inventadas.",
+      "local_basis": "F1.18§6; ethics anexos"
+    },
+    {
+      "id": "M07",
+      "priority": "high",
+      "topic": "Q común",
+      "finding": "Es proxy condicionado a restricciones y no valida calidad exhaustiva o reciprocidad.",
+      "proposed_action_not_adopted": "Conservar individuales/discrepancia, admisibilidad, incertidumbre y contingencia explícita.",
+      "local_basis": "F1.18§§1–5/9"
+    },
+    {
+      "id": "M08",
+      "priority": "high",
+      "topic": "Ventanas",
+      "finding": "30drecientes y30dterminales no son mismo horizonte/estimando.",
+      "proposed_action_not_adopted": "Comparabilidad con soporte, estado al ancla/respuesta y ausencia de elección porMAE.",
+      "local_basis": "F1.20§8"
+    },
+    {
+      "id": "M09",
+      "priority": "high",
+      "topic": "Componentes",
+      "finding": "250–400 brutas no garantizan N de train/categorías/componentes para CV anidada/SEM.",
+      "proposed_action_not_adopted": "Auditar tamaños/topología y recuperación; no partir componentes o fijarK de sintéticos.",
+      "local_basis": "F1.18§§6–8; F1.19§5"
+    },
+    {
+      "id": "M10",
+      "priority": "high",
+      "topic": "Calibración",
+      "finding": "Q_ref debe aprenderse en cada innertrain y ser común a full/reduced.",
+      "proposed_action_not_adopted": "Scorer fijo con T1 de test permitido; nunca recalibrar con test o usar T0 en Q.",
+      "local_basis": "F1.18§7; F1.19§6"
+    },
+    {
+      "id": "M11",
+      "priority": "medium",
+      "topic": "Carga",
+      "finding": "29/persona y58/díada no incluyen Forms completo y reducción no aligera primera recogida.",
+      "proposed_action_not_adopted": "Contar banco total y medir comprensión/carga en piloto apropiado.",
+      "local_basis": "F1.19§§1/3/8"
+    },
+    {
+      "id": "M12",
+      "priority": "high",
+      "topic": "Privacidad",
+      "finding": "Códigos/cuentas no autentican ni garantizan independencia; pseudónimos/grafo no anonimato.",
+      "proposed_action_not_adopted": "QA del flujo, proveedor/accesos/custodia/retirada y consentimiento separado.",
+      "local_basis": "Ethics24 de noviembre anexos"
+    },
+    {
+      "id": "M13",
+      "priority": "high",
+      "topic": "Calendario",
+      "finding": "Febrero no es viabilidad demostrada; Navidad/subsanaciones y captación desconocida.",
+      "proposed_action_not_adopted": "Puertas fechadas, memoria en paralelo y revisión temprana con tutor ante retraso.",
+      "local_basis": "Fuente UMA Funcionamiento e inferencia de planificación"
+    },
+    {
+      "id": "M14",
+      "priority": "medium",
+      "topic": "Presupuesto",
+      "finding": "296 son horas previstas originales; horas realizadas/remanentes desconocidas.",
+      "proposed_action_not_adopted": "Medir coste y limitar variantes; no inventar ampliación ni repartir296como saldo.",
+      "local_basis": "PROJECT_SCOPE; F1.19§5"
+    },
+    {
+      "id": "M15",
+      "priority": "medium",
+      "topic": "Visual",
+      "finding": "Consentimiento tabular no autoriza fotos/valoraciones/recomendaciones; objetivos diferidos continúan.",
+      "proposed_action_not_adopted": "Protocolo específico/cauce pertinente y etiquetas apropiadas antes de nueva recogida.",
+      "local_basis": "DEC042; ethics24 de noviembre"
+    },
+    {
+      "id": "M16",
+      "priority": "medium",
+      "topic": "Versiones",
+      "finding": "PDF24 de noviembre y contratosv0.1 son instantáneas históricas incompatibles con aplicar todas las nuevas reglas.",
+      "proposed_action_not_adopted": "Integrar banco/ventana/método/privacidad en versión administrable y migración antes de datos reales.",
+      "local_basis": "Consolidación23nov; suplementoséticos; F1.20§9"
+    },
+    {
+      "id": "M17",
+      "priority": "critical_path",
+      "topic": "Entrega frente a defensa",
+      "finding": "El calendario público distingue memoria/solicitud en febrero y defensa en marzo. El usuario dijo presentación en febrero.",
+      "proposed_action_not_adopted": "Aclarar entrega/defensa/convocatoria y requisitos individuales; plan conservador con cierre interno31 de enero sin asignar defensa.",
+      "local_basis": "Calendario oficial ETSII consultado2 de diciembre; aclaración pendiente en root."
+    }
+  ],
+  "sources_web_direct_today": [
+    {
+      "id": "UMA_NORMAS_20261202",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/normas-generales/",
+      "consulted": "2026-12-02",
+      "type": "official_primary",
+      "reading": "Cuerpo operativo público, líneas93–101 de la extracciónweb.",
+      "supports": "IP tutor de TFG; documentos/firma; aprobación previa para estudios sujetos a evaluación; no retrospectiva; cambios previos.",
+      "does_not_establish": "Competencia o aprobación del caso, estado de solicitud, requisitos de proveedor concretos."
+    },
+    {
+      "id": "UMA_INSTRUCCIONES_20261202",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/instrucciones-y-documentacion/instrucciones/",
+      "consulted": "2026-12-02",
+      "type": "official_primary",
+      "reading": "Sección pública de competencia/exclusiones, líneas94–119.",
+      "supports": "Comprobar competencia; exclusión de reclutamiento iniciado, datos extranjeros y supuestos clínicos.",
+      "does_not_establish": "Que el cuestionario concreto ya sea competente o aprobado."
+    },
+    {
+      "id": "UMA_FUNCIONAMIENTO_20261202",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/funcionamiento/",
+      "consulted": "2026-12-02",
+      "type": "official_primary",
+      "reading": "Agenda y pasos operativos públicos, líneas94–112.",
+      "supports": "Gestor/documentación/firma/subsanaciones; agenda mensual, ajustes festivos y solicitud urgente justificada.",
+      "does_not_establish": "Fecha individual de dictamen, plazo garantizado, defensa o silencio favorable."
+    },
+    {
+      "id": "UMA_ETSII_CALENDAR_20261202",
+      "url": "https://www.uma.es/etsi-informatica/info/162386/calendario-tfg-2026-27/",
+      "consulted": "2026-12-02",
+      "type": "official_primary",
+      "reading": "Requisitos, jornadas y segundo llamamiento; líneas326–379 de la extracción pública.",
+      "supports": "Calendario público con entrega en febrero y defensa en marzo; requisitos previos.",
+      "does_not_establish": "Convocatoria individual, excepción, autorización del anteproyecto o jornadas ya cumplidas."
+    }
+  ],
+  "scientific_sources_reading": "Reutiliza revisiones focales previas citadas; no nueva lectura íntegra actual de artículos.",
+  "official_pdfs_reading": "Auditoría y originales24 de noviembre reutilizados; no lectura visual nueva delPDFfirmado o Reglamento completo.",
+  "proposed_timeline": [
+    {
+      "dates": "2026-12-02/2026-12-08",
+      "status": "proposed_checkpoint",
+      "focus": "Estado institucional/banco/método y ruta de viabilidad; ingeniería ficticia",
+      "gate": "Resolver P0 o elevar decisión explícita, sin ampliar indefinidamente la lectura."
+    },
+    {
+      "dates": "2026-12-09/2026-12-15",
+      "status": "proposed_checkpoint",
+      "focus": "Expediente/versiones; flujo/importador; capacidad ordinal",
+      "gate": "Documentos revisados y firmados y trámite/cuando proceda; no asumir resolución en Navidad."
+    },
+    {
+      "dates": "2026-12-16/2027-01-10",
+      "status": "conditional_work_window",
+      "focus": "Técnica/memoria/requerimientos; piloto/captación si autorizados",
+      "gate": "Condiciones institucionales/protocolo antes de personas; captación desconocida."
+    },
+    {
+      "dates": "2027-01-11/2027-01-24",
+      "status": "conditional_work_window",
+      "focus": "Datos lícitos/evaluables, depuración, componentes, receta y comparaciones acotadas",
+      "gate": "Viabilidad real; si es insuficiente, decisión explícita con tutor. No cambiarQ por MAE."
+    },
+    {
+      "dates": "2027-01-25/2027-01-31",
+      "status": "proposed_internal_close",
+      "focus": "Resultados, demo experimental, memoria, anexos y revisión del tutor",
+      "gate": "Solo viable si puertas anteriores se cumplen;31 de enero no es plazo administrativo."
+    },
+    {
+      "dates": "2027-02-01/2027-02-07",
+      "status": "proposed_buffer",
+      "focus": "Correcciones, anonimización/destinatarios y requisitos de entrega",
+      "gate": "Margen antes de ventana publicada; no semana extra de captación por defecto."
+    },
+    {
+      "dates": "2027-02-08/2027-02-19",
+      "status": "published_window_conditional_on_individual_eligibility",
+      "focus": "Solicitud y memoria de convocatoria pública; informe tutor hasta23 de febrero",
+      "gate": "Confirmar convocatoria y requisitos individuales; defensa no asignada en esta auditoría."
+    }
+  ],
+  "unknowns": [
+    "Estado actual del trámite y versión enviada",
+    "Convocatoria y fecha individual de defensa, requisitos y sentido de presentación en febrero",
+    "Disponibilidad semanal/horas consumidas",
+    "Copia RAS administrable",
+    "Copia y referente de apego",
+    "Cuentas/accesos/custodia/conservación/retirada",
+    "Viabilidad ordinal EAP/componentes",
+    "Canales/rendimiento de captación",
+    "N/componentes/categorías evaluables",
+    "Autorización administrativa del anteproyecto e intervalo aplicable; jornadas satisfechas o pendientes"
+  ],
+  "source_files": [
+    "AGENTS.md",
+    "docs/PROJECT_SCOPE.md",
+    "docs/DECISIONS.md",
+    "docs/POST_TUTOR_PROJECT_UPDATE_2026-11-23.md",
+    "docs/ROADMAP.md",
+    "docs/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md",
+    "docs/f1_18/SEM_FEASIBILITY_AND_CONTINGENCIES_2026-12-01.md",
+    "docs/F1_19_ITEM_SELECTION_PROTOCOL.md",
+    "docs/F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md",
+    "docs/f1_20/USER_WINDOW_SELECTION_2026-12-01.json",
+    "docs/ethics/UMA_APPLICATION_PREPARATION_2026-11-24.md",
+    "docs/ethics/UMA_OFFICIAL_REQUIREMENTS_2026-11-24.md",
+    "docs/ethics/UMA_PARTICIPANT_AND_PROTOCOL_DRAFTS_2026-11-24.md",
+    "docs/BIAS_AND_GENERALIZATION_PLAN.md",
+    "https://www.uma.es/etsi-informatica/info/162386/calendario-tfg-2026-27/"
+  ],
+  "report_sha256": "d0fd2de2232c8b5de8fed1ec9c987d4f2354a770e0b7555659fdad751b236331",
+  "published_calendar": {
+    "source": "https://www.uma.es/etsi-informatica/info/162386/calendario-tfg-2026-27/",
+    "checked": "2026-12-02",
+    "submission_window": [
+      "2027-02-08",
+      "2027-02-19"
+    ],
+    "tutor_report_due": "2027-02-23",
+    "public_defense_window": [
+      "2027-03-08",
+      "2027-03-18"
+    ],
+    "next_published_training_day": "2027-03-02",
+    "individual_eligibility_confirmed": false,
+    "individual_defense_assigned": false,
+    "user_meaning_of_february_presentation": "Clarificación solicitada por root; respuesta no disponible al corte",
+    "proposed_internal_close": "2027-01-31"
+  }
+}

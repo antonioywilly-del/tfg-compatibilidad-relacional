@@ -1,0 +1,681 @@
+{
+  "date": "2026-12-06",
+  "source": "D:\\TFG\\MANUAL\\Dataset\\Variables_dtype.xlsx",
+  "sha256": "f3c7a6f8f07f3a42652f570822ba4d3cde141665d8ae7ba3101423369f83404c",
+  "inventory_rows": 153,
+  "groups": [
+    {
+      "id": "contexto",
+      "label": "Contexto personal previo",
+      "fields": [
+        "edad",
+        "zona",
+        "estudios",
+        "situacion_laboral",
+        "sector_profesional"
+      ],
+      "n": 5,
+      "moment": "T0",
+      "variables_range": "Variables!A4:Q8",
+      "dictionary_range": "Diccionario!B3:D3",
+      "note": "Datos sobre el contexto de la persona antes del inicio. No constituyen una escala psicológica única.",
+      "candidates": [
+        {
+          "name": "edad",
+          "dtype": "integer",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: edad"
+        },
+        {
+          "name": "zona",
+          "dtype": "category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: zona"
+        },
+        {
+          "name": "estudios",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: estudios"
+        },
+        {
+          "name": "situacion_laboral",
+          "dtype": "category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: situacion_laboral"
+        },
+        {
+          "name": "sector_profesional",
+          "dtype": "category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: sector_profesional"
+        }
+      ]
+    },
+    {
+      "id": "proyecto",
+      "label": "Proyecto y deseos",
+      "fields": [
+        "modelo_relacion",
+        "deseo_hijos",
+        "actitud_matrimonio"
+      ],
+      "n": 3,
+      "moment": "T0",
+      "variables_range": "Variables!A9:Q11",
+      "dictionary_range": "Diccionario!B4:D4",
+      "note": "Deseos sobre modelo de relación, hijos y matrimonio. Son contenidos distintos; conservar indecisión y otras respuestas con su significado.",
+      "candidates": [
+        {
+          "name": "modelo_relacion",
+          "dtype": "category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: modelo_relacion"
+        },
+        {
+          "name": "deseo_hijos",
+          "dtype": "category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: deseo_hijos"
+        },
+        {
+          "name": "actitud_matrimonio",
+          "dtype": "category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: actitud_matrimonio"
+        }
+      ]
+    },
+    {
+      "id": "cercania",
+      "label": "Cercanía deseada",
+      "fields": [
+        "ritmo_relacion",
+        "contacto_deseado",
+        "encuentros_deseados",
+        "independencia_deseada",
+        "contacto_habitual",
+        "encuentros_disponibles"
+      ],
+      "n": 6,
+      "moment": "T0",
+      "variables_range": "Variables!A12:Q17",
+      "dictionary_range": "Diccionario!B5:D5",
+      "note": "Incluye deseos, conducta habitual previa y disponibilidad. Compartir bloque no demuestra una sola dimensión.",
+      "candidates": [
+        {
+          "name": "ritmo_relacion",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: ritmo_relacion"
+        },
+        {
+          "name": "contacto_deseado",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: contacto_deseado"
+        },
+        {
+          "name": "encuentros_deseados",
+          "dtype": "integer",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: encuentros_deseados"
+        },
+        {
+          "name": "independencia_deseada",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: independencia_deseada"
+        },
+        {
+          "name": "contacto_habitual",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Pregunta propia nueva, candidata: frecuencia habitual previa de contacto en vínculos cercanos"
+        },
+        {
+          "name": "encuentros_disponibles",
+          "dtype": "integer",
+          "tier": "core",
+          "description": "Pregunta propia nueva, candidata: disponibilidad previa para encuentros de pareja; no conducta realizada"
+        }
+      ]
+    },
+    {
+      "id": "valores",
+      "label": "Valores mínimos",
+      "fields": [
+        "valor_familia",
+        "valor_independencia",
+        "valor_aventura",
+        "valor_crecimiento_personal",
+        "valor_estabilidad",
+        "valor_salud",
+        "valor_situacion_economica",
+        "valor_vida_social"
+      ],
+      "n": 8,
+      "moment": "T0",
+      "variables_range": "Variables!A18:Q25",
+      "dictionary_range": "Diccionario!B6:D6",
+      "note": "Ocho prioridades vitales. No son ocho ítems equivalentes de una escala global de valores.",
+      "candidates": [
+        {
+          "name": "valor_familia",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: valor_familia"
+        },
+        {
+          "name": "valor_independencia",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: valor_independencia"
+        },
+        {
+          "name": "valor_aventura",
+          "dtype": "ordered_category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: valor_aventura"
+        },
+        {
+          "name": "valor_crecimiento_personal",
+          "dtype": "ordered_category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: valor_crecimiento_personal"
+        },
+        {
+          "name": "valor_estabilidad",
+          "dtype": "ordered_category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: valor_estabilidad"
+        },
+        {
+          "name": "valor_salud",
+          "dtype": "ordered_category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: valor_salud"
+        },
+        {
+          "name": "valor_situacion_economica",
+          "dtype": "ordered_category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: valor_situacion_economica"
+        },
+        {
+          "name": "valor_vida_social",
+          "dtype": "ordered_category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: valor_vida_social"
+        }
+      ]
+    },
+    {
+      "id": "intereses",
+      "label": "Intereses",
+      "fields": [
+        "interes_actividades_sociales",
+        "interes_cine",
+        "interes_cultura",
+        "interes_deporte",
+        "interes_gastronomia",
+        "interes_lectura",
+        "interes_musica",
+        "interes_naturaleza",
+        "interes_ocio_nocturno",
+        "interes_tecnologia",
+        "interes_viajes",
+        "interes_videojuegos",
+        "interes_mascotas"
+      ],
+      "n": 13,
+      "moment": "T0",
+      "variables_range": "Variables!A26:Q38",
+      "dictionary_range": "Diccionario!B7:D7",
+      "note": "Trece indicadores de aficiones. Seleccionar una no implica seleccionar las demás; un bloque omitido no equivale a todas las respuestas no.",
+      "candidates": [
+        {
+          "name": "interes_actividades_sociales",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_cine",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_cultura",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_deporte",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_gastronomia",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_lectura",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_musica",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_naturaleza",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_ocio_nocturno",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_tecnologia",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_viajes",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_videojuegos",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        },
+        {
+          "name": "interes_mascotas",
+          "dtype": "boolean",
+          "tier": "core",
+          "description": "Selección de afición previa; null si bloque omitido"
+        }
+      ]
+    },
+    {
+      "id": "habitos",
+      "label": "Hábitos y conducta",
+      "fields": [
+        "horario_vital",
+        "frecuencia_ocio_nocturno",
+        "necesidad_autonomia",
+        "estilo_conflicto"
+      ],
+      "n": 4,
+      "moment": "T0",
+      "variables_range": "Variables!A39:Q42",
+      "dictionary_range": "Diccionario!B8:D8",
+      "note": "Cuatro contenidos del listado efectivo. El resumen menciona preferencia_rutina, pero el campo en este tramo es horario_vital.",
+      "candidates": [
+        {
+          "name": "horario_vital",
+          "dtype": "ordered_category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: horario_vital"
+        },
+        {
+          "name": "frecuencia_ocio_nocturno",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: frecuencia_ocio_nocturno"
+        },
+        {
+          "name": "necesidad_autonomia",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: necesidad_autonomia"
+        },
+        {
+          "name": "estilo_conflicto",
+          "dtype": "category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: estilo_conflicto"
+        }
+      ]
+    },
+    {
+      "id": "preferencias",
+      "label": "Preferencias de la pareja",
+      "fields": [
+        "preferencia_edad_min",
+        "preferencia_edad_max",
+        "distancia_maxima_km",
+        "preferencia_hijos",
+        "preferencia_ocio_nocturno_pareja",
+        "preferencia_mascotas",
+        "preferencia_rutina_pareja",
+        "preferencia_valor_familia_pareja"
+      ],
+      "n": 8,
+      "moment": "T0",
+      "variables_range": "Variables!A43:Q50",
+      "dictionary_range": "Diccionario!B9:D9",
+      "note": "Ocho preferencias o límites. Distinguir lo que se desea en la pareja del perfil real de la otra persona.",
+      "candidates": [
+        {
+          "name": "preferencia_edad_min",
+          "dtype": "integer",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: preferencia_edad_min"
+        },
+        {
+          "name": "preferencia_edad_max",
+          "dtype": "integer",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: preferencia_edad_max"
+        },
+        {
+          "name": "distancia_maxima_km",
+          "dtype": "number",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: distancia_maxima_km"
+        },
+        {
+          "name": "preferencia_hijos",
+          "dtype": "category_set",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: preferencia_hijos"
+        },
+        {
+          "name": "preferencia_ocio_nocturno_pareja",
+          "dtype": "category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: preferencia_ocio_nocturno_pareja"
+        },
+        {
+          "name": "preferencia_mascotas",
+          "dtype": "category",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: preferencia_mascotas"
+        },
+        {
+          "name": "preferencia_rutina_pareja",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Autorrespuesta referida a antes del inicio: preferencia_rutina_pareja"
+        },
+        {
+          "name": "preferencia_valor_familia_pareja",
+          "dtype": "category_set",
+          "tier": "extension",
+          "description": "Autorrespuesta referida a antes del inicio: preferencia_valor_familia_pareja"
+        }
+      ]
+    },
+    {
+      "id": "personalidad",
+      "label": "Personalidad",
+      "fields": [
+        "tipi_01",
+        "tipi_02",
+        "tipi_03",
+        "tipi_04",
+        "tipi_05",
+        "tipi_06",
+        "tipi_07",
+        "tipi_08",
+        "tipi_09",
+        "tipi_10"
+      ],
+      "n": 10,
+      "moment": "T0",
+      "variables_range": "Variables!A51:Q60",
+      "dictionary_range": "Diccionario!B10:D10",
+      "note": "TIPI: diez ítems para cinco dominios. Las cinco puntuaciones calculadas no son cinco preguntas adicionales.",
+      "candidates": [
+        {
+          "name": "tipi_01",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 1; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_02",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 2; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_03",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 3; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_04",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 4; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_05",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 5; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_06",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 6; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_07",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 7; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_08",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 8; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_09",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 9; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "tipi_10",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 10; no puntuado ni invertido en origen"
+        }
+      ]
+    },
+    {
+      "id": "apego",
+      "label": "Apego",
+      "fields": [
+        "ecr12_01",
+        "ecr12_02",
+        "ecr12_03",
+        "ecr12_04",
+        "ecr12_05",
+        "ecr12_06",
+        "ecr12_07",
+        "ecr12_08",
+        "ecr12_09",
+        "ecr12_10",
+        "ecr12_11",
+        "ecr12_12"
+      ],
+      "n": 12,
+      "moment": "T0",
+      "variables_range": "Variables!A61:Q72",
+      "dictionary_range": "Diccionario!B11:D11",
+      "note": "ECR-12: doce ítems y dos dimensiones candidatas, ansiedad y evitación. Sus dos puntuaciones derivadas no son nuevos ítems.",
+      "candidates": [
+        {
+          "name": "ecr12_01",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 1; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_02",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 2; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_03",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 3; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_04",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 4; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_05",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 5; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_06",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 6; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_07",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 7; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_08",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 8; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_09",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 9; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_10",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 10; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_11",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 11; no puntuado ni invertido en origen"
+        },
+        {
+          "name": "ecr12_12",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Ítem original 12; no puntuado ni invertido en origen"
+        }
+      ]
+    },
+    {
+      "id": "satisfaccion",
+      "label": "Satisfacción de la pareja",
+      "fields": [
+        "ras7_01",
+        "ras7_02",
+        "ras7_03",
+        "ras7_04",
+        "ras7_05",
+        "ras7_06",
+        "ras7_07"
+      ],
+      "n": 7,
+      "moment": "T1",
+      "variables_range": "Variables!A82:Q88",
+      "dictionary_range": "Diccionario!B14:D14",
+      "note": "Objetivo conceptual declarado. Siete posiciones RAS por persona; conservar ambas autorrespuestas. La agregación diádica y la copia exacta quedan abiertas.",
+      "candidates": [
+        {
+          "name": "ras7_01",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Posición administrativa RAS7; copia, rango y clave pendientes"
+        },
+        {
+          "name": "ras7_02",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Posición administrativa RAS7; copia, rango y clave pendientes"
+        },
+        {
+          "name": "ras7_03",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Posición administrativa RAS7; copia, rango y clave pendientes"
+        },
+        {
+          "name": "ras7_04",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Posición administrativa RAS7; copia, rango y clave pendientes"
+        },
+        {
+          "name": "ras7_05",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Posición administrativa RAS7; copia, rango y clave pendientes"
+        },
+        {
+          "name": "ras7_06",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Posición administrativa RAS7; copia, rango y clave pendientes"
+        },
+        {
+          "name": "ras7_07",
+          "dtype": "ordered_category",
+          "tier": "core",
+          "description": "Posición administrativa RAS7; copia, rango y clave pendientes"
+        }
+      ]
+    }
+  ],
+  "raw_personal_fields": 76,
+  "raw_t0_fields": 69,
+  "raw_t1_fields": 7,
+  "source_modified": false,
+  "model_designed": false,
+  "duplicate_names": [
+    [
+      "derivados_par",
+      "ajuste_valor_familia_a_b"
+    ]
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "source": "collection://d7e17d96-8666-42a8-b3a0-4f832d953186",
+  "title": "Recursos TFG",
+  "captured_date": "2026-12-02",
+  "count": 5,
+  "records": [
+    {
+      "Estado": "Disponible",
+      "Tipo": "Documentación",
+      "userDefined:URL": "https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6?pvs=204",
+      "Área": "Anteproyecto",
+      "Descripción": "Fuente principal de alcance: siete objetivos, cuatro entregables, diez fases, 296 horas y stack. PDF firmado conservado íntegro en Entregables local, sin subir firmas. Adopción comunicada por el usuario el 2026-10-15.",
+      "Recurso": "Anteproyecto presentado V2.1 — marco del proyecto",
+      "url": "https://app.notion.com/p/3fa512f7b51281e0a007c2300af7dc89"
+    },
+    {
+      "Estado": "Disponible",
+      "Tipo": "Repositorio",
+      "userDefined:URL": "",
+      "Área": "Documentación",
+      "Descripción": "D:TFG. Código, tests, configuraciones y scripts. No hay URL GitHub confirmada.",
+      "Recurso": "Repositorio local del TFG",
+      "url": "https://app.notion.com/p/3ea512f7b512813c8e14fd5dab62b845"
+    },
+    {
+      "Estado": "Disponible",
+      "Tipo": "Documentación",
+      "userDefined:URL": "",
+      "Área": "Dataset",
+      "Descripción": "configs/relationship.schema.json y configs/feature\\_registry.json. 153 campos y 72 derivados; no contiene registros de participantes.",
+      "Recurso": "Contrato y linaje de variables v0.1",
+      "url": "https://app.notion.com/p/3ea512f7b51281aaaf85e58362abdf60"
+    },
+    {
+      "Estado": "Disponible",
+      "Tipo": "Paper",
+      "userDefined:URL": "",
+      "Área": "Bibliografía",
+      "Descripción": "Ocho PDF en D:TFGBibliografía. Se registran metadatos de lectura; no se redistribuyen archivos automáticamente.",
+      "Recurso": "Bibliografía local aportada",
+      "url": "https://app.notion.com/p/3ea512f7b51281b8969ed0f4379e34dc"
+    },
+    {
+      "Estado": "Disponible",
+      "Tipo": "Documentación",
+      "userDefined:URL": "",
+      "Área": "Documentación",
+      "Descripción": "D:TFGdocs: decisiones, dataset, formulario, arquitectura, ética y experimentos. Fuente de verdad técnica versionable.",
+      "Recurso": "Documentación metodológica local",
+      "url": "https://app.notion.com/p/3ea512f7b51281fdbb68def9e99aef28"
+    }
+  ]
+}

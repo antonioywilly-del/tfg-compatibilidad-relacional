@@ -1,0 +1,300 @@
+{
+  "date": "2026-11-23",
+  "count": 42,
+  "records": [
+    {
+      "title": "The experiences in close relationships—Relationship Structures Questionnaire: A method for assessing attachment orientations across relationships",
+      "doi": "10.1037/a0022898",
+      "url": "https://doi.org/10.1037/a0022898",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281ff87bbe443ed5b94af",
+      "notes": "ECR‑RS evalúa ansiedad y evitación en distintos vínculos, demostrando una sólida estructura psicométrica y validez mediante dos estudios (más de 21 000 y 388 participantes); los ítems específicos de cada relación predicen mejor los resultados de ese vínculo que las medidas globales, lo que permite comparar el apego general con el apego de pareja en el TFG y entender cómo la especificidad de los ítems afecta la contaminación de la variable T0."
+    },
+    {
+      "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+      "doi": "",
+      "url": "https://www.jmlr.org/papers/v11/cawley10a.html",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281269ee9e6c7a278df07",
+      "notes": ""
+    },
+    {
+      "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+      "doi": "10.1016/j.patter.2023.100804",
+      "url": "https://doi.org/10.1016/j.patter.2023.100804",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512813285e9e8c3c63b770a",
+      "notes": "Ayuda a justificar separación T0/T1-<br />Refuerza la decisión de <code>persons_train ∩ persons_test = ∅</code>"
+    },
+    {
+      "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+      "doi": "10.1111/ecog.02881",
+      "url": "https://doi.org/10.1111/ecog.02881",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281b29468caa134382f7d",
+      "notes": "Estrategia recomendada: usar validación bloqueada/agrupada por individuo en lugar de cross-validation aleatoria"
+    },
+    {
+      "title": "Model Cards for Model Reporting",
+      "doi": "10.1145/3287560.3287596",
+      "url": "https://doi.org/10.1145/3287560.3287596",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281b3b424e3e88091e3db",
+      "notes": "<b>Idea clave:</b> documentar cada modelo con una <i>Model Card</i>: objetivo, uso previsto, datos, métricas, resultados, sesgos, limitaciones y consideraciones éticas."
+    },
+    {
+      "title": "Cross-validation failure: Small sample sizes lead to large error bars",
+      "doi": "10.1016/j.neuroimage.2017.06.061",
+      "url": "https://doi.org/10.1016/j.neuroimage.2017.06.061",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281edbfa1c86eb104e6de",
+      "notes": "Con 250–400 relaciones, diferencias pequeñas entre modelos pueden no ser significativas; hay que reportar incertidumbre y evitar sobreinterpretar el mejor resultado."
+    },
+    {
+      "title": "Detecting, measuring, and testing dyadic patterns in the actor–partner interdependence model",
+      "doi": "10.1037/a0019651",
+      "url": "https://doi.org/10.1037/a0019651",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512816f9b36f3ea46ee7ff3",
+      "notes": "APIM: mi característica se relaciona con mi resultado (actor) y la característica de mi pareja con mi resultado (pareja). Las dos respuestas de una pareja no son independientes. Kenny y Ledermann proponen k = efecto pareja / efecto actor para contrastar patrones: solo actor, efectos iguales o efectos opuestos de igual magnitud. Para el TFG: conservar respuestas individuales de A y B, además del target de pareja que se acuerde; estudiar el aporte de cada miembro antes de atribuir beneficios a la similitud. "
+    },
+    {
+      "title": "Why do tree-based models still outperform deep learning on typical tabular data?",
+      "doi": "",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281799df8d90585459a53",
+      "notes": "En 45 datasets tabulares, RF/Gradient Boosting/XGBoost superan globalmente a las redes evaluadas, incluso ajustando hiperparámetros. Límite clave: seleccionan datasets con al menos 3.000 ejemplos y estudian principalmente entrenamiento de hasta 10.000; no demuestra qué ganará con 250–400 relaciones. Para el TFG respalda comparar los modelos tabulares previstos y conservar regresión regularizada como baseline. Evaluar con las mismas particiones de personas y ajuste dentro de train; decidir por resultados propios. Mantener prioridad Alta. Recordatorio: la complejidad del modelo debe justificar su mejora. "
+    },
+    {
+      "title": "The Hungarian method for the assignment problem",
+      "doi": "10.1002/nav.3800020109",
+      "url": "https://doi.org/10.1002/nav.3800020109",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281ef88a6f613eaaf8af5",
+      "notes": "El método húngaro obtiene la asignación uno a uno que maximiza la suma de una matriz de puntuaciones; elegir primero la pareja con mayor score puede dar peor total. Para el TFG: referencia exacta de asignación, solo si hay una formulación bipartita válida con dos grupos disjuntos. Comparar métodos con las mismas puntuaciones, objetivo y restricciones. Definir elegibilidad y la opción de no asignar. El óptimo corresponde a los scores introducidos: no valida el predictor ni garantiza satisfacción, equidad o estabilidad de las parejas."
+    },
+    {
+      "title": "Short and extra-short forms of the Big Five Inventory–2: The BFI-2-S and BFI-2-XS",
+      "doi": "10.1016/j.jrp.2017.02.004",
+      "url": "https://doi.org/10.1016/j.jrp.2017.02.004",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512815e84d1ddb0d88a53fb",
+      "notes": "BFI-2: 60 ítems; S: 30; XS: 15. Acortar ahorra tiempo con pérdida de fiabilidad/validez. Los autores prefieren el completo cuando sea viable; XS no se recomienda para facetas. Para el TFG, S sigue siendo candidato provisional para los cinco dominios, sujeto a versión española, puntuación y encuadre retrospectivo T0; este artículo no valida ese uso. Comprobar inversiones y medir carga en piloto. El 90%/80% resume propiedades relativas al cuestionario completo, no precisión al predecir compatibilidad. Mantener prioridad Alta: condiciona el formulario. Recordatorio: ahorrar preguntas también puede perder información. "
+    },
+    {
+      "title": "Is Romantic Desire Predictable? Machine Learning Applied to Initial Romantic Attraction",
+      "doi": "10.1177/0956797617714580",
+      "url": "https://doi.org/10.1177/0956797617714580",
+      "notion_url": "https://app.notion.com/p/3fa512f7b5128167bc05c3e88f877c7c",
+      "notes": "Dos estudios de speed dating: Random Forest con más de 100 rasgos/preferencias previos predice modestamente tendencias a desear y ser deseado, pero no la atracción específica A→B por encima de esas tendencias. El componente específico existía; el modelo no logró anticiparlo. Incluyen prueba entre muestras independientes. Para el TFG: comparar personalización con baselines individuales/generalistas y comprobar el aporte de las variables del par usando solo T0 y validación person-disjoint. . Recordatorio: predecir quién gusta en general no equivale a predecir quién encaja con quién. "
+    },
+    {
+      "title": "Testing the ruler with item response theory: Increasing precision of measurement for relationship satisfaction with the Couples Satisfaction Index",
+      "doi": "10.1037/0893-3200.21.4.572",
+      "url": "https://doi.org/10.1037/0893-3200.21.4.572",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281cf8e10dc1a4ca485ab",
+      "notes": "\\<p><br />CSI mide satisfacción individual: versiones de 32/16/4 ítems. CSI-4 suma 0–21: una respuesta puntúa 0–6 y tres 0–5; conservar la codificación original. Su alfa .94 describe consistencia interna en esta muestra, no precisión predictiva. Estudio transversal online sin comprobación directa de si participaron ambos miembros de una pareja: no valida un agregado bilateral (El artículo no valida media armónica ni una escala conjunta 0–100) . Para el TFG, CSI-4 sigue siendo candidato para S\\_A y S\\_B en T1, nunca input T0. Mantener prioridad Alta. Recordatorio: medir bien a cada miembro precede a combinar sus respuestas.<br />\\</p><br /><br />26-10-2026 — Precisión documental: la nota 2 de p. 573 reconoce que no se identificó directamente esa posible participación bilateral. Se rectifica la anterior afirmación de un único miembro por pareja; no cambia la conclusión sobre Q bilateral, la clave CSI-4 ni la prioridad/lectura. Fuente: [https://couples-research.com/wp-content/uploads/2017/06/FunkRogge2007.pdf](https://couples-research.com/wp-content/uploads/2017/06/FunkRogge2007.pdf)"
+    },
+    {
+      "title": "Measuring adult romantic attachment: psychometric properties of the brief Spanish version of the Experiences in Close Relationships",
+      "doi": "10.1186/s41155-020-00145-w",
+      "url": "https://doi.org/10.1186/s41155-020-00145-w",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281d28efadc57e6698405",
+      "notes": "Spanish ECR-12: 12 ítems, seis de ansiedad de apego y seis de evitación; conservar dos puntuaciones continuas, sin convertirlas automáticamente en tipos de persona. Se estudia en seis muestras chilenas (3.703 adultos), con apoyo a estructura y fiabilidad;  Usar esta versión exacta, no cualquier ECR breve. Para el TFG: compararla con ECR-RS global; siguen pendientes elección, instrucciones, puntuación y encuadre T0. Validación en Chile no acredita uso retrospectivo en España. Medir el apego actual hacia la pareja y tratarlo como previo al inicio mezclaría T1 con T0. "
+    },
+    {
+      "title": "Machine learning meets partner matching: Predicting the future relationship quality based on personality traits",
+      "doi": "10.1371/journal.pone.0213569",
+      "url": "https://doi.org/10.1371/journal.pone.0213569",
+      "notion_url": "https://app.notion.com/p/3fa512f7b5128107a4cac310a1c787d8",
+      "notes": "Elastic Net para predecir calidad relacional cuatro años después; 192 personas, no 192 parejas. R² global aproximado .37. Casi toda la capacidad predictiva procedía de las variables propias; pareja/similitud no aportaron mejora clara en sus comparaciones. Para el TFG: estudiar regresión regularizada/Elastic Net y comparar información propia, de pareja y del par mediante ablaciones; no asumir que semejanza implica compatibilidad. Buenas prácticas: parejas juntas en cada fold, ajuste anidado e imputación calculada solo en train. Límites: relaciones ya existentes al inicio, 229 facetas y miles de predictores; en 27 casos se usa personalidad de un miembro medida en T2. No extrapolar .37 a desconocidos, a BFI-2-S ni a un T0 anterior a la relación. "
+    },
+    {
+      "title": "Machine learning uncovers the most robust self-report predictors of relationship quality across 43 longitudinal couples studies",
+      "doi": "10.1073/pnas.1917036117",
+      "url": "https://doi.org/10.1073/pnas.1917036117",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281ffa93bc4b71b46ff97",
+      "notes": "Idea: «Que una variable explique cómo va una relación no significa que estuviera disponible antes de empezarla».<br /><br />43 estudios longitudinales de 29 laboratorios, con 11.196 parejas ya formadas. Se aplicaron Random Forest por dataset y se combinaron resultados mediante metaanálisis. Las percepciones sobre la relación (compromiso percibido de la pareja, apreciación, satisfacción sexual, satisfacción percibida de la pareja y conflicto) destacaron frente a rasgos generales. Los predictores relacionales alcanzaron alrededor del 45% de varianza explicada contemporánea y hasta el 18% al seguimiento; estas cifras no son porcentajes de emparejamientos acertados. Predecir el nivel de satisfacción posterior y predecir su cambio son problemas distintos: el cambio fue difícil de anticipar.<br /><br />Aplicación al anteproyecto: referencia central para justificar el target de calidad relacional y unas expectativas prudentes. El inicio del estudio no equivale a T0 anterior al comienzo de la relación. No usar experiencias de esa relación como entradas T0: solo serían admisibles en el papel posterior que establezca el protocolo. Comparar el aporte incremental de bloques realmente disponibles antes del inicio. <br />La escasa mejora de rasgos/persona pareja una vez incluidas las percepciones relacionales no demuestra que personalidad o apego sean inútiles en un modelo restringido a T0.<br />"
+    },
+    {
+      "title": "Reciprocal Recommender Systems: Analysis of state-of-art literature, challenges and opportunities towards social recommendation",
+      "doi": "10.1016/j.inffus.2020.12.001",
+      "url": "https://doi.org/10.1016/j.inffus.2020.12.001",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281678082e28aafbf8cc8",
+      "notes": "<b>Idea clave:</b> que A quiera conocer a B no implica reciprocidad; que ambos acepten tampoco garantiza calidad relacional futura.<br />Revisión de recomendadores recíprocos: cómo estimar preferencias, combinar ambas direcciones y evaluar interés mutuo. La media armónica penaliza desequilibrios, pero no es una solución universal ni valida la agregación de CSI o la fórmula del target Q.<br /><b>Aplicación al TFG:</b> distinguir predicción de calidad, ranking y asignación. Los contactos no equivalen a satisfacción posterior; los pares no observados no son rechazos. Considerar el arranque sin historial y evaluar con evidencia independiente de los scores del modelo.<br /><b>Conexión con Hopfield:</b> la reciprocidad motiva considerar a ambas personas, pero no demuestra que Hopfield sea la mejor técnica ni que modele automáticamente el interés bilateral. Comparar Modern Hopfield con ranking directo usando los mismos candidatos, señales y etiquetas independientes. Fundamentar técnicamente en Ramsauer et al. (2021). Sigue siendo una hipótesis experimental; atracción mutua y calidad futura son resultados distintos."
+    },
+    {
+      "title": "Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification",
+      "doi": "",
+      "url": "https://proceedings.mlr.press/v81/buolamwini18a.html",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512819282beff3deee64c38",
+      "notes": "Si todos los perfiles son de un mismo grupo (edad, fenotipo,..) el modelo se validaria solo para una poblacion limitada.<br /><br />Analizar el sesgo."
+    },
+    {
+      "title": "Datasheets for datasets",
+      "doi": "10.1145/3458723",
+      "url": "https://doi.org/10.1145/3458723",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281989bfbfb2a66c816b6",
+      "notes": "Crear [DATASET.md](http://DATASET.md) que guarde aspectos como: Motivación, Composición de variables, recogida, preprocesado, usos previstos, usos no recomendados, distribución y mantenimiento"
+    },
+    {
+      "title": "The Social Relations Model: How to Understand Dyadic Processes",
+      "doi": "10.1111/j.1751-9004.2010.00303.x",
+      "url": "https://doi.org/10.1111/j.1751-9004.2010.00303.x",
+      "notion_url": "https://app.notion.com/p/3fa512f7b5128101beb1dc53a23da04f",
+      "notes": "SRM: (evaluador, evaluado y relación) Para separar estos componentes se necesitan valoraciones cruzadas; con una única observación por díada, el efecto relacional se confunde con error. Aplicación al TFG: distinguir popularidad de preferencia específica y orientar el diseño visual. Las parejas aisladas no permiten estimar por separado esos efectos. Prioridad Alta → Media: su utilidad principal es visual; ahora preceden instrumentos, target y validación del estudio principal."
+    },
+    {
+      "title": "On Sampled Metrics for Item Recommendation",
+      "doi": "10.1145/3394486.3403226",
+      "url": "https://doi.org/10.1145/3394486.3403226",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512812f913bda4fe33432a5",
+      "notes": "Idea clave: «Cambiar los candidatos de la evaluación puede cambiar qué recomendador parece mejor».<br /><br />El trabajo muestra que calcular NDCG, Recall o AP con una muestra de candidatos puede invertir comparaciones respecto al catálogo completo, incluso en promedio tras muchas repeticiones. Propone correcciones que reducen sesgo con un coste de varianza; no garantizan recuperar siempre la comparación exacta. Se refiere al muestreo para evaluar, no prohíbe muestrear durante el entrenamiento.<br /><br />Para el TFG: comparar Hopfield y ranking directo con los mismos candidatos elegibles y evidencia independiente de relevancia. Si el conjunto es manejable, preferir evaluación completa; documentar tamaño, cobertura, K y tratamiento de desconocidos. Tener 250–400 relaciones no significa disponer de valoraciones de todos los pares posibles: ausencia de relación no equivale a rechazo. Sin relevancia observada suficiente, no presentar NDCG/Recall como validación de calidad futura.<br /><br />Mantener prioridad Media: útil al diseñar la evaluación de recomendaciones, después del protocolo y las etiquetas. "
+    },
+    {
+      "title": "A Survey on Bias and Fairness in Machine Learning",
+      "doi": "10.1145/3457607",
+      "url": "https://doi.org/10.1145/3457607",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512817fbc36e53e58c17afd",
+      "notes": "Idea clave: «Un buen resultado medio puede ocultar a quién representa mal el dataset y para quién falla el modelo».<br /><br />Revisión de fuentes de sesgo, criterios de equidad y mitigaciones; no un experimento único. Los sesgos pueden entrar por muestreo, medición, diseño del algoritmo y exposición de resultados. Las definiciones de equidad dependen del contexto y algunas son incompatibles bajo determinadas condiciones.<br /><br />Para el TFG: documentar quién participa y quién queda poco representado; distinguir recuerdo retrospectivo de T0, calidad de medición y error predictivo. <b>Representación:</b> si predominan personas jóvenes de tu entorno, los resultados podrían generalizar mal a otras poblaciones. <b>Medición:</b> reconstruir cómo era alguien antes de una relación puede estar condicionado por cómo terminó. <b>Evaluación:</b> un buen error medio puede ocultar que el modelo funciona peor para determinados grupos.<br />"
+    },
+    {
+      "title": "A shortest augmenting path algorithm for dense and sparse linear assignment problems",
+      "doi": "10.1007/bf02278710",
+      "url": "https://doi.org/10.1007/bf02278710",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281b98e1ef6a8e5a59adf",
+      "notes": "Idea clave: «Asignar de forma óptima las puntuaciones no demuestra que esas puntuaciones predigan buenas relaciones».<br /><br />Jonker y Volgenant proponen LAPJV, un algoritmo exacto de asignación lineal basado en caminos aumentantes mínimos, con mejoras de inicialización y una adaptación de Dijkstra. Frente al método húngaro, la aportación es computacional: resolver el mismo objetivo de asignación con eficiencia; los benchmarks de 1987 no garantizan tiempos actuales.<br /><br />Para el TFG: referencia de máximo peso solo si existe una formulación bipartita válida con dos grupos disjuntos, puntuaciones y restricciones definidas. No aplicar directamente una matriz de toda la población como si las personas fueran dos grupos distintos. <br />Permite distinguir <b>ordenar candidatos para una persona</b> de <b>asignar parejas para todo un conjunto</b>.<br />Explicitar elegibilidad y posibilidad de no emparejar. El óptimo de suma no garantiza reciprocidad, estabilidad, equidad ni calidad futura.<br /><br />"
+    },
+    {
+      "title": "A survey on fairness-aware recommender systems",
+      "doi": "10.1016/j.inffus.2023.101906",
+      "url": "https://doi.org/10.1016/j.inffus.2023.101906",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281be9e54db4d08a3bc0a",
+      "notes": "Idea clave: «Importa qué candidatos recibe cada persona y también quién consigue aparecer en las listas de los demás».<br /><br />Para el TFG: cada persona puede recibir recomendaciones y ser recomendada. Al comparar ranking, Hopfield y asignación cuando proceda, estudiar cobertura y concentración de apariciones, además de utilidad e interés bilateral observados. Si se muestran listas, la posición importa para la exposición. Una mayor exposición prevista no equivale a aceptación ni calidad relacional futura; que todos aparezcan igual tampoco demuestra equidad. En una demo sin uso real solo se puede medir exposición potencial.<br /><br />Definir previamente qué criterio es pertinente; respetar elegibilidad, preferencias y posibilidad de no emparejar. No introducir cuotas, reordenaciones o nuevas variables por esta lectura. Con muestras pequeñas, informar tamaños e incertidumbre, sin prometer ausencia de sesgos."
+    },
+    {
+      "title": "Misleading First Impressions: Different for Different Facial Images of the Same Person",
+      "doi": "10.1177/0956797614532474",
+      "url": "https://doi.org/10.1177/0956797614532474",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281128c0dc5b713d0c58f",
+      "notes": "Idea clave: «La valoración de una foto no es una propiedad fija de la persona».<br /><br />Cuatro experimentos muestran que distintas imágenes de una misma persona cambian las primeras impresiones y que la foto preferida depende del contexto. En el experimento 1 hubo 800 evaluadores y 20 identidades con cinco fotos cada una. Matiz: en atractivo predominó la variación entre personas; la variación entre fotos de la misma persona fue mayor o comparable para otros juicios sociales. Aun así, algunas comparaciones de atractivo se invertían al cambiar las fotos. El estudio mide impresiones, no personalidad real ni satisfacción de pareja.<br /><br />Para el TFG: definir un criterio común de selección/presentación de fotos y registrar evaluador, identidad fotografiada (persona)  e imagen concreta. Si se usan varias fotos, mantener todas las de una identidad en la misma partición; <br />Considerar aleatorizar el orden y comprobar sensibilidad a la foto cuando el protocolo lo permita. Con una sola foto por persona, reconocer que no se separa bien el efecto de identidad del de esa imagen. Estandarizar reduce algunas fuentes de variación, pero no las elimina.<br />"
+    },
+    {
+      "title": "Actor-Partner Interdependence Model (APIM): A Model for Dyadic Data Analysis",
+      "doi": "",
+      "url": "https://journal.psych.ac.cn/xlkxjz/EN/abstract/abstract2121.shtml",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512811d938cc746ebfeb729",
+      "notes": "Idea clave: «Dos respuestas dentro de una pareja no son dos observaciones independientes».<br /><br />Introducción al APIM: estima conjuntamente asociaciones actor y pareja, teniendo en cuenta la dependencia entre ambos miembros. Ejemplo didáctico: mi ansiedad de apego puede asociarse con mi satisfacción (actor), y la ansiedad de mi pareja con mi satisfacción (pareja). Estos nombres no demuestran causalidad ni interés romántico recíproco.<br /><br />Para el TFG: conservar respuestas individuales de A y B antes de acordar cualquier target agregado. Las etiquetas A/B no crean roles sustantivamente distintos: no interpretar diferencias debidas al orden de registro. Separar rasgos de cada miembro y resultado individual permite estudiar su aporte sin atribuirlo automáticamente a similitud. APIM no selecciona la fórmula Q ni sustituye la validación por personas disjuntas. Si alguien aparece en varias relaciones, o hay valoraciones cruzadas entre muchos participantes, hace falta tratar esa dependencia adicional; el APIM estándar de parejas aisladas no basta.<br />"
+    },
+    {
+      "title": "College Admissions and the Stability of Marriage",
+      "doi": "10.1080/00029890.1962.11989827",
+      "url": "https://doi.org/10.1080/00029890.1962.11989827",
+      "notion_url": "https://app.notion.com/p/3fa512f7b5128145a0c5d65cb69b0914",
+      "notes": "<b>Idea clave:</b> un emparejamiento estable evita que dos personas prefieran abandonarlo para elegirse entre sí; no garantiza relaciones felices ni duraderas.<br /><br />Gale y Shapley presentan la aceptación diferida y prueban la existencia de una asignación estable bajo sus supuestos. El resultado favorece al lado que propone entre las soluciones estables; no maximiza necesariamente la suma de compatibilidades.<br /><br /><b>Aplicación al TFG:</b> usarlo como referencia si se estudia estabilidad de la asignación, separándola del ranking y del máximo peso. Definir quién puede emparejarse con quién, preferencias, empates y personas sin asignación.. La estabilidad matemática depende de las preferencias suministradas y no demuestra calidad relacional futura."
+    },
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "doi": "10.1109/cvpr.2016.90",
+      "url": "https://doi.org/10.1109/cvpr.2016.90",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512816bbd50c386456582f0",
+      "notes": "<b>Idea clave:</b> aprender una corrección sobre la entrada facilita entrenar redes profundas; no convierte una CNN en predictor de compatibilidad.<br /><br />ResNet utiliza conexiones residuales, F(x) + x, para abordar la degradación de la optimización al aumentar la profundidad. El artículo compara redes simples y residuales y obtiene buenos resultados en reconocimiento de imágenes, no en preferencias románticas.<br /><br /><b>Aplicación al TFG:</b> fundamentar un posible extractor visual preentrenado y compararlo con alternativas sencillas. Con pocos datos, valorar primero un extractor congelado y una cabeza pequeña; el ajuste fino requiere validación. ResNet-18 es una candidata, no una arquitectura ya aprobada. Registrar pesos, transformaciones y versión; separar personas entre particiones. Reconocer objetos, estimar atractivo medio y predecir atracción personalizada son tareas distintas."
+    },
+    {
+      "title": "Multimodal Machine Learning: A Survey and Taxonomy",
+      "doi": "10.1109/tpami.2018.2798607",
+      "url": "https://doi.org/10.1109/tpami.2018.2798607",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281a9bd0de691777aeaea",
+      "notes": "<b>Idea clave:</b> juntar modalidades solo aporta valor si están bien alineadas y añaden información útil para el mismo resultado.<br /><br />Esta revisión organiza el aprendizaje multimodal en representación, traducción, alineación, fusión y coaprendizaje. Describe métodos y dificultades; no demuestra que una fusión concreta mejore este TFG.<br /><br /><b>Aplicación al TFG:</b> distinguir la representación visual, el modelo tabular y la regla que combina sus salidas. Comparar tabular, imagen y fusión sobre casos y etiquetas compatibles, cuando esos datos existan. Controlar identidades, disponibilidad de cada modalidad y separación T0/T1. Una fotografía actual no representa automáticamente el inicio de una relación pasada. Combinar calidad predicha y atracción define un criterio de recomendación, pero no valida un nuevo target de calidad. Mantener abiertas la fórmula y la estrategia de fusión."
+    },
+    {
+      "title": "How transferable are features in deep neural networks?",
+      "doi": "",
+      "url": "https://papers.neurips.cc/paper_files/paper/2014/hash/532a2f85b6977104bc93f8580abbb330-Abstract.html",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281b594e0d2681a142706",
+      "notes": "<b>Idea clave:</b> que una red esté preentrenada ayuda, pero sus características no se transfieren igual a cualquier tarea.<br /><br />El estudio transfiere distintas capas entre grupos de clases de ImageNet y compara congelación y ajuste fino. Las capas altas se especializan más; también se pierde rendimiento al separar capas coadaptadas. La distancia entre tareas importa.<br /><br /><b>Aplicación al TFG:</b> justificar la transferencia de aprendizaje y comparar un extractor congelado con un ajuste limitado cuando haya datos suficientes. Elegir la estrategia con validación por personas, no con el test. Los resultados en clasificación de objetos no garantizan predecir gusto individual ni indican cuántas capas deben descongelarse con nuestra muestra. Guardar el punto de partida, capas entrenables y preprocesamiento para poder reproducir la comparación."
+    },
+    {
+      "title": "Online Dating: A Critical Analysis From the Perspective of Psychological Science",
+      "doi": "10.1177/1529100612436522",
+      "url": "https://doi.org/10.1177/1529100612436522",
+      "notion_url": "https://app.notion.com/p/3fa512f7b5128132ab99e838747aaa88",
+      "notes": "<b>Idea clave:</b> facilitar conocer personas no demuestra que un algoritmo sepa elegir mejores parejas.<br /><br />Finkel y colaboradores separan acceso, comunicación y matching. Revisan críticamente la evidencia disponible en 2012 y cuestionan las afirmaciones de superioridad de los algoritmos comerciales, atendiendo a falta de transparencia, selección de usuarios y expectativas.<br /><br /><b>Aplicación al TFG:</b> justificar baselines, evaluación independiente y afirmaciones prudentes. Predecir satisfacción en relaciones históricas no demuestra que recomendar nuevas parejas mejore su vida relacional. La revisión tampoco prueba que cualquier predicción sea imposible ni describe el estado de todas las plataformas actuales. Las preferencias declaradas, la atracción al conocer a alguien y la calidad posterior deben evaluarse como resultados distintos."
+    },
+    {
+      "title": "Initial impressions of compatibility and mate value predict later dating and romantic interest",
+      "doi": "10.1073/pnas.2206925119",
+      "url": "https://doi.org/10.1073/pnas.2206925119",
+      "notion_url": "https://app.notion.com/p/3fa512f7b5128167b518ca19278057e3",
+      "notes": "<b>Idea clave:</b> una primera impresión después de conocerse contiene información que un perfil previo todavía no tiene.<br /><br />En tres estudios de citas rápidas, las primeras impresiones de deseabilidad y compatibilidad específica se relacionan con interés, contacto y citas posteriores. El análisis distingue tendencias del evaluador, deseabilidad del evaluado y componente particular de la díada.<br /><br /><b>Aplicación al TFG:</b> fundamentar esa separación y distinguir el momento de cada medida. Las impresiones se recogen después de una interacción breve: no son predictores disponibles antes de conocerse ni equivalen a calidad relacional a largo plazo. No contradice sin más a Joel et al. (2017), que pregunta por predicción antes del encuentro. Las observaciones repetidas tampoco son personas independientes: cuidar los splits y la incertidumbre."
+    },
+    {
+      "title": "Insecure attachment and relationship satisfaction: A meta-analysis of actor and partner associations",
+      "doi": "10.1016/j.paid.2019.04.037",
+      "url": "https://doi.org/10.1016/j.paid.2019.04.037",
+      "notion_url": "https://app.notion.com/p/3fa512f7b512817a87b0d962ebfd4de1",
+      "notes": "<b>Idea clave:</b> el apego de cada persona se asocia con su propia satisfacción y también con la de su pareja, pero esas asociaciones no fijan el destino de una relación.<br /><br />El metaanálisis reúne 132 trabajos y 148 muestras. Ansiedad y evitación se asocian negativamente con satisfacción; las asociaciones del actor son mayores que las de la pareja. Existe heterogeneidad entre estudios.<br /><br /><b>Aplicación al TFG:</b> fundamentar el apego como posible variable individual y conservar quién responde y a qué relación se refiere. Medir apego durante o después de la relación no lo convierte automáticamente en información previa T0. La evidencia es principalmente observacional y de autoinforme: no establece causalidad, pesos del modelo ni un cuestionario obligatorio. Las dimensiones continuas aportan más precisión que etiquetar personas como tipos deterministas."
+    },
+    {
+      "title": "ImRec: Learning Reciprocal Preferences Using Images",
+      "doi": "10.1145/3383313.3411476",
+      "url": "https://doi.org/10.1145/3383313.3411476",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281399b8efebddf429fbf",
+      "notes": "<b>Idea clave:</b> aprender qué fotos le gustan a una persona requiere conocer algunas de sus preferencias; una imagen no revela por sí sola la reciprocidad.<br /><br />ImRec aprende representaciones con ejemplos positivos y negativos del historial y combina predicciones en ambas direcciones. En datos de Pairs mejora frente a RECON; con muy poco historial supera a LFRR, pero este lo supera cuando dispone de más ejemplos.<br /><br /><b>Aplicación al TFG:</b> referencia directa para atracción visual personalizada y recíproca, distinta del atractivo medio. Su arranque con pocos datos todavía necesita likes y rechazos observados; no demuestra funcionamiento sin historial. El resultado es un match de plataforma, no satisfacción futura. Los datos originales son privados y la escala de entrenamiento es muy superior a la prevista: aprovechar el diseño, sin trasladar sus cifras ni arquitectura automáticamente."
+    },
+    {
+      "title": "Attribute-Aware Convolutional Neural Networks for Facial Beauty Prediction",
+      "doi": "10.24963/ijcai.2019/119",
+      "url": "https://doi.org/10.24963/ijcai.2019/119",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128144b055c4df9d282b9c",
+      "notes": "<b>Idea clave:</b> estimar el atractivo promedio de una cara no es predecir quién sentirá atracción por ella.<br /><br />AaNet adapta filtros convolucionales con atributos; P-AaNet obtiene información similar desde la imagen cuando faltan etiquetas de atributos. El trabajo compara variantes en SCUT-FBP5500 y SCUT-FBP mediante correlación y errores de regresión sobre puntuaciones de belleza agregadas.<br /><br /><b>Aplicación al TFG:</b> antecedente técnico para representación facial y ejemplo de ablaciones. No valida preferencias personales, interés bilateral ni calidad relacional. Su mejora sobre ResNet en esos benchmarks no garantiza ventaja con nuestra muestra. No incorporar automáticamente atributos sensibles ni su interpretación psicológica; las categorías y valoraciones del dataset reflejan su contexto. La arquitectura visual y las etiquetas del experimento siguen abiertas."
+    },
+    {
+      "title": "RECON: A Reciprocal Recommender for Online Dating",
+      "doi": "10.1145/1864708.1864747",
+      "url": "https://doi.org/10.1145/1864708.1864747",
+      "notion_url": "https://app.notion.com/p/3ea512f7b5128166b24febf6ceed42a6",
+      "notes": "<b>Idea clave:</b> recomendar a alguien que te gusta tiene más sentido si también hay motivos para pensar que tú le gustarás.<br /><br />RECON aprende preferencias a partir de perfiles e interacciones y combina las puntuaciones direccionales mediante media armónica, penalizando desequilibrios. Evalúa respuestas a contactos y también contempla usuarios nuevos.<br /><br /><b>Aplicación al TFG:</b> base interpretable para comparar recomendación unilateral y recíproca con los mismos candidatos y señales. La media armónica es una opción estudiable, no una fórmula ya validada para CSI o para el target Q. Los contactos positivos no equivalen a relaciones satisfactorias y los pares sin interacción no son rechazos. En personas sin historial, las aproximaciones de RECON no representan dos preferencias observadas. El ranking generado tampoco es una asignación exclusiva de parejas."
+    },
+    {
+      "title": "CCR – A Content-Collaborative Reciprocal Recommender for Online Dating",
+      "doi": "",
+      "url": "https://www.ijcai.org/Proceedings/11/Papers/367.pdf",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281a1a8c0f7eb252ccd2a",
+      "notes": "<b>Idea clave:</b> encontrar personas parecidas puede ayudar a proponer candidatos, pero su historial no es la preferencia observada de una persona nueva.<br /><br />CCR combina similitud de perfiles con interacciones de usuarios vecinos para ordenar candidatos con potencial interés recíproco. Supera a un baseline de vecinos aleatorios en los datos de una plataforma.<br /><br /><b>Aplicación al TFG:</b> ejemplo de separar recuperación de candidatos y ordenación, con un baseline sencillo de vecinos cuando haya datos adecuados. Su tasa de éxito solo considera recomendaciones con interacciones conocidas; no significa que ese porcentaje forme buenas parejas. Las relaciones históricas del TFG no proporcionan automáticamente el grafo de mensajes que necesita CCR. Una pareja no observada sigue siendo desconocida. La reciprocidad y la calidad relacional requieren etiquetas y evaluaciones diferentes."
+    },
+    {
+      "title": "Hopfield Networks is All You Need",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2008.02217",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281bcaf5ffff40497309f",
+      "notes": "<b>Idea clave:</b> un atractor matemático recupera patrones; no representa automáticamente atracción humana ni forma parejas óptimas.<br /><br />Ramsauer y colaboradores introducen Modern Hopfield con estados continuos y una actualización relacionada con la atención. Permite memoria asociativa, recuperación y pooling; las garantías de capacidad y recuperación tienen supuestos específicos.<br /><br /><b>Aplicación al TFG:</b> fundamento técnico del experimento Hopfield. Definir qué se guarda, cuál es la consulta y cómo se puntúan candidatos; compararlo con ranking directo usando las mismas señales y etiquetas independientes. La convergencia a puntos estacionarios no garantiza máximo global, interés mutuo ni calidad futura. El aprendizaje de representaciones y memorias no debe utilizar etiquetas del test. La reciprocidad debe formularse y medirse expresamente; no aparece solo por utilizar esta red."
+    },
+    {
+      "title": "Recommending people to people: the nature of reciprocal recommenders with a case study in online dating",
+      "doi": "10.1007/s11257-012-9125-0",
+      "url": "https://doi.org/10.1007/s11257-012-9125-0",
+      "notion_url": "https://app.notion.com/p/3ea512f7b51281cd9b3aea132d632e6a",
+      "notes": "<b>Idea clave:</b> lo que alguien dice buscar, a quién contacta y quién le responde son señales distintas.<br /><br />El artículo amplía el marco de recomendación recíproca con un caso de citas online. Analiza preferencias explícitas e implícitas, actividad, popularidad y respuestas, además de cómo evaluar la aceptación bilateral.<br /><br /><b>Aplicación al TFG:</b> distinguir señales disponibles, conducta observada y criterio de éxito. Las preferencias declaradas pueden discrepar del historial, pero no hay que presuponer historial para personas nuevas. Sus mejoras de contacto no prueban satisfacción posterior. Considerar exposición desigual y usuarios que reciben muchas recomendaciones; una explicación tampoco debe revelar preferencias privadas de terceros. Separar el predictor de calidad, el ranking y la asignación global, con evidencia independiente para cada objetivo."
+    },
+    {
+      "title": "“Neural” computation of decisions in optimization problems",
+      "doi": "10.1007/bf00339943",
+      "url": "https://doi.org/10.1007/bf00339943",
+      "notion_url": "https://app.notion.com/p/3fa512f7b5128123837bcc10a9aaf63b",
+      "notes": "<b>Idea clave:</b> bajar la energía de una red no garantiza encontrar la mejor solución válida de un problema combinatorio.<br /><br />Hopfield y Tank codifican decisiones mediante neuronas continuas, penalizaciones de restricciones y un objetivo. Ilustran el enfoque con el viajante y simulaciones que encuentran recorridos buenos; la dinámica puede quedar atrapada en mínimos locales y depende de parámetros e inicialización.<br /><br /><b>Aplicación al TFG:</b> antecedente histórico para explicar optimización mediante energía y sus límites. No es la formulación Modern Hopfield de Ramsauer ni demuestra ventajas para recomendar parejas. Si se plantea asignación global, definir restricciones y comparar con una referencia apropiada. La energía matemática no mide calidad de pareja por sí sola. No sustituir el experimento comprometido ni añadir una arquitectura por esta lectura."
+    },
+    {
+      "title": "Commitment and its theorized determinants: A meta-analysis of the Investment Model",
+      "doi": "10.1111/1475-6811.00035",
+      "url": "https://doi.org/10.1111/1475-6811.00035",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281d0b6e3c8d244426e96",
+      "notes": "<b>Idea clave:</b> permanecer en una relación no demuestra estar satisfecho con ella.<br /><br />El metaanálisis del modelo de inversión reúne 52 estudios. Satisfacción, calidad de las alternativas e inversiones se asocian con compromiso, y este con permanecer o romper. El compromiso es un constructo distinto de la calidad relacional.<br /><br /><b>Aplicación al TFG:</b> evitar que duración, continuidad o ausencia de ruptura se conviertan automáticamente en etiquetas de buena relación. Las inversiones y alternativas de una relación ya iniciada pueden ser variables posteriores; no introducirlas como predictores T0 sin una referencia temporal válida. Las asociaciones agregadas no establecen causalidad ni pesos para Q. Sirve para delimitar y discutir el target, sin añadir otro modelo o cuestionario obligatorio al protocolo."
+    },
+    {
+      "title": "How anxious and avoidant attachment affect romantic relationship quality differently: A meta-analytic review",
+      "doi": "10.1002/ejsp.1842",
+      "url": "https://doi.org/10.1002/ejsp.1842",
+      "notion_url": "https://app.notion.com/p/3fa512f7b51281d1979efab6f9835fb9",
+      "notes": "<b>Idea clave:</b> ansiedad y evitación no se relacionan de la misma forma con todas las facetas de una relación.<br /><br />Esta revisión de 73 estudios diferencia satisfacción, conexión y apoyo, y conflicto. La evitación se asocia más con resultados negativos en las primeras facetas y la ansiedad más con conflicto. Son asociaciones, no diagnósticos ni destinos inevitables.<br /><br /><b>Aplicación al TFG:</b> justificar que el apego se represente dimensionalmente y que calidad relacional no se reduzca sin más a una única faceta. Las muestras incluidas son de relaciones heterosexuales vigentes y predominan medidas concurrentes de autoinforme: generalizar a otras poblaciones, relaciones terminadas o predicción desde T0 requiere evidencia adicional. Complementa el metaanálisis de Candel; no fija escala, target ni pesos."
+    },
+    {
+      "title": "DCRS: a deep contrast reciprocal recommender system",
+      "doi": "10.1007/s00521-021-06749-2",
+      "url": "https://doi.org/10.1007/s00521-021-06749-2",
+      "notion_url": "https://app.notion.com/p/3ea512f7b512812d852dd6a090bd1e19",
+      "notes": "<b>Idea clave:</b> un grafo de mensajes puede aprender interés recíproco, pero no existe si solo tenemos parejas históricas y cuestionarios.<br /><br />DCRS aprende representaciones de usuarios, utiliza vecinos recíprocos y contrasta relaciones recíprocas y no recíprocas. Se evalúa sobre dos grandes conjuntos de interacciones y mejora frente a los métodos comparados según sus métricas.<br /><br /><b>Aplicación al TFG:</b> antecedente avanzado para explicar interés y atractivo dentro de una red social de interacciones. Aquí atractivo no significa necesariamente belleza facial: las fotos se proponen como trabajo futuro. La complejidad y los datos necesarios exceden el diseño previsto; no adoptarlo por sus resultados. Su éxito mide interacciones conocidas, no calidad futura. Un par no observado no es un rechazo, y separar visualmente embeddings por género no demuestra buenas recomendaciones."
+    }
+  ]
+}

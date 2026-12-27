@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-24",
+  "local_links_checked": 14,
+  "broken_links": [],
+  "json_files_valid": 9,
+  "scientific_code_and_configs_unchanged": {
+    "src/tfg/data/schema.py": true,
+    "src/tfg/data/target.py": true,
+    "src/tfg/data/synthetic.py": true,
+    "src/tfg/evaluation/splits.py": true,
+    "configs/relationship.schema.json": true,
+    "configs/feature_registry.json": true,
+    "configs/baseline.json": true
+  },
+  "visual_pages_passed": 37,
+  "source_originals_modified": false,
+  "ZIP_integrity": "pass",
+  "institutional_task": "En progreso",
+  "institutional_request_sent": false,
+  "institutional_approval": false
+}

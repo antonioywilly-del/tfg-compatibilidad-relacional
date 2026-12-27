@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0",
+  "task": "F1.18",
+  "date": "2026-12-01",
+  "status": "documentary_feasibility_and_contingency_proposal",
+  "scientific_decisions_closed": false,
+  "real_data_used": false,
+  "simulation_executed": false,
+  "code_changed": false,
+  "new_packages_installed": false,
+  "notion_changed": false,
+  "constraints": {
+    "anteproject_relations": [
+      250,
+      400
+    ],
+    "anteproject_hours": 296,
+    "bilateral_RAS_direction": true,
+    "RAS_exact_copy_frozen": false,
+    "T1_window_frozen": false,
+    "T0_used_to_construct_Q": false,
+    "unilateral_fallback_adopted": false,
+    "aggregation_fallback_adopted": false,
+    "legacy_H_only_engineering": true,
+    "person_disjoint_required": true
+  },
+  "conclusion": {
+    "can_assert_sample_sufficient": false,
+    "reason": "N depends on identified model, estimator, ordinal categories, loadings, missingness, dependence, scoring precision and actual calibration-fold sizes.",
+    "can_assert_psychological_validation_from_simulation": false
+  },
+  "sample_accounting": {
+    "units": [
+      "unique people",
+      "candidate relationships",
+      "complete dyads",
+      "evaluable relationships per rule",
+      "connected-person components",
+      "outertrain and innertrain sizes"
+    ],
+    "illustration_only_not_fold_choice": {
+      "K_outer": 5,
+      "K_inner": 5,
+      "rows": [
+        {
+          "total": 250,
+          "outertrain": 200,
+          "innertrain": 160
+        },
+        {
+          "total": 325,
+          "outertrain": 260,
+          "innertrain": 208
+        },
+        {
+          "total": 400,
+          "outertrain": 320,
+          "innertrain": 256
+        }
+      ],
+      "assumptions": "Balanced folds, no missingness/loss; components can break this balance"
+    },
+    "no_universal_cases_per_parameter_rule": true
+  },
+  "dependence": {
+    "within_dyad_and_repeated_person_are_distinct": true,
+    "person_disjoint_solves_between_fold_leakage_not_within_fold_dependence": true,
+    "audit_required": [
+      "unique people and repeated-person counts",
+      "component count and size distribution",
+      "largest component fraction",
+      "actual N by training partition",
+      "evaluable bilateral cases"
+    ],
+    "no_effective_N_formula_adopted": true,
+    "possible_routes_not_adopted": [
+      "model repeated-person cross-membership with suitable estimator",
+      "predeclare restriction to nonoverlapping relationships without outcome-based selection",
+      "limit inference and declare unresolved dependence"
+    ],
+    "component_bootstrap_caveat": "Requires enough plausibly independent components; giant component cannot be fixed by calling it one cluster"
+  },
+  "simulation_proposal": {
+    "implementation_owner": "Coordinate with root and identification reviewer before code",
+    "no_execution_here": true,
+    "software_candidate": "NumPy/SciPy for structural algebra/generation/continuous optimization only; no claim of ordinal or robust inference capability",
+    "stages": [
+      {
+        "id": 0,
+        "label": "structure",
+        "checks": [
+          "free/fixed parameters",
+          "appropriate degrees of freedom",
+          "Jacobian rank at several interior points",
+          "symmetries/global equivalence issues",
+          "admissible covariance",
+          "frozen scoring rule"
+        ],
+        "limit": "Numerical local rank at examined points is not global identification proof"
+      },
+      {
+        "id": 1,
+        "label": "controlled recovery",
+        "checks": [
+          "N total and actual training sizes",
+          "parameter recovery",
+          "multiple seeds and starting values",
+          "new-case scores"
+        ],
+        "limit": "Conditional on known generating assumptions"
+      },
+      {
+        "id": 2,
+        "label": "targeted stress",
+        "checks": [
+          "weak shared component",
+          "A/B asymmetry",
+          "method residuals",
+          "problematic correlations",
+          "missingness",
+          "ordinal categories with capable estimator",
+          "repeated-person topology"
+        ],
+        "limit": "Separate targeted scenarios, not a combinatorial full factorial or human validity proof"
+      },
+      {
+        "id": 3,
+        "label": "real data",
+        "checks": [
+          "category frequencies",
+          "content",
+          "admissibility",
+          "residuals",
+          "score stability and out-of-sample calibration",
+          "dependence",
+          "temporal comparability limitations"
+        ],
+        "limit": "Requires frozen protocol and institutional route; no real-data collection authorized here"
+      }
+    ],
+    "proposed_budget_not_adopted": {
+      "exploration_cells_max": 12,
+      "exploration_replicates_per_cell": 200,
+      "focused_cells_max": 6,
+      "focused_new_replicates_per_cell": 1000,
+      "focused_cell_choice": "Predeclare rule and retain all exploration results; selecting only favorable cells is not independent confirmation",
+      "fit_time_required_before_budget_commitment": true
+    },
+    "MCSE": {
+      "proportion_formula": "sqrt(p*(1-p)/R)",
+      "R200_worst": 0.035355339059327376,
+      "R1000_worst": 0.015811388300841896,
+      "R200_at_0_95": 0.015411035007422441,
+      "R1000_at_0_95": 0.006892024376045111,
+      "zero_failures_95_upper_approximation": "3/R; approximate rule of three, not proof of zero failure probability",
+      "acceptance_margin_not_fixed": true
+    },
+    "generator": {
+      "parameters_frozen": false,
+      "matrices_by_candidate_required": true,
+      "parameters_must_be_labelled_assumptions": true,
+      "ordinal_thresholds_require_frozen_copy": true,
+      "continuous_ML_not_ordinal_estimator": true,
+      "repeated_person_requires_explicit_person_relation_graph": true,
+      "T0_required": false
+    },
+    "failure_reporting": {
+      "all_attempted_replicates_denominator": true,
+      "conditional_valid_fit_summaries_labelled": true,
+      "no_silent_variance_or_score_clipping": true,
+      "record": [
+        "seed and generator state",
+        "model/generator/estimator version",
+        "fit diagnostics",
+        "failure type",
+        "admissibility",
+        "elapsed time",
+        "parameter and new-score estimates"
+      ]
+    }
+  },
+  "acceptance_framework": {
+    "thresholds_adopted": false,
+    "identification": "Justified restrictions plus algebra/rank/symmetry assessment",
+    "admissibility": "Finite meaningful score, valid variances/covariances, genuine convergence, robustness to starts; max failure tolerance pending",
+    "recovery": "Bias/RMSE/dispersion for predeclared estimands; use absolute bias near zero",
+    "uncertainty": "Empirical/model SE comparison, coverage with MCSE; type I and power only for predeclared hypotheses/effects",
+    "score": "Orientation/origin/scale linkage, determinacy/stability/new-case score error and bilateral coverage",
+    "real_validity": "Content, response categories, temporal and bilateral interpretation cannot be established synthetically",
+    "pending_numeric_fields": {
+      "numerical_tolerances": null,
+      "max_failure_rate": null,
+      "parameter_error_tolerances": null,
+      "confidence_level": null,
+      "coverage_margin": null,
+      "min_relevant_effect": null,
+      "power_target": null,
+      "score_precision": null
+    },
+    "forbidden_shortcuts": [
+      "universal N/parameter ratio",
+      "convergence alone",
+      "fit cutoff alone",
+      "just-identified perfect fit as validation",
+      "choosing Q by lowest T0 prediction error"
+    ]
+  },
+  "contingencies": [
+    {
+      "id": "C1",
+      "trigger": "unidentified or nonunique unstable scoring",
+      "proposed_response": "Review construct/model/restrictions; preserve both members' observed results",
+      "requires_decision": true,
+      "forbidden": "Use T0 to create target and present independent prediction"
+    },
+    {
+      "id": "C2",
+      "trigger": "identified but unstable at calibration N",
+      "proposed_response": "Review complexity or suitable external calibration/scope and rerun checks",
+      "requires_decision": true,
+      "forbidden": "Fit full T1 and call evaluation fully external"
+    },
+    {
+      "id": "C3",
+      "trigger": "dependence/missingness/ordinality exceeds estimator or budget",
+      "proposed_response": "Review method, protocol or analytic sample with authorization; declare limits",
+      "requires_decision": true,
+      "forbidden": "Duplicate A/B, outcome-based deletion or neutral missing-value substitution"
+    },
+    {
+      "id": "C4",
+      "trigger": "shared component lacks interpretable real support",
+      "proposed_response": "Report failure and examine bilateral individual satisfaction/discrepancy descriptively",
+      "requires_decision": true,
+      "forbidden": "Automatic mean or unilateral Q"
+    },
+    {
+      "id": "C5",
+      "trigger": "SEM usable only descriptively on full sample",
+      "proposed_response": "Label global exploratory analysis and separate predictive validation",
+      "requires_decision": true,
+      "forbidden": "Silently use global calibration as external ground truth"
+    },
+    {
+      "id": "C6",
+      "trigger": "no defensible Q within project",
+      "proposed_response": "Request explicit tutor decision on observed comparators or evaluation scope, with impact traceability",
+      "requires_decision": true,
+      "forbidden": "Adopt A/H/G/minimum, new scale, larger collection or longitudinal study automatically"
+    }
+  ],
+  "F119_integration": {
+    "same_Q_ref_for_X_full_reduced": true,
+    "calibration": "Within relevant training or appropriate external frozen calibrator",
+    "heldout_T1": "Used to score outcome with frozen parameters, not to choose measurement",
+    "factor_linking": "Sign/origin/units/meaning require explicit common anchors, not concatenated standardized fold scores",
+    "Y_reduction": "Not chosen by T0 predictability or lower error against its own Q_red; part-whole overlap limits equivalence"
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "authors": [
+        "Erika J. Wolf",
+        "Kelly M. Harrington",
+        "Shaunna L. Clark",
+        "Mark W. Miller"
+      ],
+      "year": 2013,
+      "title": "Sample Size Requirements for Structural Equation Models: An Evaluation of Power, Bias, and Solution Propriety",
+      "doi": "10.1177/0013164413495237",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4334479/",
+      "already_in_project": true,
+      "reading_actual": "Focused abstract, criteria, discussion and limitations; no claim of whole-paper rereading",
+      "supports": "Model-specific N and bias/power/admissibility assessment",
+      "limitations": "Does not establish categorical dyadic RAS sample sufficiency; no universal thresholds adopted"
+    },
+    {
+      "id": "S2",
+      "authors": [
+        "Linda K. Muthén",
+        "Bengt O. Muthén"
+      ],
+      "year": 2002,
+      "title": "How to Use a Monte Carlo Study to Decide on Sample Size and Determine Power",
+      "doi": "10.1207/S15328007SEM0904_8",
+      "url": "https://www.statmodel.com/bmuthen/ED231e/RelatedArticles/Article_097.pdf",
+      "reading_actual": "Focused rationale, methods and criteria; not all output tables",
+      "supports": "Model/parameters/generator-specific Monte Carlo design and precision/power",
+      "limitations": "Published numerical example criteria are not universal TFG acceptance rules"
+    },
+    {
+      "id": "S3",
+      "authors": [
+        "Tim P. Morris",
+        "Ian R. White",
+        "Michael J. Crowther"
+      ],
+      "year": 2019,
+      "title": "Using simulation studies to evaluate statistical methods",
+      "doi": "10.1002/sim.8086",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/sim.8086",
+      "reading_actual": "Focused ADEMP, performance, MCSE and replication planning sections",
+      "supports": "Transparent design, Monte Carlo uncertainty and failure reporting",
+      "limitations": "Does not validate psychological construct or prescribe this project budget"
+    },
+    {
+      "id": "S4",
+      "authors": [
+        "Tom A. B. Snijders",
+        "David A. Kenny"
+      ],
+      "year": 1999,
+      "title": "The social relations model for family data: A multilevel approach",
+      "doi": "10.1111/j.1475-6811.1999.tb00204.x",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1475-6811.1999.tb00204.x",
+      "author_copy": "https://www.stats.ox.ac.uk/~snijders/SnijdersKenny.pdf",
+      "reading_actual": "Original abstract and publisher metadata; PDF returned no navigable text and remote local extraction unavailable",
+      "supports": "Multilevel relational dependence requires an explicit structure",
+      "limitations": "Family/SRM design is not automatically this historical-couple SEM; no detailed implementation claim"
+    }
+  ],
+  "local_evidence": [
+    "docs/PROJECT_SCOPE.md",
+    "docs/DECISIONS.md",
+    "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md",
+    "docs/f1_19/ITEM_SELECTION_PROTOCOL_2026-11-25.json"
+  ],
+  "remaining_before_execution": [
+    "Explicit identified SEM and frozen score rule",
+    "Frozen RAS copy/categories/missingness and temporal window",
+    "Substantive acceptance tolerances",
+    "Actual feasible calibration N and dependence route",
+    "Estimator capability and compute budget",
+    "Institutional/collection authorization separately"
+  ]
+}

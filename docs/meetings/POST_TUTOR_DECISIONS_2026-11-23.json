@@ -1,0 +1,139 @@
+{
+  "source_url": "https://app.notion.com/p/405512f7b5128167891acd7db4a12746",
+  "recorded_on": "2026-11-23",
+  "meeting_date": null,
+  "decisions": [
+    {
+      "id": "DEC-032",
+      "title": "T0 anterior al inicio",
+      "decision": "Las entradas T0 deben referirse a antes del inicio de la relación, mediante autorrespuesta retrospectiva.",
+      "source": "R05",
+      "impact": "Precisa DEC-011; no transforma el diseño en prospectivo ni fija una ventana previa de meses.",
+      "area": "Dataset",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-033",
+      "title": "Una observación por par",
+      "decision": "Cada par no ordenado A/B aporta una sola observación de relación histórica.",
+      "source": "R08",
+      "impact": "Concreta DEC-003 y Q14; la precedencia ante envíos repetidos y reconciliaciones se especificará en importación.",
+      "area": "Dataset",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-034",
+      "title": "Identidad estable y separada",
+      "decision": "Mantener códigos personales aleatorios estables entre relaciones y custodia separada de ML; IDs excluidos de X.",
+      "source": "R10",
+      "impact": "Adopta el diseño de PROV-008; emisión, recuperación, roles y soporte de Forms requieren implementación.",
+      "area": "Dataset",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-035",
+      "title": "Estudiar SEM para construir Q",
+      "decision": "Desarrollar y evaluar un modelo de medida/ecuaciones estructurales como vía para obtener Q, conservando satisfacción bilateral como operacionalización de partida.",
+      "source": "R01 (encargo SEM); satisfacción bilateral conservada por continuidad del diseño y R02",
+      "impact": "Nueva dirección metodológica; no hay modelo identificado ni fórmula aprobada. A/H/G/mínimo quedan como antecedentes o comparadores; H solo operativa en ingeniería v0.1.",
+      "area": "Machine Learning",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-036",
+      "title": "TIPI-SPA: 10 ítems por persona",
+      "decision": "Cambiar la dirección de BFI-2-S30 a TIPI-SPA de diez ítems por persona (veinte por díada).",
+      "source": "R03 y aclaración explícita del usuario 23-11-2026",
+      "impact": "Sustituye la candidatura principal de PROV-002. Deben fijarse copia española, clave, omisiones e instrucciones retrospectivas; no se inventa una versión de veinte ítems por persona.",
+      "area": "Formulario",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-037",
+      "title": "Mantener la línea RAS de satisfacción",
+      "decision": "Mantener la propuesta actual de RAS española de siete ítems como línea de satisfacción a integrar en el diseño.",
+      "source": "R02 «Mantener propuesta actual»; referente contextual: registro R02 de la agenda, PROV-004 y F1.04; RAS7 no aparece literalmente en el acta",
+      "impact": "Ratifica la dirección de PROV-004, con copia, anclajes, clave, omisiones y referencia temporal todavía por fijar. El encargo posterior de reducción no crea una RAS abreviada validada.",
+      "area": "Formulario",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-038",
+      "title": "Selección empírica de ítems",
+      "decision": "Investigar y realizar selección estadística de ítems con los datos del TFG para reducir la carga de personalidad, apego y satisfacción.",
+      "source": "R04, extras y aclaración explícita del usuario 23-11-2026",
+      "impact": "Requiere recoger un pool candidato y definir criterios; selección de predictores solo dentro de train, y desarrollo del target con calibración/validación explícita. Una forma reducida resultante será experimental.",
+      "area": "Formulario",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-039",
+      "title": "Elegibilidad: tres meses y ruptura hasta doce",
+      "decision": "Incluir relaciones con duración mínima de tres meses; si finalizaron, máximo doce meses desde la ruptura al responder.",
+      "source": "Extras y aclaración explícita del usuario 23-11-2026",
+      "impact": "Sustituye el mínimo histórico de un mes de DEC-010. No define el periodo T1 evaluado ni elimina recall bias; el contrato v0.1 es legado y necesita migración antes de datos reales.",
+      "area": "Dataset",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-040",
+      "title": "Mantener bloques y garantías de evaluación",
+      "decision": "Mantener las preguntas propias/características del par, plan analítico y tratamiento de sesgos existentes; conservar separación T0/T1, personas disjuntas y preprocesamiento/selección dentro de entrenamiento.",
+      "source": "R14, R15 y R16",
+      "impact": "Mantener la dirección no adopta automáticamente los nuevos borradores del agente ni parámetros no acordados. Estratificación se estudiará subordinada a dependencia de personas.",
+      "area": "Machine Learning",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-041",
+      "title": "Preparar consulta al comité UMA",
+      "decision": "Preparar la consulta y documentación para el cauce de investigación humana de la UMA, incluida versión de entrega y publicación.",
+      "source": "R11 y R22",
+      "impact": "El acuerdo encarga una acción; no constituye aprobación ética ni autorización para recoger o publicar. La actualización no envía mensajes.",
+      "area": "Ética",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-042",
+      "title": "Diferir experimentos complementarios",
+      "decision": "Esperar para concretar visión, ranking/fusión, asignación, Modern Hopfield y demo; retomarlos en sus fases una vez estabilizada la recogida principal.",
+      "source": "R17–R21",
+      "impact": "No se eliminan OBJ-05/06/07 ni F6–F9 del anteproyecto; siguen 296 horas previstas y arquitecturas abiertas.",
+      "area": "Anteproyecto",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    },
+    {
+      "id": "DEC-043",
+      "title": "Añadir estudio comparativo genético",
+      "decision": "Incorporar el algoritmo genético como comparador por especificar en la línea de recomendación/asignación, frente a ranking/Hopfield y matching cuando corresponda.",
+      "source": "Acción extra del acta",
+      "impact": "No se interpreta automáticamente «clasificación» como una tarea supervisada ni se selecciona un genético. Antes: objetivo, representación, restricciones, datos, presupuesto y baseline común.",
+      "area": "Matching",
+      "status": "Confirmado",
+      "record_date": "2026-11-23",
+      "meeting_date": null
+    }
+  ]
+}

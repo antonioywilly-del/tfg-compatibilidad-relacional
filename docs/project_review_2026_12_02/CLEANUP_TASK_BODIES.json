@@ -1,0 +1,425 @@
+{
+  "date": "2026-12-02",
+  "task": "Consolidación de cuerpos de tareas ya completadas",
+  "skill": "notion-knowledge-capture",
+  "data_source": "collection://6cff3aba-d233-454a-8875-87333f23da32",
+  "scope": {
+    "completed_F1_tasks_reviewed": 19,
+    "infrastructure_completed_reviewed": 2,
+    "total_reviewed": 21,
+    "edited": 9,
+    "unchanged": 12,
+    "excluded_completed_bibliography_task": "3ea512f7b5128145a23ecd4ebefa2885",
+    "pending_tasks_edited": 0,
+    "child_reports_edited": 0,
+    "acta_edited": false,
+    "properties_or_status_edited": false,
+    "panel_opened": false,
+    "original_snapshots_overwritten": false
+  },
+  "results": {
+    "obsolete_availability_or_dependency_sections_consolidated": 4,
+    "additional_historical_summary_validity_clarified": 5,
+    "checked_criteria_exactly_preserved": 27,
+    "child_page_tags_exactly_preserved": 9,
+    "original_unique_native_mention_tags_preserved_per_page_sum": 52,
+    "media_changed": false,
+    "objectives_changed": false,
+    "scientific_rules_removed": false,
+    "scientific_decisions_adopted": false,
+    "new_counts_or_history_in_Notion": false,
+    "write_calls": 9,
+    "write_errors": 0,
+    "write_warnings": [],
+    "verification": "Fresh prefetch of21 pages matched saved snapshots; projection preflight preserved objectives/checklists/native source tags/childmedia. All9 targeted write acknowledgements returned page_id and no warning; no redundant readback after unambiguous success."
+  },
+  "edited_pages": [
+    {
+      "id": "400512f7b51281368fa4dbbe887fc736",
+      "title": "F1.01 — Preparar la matriz de constructos y momentos T0/T1",
+      "url": "https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736",
+      "reason": "Consolidación de resumen y disponibilidad; vigencia a 2-12",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 2652,
+        "new_chars": 2634,
+        "char_reduction": 18,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 5,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 1,
+      "body_sha256_before": "e43675099655ef84644449386c40850b3d79254ee257f5111ea964caade94e70",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/400512f7b51281368fa4dbbe887fc736.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8136-8fa4-dbbe887fc736\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "05580931527f1cb4363dd03d69ea7051c7f5c2d38d4b5f090409735da9598a1b",
+      "before_snapshot_file_sha256": "6baaef5e74cc89dc826899237e652d4c64a62982c3c39a6bcb79ef85a1683fc1"
+    },
+    {
+      "id": "400512f7b51281ad9c9ed27073310107",
+      "title": "F1.02 — Comparar instrumentos españoles de personalidad",
+      "url": "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+      "reason": "Consolidación de resumen y disponibilidad; vigencia a 2-12",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 2291,
+        "new_chars": 2568,
+        "char_reduction": -277,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 5,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 1,
+      "body_sha256_before": "369f5e1f21e4f209b1921a11697945e364560ba2feb631b53291694b4906403e",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/400512f7b51281ad9c9ed27073310107.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81ad-9c9e-d27073310107\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "dc2e8da2df5203c0639eb8fd59d4618f95c030dafc1a35a681fb8485f23edb82",
+      "before_snapshot_file_sha256": "cf6e1afabe7a7278968ebb8bc9abc09caf0deacf1ebd0e7e6948bf64057db61f"
+    },
+    {
+      "id": "400512f7b5128169ba2bd0ff71b9c25c",
+      "title": "F1.05 — Preparar alternativas para calcular el target Q",
+      "url": "https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c",
+      "reason": "Consolidación de resumen y disponibilidad; vigencia a 2-12",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 3741,
+        "new_chars": 3422,
+        "char_reduction": 319,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 9,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 1,
+      "body_sha256_before": "627d0abf91c15bb2e3397524197890469a48aee62343dd9fd6008682c1838757",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/400512f7b5128169ba2bd0ff71b9c25c.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8169-ba2b-d0ff71b9c25c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "cbbb920ceb0725eb05e0e29a005e3582219795679993ea07ce8224826718e690",
+      "before_snapshot_file_sha256": "ec711560f7d3bdc5c61db2b5cbc43aada520612d2a4161205be09716e0780497"
+    },
+    {
+      "id": "400512f7b51281bfa3cedcdd94aac43f",
+      "title": "F1.06 — Proponer instrucciones T0 y ventanas T1 comparables",
+      "url": "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f",
+      "reason": "Consolidación de resumen y disponibilidad; vigencia a 2-12",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 3155,
+        "new_chars": 3146,
+        "char_reduction": 9,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 9,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 1,
+      "body_sha256_before": "32f9d91528de477159a53b11558f3bfe3e2268a49b320de8da2b0592bb53fa61",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/400512f7b51281bfa3cedcdd94aac43f.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81bf-a3ce-dcdd94aac43f\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "9a42bd0446372d26ace46c50eaaf903767ee091370dcc69ad245d4855066b914",
+      "before_snapshot_file_sha256": "044ba389e15dfc443b26a2825d79b8ced46ad1e19dfd3b93be4d24524fc95303"
+    },
+    {
+      "id": "400512f7b5128105afaede37933293c4",
+      "title": "F1.09 — Revisar variables y características del par frente a T0",
+      "url": "https://app.notion.com/p/400512f7b5128105afaede37933293c4",
+      "reason": "Consolidación de resumen y disponibilidad; vigencia a 2-12",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 2726,
+        "new_chars": 2629,
+        "char_reduction": 97,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 7,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 1,
+      "body_sha256_before": "0e1c0cd4ffad055c18be03ac314f884b770087ad96adf349188570d6cc88fcb6",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/400512f7b5128105afaede37933293c4.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8105-afae-de37933293c4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "749d96d3fd5c100c3b6d11442cb7c37686456a4f594ba618d028ca2f4777d563",
+      "before_snapshot_file_sha256": "941381b992154999ebca9f9ad4f21b626ea54b2e77ff93489379c4b0ccdd1ae1"
+    },
+    {
+      "id": "400512f7b5128192a8e3e3a69047aaf4",
+      "title": "F1.04 — Comparar instrumentos españoles de satisfacción",
+      "url": "https://app.notion.com/p/400512f7b5128192a8e3e3a69047aaf4",
+      "reason": "Precisar vigencia de comparación histórica",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 1751,
+        "new_chars": 1912,
+        "char_reduction": -161,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 4,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 1,
+      "body_sha256_before": "1f6359ca8d0043019f192dda7f16cba6ece38d791afb9fa326a439177720a7e1",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/400512f7b5128192a8e3e3a69047aaf4.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8192-a8e3-e3a69047aaf4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "c329d32f9675d9308359f551fba638e880d76553d56981132a7e8af0108875ed",
+      "before_snapshot_file_sha256": "00262db098eb9be68d6c26cb2acd0472e690ac2a7d19c047c45c5fb2fd539614"
+    },
+    {
+      "id": "421512f7b512810e8e18dc89bb45581a",
+      "title": "F1.18 — Especificar y comprobar la viabilidad del modelo de medida SEM",
+      "url": "https://app.notion.com/p/421512f7b512810e8e18dc89bb45581a",
+      "reason": "Precisar que F1.20 ya tiene entrega documental",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 3220,
+        "new_chars": 3356,
+        "char_reduction": -136,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 4,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 2,
+      "body_sha256_before": "c8a3cd86c0a47bf58ff621d7c01e85f08b52d38be216a995271fffd2ef1639f6",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/421512f7b512810e8e18dc89bb45581a.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-810e-8e18-dc89bb45581a\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "ec4dd56557b3dd98d3f748dacf5e6bd12961ca59b429e654a08f1f76f9a4bf24",
+      "before_snapshot_file_sha256": "d9479c647f4024cbda0642de0762b3733401d413dd2f687da47f577c66f818c7"
+    },
+    {
+      "id": "421512f7b51281f5b03bc5b7f4ab46c3",
+      "title": "F1.19 — Definir TIPI y el protocolo de selección empírica de ítems",
+      "url": "https://app.notion.com/p/421512f7b51281f5b03bc5b7f4ab46c3",
+      "reason": "Precisar entregas F1.18/F1.20 sin dar por implementadas medida/ventana",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 2804,
+        "new_chars": 3007,
+        "char_reduction": -203,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 4,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 2,
+      "body_sha256_before": "fb3935f6b2145aab751c11b395f0211586f7f514c8f1bc68e6abfa87783edd5e",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/421512f7b51281f5b03bc5b7f4ab46c3.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-81f5-b03b-c5b7f4ab46c3\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "52ddeb05f39facfbef282191b7b73817ec63dd0eb3cdadc67b02ad25391b4316",
+      "before_snapshot_file_sha256": "c900ac2551e818186de86c552ac7718615704a6d720cbfdbe093b98bdcdb8f7b"
+    },
+    {
+      "id": "421512f7b51281539bacd2e47d98ca81",
+      "title": "F1.20 — Concretar T1 y la aplicación de los filtros de 3 y 12 meses",
+      "url": "https://app.notion.com/p/421512f7b51281539bacd2e47d98ca81",
+      "reason": "Consolidar dependencia antigua y resultado sin afirmación Pendiente tutor del trabajo completado",
+      "preflight": {
+        "criteria_exact": true,
+        "objective_exact": true,
+        "child_media_exact": true,
+        "all_original_source_URLs_kept": true,
+        "old_chars": 3493,
+        "new_chars": 3283,
+        "char_reduction": 210,
+        "all_original_native_mention_tags_exact": true,
+        "original_native_mention_tags": 5,
+        "child_page_tags": 1,
+        "checked_criteria": 3
+      },
+      "update_count": 3,
+      "body_sha256_before": "91e048912a883bdcb0b94335127d7d240f920fff5306968a9e2202a173bdb8bf",
+      "original_snapshot": "docs/project_review_2026_12_02/notion_before/421512f7b51281539bacd2e47d98ca81.json",
+      "write_ack": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"421512f7-b512-8153-9bac-d2e47d98ca81\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      },
+      "projected_body_sha256_after": "dbc09ae447be66d00b9d26a5564ec11b00c8836323b4e497469f118693c90004",
+      "before_snapshot_file_sha256": "fd91fa6e6c22f71d686b476832e44eb3464a7fe8e8685e5fdec81ffb917ad18d"
+    }
+  ],
+  "unchanged_pages": [
+    {
+      "id": "3ea512f7b512817c8b5ddbf30902060c",
+      "title": "Organizar estructura, documentación y contrato técnico",
+      "reason": "Cuerpo vacío, sin redundancia; no se añade contenido",
+      "body_unchanged": true
+    },
+    {
+      "id": "3ea512f7b51281a3ba10ea5b8c6862e1",
+      "title": "Crear estructura inicial de gestión en Notion",
+      "reason": "Cuerpo vacío, sin redundancia; no se añade contenido",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b51281018ac6f21c57c6ffcc",
+      "title": "F1.08 — Diseñar identificación de personas y particiones sin solapamiento",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b512810baad9c94b8fffcd21",
+      "title": "F1.16 — Consolidar acuerdos del tutor en el diseño metodológico",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b512810c90fcc4b9d68be37f",
+      "title": "F1.10 — Sintetizar el estado del arte por preguntas del proyecto",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b512813eb196f51d348e3b61",
+      "title": "F1.14 — Delimitar las preguntas de visual, ranking y Modern Hopfield",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b512814abe80d6d9fbd95e3e",
+      "title": "F1.15 — Preparar el borrador de privacidad y gestión de datos",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b5128157be64e70104412979",
+      "title": "F1.13 — Documentar sesgos y límites de generalización",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b512816c9bd6cd974cb42cab",
+      "title": "F1.12 — Especificar evaluación, incertidumbre y prevención de fugas",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b5128187b94fc67bc7f47507",
+      "title": "F1.03 — Comparar instrumentos españoles de apego",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b51281958306d3c7b776e62c",
+      "title": "F1.11 — Relacionar preguntas, hipótesis y experimentos",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    },
+    {
+      "id": "400512f7b51281e2bc3af160fb2f0aea",
+      "title": "F1.07 — Concretar población, unidad de registro y reglas de inclusión",
+      "reason": "Una entrega y estructura breve, sin bloque de disponibilidad repetido; no se reescribe",
+      "body_unchanged": true
+    }
+  ],
+  "limits": [
+    "Las propiedades/Notas/estados y el plan global son responsabilidad del agente raíz y pueden cambiar en paralelo; no se sobrescriben.",
+    "Los criterios originales se conservan literalmente, incluso cuando describen preguntas abiertas en el corte original; el resultado actual distingue los desarrollos posteriores.",
+    "F1.07–08/10–16 no se reescriben por uniformidad de estilo. Sus entregas e historial científico permanecen.",
+    "No se crea una nueva entrada de historial en Notion por cada cambio; se consolida el resumen existente."
+  ],
+  "snapshot_source": "docs/project_review_2026_12_02/notion_before/<page_id>.json"
+}

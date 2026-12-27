@@ -1,0 +1,590 @@
+{
+  "date": "2026-11-24",
+  "report": "docs/ethics/UMA_PRIVACY_AND_SCOPE_REVIEW_2026-11-24.md",
+  "status": "technical_documentary_review_for_preparation_not_legal_opinion",
+  "institutional_approval_confirmed": false,
+  "current_scope": {
+    "phase": "Tabular propuesta; visual posterior diferenciada",
+    "target_relationships_approx": [
+      250,
+      400
+    ],
+    "both_self_respond": true,
+    "retrospective_t0": true,
+    "country": "España exclusivamente, confirmado por el investigador el 24 de noviembre",
+    "minimum_age_at_start_and_response": 18,
+    "minimum_relationship_duration_months": 3,
+    "maximum_time_since_breakup_months": 12,
+    "no_invitation_recruitment_pilot_in_this_assignment": true,
+    "student": {
+      "name": "Antonio Vera Bermán",
+      "email": "a.vera.3@uma.es",
+      "degree": "Grado en Ingeniería Informática, Plan 2010",
+      "centre": "ETS de Ingeniería Informática, UMA",
+      "provenance": "Aportado explícitamente por investigador y comunicado por agente principal"
+    },
+    "tutor_ip": {
+      "name": "Francisco de Asís Fernández Navarro",
+      "email": "fafernandez@uma.es",
+      "phone": "952132905",
+      "department": "Lenguajes y Ciencias de la Computación",
+      "centre": "ETS de Ingeniería Informática",
+      "source": "UMA-05",
+      "formal_ip_signature": "Pendiente; no se presume firma/aceptación ejecutada"
+    }
+  },
+  "official_template_constraints": {
+    "controller": "Universidad de Málaga",
+    "nif": "Q2918001E",
+    "internal_responsible": "IP del proyecto",
+    "basis_printed": "Arts. 6.1.a y 9.2.a RGPD; conservar texto y confirmar aplicación concreta con IP/DPD",
+    "participation_vs_data_choices_separate": true,
+    "participant_name_signature_in_template": true,
+    "online_equivalence_pending": true,
+    "q13_technology_accounts_required": true,
+    "modifications_require_review_of_approval": true,
+    "official_legal_text_modified_by_this_agent": false
+  },
+  "official_contact": {
+    "dpd_name": "Manuel Moreno Linde",
+    "dpd_email": "dpo@uma.es",
+    "dpd_source": "UMA-04 y hoja05p4",
+    "subcommittee_email": "ceuma@uma.es",
+    "subcommittee_phone": "952134204",
+    "subcommittee_source": "Encabezados oficiales PDFs",
+    "messages_sent": false
+  },
+  "sources": [
+    {
+      "id": "UMA-01",
+      "publisher": "UMA, Subcomité de Investigación Humana",
+      "title": "Instrucciones",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/instrucciones-y-documentacion/instrucciones/",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Texto de competencia/exclusiones leído directamente; incluye clínica, reclutamiento y territorio. No resolución del TFG.",
+      "primary_official": true
+    },
+    {
+      "id": "UMA-02",
+      "publisher": "UMA, Subcomité de Investigación Humana",
+      "title": "Funcionamiento",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/funcionamiento/",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Cauce, documentos firmados, Gestor y tutoría TFG leídos; no acceso autenticado ni presentación.",
+      "primary_official": true
+    },
+    {
+      "id": "UMA-03",
+      "publisher": "UMA, Subcomité de Investigación Humana",
+      "title": "Preguntas frecuentes",
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/preguntas-frecuentes/",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Apartados de preguntas íntimas, clínica y centros leídos; no consulta individual.",
+      "primary_official": true
+    },
+    {
+      "id": "UMA-04",
+      "publisher": "UMA, Secretaría General",
+      "title": "Información Básica sobre Protección de Datos",
+      "url": "https://www.uma.es/secretaria-general-uma/info/133115/informacion-basica-sobre-proteccion-de-datos/",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Responsable general, DPD Manuel Moreno Linde y dpo@uma.es comprobados. No asigna permisos de una cuenta al TFG.",
+      "primary_official": true
+    },
+    {
+      "id": "UMA-05",
+      "publisher": "UMA, DUMA",
+      "title": "Datos profesionales del tutor",
+      "url": "https://duma.uma.es/buscador/persona/d8bc2d58-8c4a-4989-9b15-50bfff7cfc26/",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Contacto, centro y departamento leídos directamente; no DNI ni firma.",
+      "primary_official": true
+    },
+    {
+      "id": "LAW-01",
+      "publisher": "Unión Europea, reproducción BOE",
+      "title": "Reglamento (UE) 2016/679",
+      "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Lectura focal de definiciones, consentimiento, categorías, supresión, investigación y considerando 51. No auditoría normativa exhaustiva.",
+      "primary_official": true
+    },
+    {
+      "id": "LAW-02",
+      "publisher": "BOE",
+      "title": "Ley Orgánica 3/2018, art. 9",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673#a9",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Artículo 9 comprobado; versión consolidada BOE informativa con actualización mostrada 27-12-2025.",
+      "primary_official": true
+    },
+    {
+      "id": "AEPD-01",
+      "publisher": "AEPD",
+      "title": "Bases de legitimación de categorías especiales",
+      "url": "https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/5-bases-legitimadoras-del-tratamiento/FAQ-0215-cuales-son-las-bases-de-legitimacion-para-el-tratamiento-de-las-categorias-especiales-de-datos",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Lectura focal de categorías y excepciones; no calificación jurídica individual del proyecto.",
+      "primary_official": true
+    },
+    {
+      "id": "AEPD-02",
+      "publisher": "AEPD",
+      "title": "Bases de legitimación",
+      "url": "https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/5-bases-legitimadoras-del-tratamiento/FAQ-0214-cuales-son-las-bases-de-legitimacion-para-el-tratamiento-de-datos",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Contenido oficial sobre identificación/documentación de base leído.",
+      "primary_official": true
+    },
+    {
+      "id": "AEPD-03",
+      "publisher": "AEPD",
+      "title": "Consentimiento e información de privacidad",
+      "url": "https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/6-el-deber-de-informacion/FAQ-0248-sobre-si-el-usuario-tiene-que-dar-consentimiento-a-clausula-de-privacidad",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "FAQ leída; distingue informar y consentir cuando corresponda.",
+      "primary_official": true
+    },
+    {
+      "id": "AEPD-04",
+      "publisher": "AEPD",
+      "title": "Datos seudonimizados",
+      "url": "https://www.aepd.es/preguntas-frecuentes/0-conceptos-basicos/FAQ-0006-sobre-los-datos-seudonimizados",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "FAQ oficial leída; mantienen condición personal cuando son enlazables.",
+      "primary_official": true
+    },
+    {
+      "id": "AEPD-05",
+      "publisher": "AEPD",
+      "title": "Datos anonimizados",
+      "url": "https://www.aepd.es/preguntas-frecuentes/0-conceptos-basicos/FAQ-0005-sobre-los-datos-anonimizados",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "FAQ oficial leída; identificación razonable y diferencia frente a retirar códigos.",
+      "primary_official": true
+    },
+    {
+      "id": "AEPD-06",
+      "publisher": "AEPD",
+      "title": "Derecho de supresión",
+      "url": "https://www.aepd.es/derechos-y-deberes/conoce-tus-derechos/derecho-de-supresion-al-olvido",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Lectura focal de supuestos y excepciones; su aplicación bilateral exige protocolo institucional.",
+      "primary_official": true
+    },
+    {
+      "id": "AEPD-07",
+      "publisher": "AEPD",
+      "title": "Realización de EIPD",
+      "url": "https://www.aepd.es/derechos-y-deberes/cumple-tus-deberes/medidas-de-cumplimiento/realizacion-de-evaluaciones-de",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Portal y resumen de criterios/listas leído; no se realizó una EIPD ni se completó checklist con DPD.",
+      "primary_official": true
+    },
+    {
+      "id": "GOOGLE-01",
+      "publisher": "Google Workspace",
+      "title": "Education Privacy Notice",
+      "url": "https://workspace.google.com/terms/education_privacy/",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Secciones focales de servicios principales, datos de contenido/servicio y CDPA. No evidencia de contrato UMA.",
+      "primary_official": true
+    },
+    {
+      "id": "GOOGLE-02",
+      "publisher": "Google Cloud",
+      "title": "Cloud Data Processing Addendum",
+      "url": "https://cloud.google.com/terms/data-processing-addendum",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Roles e instrucciones y secciones europeas de transferencias leídas focalmente. Ruta antigua Workspace falló; nueva ruta oficial accesible. Contrato concreto no inspeccionado.",
+      "primary_official": true
+    },
+    {
+      "id": "GOOGLE-03",
+      "publisher": "Google Docs Editors Help",
+      "title": "Publish and share your form",
+      "url": "https://support.google.com/docs/answer/2839588",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Controles de edición y resúmenes de resultados leídos; sin configuración real.",
+      "primary_official": true
+    },
+    {
+      "id": "GOOGLE-04",
+      "publisher": "Google for Developers",
+      "title": "Class FormResponse",
+      "url": "https://developers.google.com/apps-script/reference/forms/form-response",
+      "accessed_on": "2026-11-24",
+      "reading_actual": "Advertencias sobre enlaces de edición y acceso leídas; sin script o formulario.",
+      "primary_official": true
+    }
+  ],
+  "official_pdf_sources": [
+    {
+      "path": "output/ethics_uma/2026-11-24/plantillas_oficiales/03_CUESTIONARIO_SIH_UMA.pdf",
+      "pages": 9,
+      "sha256": "69bf119ccde3092da9f4df9df90d89520c2caf40bbb520a1fb738f93005f0a93",
+      "reading_actual": "Texto extraído de las nueve páginas, especialmente Q12/Q13 y compromiso p9; sin edición o análisis de apariencia de campos.",
+      "modified_by_this_agent": false
+    },
+    {
+      "path": "output/ethics_uma/2026-11-24/plantillas_oficiales/04_MODELO_CONSENTIMIENTO_INFORMADO_SIH_UMA.pdf",
+      "pages": 2,
+      "sha256": "df2c16601c6d2220cfc476dc7a563c27f1de0c06e0faff99f80f2130a6a6159e",
+      "reading_actual": "Texto extraído de ambas páginas: participación/datos, nombre/firma y audiovisual; sin edición.",
+      "modified_by_this_agent": false
+    },
+    {
+      "path": "output/ethics_uma/2026-11-24/plantillas_oficiales/05_MODELO_DE_HOJA_INFORMATIVA_SIH_UMA.pdf",
+      "pages": 5,
+      "sha256": "9b95c5e9fa455bc7e46ebfd02ecd18219fd880e809efabb53b33ef02bee8314d",
+      "reading_actual": "Texto extraído de las cinco páginas, especialmente responsable/base/derechos/cesiones; sin edición.",
+      "modified_by_this_agent": false
+    },
+    {
+      "path": "output/ethics_uma/2026-11-24/plantillas_oficiales/06_MODELO_COMPROMISO_CONFIDENCIALIDAD_Y_BUENAS_PRACTICAS_SIH_UMA.pdf",
+      "pages": 3,
+      "sha256": "be2e4159d7a199439529b14f70470ae93391fde0306ccbdc527518b5069e50a6",
+      "reading_actual": "Texto extraído de las tres páginas, sistemas/IA autorizados y firmas; sin edición.",
+      "modified_by_this_agent": false
+    },
+    {
+      "path": "output/ethics_uma/2026-11-24/plantillas_oficiales/08_MODIFICACION_SIH_UMA.pdf",
+      "pages": 4,
+      "sha256": "25ea8eca5b7fe57e6b84c7b48cbb61b1cd90c5ffd277fed31d01bb91bfb13f53",
+      "reading_actual": "Texto extraído de las dos primeras páginas: estados y categorías de cambio; no lectura íntegra.",
+      "modified_by_this_agent": false
+    }
+  ],
+  "risks": [
+    {
+      "id": "PR-01",
+      "topic": "Competencia y contenido no clínico",
+      "review_priority": "Alta",
+      "specific_issue": "Los instrumentos/instrucciones finales podrían incluir contenido clínico o sintomático pese a la finalidad no clínica declarada.",
+      "proposed_resolution": "Revisar banco completo y justificación con IP/Subcomité; no decidir por el nombre de escala ni reclutar pacientes por defecto.",
+      "source_ids": [
+        "UMA-01",
+        "UMA-03"
+      ],
+      "current_state": "Pendiente revisar banco final; España/18+ ya confirmados.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-02",
+      "topic": "Clasificación de datos íntimos/especiales",
+      "review_priority": "Alta",
+      "specific_issue": "Modelo relacional, contexto o ítems pueden revelar vida sexual u otras categorías; rasgos/valores no son automáticamente salud/religión.",
+      "proposed_resolution": "Inventario pregunta-finalidad-necesidad; confirmar art9 cuando proceda. No añadir raza/origen/orientación por ejemplo del acta.",
+      "source_ids": [
+        "AEPD-01",
+        "LAW-02"
+      ],
+      "current_state": "No clasificación definitiva; no nuevas variables adoptadas.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-03",
+      "topic": "Privacidad interpersonal",
+      "review_priority": "Alta",
+      "specific_issue": "Secciones, borradores, resumen o edición compartida pueden exponer a A las respuestas de B.",
+      "proposed_resolution": "Probar con datos ficticios cuentas/dispositivos/enlaces y validar circuito de autorrespuesta individual.",
+      "source_ids": [
+        "GOOGLE-03",
+        "GOOGLE-04"
+      ],
+      "current_state": "Diseño y prueba real pendientes.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-04",
+      "topic": "Participación, tratamiento y registros identificativos",
+      "review_priority": "Alta",
+      "specific_issue": "La firma/aceptación nominal del modelo oficial no coincide con prometer anonimato desde el origen.",
+      "proposed_resolution": "Separar consentimientos/contactos del ML; validar adaptación online con IP/DPD y conservar las dos decisiones del modelo.",
+      "source_ids": [
+        "AEPD-03"
+      ],
+      "current_state": "Texto oficial preservado; método digital y registro por definir.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-05",
+      "topic": "Cuenta/proveedor y transferencias",
+      "review_priority": "Alta",
+      "specific_issue": "Forms está previsto, pero cuenta institucional, autorización, acuerdo y flujo internacional no acreditados.",
+      "proposed_resolution": "Identificar cuenta/edición, contrato, administradores, destinos y garantías aplicables con servicios/DPD.",
+      "source_ids": [
+        "GOOGLE-01",
+        "GOOGLE-02"
+      ],
+      "current_state": "No autorización de proveedor demostrada.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-06",
+      "topic": "Retirada bilateral y derivados",
+      "review_priority": "Alta",
+      "specific_issue": "Una supresión afecta datos/derivados del par, parciales y posiblemente modelos, sin borrar por definición todo dato de B.",
+      "proposed_resolution": "Protocolo por escenarios, verificación mínima de identidad y alcance; no permiso de pareja ni excepción general por investigación.",
+      "source_ids": [
+        "AEPD-06"
+      ],
+      "current_state": "Regla y canal operativo pendientes.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-07",
+      "topic": "Conservación y copias",
+      "review_priority": "Alta",
+      "specific_issue": "Duración genérica del estudio no identifica custodia, copias/exportaciones o cierre de accesos tras TFG.",
+      "proposed_resolution": "Fijar plazos o criterios operativos por conjunto, sistemas, responsable y revisión del cierre.",
+      "source_ids": [
+        "AEPD-02",
+        "GOOGLE-02"
+      ],
+      "current_state": "Sin plazo numérico inventado.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-08",
+      "topic": "Entrega y publicación",
+      "review_priority": "Alta",
+      "specific_issue": "Datos codificados, scores, predicciones o combinaciones raras pueden permitir reidentificación; entrega no implica publicación abierta.",
+      "proposed_resolution": "Revisar anonimización, audiencia/destinatario y modalidad de acceso antes de compartir; sintéticos en demo por defecto.",
+      "source_ids": [
+        "AEPD-04",
+        "AEPD-05"
+      ],
+      "current_state": "Modalidad final y evaluación de riesgo pendientes.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-09",
+      "topic": "SEM y reducción de ítems",
+      "review_priority": "Alta",
+      "specific_issue": "El banco completo puede cargar más que la forma final; la selección aprendida no valida por sí sola una escala o adaptación retrospectiva.",
+      "proposed_resolution": "Adjuntar banco/versión, máximo de carga y procedimiento; no inventar cargas SEM como requisito previo ni ocultar análisis.",
+      "source_ids": [
+        "UMA-03"
+      ],
+      "current_state": "Direcciones científicas aceptadas; operaciones finales por especificar.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-10",
+      "topic": "Uso de IA y plataformas externas",
+      "review_priority": "Alta",
+      "specific_issue": "Q13 pide herramientas y cuenta/plan; el compromiso impide servicios no autorizados para datos confidenciales.",
+      "proposed_resolution": "Declarar ML local y asistencia documental con su alcance; no enviar participantes a Codex/Notion/Git o plataformas no autorizadas.",
+      "source_ids": [
+        "GOOGLE-01"
+      ],
+      "current_state": "Cuentas/planes y autorizaciones concretas pendientes.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-11",
+      "topic": "Fase visual posterior",
+      "review_priority": "Alta",
+      "specific_issue": "Fotos, embeddings, valoraciones y resultados interpersonales añaden operaciones no cubiertas tácitamente por fase tabular.",
+      "proposed_resolution": "Revisión específica y trámite de modificación/aprobación cuando proceda antes de implementarlas; fotos no son automáticamente biometría especial.",
+      "source_ids": [
+        "LAW-01",
+        "UMA-02"
+      ],
+      "current_state": "Fase futura, sin recogida visual autorizada en este encargo.",
+      "formal_risk_score_assigned": false
+    },
+    {
+      "id": "PR-12",
+      "topic": "Análisis de riesgo y EIPD",
+      "review_priority": "Alta",
+      "specific_issue": "Sensibilidad y perfilado requieren valoración concreta; N o ML no determinan por sí solos obligación/exención.",
+      "proposed_resolution": "Responsable/DPD documentan análisis y conclusión sobre EIPD según listas/riesgo real.",
+      "source_ids": [
+        "AEPD-07"
+      ],
+      "current_state": "EIPD no realizada ni descartada.",
+      "formal_risk_score_assigned": false
+    }
+  ],
+  "questions": [
+    {
+      "id": "QD-01",
+      "to": "IP/DPD",
+      "question": "¿Cómo se concretan las finalidades y las cláusulas oficiales 6.1.a/9.2.a para este banco, y qué condición adicional corresponde si se revelan categorías especiales?",
+      "reason": "Preservar el modelo oficial y evitar calificación/base genérica sin soporte."
+    },
+    {
+      "id": "QD-02",
+      "to": "DPD/servicios institucionales",
+      "question": "¿Qué cuenta/edición Google y acuerdo están autorizados para este tratamiento y qué destinos/transferencias se informan?",
+      "reason": "No equiparar email académico con contrato aplicable o ausencia de transferencias."
+    },
+    {
+      "id": "QD-03",
+      "to": "IP/Subcomité/DPD",
+      "question": "¿Cómo se recoge y conserva la aceptación/firma de cada miembro online con el modelo oficial y registro separado?",
+      "reason": "La plantilla pide nombre/firma; el ML permanece seudonimizado."
+    },
+    {
+      "id": "QD-04",
+      "to": "IP/DPD",
+      "question": "¿Qué efecto tienen retirada/supresión individual sobre par, parciales, otras relaciones, derivados, copias y modelos?",
+      "reason": "No imponer autorización de pareja o promesas técnicamente irreales."
+    },
+    {
+      "id": "QD-05",
+      "to": "IP/DPD",
+      "question": "¿Qué custodia/plazos/criterios, cierre de cuenta y condiciones de entrega o publicación se adoptan?",
+      "reason": "Concretar operación, audiencia y anonimización sin inferir publicación abierta."
+    },
+    {
+      "id": "QD-06",
+      "to": "IP/DPD",
+      "question": "¿Cuál es la conclusión documentada del análisis de riesgo y de necesidad de EIPD?",
+      "reason": "No declararla obligatoria/exenta solo por tamaño o algoritmos."
+    },
+    {
+      "id": "QC-01",
+      "to": "IP/Subcomité",
+      "question": "¿Confirma el banco final y su uso no diagnóstico el cauce del Subcomité, sin datos clínicos/sintomáticos o captación de pacientes excluida?",
+      "reason": "Competencia depende de contenido y aplicación, no de etiquetas."
+    },
+    {
+      "id": "QC-02",
+      "to": "IP/Subcomité",
+      "question": "¿Cómo se declaran selección de ítems/SEM y cambios posteriores, y qué nueva aprobación exige la futura fase visual?",
+      "reason": "El informe ampara el procedimiento presentado; modelos 03/08 regulan cambios."
+    },
+    {
+      "id": "QC-03",
+      "to": "IP/Subcomité",
+      "question": "¿Qué adaptación formal procede para referencias genéricas médicas/audiovisuales y casilla impresa >18 frente al criterio declarado de 18 o más?",
+      "reason": "No borrar texto oficial ni cambiar el criterio confirmado por diseño del impreso."
+    }
+  ],
+  "missing_data": [
+    {
+      "id": "MG-01",
+      "area": "Administración y firmas",
+      "needed": "DNI y datos administrativos restantes, aceptación del IP y firmas; contactos conocidos no se vuelven a pedir.",
+      "to_resolve_with": "IP/estudiante",
+      "submission_effect": "Bloquea expediente final firmado, no preparación."
+    },
+    {
+      "id": "MG-02",
+      "area": "Banco y carga",
+      "needed": "Copias/versiones exactas, instrucciones T0/T1, preguntas propias, número máximo y duración estimada; plan de reducción.",
+      "to_resolve_with": "IP/investigador",
+      "submission_effect": "Necesario para evaluar e informar operaciones; no exige cargar SEM ya estimado."
+    },
+    {
+      "id": "MG-03",
+      "area": "Aplicación temporal",
+      "needed": "Ventana T1, datos/precisión y tratamiento de frontera tres/doce meses; España/18+ resueltos.",
+      "to_resolve_with": "IP/investigador",
+      "submission_effect": "Concretar procedimiento, sin volver a solicitar acuerdos básicos."
+    },
+    {
+      "id": "MG-04",
+      "area": "Autorrespuesta y datos de aceptación",
+      "needed": "Flujo independiente A/B, registro de consentimiento/firma online, recuperación de códigos y parciales.",
+      "to_resolve_with": "IP/investigador/DPD",
+      "submission_effect": "Pendiente de diseño y prueba ficticia."
+    },
+    {
+      "id": "MG-05",
+      "area": "Cuenta y proveedor",
+      "needed": "Cuenta autorizada, edición/contrato, titular/custodio, administradores, localizaciones y transferencias pertinentes.",
+      "to_resolve_with": "Servicios institucionales/DPD/IP",
+      "submission_effect": "No afirmar configuración o aprobación existente."
+    },
+    {
+      "id": "MG-06",
+      "area": "Acceso y conservación",
+      "needed": "Personas con acceso, sistemas, copias, plazos o criterios y responsable de cierre.",
+      "to_resolve_with": "IP/DPD",
+      "submission_effect": "Debe constar una operación realista, sin años inventados."
+    },
+    {
+      "id": "MG-07",
+      "area": "Derechos y retirada",
+      "needed": "Canal operativo, verificación mínima, alcance bilateral/derivados/modelos y comunicación al solicitante.",
+      "to_resolve_with": "IP/DPD",
+      "submission_effect": "Regla antes de informar/reclutar."
+    },
+    {
+      "id": "MG-08",
+      "area": "Entrega y cesiones",
+      "needed": "Destino de versión anonimizada, acceso, condiciones y revisión de reidentificación; plataforma no equivale a cesión indistinta.",
+      "to_resolve_with": "IP/DPD",
+      "submission_effect": "No inferir repositorio abierto ni no-transferencias."
+    },
+    {
+      "id": "MG-09",
+      "area": "Competencia y categorías",
+      "needed": "Revisión del banco final y preguntas que puedan revelar salud/vida sexual/creencias u otras categorías.",
+      "to_resolve_with": "IP/Subcomité/DPD",
+      "submission_effect": "Calificación no cerrada por esta revisión."
+    },
+    {
+      "id": "MG-10",
+      "area": "Tecnologías y riesgo",
+      "needed": "Cuentas/planes de Q13 y análisis de riesgo/EIPD con responsables.",
+      "to_resolve_with": "IP/DPD/servicios",
+      "submission_effect": "Declaración concreta de usos; sin participantes en servicios no autorizados."
+    }
+  ],
+  "already_resolved_do_not_reask": [
+    "España exclusivamente",
+    "18 años o más al inicio y al responder",
+    "No invitar/reclutar/pilotar en este encargo",
+    "Datos identificativos/correo/titulación/centro del investigador",
+    "Contacto profesional público del tutor/IP"
+  ],
+  "can_prepare_now": [
+    "Identificación y contactos conocidos del TFG/IP/estudiante",
+    "Título y objetivos del anteproyecto",
+    "Diseño observacional bilateral retrospectivo y N aproximado",
+    "Criterios confirmados España/18+/tres-doce meses",
+    "Responsable formal UMA/NIF y rol interno IP del modelo",
+    "Riesgos concretos y medidas propuestas",
+    "Dirección SEM/selección empírica, sin inventar coeficientes finales",
+    "Separación de fase visual y entrega/publicación",
+    "Contenido de documentos para revisión con pendientes explícitos"
+  ],
+  "legal_qualifications_not_closed": [
+    "Calificación de categorías por ítem y tratamiento final",
+    "Adecuación/aplicación concreta de cláusulas oficiales al banco",
+    "Cauce definitivo con instrumentos anexos",
+    "Contrato/cuenta/transferencias Google autorizadas",
+    "Supresión bilateral y excepciones concretas",
+    "Necesidad y resultado de EIPD",
+    "Anonimización y modalidad de entrega definitiva"
+  ],
+  "actions": {
+    "forms_filled_or_created": false,
+    "official_pdfs_modified": false,
+    "notion_written": false,
+    "institutional_messages_sent": false,
+    "participants_contacted": false,
+    "pilot_started": false,
+    "new_scientific_or_legal_decisions_adopted": false,
+    "files_written_only": [
+      "docs/ethics/UMA_PRIVACY_AND_SCOPE_REVIEW_2026-11-24.md",
+      "docs/ethics/UMA_PRIVACY_AND_SCOPE_REVIEW_2026-11-24.json"
+    ]
+  },
+  "qa": {
+    "local_links_resolve": true,
+    "official_template_hashes_unchanged_since_read": true,
+    "special_category_field_absence_checked_in_legacy_schema": true,
+    "model_relationship_specific_fields_checked": true,
+    "risk_and_question_ids_unique": true,
+    "source_ids_resolve": true,
+    "spain_age_confirmation_preserved": true,
+    "approval_or_eipd_not_assumed": true,
+    "report_words": 2757
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-23",
+  "baseline": 42,
+  "added": 21,
+  "expected_total": 63,
+  "records": [
+    {
+      "id": "PTB-01",
+      "title": "The common fate model for dyadic data: Variations of a theoretically important but underutilized model",
+      "doi": "10.1037/a0026624",
+      "url": "https://doi.org/10.1037/a0026624",
+      "notion": "https://app.notion.com/p/421512f7b51281a2b0d3fe518b6ed263?pvs=204",
+      "reading": "Resumen, planteamiento y diagramas indexados del manuscrito en la web del autor. Apertura directa del PDF incompatible con el visor; no lectura íntegra ni descarga local."
+    },
+    {
+      "id": "PTB-02",
+      "title": "Psychometric and Machine Learning Approaches to Reduce the Length of Scales",
+      "doi": "10.1080/00273171.2020.1781585",
+      "url": "https://doi.org/10.1080/00273171.2020.1781585",
+      "notion": "https://app.notion.com/p/421512f7b51281f2b38dc79111bd4816?pvs=204",
+      "reading": "Texto completo focalizado: consideraciones de selección, métodos psicométricos/ML, procedimiento de entrenamiento y discusión; no auditoría de suplementos."
+    },
+    {
+      "id": "PTB-03",
+      "title": "An evaluation of the consequences of using short measures of the Big Five personality traits",
+      "doi": "10.1037/a0027403",
+      "url": "https://doi.org/10.1037/a0027403",
+      "notion": "https://app.notion.com/p/421512f7b51281ec9210e92d516af93f?pvs=204",
+      "reading": "Resumen y metadatos del depósito institucional de los autores; no texto íntegro o tablas."
+    },
+    {
+      "id": "PTB-04",
+      "title": "A two-study validation of a single-item measure of relationship satisfaction: RAS-1",
+      "doi": "10.1007/s12144-020-00727-y",
+      "url": "https://doi.org/10.1007/s12144-020-00727-y",
+      "notion": "https://app.notion.com/p/421512f7b512817489edc90755ac0a95?pvs=204",
+      "reading": "Texto editorial completo focalizado: medidas, selección del ítem, análisis y limitaciones de ambos estudios."
+    },
+    {
+      "id": "PTB-05",
+      "title": "Psychometric Evaluation of Single-Item Relationship Satisfaction, Love, Conflict, and Commitment Measures",
+      "doi": "10.1177/01461672221133693",
+      "url": "https://doi.org/10.1177/01461672221133693",
+      "notion": "https://app.notion.com/p/421512f7b51281368a74e47843e94c7d?pvs=204",
+      "reading": "Resumen editorial y metadatos, contrastados con PubMed; acceso al cuerpo restringido, sin lectura íntegra ni anexos."
+    },
+    {
+      "id": "PTB-06",
+      "title": "Sample Size Requirements for Structural Equation Models: An Evaluation of Power, Bias, and Solution Propriety",
+      "doi": "10.1177/0013164413495237",
+      "url": "https://doi.org/10.1177/0013164413495237",
+      "notion": "https://app.notion.com/p/421512f7b51281409548efa0de3d14dc?pvs=204",
+      "reading": "Resumen editorial y secciones indexadas de resultados/discusión del manuscrito primario. Apertura PMC inicial con bloqueo y apertura editorial posterior con timeout; sin revisión completa de tablas/suplementos."
+    },
+    {
+      "id": "PTB-07",
+      "title": "Computing and evaluating factor scores",
+      "doi": "10.1037/1082-989X.6.4.430",
+      "url": "https://doi.org/10.1037/1082-989X.6.4.430",
+      "notion": "https://app.notion.com/p/421512f7b51281188e72d8aeac213370?pvs=204",
+      "reading": "Resumen original y metadatos indexados en PubMed; el DOI redirige a APA inaccesible. No lectura íntegra."
+    },
+    {
+      "id": "PTB-08",
+      "title": "A very brief measure of the Big-Five personality domains",
+      "doi": "10.1016/S0092-6566(03)00046-1",
+      "url": "https://gosling.psy.utexas.edu/wp-content/uploads/2014/09/JRP-03-tipi.pdf",
+      "notion": "https://app.notion.com/p/421512f7b51281b29c9fee5ca54ce8eb?pvs=204",
+      "reading": "Nueva consulta focalizada de resumen, construcción Study 2 y consistencia/contenido; página oficial de puntuación"
+    },
+    {
+      "id": "PTB-09",
+      "title": "Translation and validation of the Ten-Item-Personality Inventory into Spanish and Catalan",
+      "doi": null,
+      "url": "https://gosling.psy.utexas.edu/wp-content/uploads/2014/09/TIPI-SPA-CAT.pdf",
+      "notion": "https://app.notion.com/p/421512f7b51281ff9d14d8c694330101?pvs=204",
+      "reading": "Nueva consulta de resumen y método; apéndice/clave v2 identificados por F1.02, sin atribuir lectura íntegra nueva"
+    },
+    {
+      "id": "PTB-10",
+      "title": "Measuring personality traits with ultra-short scales: A study of the Ten Item Personality Inventory (TIPI) in a Spanish sample",
+      "doi": "10.1016/j.paid.2012.03.035",
+      "url": "https://doi.org/10.1016/j.paid.2012.03.035",
+      "notion": "https://app.notion.com/p/421512f7b5128134b2d4e30060e3b06a?pvs=204",
+      "reading": "Resumen editorial reconsultado; no texto íntegro"
+    },
+    {
+      "id": "PTB-11",
+      "title": "Selection Bias in Web Surveys",
+      "doi": "10.1111/j.1751-5823.2010.00112.x",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2010.00112.x",
+      "notion": "https://app.notion.com/p/421512f7b5128151a9d3de2075d65e7a?pvs=204",
+      "reading": "Resumen editorial y metadatos leídos; no lectura íntegra ni nuevos cálculos de ponderación."
+    },
+    {
+      "id": "PTB-12",
+      "title": "Recalling Experiences: Looking at Momentary, Retrospective and Global Assessments of Relationship Satisfaction",
+      "doi": "10.1525/collabra.278",
+      "url": "https://online.ucpress.edu/collabra/article/6/1/7/113053/Recalling-Experiences-Looking-at-Momentary",
+      "notion": "https://app.notion.com/p/421512f7b51281f3aed2d2c5f5d441cb?pvs=204",
+      "reading": "Resumen, secciones focales de método de ambos estudios y resultados RQ2/RQ3 leídos en editorial; no suplementos, datos o código ni lectura íntegra."
+    },
+    {
+      "id": "PTB-13",
+      "title": "A genetic algorithm for the generalised assignment problem",
+      "doi": "10.1016/S0305-0548(96)00032-9",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0305054896000329",
+      "notion": "https://app.notion.com/p/421512f7b51281038b59d99c0df403ab?pvs=204",
+      "reading": "Resumen editorial indexado y metadatos recuperados por búsqueda; acceso directo editorial 403. Leída página OR-Library del autor con formato y valores óptimos. No leído artículo completo ni descargadas/evaluadas instancias."
+    },
+    {
+      "id": "PTB-14",
+      "title": "Identifying Careless Responses in Survey Data",
+      "doi": "10.1037/a0028085",
+      "url": "https://doi.org/10.1037/a0028085",
+      "notion": "https://app.notion.com/p/421512f7b5128154b10cf655b52ab22e?pvs=204",
+      "reading": "Texto completo accesible: lectura focal de resumen, métodos, discusión y recomendaciones; PDF de 20 páginas, especialmente pp. PDF 15–17. No lectura lineal exhaustiva ni reproducción."
+    },
+    {
+      "id": "PTB-15",
+      "title": "Caring about carelessness: Participant inattention and its effects on research",
+      "doi": "10.1016/j.jrp.2013.09.008",
+      "url": "https://doi.org/10.1016/j.jrp.2013.09.008",
+      "notion": "https://app.notion.com/p/421512f7b512813e8e3dd1c4a70aaa42?pvs=204",
+      "reading": "Texto completo accesible: resumen, introducción y método focal; discusión/recomendaciones pp. 80–82, PDF 20–22 de 23. Sin réplica ni lectura exhaustiva de todos los análisis."
+    },
+    {
+      "id": "PTB-16",
+      "title": "Response Speed and Response Consistency as Mutually Validating Indicators of Data Quality in Online Samples",
+      "doi": "10.1177/1948550617703168",
+      "url": "https://journals.sagepub.com/doi/10.1177/1948550617703168",
+      "notion": "https://app.notion.com/p/421512f7b512810bbfa2feb8ed3e7bd5?pvs=204",
+      "reading": "Resumen editorial y metadatos leídos directamente; acceso editorial restringido, sin lectura del texto completo."
+    },
+    {
+      "id": "PTB-17",
+      "title": "Evaluating the Construct Validity of Instructional Manipulation Checks as Measures of Careless Responding to Surveys",
+      "doi": "10.1177/01466216241284293",
+      "url": "https://journals.sagepub.com/doi/10.1177/01466216241284293",
+      "notion": "https://app.notion.com/p/421512f7b51281aa89fdef274af701ea?pvs=204",
+      "reading": "Resumen editorial y metadatos leídos directamente; acceso editorial restringido. No lectura del texto completo."
+    },
+    {
+      "id": "PTB-18",
+      "title": "Show questions based on answers",
+      "doi": null,
+      "url": "https://support.google.com/docs/answer/141062",
+      "notion": "https://app.notion.com/p/421512f7b5128128aa94e84132f2be68?pvs=204",
+      "reading": "Cuerpo de la ayuda oficial leído directamente; sin inspección de cuenta o formulario."
+    },
+    {
+      "id": "PTB-19",
+      "title": "Class FormResponse",
+      "doi": null,
+      "url": "https://developers.google.com/apps-script/reference/forms/form-response",
+      "notion": "https://app.notion.com/p/421512f7b51281f7b7fcd8e2f13cac62?pvs=204",
+      "reading": "Referencia oficial: métodos getEditResponseUrl, getId, getRespondentEmail, getTimestamp y toPrefilledUrl, con advertencias de edición. No script implementado."
+    },
+    {
+      "id": "PTB-20",
+      "title": "Subcomité de Investigación Humana: Funcionamiento",
+      "doi": null,
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/funcionamiento/",
+      "notion": "https://app.notion.com/p/421512f7b512819ab172e327e36921ef?pvs=204",
+      "reading": "Cuerpo oficial de funcionamiento leído directamente; sin acceso a expediente o Gestor autenticado."
+    },
+    {
+      "id": "PTB-21",
+      "title": "Subcomité de Investigación Humana: Instrucciones",
+      "doi": null,
+      "url": "https://www.uma.es/subcomite-de-investigacion-humana/cms/menu/instrucciones-y-documentacion/instrucciones/",
+      "notion": "https://app.notion.com/p/421512f7b51281c18313f650a6d86a0e?pvs=204",
+      "reading": "Cuerpo oficial leído directamente; enlace a Reglamento 2/2026 no recuperado, articulado no leído."
+    }
+  ]
+}

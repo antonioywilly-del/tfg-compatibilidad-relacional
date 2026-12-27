@@ -1,0 +1,23 @@
+{
+  "review_cut": "2026-12-02",
+  "execution_date": "2026-12-03",
+  "records": [
+    {
+      "id": "3ea512f7b512814f85b1ed432d2e8f5a",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Cuál era el nivel más alto de estudios que habías completado?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-814f-85b1-ed432d2e8f5a"
+      },
+      "isError": false
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "source": "collection://b1c8b0cb-5e08-4213-aa00-3d668e56e9fc",
+  "title": "Preguntas Tutor",
+  "captured_date": "2026-12-02",
+  "count": 7,
+  "records": [
+    {
+      "Respuesta": "Se acuerda reducir estadísticamente ítems con datos del TFG (DEC-038), pero no se ha fijado tiempo máximo ni pool/criterio. TIPI10porpersona confirmado. La carga inicial incluye el pool candidato; desarrollo de F1.19 pendiente.",
+      "Estado": "Pendiente",
+      "date:Fecha creación:start": "2026-09-29",
+      "date:Fecha creación:is_datetime": 0,
+      "Decisión resultante": "[\"https://app.notion.com/p/403512f7b51281c58b38c3bec835b7db\",\"https://app.notion.com/p/403512f7b512815bbea1e460f7f6b31e\",\"https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c\"]",
+      "Área": "Formulario",
+      "Pregunta": "¿Cuál debería ser la longitud máxima razonable del formulario?",
+      "url": "https://app.notion.com/p/3ea512f7b512811eab2cd126d3246f1c"
+    },
+    {
+      "Respuesta": "24-11-2026 — Fuentes oficiales verificadas: tutor como IP/firma; cuatro modelosPDF preparados; [contactoceuma@uma.es](mailto:contactoceuma@uma.es),952134204 y GestorCEUMA; [DPDdpo@uma.es](mailto:DPDdpo@uma.es). Usuario confirma España,18+enambosmomentos y no reclutamiento/piloto. Expediente y consulta preparados; competencia concreta/cuenta/custodia/instrumentos/firmas/presentación/respuesta pendientes. <mention url=\"https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed\">Expediente ético UMA — Solicitud preparada y pasos de presentación</mention>",
+      "Estado": "Pendiente",
+      "date:Fecha creación:start": "2026-09-29",
+      "date:Fecha creación:is_datetime": 0,
+      "Área": "Ética",
+      "Pregunta": "¿Qué requisitos éticos/formales exige la UMA?",
+      "url": "https://app.notion.com/p/3ea512f7b51281518cd4f3659a108ff4"
+    },
+    {
+      "Respuesta": "R01/R02 mantienen satisfacción bilateral como operacionalización de partida y encargan estudiar SEM para Q (DEC-035/037). No se acuerda añadir compromiso/confianza; permanecen reservas inactivas. Modelo de medida exacto pendiente en F1.18.",
+      "Estado": "Respondida",
+      "date:Fecha creación:start": "2026-09-29",
+      "date:Fecha creación:is_datetime": 0,
+      "Decisión resultante": "[\"https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c\",\"https://app.notion.com/p/405512f7b51281e7b49dca345f305814\"]",
+      "Área": "Machine Learning",
+      "Pregunta": "¿Utilizar solo satisfacción como target o también compromiso y confianza?",
+      "url": "https://app.notion.com/p/3ea512f7b5128180b16ce6fcaf7ed235"
+    },
+    {
+      "Respuesta": "R04 y aclaración del usuario encargan selección estadística de ítems con datosTFG; no identifican todavía instrumento/pool de apego, constructo ni regla de selección. F1.19 lo especificará, con evaluación reservada.",
+      "Estado": "Pendiente",
+      "date:Fecha creación:start": "2026-09-29",
+      "date:Fecha creación:is_datetime": 0,
+      "Decisión resultante": "[\"https://app.notion.com/p/403512f7b512815bbea1e460f7f6b31e\"]",
+      "Área": "Formulario",
+      "Pregunta": "¿Qué instrumento breve utilizar para apego?",
+      "url": "https://app.notion.com/p/3ea512f7b512819e9dcdef245229c016"
+    },
+    {
+      "Respuesta": "R02 mantiene la propuesta identificada en el registro: línea española RAS7 (DEC-037). Copia exacta, anclajes, clave, omisiones y ventana son implementación pendiente en cierre de instrumentos; reducción posterior será experimental.",
+      "Estado": "Respondida",
+      "date:Fecha creación:start": "2026-09-29",
+      "date:Fecha creación:is_datetime": 0,
+      "Decisión resultante": "[\"https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c\"]",
+      "Área": "Formulario",
+      "Pregunta": "¿Qué escala usar para satisfacción relacional?",
+      "url": "https://app.notion.com/p/3ea512f7b51281a18e5eddd2667b135d"
+    },
+    {
+      "Respuesta": "R01 cambia la dirección a desarrollo de modelo de medida/SEM (DEC-035), sin fórmula ni indicadores/restricciones definidos. F1.18 debe comprobar identificación, dependencia A/B, calibración y validación; A/H/G/mínimo siguen como comparadores.",
+      "Estado": "Pendiente",
+      "date:Fecha creación:start": "2026-09-29",
+      "date:Fecha creación:is_datetime": 0,
+      "Decisión resultante": "[\"https://app.notion.com/p/403512f7b5128138b2dec3350b9bca0c\",\"https://app.notion.com/p/405512f7b51281e7b49dca345f305814\"]",
+      "Área": "Machine Learning",
+      "Pregunta": "¿Cómo construir exactamente la variable objetivo?",
+      "url": "https://app.notion.com/p/3ea512f7b51281e89f69de6fc5d83f7f"
+    },
+    {
+      "Respuesta": "R20 acuerda esperar: arquitectura Hopfield diferida a F8, sin eliminar el objetivo experimental. Primero definir tarea, banco, relevancia independiente y baseline; DEC-042.",
+      "Estado": "Pendiente",
+      "date:Fecha creación:start": "2026-09-29",
+      "date:Fecha creación:is_datetime": 0,
+      "Área": "Hopfield",
+      "Pregunta": "¿Qué arquitectura concreta de Modern Hopfield utilizar?",
+      "url": "https://app.notion.com/p/3ea512f7b51281fa9c74f773c22bb287"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "task": "F1.20",
+  "date": "2026-12-01",
+  "status": "documentary_operational_proposal_with_user_selected_working_window",
+  "execution_ready": false,
+  "collection_ready": false,
+  "real_forms_changed": false,
+  "legacy_contract_changed": false,
+  "provenance": {
+    "scope": "../PROJECT_SCOPE.md",
+    "confirmed_thresholds": "DEC-039; user23-11-2026",
+    "working_window_selection": "USER_WINDOW_SELECTION_2026-12-01.json",
+    "notion_record": "PROV-005",
+    "window_working_choice_selected_by_user": true,
+    "formal_protocol_frozen": false,
+    "tutor_ratification_claimed": false
+  },
+  "working_window": {
+    "id": "T1_30D_STATE_ANCHORED_WORKING_V1",
+    "length_days": 30,
+    "current_anchor": "R0 shared preregistered reference before either T1 response",
+    "ended_anchor": "same breakup event E",
+    "bounds": "[anchor-30calendar_days,anchor)",
+    "display": "firstincluded and lastincluded=anchor-1day",
+    "same_length_proves_same_estimand": false,
+    "copy_RAS_temporal_adaptation_validated": false
+  },
+  "calendar_proposal": {
+    "unit": "calendar months, inclusive anniversaries",
+    "month_addition": "direct from original date; clip day to last day of target month",
+    "minimum_duration_months": 3,
+    "ended_max_since_breakup_months": 12,
+    "duration_current": "R0>=add_months(I,3)",
+    "duration_ended": "E>=add_months(I,3)",
+    "recency_ended": "E<=r_A<=add_months(E,12) AND E<=r_B<=add_months(E,12)",
+    "do_not_replace_by_90_or365_days": true,
+    "do_not_reverse_via_subtracting_months": true,
+    "exact_response_dates_distinct_from_R0": true,
+    "study_timezone_proposed": "Europe/Madrid",
+    "timezone_and_form_implementation_verified": false
+  },
+  "approximation": {
+    "dates_as_closed_ranges": true,
+    "midpoint_or_day15_imputation": false,
+    "duration_definitely_pass": "E_low>=add_months(I_high,3) or R0>=add_months(I_high,3)",
+    "duration_definitely_fail": "E_high<add_months(I_low,3) or R0<add_months(I_low,3)",
+    "recency_definitely_pass": "response>=E_high AND response<=add_months(E_low,12)",
+    "recency_definitely_fail": "response>add_months(E_high,12), provided no conflicting reference",
+    "otherwise": "REVIEW; preserve both source ranges",
+    "relative_event_window_allowed_as_proposal": true,
+    "relative_event_requirements": [
+      "same episode and breakup confirmed independently",
+      "both recognize last30days before event",
+      "all plausible dates pass3/12",
+      "chronology consistent"
+    ],
+    "relative_event_expression": "W(e)=[e-30,e); e remains an uncertain date with a shared event",
+    "overlap_of_ranges_proves_same_event": false,
+    "contradictory_dates_merged_to_force_inclusion": false
+  },
+  "bilateral_compatibility": {
+    "reference_card_before_T1_required": true,
+    "own_satisfaction_not_consensus": true,
+    "asynchronous_responses": true,
+    "maximum_response_lag_days": null,
+    "state_change_after_reference": "REVIEW, preserve original anchor/version, no automatic reanchoring or exclusion rule",
+    "different_episodes_or_breakups": "REVIEW, no Q while unresolved",
+    "reconciliations": "REVIEW until common episode rule is ratified; no sum, automatic newest episode or second row per pair",
+    "one_unordered_pair_one_observation": true
+  },
+  "disposition": {
+    "temporal_eligibility": [
+      "PASS",
+      "FAIL",
+      "REVIEW"
+    ],
+    "reference_compatibility": [
+      "compatible_exact_reference",
+      "compatible_confirmed_event_relative",
+      "REVIEW"
+    ],
+    "principal_Q_requires": [
+      "temporal PASS",
+      "compatible bilateral reference",
+      "both own valid satisfaction under approved copy",
+      "approved scoring/model/version"
+    ],
+    "single_informant_Q": false,
+    "T1_imputation": false,
+    "missing_recall_not_zero": true
+  },
+  "form_and_privacy": {
+    "texts": "FORM_TEXT_AND_CASES_2026-12-01.json",
+    "private_exact_dates_and_tokens": true,
+    "real_data_in_Git_or_Notion": false,
+    "date_of_birth_collected_for_filters": false,
+    "metadata_into_predictor_X": false,
+    "participant_may_decline_or_not_remember": true,
+    "private_response_navigation_requires_F2_01_verification": true
+  },
+  "evaluation": {
+    "same_state_specific_period_is_not_invariance": true,
+    "describe_state_duration_precision_recall_lag": true,
+    "include_all_disposition_denominators": true,
+    "select_windows_by_predictive_MAE": false,
+    "another_window_sensitivity_needs_real_answers_for_that_window": true,
+    "train_only_measurement_and_selection": true,
+    "person_disjoint_components": true
+  },
+  "engineering": {
+    "script": "../../tools/verify_f1_20_temporal_rules.py",
+    "result": "TEMPORAL_ENGINEERING_CHECK_2026-12-01.json",
+    "synthetic_only": true,
+    "recall_or_psychometrics_validated": false
+  },
+  "pending": [
+    "operational calendar/bounds/timezone/reference workflow ratification",
+    "exactRAScopy/key/anchors and adaptation",
+    "episode/reconciliation rule and mixed-status disposition",
+    "possible response-lag rule justified by pilot before data",
+    "Q/measurement/state comparability and institutional/privacy closure"
+  ]
+}

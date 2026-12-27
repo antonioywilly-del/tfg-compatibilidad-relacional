@@ -1,0 +1,501 @@
+{
+  "date": "2026-11-23",
+  "purpose": "Fuentes primarias y documentación oficial para desarrollar muestreo/validación, recuerdo y comparador genético después del acta",
+  "report": "docs/research/EVALUATION_OPTIMIZATION_POST_TUTOR_2026-11-23.md",
+  "decisions_closed_by_this_research": false,
+  "notion_written": false,
+  "actual_hours_or_new_budget_assigned": false,
+  "reading_policy": "El alcance de lectura es por fuente; metadatos o resumen no equivalen a lectura íntegra. No se guardan PDFs ni texto íntegro.",
+  "user_clarifications_communicated_to_team": {
+    "r15": "mantener plan de evaluación actual",
+    "sampling": "investigar muestreo estratificado sin sustituir person-disjoint",
+    "genetic": "desarrollar dirección de comparador genético; concretar tarea/objetivo antes de implementación",
+    "visual_hopfield": "esperar a sus fases para concretar detalles",
+    "tipi": "diez ítems por persona",
+    "item_selection": "selección estadística con datos del TFG; dentro de entrenamiento, sin validar automáticamente una escala recortada",
+    "minimum_relationship_duration_months": 3,
+    "maximum_time_since_breakup_months_for_ended_relationships": 12,
+    "source": "Instrucciones explícitas del investigador transmitidas por el agente principal; no resultados de las fuentes bibliográficas"
+  },
+  "sources": [
+    {
+      "id": "EOPT-01",
+      "doi": "10.1111/j.1751-5823.2010.00112.x",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1751-5823.2010.00112.x",
+      "title": "Selection Bias in Web Surveys",
+      "year": 2010,
+      "authors": [
+        "Jelke Bethlehem"
+      ],
+      "type": "primary_methodological_article",
+      "reading_actual": "Resumen editorial y metadatos leídos; no lectura íntegra ni nuevos cálculos de ponderación.",
+      "contribution": "Distingue cobertura y autoselección; examina correcciones de encuestas web.",
+      "limitations": "No evalúa este formulario ni colaboración bilateral. No inferir representatividad por cuotas ni estimar magnitudes actuales de cobertura digital desde 2010.",
+      "priority": "Alta",
+      "topic": [
+        "Muestreo y captación",
+        "Sesgos y generalización"
+      ],
+      "recommended_next_reading": "Leer condiciones de corrección/selección antes de justificar captación o ponderación.",
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1111/j.1751-5823.2010.00112.x",
+      "deduplication": {
+        "existing_project_matches": [],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "new_candidate_check_notion_before_creating"
+      }
+    },
+    {
+      "id": "EOPT-02",
+      "doi": "10.1111/j.2397-2335.1934.tb04184.x",
+      "url": "https://rss.onlinelibrary.wiley.com/doi/10.1111/j.2397-2335.1934.tb04184.x",
+      "title": "On the Two Different Aspects of the Representative Method: The Method of Stratified Sampling and the Method of Purposive Selection",
+      "year": 1934,
+      "authors": [
+        "Jerzy Neyman"
+      ],
+      "type": "primary_methodological_article",
+      "reading_actual": "Solo título, autor, año y metadatos editoriales; no resumen sustantivo disponible ni lectura del argumento completo.",
+      "contribution": "Antecedente candidato para profundizar en estratificación y selección intencionada.",
+      "limitations": "No sustenta aquí detalles de asignación óptima por estrato ni una inferencia probabilística del TFG; prioridad inferior a describir captación real.",
+      "priority": "Baja",
+      "topic": [
+        "Muestreo y captación"
+      ],
+      "recommended_next_reading": "Lectura histórica opcional, no prerrequisito que deba consumir el presupuesto principal.",
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1111/j.2397-2335.1934.tb04184.x",
+      "deduplication": {
+        "existing_project_matches": [],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "new_candidate_check_notion_before_creating"
+      }
+    },
+    {
+      "id": "EOPT-03",
+      "doi": "10.1111/ecog.02881",
+      "url": "https://doi.org/10.1111/ecog.02881",
+      "access_url": "https://research.wright.edu/en/publications/cross-validation-strategies-for-data-with-temporal-spatial-hierar/",
+      "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+      "year": 2017,
+      "authors": [
+        "David R. Roberts",
+        "Volker Bahn",
+        "Simone Ciuti",
+        "Mark S. Boyce",
+        "Jane Elith",
+        "Gurutzeta Guillera-Arroita",
+        "Severin Hauenstein",
+        "José J. Lahoz-Monfort",
+        "Boris Schröder",
+        "Wilfried Thuiller",
+        "David I. Warton",
+        "Brendan A. Wintle",
+        "Florian Hartig",
+        "Carsten F. Dormann"
+      ],
+      "type": "primary_methodological_paper",
+      "reading_actual": "Se reutiliza síntesis del proyecto N26; verificados metadatos/autores en repositorio institucional del coautor. Acceso editorial actual fallido; no nueva lectura íntegra.",
+      "contribution": "Marco ya incorporado para validación acorde con dependencia y escenario de generalización.",
+      "limitations": "Contexto ecológico; las componentes de identidades diádicas son adaptación razonada del TFG, no una receta literal del artículo.",
+      "priority": "Alta",
+      "topic": [
+        "Evaluación y validación",
+        "Dependencia diádica"
+      ],
+      "known_existing_record": "N26; https://app.notion.com/p/3fa512f7b51281b29468caa134382f7d",
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1111/ecog.02881",
+      "deduplication": {
+        "existing_project_matches": [
+          "docs/CONSTRUCT_TIME_MATRIX.md",
+          "docs/EVALUATION_AND_FREEZE_PLAN.md",
+          "docs/RESEARCH_EXPERIMENT_MATRIX.md",
+          "docs/TUTOR_DECISION_BRIEF.md",
+          "docs/VARIABLE_PAIR_FEATURE_AUDIT.md",
+          "docs/bibliography/AUDIT.md",
+          "docs/bibliography/CRITICAL_REVIEWS.md",
+          "docs/bibliography/METHODOLOGY_AND_PRIORITIES.md",
+          "docs/bibliography/SEARCH_AND_SELECTION.md",
+          "docs/bibliography/STATE_OF_THE_ART.md",
+          "docs/bibliography/STATE_OF_THE_ART_COVERAGE.md"
+        ],
+        "existing_catalog_matches": [
+          {
+            "id": "N26",
+            "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+            "doi": "10.1111/ecog.02881",
+            "url": "https://doi.org/10.1111/ecog.02881"
+          }
+        ],
+        "existing_catalog_record_known": true,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "reuse_existing_catalog_record"
+      }
+    },
+    {
+      "id": "EOPT-04",
+      "doi": null,
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedGroupKFold.html",
+      "title": "StratifiedGroupKFold — documentación oficial",
+      "year": null,
+      "authors": [
+        "scikit-learn developers"
+      ],
+      "type": "official_technical_documentation",
+      "reading_actual": "Leídas descripción, notas sobre clases/grupos, limitación de pocos grupos grandes y advertencia sobre estratificación; consulta 23-11-2026, página servida como 1.9.1.",
+      "contribution": "Permite distinguir balance aproximado de clases y restricción de grupos no solapados.",
+      "limitations": "No algoritmo nativo para Q continuo ni para resolver identidades. El año null evita inventar año de publicación; no prescribe actualizar dependencias.",
+      "priority": "Alta",
+      "topic": [
+        "Evaluación y validación",
+        "Reproducibilidad"
+      ],
+      "consulted_on": "2026-11-23",
+      "doi_normalized": null,
+      "deduplication": {
+        "existing_project_matches": [],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "new_candidate_check_notion_before_creating",
+        "resource_class": "technical_link_not_new_empirical_evidence"
+      }
+    },
+    {
+      "id": "EOPT-05",
+      "doi": "10.1177/0146167287132008",
+      "url": "https://journals.sagepub.com/doi/10.1177/0146167287132008",
+      "title": "The Relation between Current Impressions and Memories of Self and Dating Partners",
+      "year": 1987,
+      "authors": [
+        "Cathy McFarland",
+        "Michael Ross"
+      ],
+      "type": "primary_empirical_article",
+      "reading_actual": "Resumen editorial completo leído; sin acceso al texto íntegro. Fuente ya usada en F1.06.",
+      "contribution": "Contrasta valoraciones iniciales y recuerdos dos meses después, relacionados con impresiones posteriores.",
+      "limitations": "No valida instrucciones del TFG, personalidad reconstruida a años vista o una ventana óptima; no permite estimar sesgo individual.",
+      "priority": "Alta",
+      "topic": [
+        "Retrospectividad y temporalidad",
+        "Sesgos y generalización"
+      ],
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1177/0146167287132008",
+      "deduplication": {
+        "existing_project_matches": [
+          "docs/TEMPORAL_PROTOCOL_PROPOSAL.md"
+        ],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "reuse_project_source_check_notion_record_before_creating"
+      }
+    },
+    {
+      "id": "EOPT-06",
+      "doi": "10.1177/01461672002610006",
+      "url": "https://journals.sagepub.com/doi/10.1177/01461672002610006",
+      "title": "Memory Bias in Long-Term Close Relationships: Consistency or Improvement?",
+      "year": 2000,
+      "authors": [
+        "Benjamin R. Karney",
+        "Robert H. Coombs"
+      ],
+      "type": "primary_empirical_article",
+      "reading_actual": "Resumen editorial completo leído; sin texto íntegro. Se reutiliza la referencia ya documentada en F1.06.",
+      "contribution": "Compara recuerdos y observaciones longitudinales de esposas a lo largo de veinte años.",
+      "limitations": "No representa todas las relaciones ni fija máximo desde ruptura; patrón dependiente de etapa y medida, sin corrección numérica aplicable al TFG.",
+      "priority": "Media",
+      "topic": [
+        "Retrospectividad y temporalidad"
+      ],
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1177/01461672002610006",
+      "deduplication": {
+        "existing_project_matches": [
+          "docs/TEMPORAL_PROTOCOL_PROPOSAL.md"
+        ],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "reuse_project_source_check_notion_record_before_creating"
+      }
+    },
+    {
+      "id": "EOPT-07",
+      "doi": "10.1525/collabra.278",
+      "url": "https://online.ucpress.edu/collabra/article/6/1/7/113053/Recalling-Experiences-Looking-at-Momentary",
+      "access_url": "https://epub.ub.uni-muenchen.de/88578/",
+      "title": "Recalling Experiences: Looking at Momentary, Retrospective and Global Assessments of Relationship Satisfaction",
+      "year": 2020,
+      "authors": [
+        "Caroline Zygar-Hoffmann",
+        "Felix D. Schönbrodt"
+      ],
+      "type": "primary_empirical_article",
+      "reading_actual": "Resumen, secciones focales de método de ambos estudios y resultados RQ2/RQ3 leídos en editorial; no suplementos, datos o código ni lectura íntegra.",
+      "contribution": "Compara ESM, evaluación global y retrospectiva durante dos/cuatro semanas; diferencia patrones según ítem y satisfacción concurrente.",
+      "limitations": "Relaciones existentes y periodos breves; no valida recuerdo T0 de exparejas ni umbral de doce meses. No exige añadir ESM al TFG.",
+      "priority": "Alta",
+      "topic": [
+        "Retrospectividad y temporalidad",
+        "Satisfacción y calidad relacional"
+      ],
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1525/collabra.278",
+      "deduplication": {
+        "existing_project_matches": [],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "new_candidate_check_notion_before_creating"
+      }
+    },
+    {
+      "id": "EOPT-08",
+      "doi": "10.1016/S0305-0548(96)00032-9",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0305054896000329",
+      "access_url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/gapinfo.html",
+      "title": "A genetic algorithm for the generalised assignment problem",
+      "year": 1997,
+      "authors": [
+        "P. C. Chu",
+        "J. E. Beasley"
+      ],
+      "type": "primary_algorithmic_article",
+      "reading_actual": "Resumen editorial indexado y metadatos recuperados por búsqueda; acceso directo editorial 403. Leída página OR-Library del autor con formato y valores óptimos. No leído artículo completo ni descargadas/evaluadas instancias.",
+      "contribution": "Antecedente genético para asignación con capacidades, factibilidad y mejora local; recurso de benchmark del autor.",
+      "limitations": "Asignación generalizada, distinta del matching romántico uno-a-uno; resultados de optimización no acreditan satisfacción o interés humanos.",
+      "priority": "Alta",
+      "topic": [
+        "Optimización y matching",
+        "Algoritmos genéticos"
+      ],
+      "recommended_next_reading": "Leer codificación/reparación/fitness antes de especificar operadores del comparador propio.",
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1016/s0305-0548(96)00032-9",
+      "deduplication": {
+        "existing_project_matches": [],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "new_candidate_check_notion_before_creating"
+      }
+    },
+    {
+      "id": "EOPT-09",
+      "doi": null,
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html",
+      "title": "linear_sum_assignment — documentación oficial SciPy",
+      "year": null,
+      "authors": [
+        "SciPy developers"
+      ],
+      "type": "official_technical_documentation",
+      "reading_actual": "Descripción, maximización, rectangularidad, salida y nota sobre Jonker–Volgenant modificado leídas en documentación oficial; sin ejecutar solver.",
+      "contribution": "Referencia implementable para comparar objetivo de asignación lineal bipartita.",
+      "limitations": "Requiere formulación apropiada; óptimo de scores no valida su significado ni equivale a estabilidad. Año de publicación no asignado.",
+      "priority": "Alta",
+      "topic": [
+        "Optimización y matching",
+        "Evaluación y validación"
+      ],
+      "consulted_on": "2026-11-23",
+      "doi_normalized": null,
+      "deduplication": {
+        "existing_project_matches": [
+          "docs/bibliography/GUIDED_REVIEW.md",
+          "docs/bibliography/METHODOLOGY_AND_PRIORITIES.md"
+        ],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "reuse_project_source_check_notion_record_before_creating",
+        "resource_class": "technical_link_not_new_empirical_evidence"
+      }
+    },
+    {
+      "id": "EOPT-10",
+      "doi": null,
+      "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.matching.max_weight_matching.html",
+      "title": "max_weight_matching — documentación oficial NetworkX",
+      "year": null,
+      "authors": [
+        "NetworkX developers"
+      ],
+      "type": "official_technical_documentation",
+      "reading_actual": "Página completa de API leída: definición, cardinalidad, peso, complejidad y precisión numérica; sin instalar ni ejecutar biblioteca.",
+      "contribution": "Alternativa técnica de matching general cuando no existe bipartición genuina.",
+      "limitations": "No introduce obligación de usar NetworkX. Distinguir máximo peso/máxima cardinalidad y precisión con floats; no resuelve restricciones arbitrarias automáticamente.",
+      "priority": "Media",
+      "topic": [
+        "Optimización y matching"
+      ],
+      "consulted_on": "2026-11-23",
+      "doi_normalized": null,
+      "deduplication": {
+        "existing_project_matches": [],
+        "existing_catalog_matches": [],
+        "existing_catalog_record_known": false,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "new_candidate_check_notion_before_creating",
+        "resource_class": "technical_link_not_new_empirical_evidence"
+      }
+    },
+    {
+      "id": "EOPT-11",
+      "doi": "10.1002/nav.3800020109",
+      "url": "https://doi.org/10.1002/nav.3800020109",
+      "title": "The Hungarian method for the assignment problem",
+      "year": 1955,
+      "authors": [
+        "H. W. Kuhn"
+      ],
+      "type": "primary_algorithmic_article",
+      "reading_actual": "Sin nueva consulta externa; se reutiliza la síntesis y ficha N21 ya existentes.",
+      "contribution": "Fundamento histórico de asignación, ya incorporado.",
+      "limitations": "No llamarlo implementación exacta de SciPy ni prueba de calidad relacional.",
+      "priority": "Media",
+      "topic": [
+        "Optimización y matching"
+      ],
+      "known_existing_record": "N21; https://app.notion.com/p/3fa512f7b51281ef88a6f613eaaf8af5",
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1002/nav.3800020109",
+      "deduplication": {
+        "existing_project_matches": [
+          "docs/VISUAL_RANKING_HOPFIELD_QUESTIONS.md",
+          "docs/bibliography/AUDIT.md",
+          "docs/bibliography/CRITICAL_REVIEWS.md",
+          "docs/bibliography/METHODOLOGY_AND_PRIORITIES.md",
+          "docs/bibliography/SEARCH_AND_SELECTION.md",
+          "docs/bibliography/STATE_OF_THE_ART.md",
+          "docs/bibliography/STATE_OF_THE_ART_COVERAGE.md"
+        ],
+        "existing_catalog_matches": [
+          {
+            "id": "N21",
+            "title": "The Hungarian method for the assignment problem",
+            "doi": "10.1002/nav.3800020109",
+            "url": "https://doi.org/10.1002/nav.3800020109"
+          }
+        ],
+        "existing_catalog_record_known": true,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "reuse_existing_catalog_record"
+      }
+    },
+    {
+      "id": "EOPT-12",
+      "doi": "10.1007/BF02278710",
+      "url": "https://doi.org/10.1007/BF02278710",
+      "title": "A shortest augmenting path algorithm for dense and sparse linear assignment problems",
+      "year": 1987,
+      "authors": [
+        "R. Jonker",
+        "A. Volgenant"
+      ],
+      "type": "primary_algorithmic_article",
+      "reading_actual": "Sin nueva lectura del artículo; reutilización de síntesis/ficha N25 y contraste con documentación oficial SciPy.",
+      "contribution": "Procedencia de familia de métodos de asignación, sin duplicar ficha.",
+      "limitations": "La variante actual de SciPy es modificada; no trasladar benchmarks antiguos a este problema.",
+      "priority": "Media",
+      "topic": [
+        "Optimización y matching"
+      ],
+      "known_existing_record": "N25; https://app.notion.com/p/3fa512f7b51281b98e1ef6a8e5a59adf",
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1007/bf02278710",
+      "deduplication": {
+        "existing_project_matches": [
+          "docs/bibliography/AUDIT.md",
+          "docs/bibliography/CRITICAL_REVIEWS.md",
+          "docs/bibliography/METHODOLOGY_AND_PRIORITIES.md",
+          "docs/bibliography/SEARCH_AND_SELECTION.md",
+          "docs/bibliography/STATE_OF_THE_ART.md",
+          "docs/bibliography/STATE_OF_THE_ART_COVERAGE.md"
+        ],
+        "existing_catalog_matches": [
+          {
+            "id": "N25",
+            "title": "A shortest augmenting path algorithm for dense and sparse linear assignment problems",
+            "doi": "10.1007/bf02278710",
+            "url": "https://doi.org/10.1007/bf02278710"
+          }
+        ],
+        "existing_catalog_record_known": true,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "reuse_existing_catalog_record"
+      }
+    },
+    {
+      "id": "EOPT-13",
+      "doi": "10.1080/00029890.1962.11989827",
+      "url": "https://doi.org/10.1080/00029890.1962.11989827",
+      "title": "College Admissions and the Stability of Marriage",
+      "year": 1962,
+      "authors": [
+        "D. Gale",
+        "L. S. Shapley"
+      ],
+      "type": "primary_algorithmic_article",
+      "reading_actual": "Sin nueva lectura externa; reutilización de síntesis/ficha N23 existente.",
+      "contribution": "Ayuda a distinguir estabilidad de maximización de utilidad agregada.",
+      "limitations": "Supuestos de preferencias y estructura específicos; no convierte satisfacción agregada en una preferencia observada.",
+      "priority": "Media",
+      "topic": [
+        "Optimización y matching",
+        "Reciprocidad"
+      ],
+      "known_existing_record": "N23; https://app.notion.com/p/3fa512f7b5128145a0c5d65cb69b0914",
+      "consulted_on": "2026-11-23",
+      "doi_normalized": "10.1080/00029890.1962.11989827",
+      "deduplication": {
+        "existing_project_matches": [
+          "docs/VISUAL_RANKING_HOPFIELD_QUESTIONS.md",
+          "docs/bibliography/AUDIT.md",
+          "docs/bibliography/CRITICAL_REVIEWS.md",
+          "docs/bibliography/GUIDED_REVIEW.md",
+          "docs/bibliography/METHODOLOGY_AND_PRIORITIES.md",
+          "docs/bibliography/REMAINING_REVIEW_2026-10-22.md",
+          "docs/bibliography/SEARCH_AND_SELECTION.md",
+          "docs/bibliography/STATE_OF_THE_ART.md",
+          "docs/bibliography/STATE_OF_THE_ART_COVERAGE.md"
+        ],
+        "existing_catalog_matches": [
+          {
+            "id": "N23",
+            "title": "College Admissions and the Stability of Marriage",
+            "doi": "10.1080/00029890.1962.11989827",
+            "url": "https://doi.org/10.1080/00029890.1962.11989827"
+          }
+        ],
+        "existing_catalog_record_known": true,
+        "notion_library_exhaustive_check_performed_by_this_agent": false,
+        "action": "reuse_existing_catalog_record"
+      }
+    }
+  ],
+  "deduplication_method": "DOI case-insensitive including declared aliases, exact URL and normalized title against local Markdown and bibliography/catalog.json; own report excluded; no authoritative exhaustive Notion scan by this agent.",
+  "deduplication_summary": {
+    "sources_total": 13,
+    "catalog_records_to_reuse": 4,
+    "other_project_sources_to_reuse_or_check": 3,
+    "new_candidates_pending_library_check": 6
+  },
+  "verification": {
+    "unique_doi_or_url": true,
+    "required_metadata_present": true,
+    "local_links_report_exist": true,
+    "models_trained": false,
+    "participant_data_read_or_written": false,
+    "scientific_code_changed": false,
+    "shared_logs_changed": false
+  }
+}

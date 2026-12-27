@@ -1,0 +1,96 @@
+{
+  "review_cut": "2026-12-02",
+  "execution_date": "2026-12-03",
+  "completed_through": 30,
+  "total": 69,
+  "records": [
+    {
+      "id": "3ea512f7b5128198bcbdeede5351de41",
+      "db": "Formulario TFG",
+      "title": "Persona B — Satisfacción relacional individual",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Fuente",
+        "Escala",
+        "Notas"
+      ],
+      "reason": [
+        "Vigencia y condición de diseño legado",
+        "RAS7 como línea vigente y treinta días como propuesta elegida"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8198-bcbd-eede5351de41"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b51281998e61df9005a8a306",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿A qué ritmo deseabas avanzar en compromiso? (1 muy lentamente; 3 intermedio; 5 muy rápidamente)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-8199-8e61-df9005a8a306"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512819ba3d7f6b6acfb4585",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Qué distancia máxima aproximada entre residencias aceptarías al iniciar una relación? (km; no responde si no puedes concretarlo)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-819b-a3d7-f6b6acfb4585"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512819bb3fac12402cd2538",
+      "db": "Formulario TFG",
+      "title": "Persona A — ¿Cuál era la edad máxima que preferías para una posible pareja adulta?",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-819b-b3fa-c12402cd2538"
+      },
+      "isError": false
+    },
+    {
+      "id": "3ea512f7b512819db90dfa447f857f3c",
+      "db": "Formulario TFG",
+      "title": "Persona B — ¿Cuánta preferencia por una rutina previsible deseabas en otra persona? (1 muy poca; 3 intermedia; 5 mucha)",
+      "review_cut": "2026-12-02",
+      "execution_date": "2026-12-03",
+      "properties_changed": [
+        "Notas"
+      ],
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ],
+      "response": {
+        "page_id": "3ea512f7-b512-819d-b90d-fa447f857f3c"
+      },
+      "isError": false
+    }
+  ]
+}

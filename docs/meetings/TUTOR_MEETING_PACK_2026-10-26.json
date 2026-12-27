@@ -1,0 +1,1270 @@
+{
+  "prepared_date": "2026-10-26",
+  "meeting_date": null,
+  "confirmed_duration_minutes": null,
+  "suggested_agenda_minutes": 45,
+  "meeting_status": "Preparación; no celebrada ni acuerdos nuevos registrados",
+  "title": "Guía breve para la reunión con el tutor",
+  "project_title": "Predicción de Compatibilidad Relacional y Recomendación de Emparejamientos mediante Aprendizaje Automático Multimodal",
+  "status": {
+    "documentary_deliveries": [
+      "F1.01",
+      "F1.02",
+      "F1.03",
+      "F1.04",
+      "F1.05",
+      "F1.10"
+    ],
+    "real_evaluation": "Pendiente",
+    "proposed_Q": "A si se acuerda satisfacción media bilateral",
+    "operative_Q": "H en v0.1",
+    "phase_state": "En progreso",
+    "planned_hours_total": 296,
+    "planned_hours_F1": 35,
+    "actual_hours": null
+  },
+  "references": {
+    "scope": {
+      "title": "Anteproyecto presentado",
+      "url": "https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6",
+      "local": "docs/PROJECT_SCOPE.md"
+    },
+    "brief": {
+      "title": "Preparación histórica y adendas",
+      "url": "https://app.notion.com/p/400512f7b51281e0a572e698667e2227",
+      "local": "docs/TUTOR_DECISION_BRIEF.md"
+    },
+    "matrix": {
+      "title": "F1.01: matriz T0/T1",
+      "url": "https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665",
+      "local": "docs/CONSTRUCT_TIME_MATRIX.md"
+    },
+    "personality": {
+      "title": "F1.02: personalidad",
+      "url": "https://app.notion.com/p/403512f7b51281168a3ce1e7542d03d9",
+      "local": "docs/bibliography/PERSONALITY_INSTRUMENT_COMPARISON.md"
+    },
+    "attachment": {
+      "title": "F1.03: apego",
+      "url": "https://app.notion.com/p/403512f7b51281448191e92ff1f3c2c8",
+      "local": "docs/bibliography/ATTACHMENT_INSTRUMENT_COMPARISON.md"
+    },
+    "satisfaction": {
+      "title": "F1.04: satisfacción",
+      "url": "https://app.notion.com/p/403512f7b512819f8260cc0264ca0ac0",
+      "local": "docs/bibliography/SATISFACTION_INSTRUMENT_COMPARISON.md"
+    },
+    "target": {
+      "title": "F1.05: índice Q",
+      "url": "https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66",
+      "local": "docs/TARGET_AGGREGATION_COMPARISON.md"
+    },
+    "literature": {
+      "title": "F1.10: estado del arte",
+      "url": "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7",
+      "local": "docs/bibliography/STATE_OF_THE_ART.md"
+    },
+    "ethics": {
+      "title": "Protocolo y requisitos institucionales",
+      "url": "https://app.notion.com/p/3ea512f7b51281459d0cc8185a1ed6cc",
+      "local": "docs/ETHICS.md"
+    },
+    "experiments": {
+      "title": "Plan experimental",
+      "url": "https://app.notion.com/p/b77c80a4be524fafa05958fcc1941ff9",
+      "local": "docs/EXPERIMENTS.md"
+    },
+    "dataset": {
+      "title": "Diseño del dataset",
+      "url": "https://app.notion.com/p/3ea512f7b512810ca4eac053acdcb4fc",
+      "local": "docs/DATASET.md"
+    },
+    "form": {
+      "title": "Cierre de instrumentos y carga",
+      "url": "https://app.notion.com/p/3ea512f7b5128155bbbee87b1e586799",
+      "local": "docs/FORM_DESIGN.md"
+    },
+    "targetclosure": {
+      "title": "Cierre de target y ventanas",
+      "url": "https://app.notion.com/p/3ea512f7b51281449b04fe4926e8b855",
+      "local": "docs/QUESTIONS_TUTOR.md"
+    },
+    "decisions": {
+      "title": "Decisiones del proyecto",
+      "url": "https://app.notion.com/p/f50f0c3d229147c38b9cf6bc5dca6eb0",
+      "local": "docs/DECISIONS.md"
+    },
+    "roadmap": {
+      "title": "Fase y seguimiento",
+      "url": "https://app.notion.com/p/3ea512f7b51281a3b7fcf8a81a9222aa",
+      "local": "docs/ROADMAP.md"
+    }
+  },
+  "components": [
+    {
+      "id": "datos",
+      "title": "Datos y tiempo",
+      "speech": "Cada fila representa una relación histórica, con respuestas personales de ambos miembros. Preguntaremos cómo eran antes de iniciarla y cómo valoran una etapa posterior. Aprenderemos de recuerdos; no habremos seguido nuevas parejas desde antes de conocerse.",
+      "question": "¿Qué frontera T0 y qué ventanas T1 podemos defender?",
+      "agreed": "250–400 relaciones históricas; T0 separado de T1; autorrespuesta bilateral.",
+      "open": "Frontera «antes/al comienzo», ventanas de actuales/finalizadas y metadatos de recuerdo.",
+      "caution": "T0 recordado no es medición prospectiva.",
+      "refs": [
+        "scope",
+        "matrix"
+      ],
+      "topics": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ]
+    },
+    {
+      "id": "instrumentos",
+      "title": "Qué preguntamos",
+      "speech": "Recogeremos rasgos, valores, intereses, hábitos, proyecto vital, expectativas y preferencias. Ya comparamos instrumentos españoles de personalidad, apego y satisfacción. Las versiones exactas y la carga todavía deben acordarse.",
+      "question": "¿Qué escalas, versiones y bloques mantendremos para preparar el piloto?",
+      "agreed": "Bloques del anteproyecto y acuerdos previos compatibles.",
+      "open": "Candidatos: BFI-2-S de30, Spanish ECR-12 de12, línea española RAS de7; elección pendiente.",
+      "caution": "Los ítems propios no son escalas validadas por figurar en el formulario.",
+      "refs": [
+        "personality",
+        "attachment",
+        "satisfaction",
+        "form"
+      ],
+      "topics": [
+        "R02",
+        "R03",
+        "R04",
+        "R13",
+        "R14"
+      ]
+    },
+    {
+      "id": "q",
+      "title": "De dos respuestas a Q",
+      "speech": "Primero obtenemos la satisfacción de cada miembro por separado. Después elegimos cómo resumirla. La media representa nivel medio; otras reglas reducen la puntuación con mayor desequilibrio a igual satisfacción media. La elección cambia lo que significa el resultado.",
+      "question": "¿Queremos satisfacción media, priorizar la menor satisfacción o penalizar gradualmente el desequilibrio?",
+      "agreed": "Conservar S_A y S_B; Q de trabajo0–100, sin significado probabilístico.",
+      "open": "A es propuesta documental si se acuerda satisfacción media; H sigue operativa en v0.1. H/G/mínimo como sensibilidad.",
+      "caution": "Q no es probabilidad de éxito. Todos los valores del ejemplo son ficticios.",
+      "refs": [
+        "target",
+        "targetclosure"
+      ],
+      "topics": [
+        "R01",
+        "R02",
+        "R06",
+        "R09"
+      ]
+    },
+    {
+      "id": "par",
+      "title": "Información del par",
+      "speech": "Además de describir a cada persona, calculamos diferencias, coincidencias y ajuste a preferencias. Eso permite comprobar si la información del par mejora el modelo. Una coincidencia describe a la pareja; no demuestra que sea beneficiosa.",
+      "question": "¿Qué diferencias y ajustes tienen significado claro y qué redundancias retiramos?",
+      "agreed": "Características explícitas del par y direcciones A hacia B/B hacia A.",
+      "open": "Contenido de preguntas propias, linaje, redundancias, pesos y aportación fuera de muestra.",
+      "caution": "Cumplir una preferencia declarada no demuestra atracción o aceptación.",
+      "refs": [
+        "matrix",
+        "dataset"
+      ],
+      "topics": [
+        "R14",
+        "R15"
+      ]
+    },
+    {
+      "id": "evaluacion",
+      "title": "Aprender y evaluar",
+      "speech": "Compararemos modelos y entradas con las mismas particiones. Nadie que aparezca en entrenamiento debe reaparecer en prueba. El resultado será error con incertidumbre, no una promesa para cada pareja.",
+      "question": "¿Qué escenario de evaluación y qué tamaño independiente permiten conclusiones defendibles?",
+      "agreed": "Baselines, personas disjuntas, T0/T1 y reproducibilidad.",
+      "open": "Folds viables, métricas, ajuste, incertidumbre, subgrupos, sensibilidad y límites.",
+      "caution": "Los cuatro baselines disponibles usan sintéticos; XGBoost y evaluación real están pendientes.",
+      "refs": [
+        "experiments",
+        "literature"
+      ],
+      "topics": [
+        "R10",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "id": "visual",
+      "title": "Experimento visual",
+      "speech": "La parte visual es complementaria. Una imagen puede gustar a una persona y menos a otra. Distinguimos atractivo promedio y preferencia dirigida; interés por ambas partes tampoco demuestra satisfacción futura.",
+      "question": "¿Qué valoraciones recogeremos y qué observadores e imágenes serán nuevos al evaluar?",
+      "agreed": "CNN con transferencia y experimento visual en el alcance.",
+      "open": "Objetivo, datos/fotos, consentimiento propio, exposición, historial disponible y escenario de generalización.",
+      "caution": "Una foto actual no reconstruye la apariencia o atracción al inicio de una relación pasada.",
+      "refs": [
+        "scope",
+        "experiments",
+        "ethics"
+      ],
+      "topics": [
+        "R17",
+        "R18"
+      ]
+    },
+    {
+      "id": "ranking",
+      "title": "Ordenar o asignar",
+      "speech": "Ordenar candidatos para una persona es distinto de asignar emparejamientos a un grupo. Queremos estudiar si combinar calidad estimada y atracción aporta algo. Para comprobarlo necesitamos una referencia independiente del propio score.",
+      "question": "¿Qué etiqueta externa evaluará el ranking y cuándo procede una asignación global?",
+      "agreed": "Comparar ranking, combinación y matching cuando corresponda.",
+      "open": "Relevancia bilateral, pool de candidatos, pesos/normalización de fusión, restricciones y posibilidad de no asignar.",
+      "caution": "Pares ausentes no son rechazos. Máximo peso no equivale a estabilidad ni a calidad observada.",
+      "refs": [
+        "scope",
+        "experiments",
+        "literature"
+      ],
+      "topics": [
+        "R18",
+        "R19",
+        "R21"
+      ]
+    },
+    {
+      "id": "hopfield",
+      "title": "Hopfield y demo",
+      "speech": "Hopfield será una alternativa experimental para recuperar u ordenar candidatos. La compararemos con ordenación directa usando los mismos candidatos y señales. La demo permitirá recorrer el sistema, pero construirla no demostrará utilidad científica.",
+      "question": "¿Qué ventaja verificable justificaría Hopfield y qué debe mostrar la demo mínima?",
+      "agreed": "Hopfield experimental, comparación con referencias sencillas y demo Streamlit.",
+      "open": "Tarea, memoria de entrenamiento, arquitectura, criterios de éxito, nuevos usuarios y presentación de límites.",
+      "caution": "Un atractor matemático no es atracción humana; la demo permanece pendiente.",
+      "refs": [
+        "scope",
+        "experiments"
+      ],
+      "topics": [
+        "R20",
+        "R21",
+        "R23"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "R01",
+      "group": "A",
+      "title": "Resultado y agregación",
+      "ask": "¿Qué entendemos por calidad y qué prioridad bilateral resumirá Q?",
+      "proposal": "Satisfacción como operacionalización inicial; A si se desea nivel medio. H/G/mínimo como sensibilidad; H operativa v0.1.",
+      "pending": "No hay validación del índice bilateral; no elegir fórmula por menor error ni añadir pesos .70/.20/.10.",
+      "expected_output": "Estimando y regla principal/sensibilidad acordados o condiciones explícitas.",
+      "questions": [
+        "Q04",
+        "Q05"
+      ],
+      "proposals": [
+        "PROV-001"
+      ],
+      "discussion": [
+        "DT01"
+      ],
+      "tasks": [
+        "F1.05",
+        "cierre-target"
+      ],
+      "refs": [
+        "target",
+        "targetclosure"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R02",
+      "group": "A",
+      "title": "Satisfacción exacta",
+      "ask": "¿Qué copia española, ítems, anclajes, clave, omisiones y condiciones de uso se adoptarán?",
+      "proposal": "Línea española RAS7 priorizada documentalmente; CSI-4 alternativa.",
+      "pending": "Fijar la copia exacta RAS y condiciones. No mezclar cinco/siete ítems o categorías; una escala individual no valida Q.",
+      "expected_output": "Instrumento/copia/rango/clave y comprobaciones todavía necesarias.",
+      "questions": [
+        "Q03",
+        "Q13"
+      ],
+      "proposals": [
+        "PROV-004"
+      ],
+      "discussion": [
+        "DT01"
+      ],
+      "tasks": [
+        "F1.04",
+        "cierre-instrumentos"
+      ],
+      "refs": [
+        "satisfaction",
+        "form"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R03",
+      "group": "A",
+      "title": "Personalidad",
+      "ask": "¿Qué versión española y nivel de interpretación aceptamos?",
+      "proposal": "BFI-2-S30 para cinco dominios; XS/TIPI por carga y completo si cabe.",
+      "pending": "Fijar copia, orientación de dominios, omisiones y carga; incidencia de facetas conservada sin corregirla por iniciativa propia.",
+      "expected_output": "Versión/dominos, material exacto y límite de interpretación.",
+      "questions": [
+        "Q01",
+        "Q06"
+      ],
+      "proposals": [
+        "PROV-002",
+        "PROV-007"
+      ],
+      "discussion": [
+        "DT03",
+        "DT07"
+      ],
+      "tasks": [
+        "F1.02",
+        "F1.09"
+      ],
+      "refs": [
+        "personality"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R04",
+      "group": "A",
+      "title": "Apego",
+      "ask": "¿Buscamos tendencias románticas previas o vínculos cercanos en general?",
+      "proposal": "Spanish ECR-12 si el constructo es romántico; ECR-RS general9 alternativa distinta.",
+      "pending": "No confundir general9 con global compuesto; falta acuerdo de copia/encuadre, rango y omisiones. Recuerdo T0 no validado.",
+      "expected_output": "Constructo, candidatura y trabajo necesario antes de cerrar.",
+      "questions": [
+        "Q02"
+      ],
+      "proposals": [
+        "PROV-003"
+      ],
+      "discussion": [
+        "DT03"
+      ],
+      "tasks": [
+        "F1.03",
+        "F1.06",
+        "F1.09"
+      ],
+      "refs": [
+        "attachment"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R05",
+      "group": "A",
+      "title": "Frontera de T0",
+      "ask": "¿Qué significa exactamente antes/al comienzo y cómo evitamos respuestas producidas por la relación?",
+      "proposal": "Autorrespuesta retrospectiva explícita, opción no recuerdo y límites de conclusiones.",
+      "pending": "F1.06 debe redactar alternativas y F1.09 auditar cada campo; no inventar una ventana de meses.",
+      "expected_output": "Criterio temporal aceptado y encargo de redacción/piloto.",
+      "questions": [
+        "Q09",
+        "Q15"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT02"
+      ],
+      "tasks": [
+        "F1.06",
+        "F1.09"
+      ],
+      "refs": [
+        "matrix"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R06",
+      "group": "A",
+      "title": "Ventanas T1 y desfase",
+      "ask": "¿Qué periodo evalúan actuales/finalizadas y son comparables?",
+      "proposal": "Actual/último mes pre-ruptura sigue como hipótesis; considerar estratos separados si no hay ventana defendible.",
+      "pending": "Metadatos mínimos de recuerdo, versiones, momentos A/B y cambios de estado; no resueltos por fecha_medicion o duración.",
+      "expected_output": "Ventanas o condiciones de comparación y metadatos mínimos a preparar.",
+      "questions": [
+        "Q09",
+        "Q15"
+      ],
+      "proposals": [
+        "PROV-005"
+      ],
+      "discussion": [
+        "DT02"
+      ],
+      "tasks": [
+        "F1.06",
+        "cierre-target"
+      ],
+      "refs": [
+        "matrix",
+        "targetclosure"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R07",
+      "group": "A",
+      "title": "Población y captación",
+      "ask": "¿Quién puede participar y cómo llegaremos a relaciones suficientes sin confundir muestra con representatividad?",
+      "proposal": "Adultos al inicio y al responder es provisional; actuales/finalizadas y mínimo de un mes son acuerdos previos.",
+      "pending": "Ámbito geográfico/lingüístico, canales, viabilidad, criterio de parada/pérdidas. No heredar restricción heterosexual del borrador antiguo.",
+      "expected_output": "Elegibilidad/canales y criterio de viabilidad dentro del alcance.",
+      "questions": [
+        "Q10"
+      ],
+      "proposals": [
+        "PROV-006"
+      ],
+      "discussion": [
+        "DT04"
+      ],
+      "tasks": [
+        "F1.07"
+      ],
+      "refs": [
+        "scope",
+        "dataset"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R08",
+      "group": "A",
+      "title": "Relaciones, episodios y duplicados",
+      "ask": "¿Una observación por par? ¿Cómo tratamos reconciliaciones y discrepancias factuales?",
+      "proposal": "Una por par inicialmente; personas repetidas con código estable.",
+      "pending": "Reglas de episodios, precedencia y revisión de duración/fechas; nunca forzar consenso de satisfacción.",
+      "expected_output": "Política de episodios/duplicados y proceso de revisión.",
+      "questions": [
+        "Q14"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT04"
+      ],
+      "tasks": [
+        "F1.07"
+      ],
+      "refs": [
+        "dataset",
+        "matrix"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R09",
+      "group": "A",
+      "title": "Faltantes y exclusiones",
+      "ask": "¿Qué omisiones admite cada escala y qué casos tienen Q bilateral válido?",
+      "proposal": "Sin ambas satisfacciones válidas no calcular Q principal; no imputar T1 ni responder por B.",
+      "pending": "Reglas por versión, usos de parciales, catálogo de exclusiones y denominadores de abandono con permiso de conservarlos.",
+      "expected_output": "Reglas de omisión/inclusión y cómo informar pérdidas.",
+      "questions": [
+        "Q13",
+        "Q14"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT04"
+      ],
+      "tasks": [
+        "F1.07"
+      ],
+      "refs": [
+        "dataset",
+        "target",
+        "satisfaction"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R10",
+      "group": "A",
+      "title": "Identidad estable",
+      "ask": "¿Cómo emitimos, custodiamos y recuperamos códigos para personas repetidas?",
+      "proposal": "Token aleatorio estable, custodia separada de ML; IDs nunca inputs.",
+      "pending": "Responsables, pérdida/recuperación, identidades dudosas y retirada. Tests no prueban independencia si el enlace real es incorrecto.",
+      "expected_output": "Procedimiento y quién preparará su comprobación.",
+      "questions": [
+        "Q11",
+        "Q07"
+      ],
+      "proposals": [
+        "PROV-008"
+      ],
+      "discussion": [
+        "DT05",
+        "DT06"
+      ],
+      "tasks": [
+        "F1.08",
+        "F1.15"
+      ],
+      "refs": [
+        "dataset",
+        "ethics"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R11",
+      "group": "A",
+      "title": "Cauce institucional y privacidad",
+      "ask": "¿Qué condiciones institucionales rigen cuestionario, piloto y fotos?",
+      "proposal": "Revisar con tutor y órganos competentes antes de reclutar; anteproyecto presentado no implica autorización.",
+      "pending": "Responsable, proveedor, acceso, retención, copias, retirada y datos potencialmente sensibles. El borrador no es dictamen.",
+      "expected_output": "Cauce aplicable y consultas/documentos que faltan, sin inferir autorización.",
+      "questions": [
+        "Q07"
+      ],
+      "proposals": [
+        "PROV-008"
+      ],
+      "discussion": [
+        "DT06"
+      ],
+      "tasks": [
+        "F1.15",
+        "cierre-institucional"
+      ],
+      "refs": [
+        "ethics"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R12",
+      "group": "A",
+      "title": "Privacidad entre miembros",
+      "ask": "¿El único formulario evita ver o cambiar respuestas del otro?",
+      "proposal": "Autorrespuesta sin consenso ni feedback; probar navegación, retroceso y guardado reales.",
+      "pending": "Si Forms no satisface el protocolo, acordar organización privada enlazada bajo una observación de pareja.",
+      "expected_output": "Procedimiento aceptable y prueba técnica concreta.",
+      "questions": [
+        "Q07",
+        "Q06"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT06",
+        "DT07"
+      ],
+      "tasks": [
+        "cierre-instrumentos",
+        "F2"
+      ],
+      "refs": [
+        "form",
+        "ethics"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R13",
+      "group": "A",
+      "title": "Carga, piloto y versiones",
+      "ask": "¿Qué bloques son esenciales y qué debe cumplir el piloto para avanzar?",
+      "proposal": "20–30 minutos por pareja es objetivo sin medir; 5–10 parejas de piloto es propuesta, no número aprobado.",
+      "pending": "Comprensión/omisiones/tiempos/abandono/influencia; uso de datos del piloto, cambios de versión y condiciones de mezcla.",
+      "expected_output": "Prioridades, criterio de paso y tratamiento de datos/versiones.",
+      "questions": [
+        "Q06"
+      ],
+      "proposals": [
+        "PROV-007"
+      ],
+      "discussion": [
+        "DT07"
+      ],
+      "tasks": [
+        "F2",
+        "F1.09"
+      ],
+      "refs": [
+        "form"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R14",
+      "group": "A",
+      "title": "Preguntas propias y características del par",
+      "ask": "¿Qué contenido, categorías, redundancias y ajustes tienen interpretación clara?",
+      "proposal": "Descriptores de T0, sin tabla de compatibilidad ni beneficio asumido; pesos técnicos provisionales.",
+      "pending": "Auditoría F1.09: autonomía/independencia/espacio, apego/conflicto previos, linaje, escala y ablaciones.",
+      "expected_output": "Contenido a conservar/revisar y evidencia necesaria, sin completar la auditoría por debatir.",
+      "questions": [
+        "Q06",
+        "Q15"
+      ],
+      "proposals": [
+        "PROV-009"
+      ],
+      "discussion": [
+        "DT03",
+        "DT07"
+      ],
+      "tasks": [
+        "F1.09",
+        "F1.11"
+      ],
+      "refs": [
+        "matrix",
+        "dataset"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R15",
+      "group": "B",
+      "title": "Plan analítico y evaluación",
+      "ask": "¿Qué comparaciones confirmatorias y escenario de personas nuevas aceptamos?",
+      "proposal": "Baselines, componentes de personas, RAW/PAIR y ablaciones, transformaciones aprendidas dentro de train.",
+      "pending": "Folds viables y contingencia por componente gigante; métricas, CV/ajuste, acotamiento, presupuesto, incertidumbre y grupos escasos. Acordar antes de mirar resultados.",
+      "expected_output": "Plan principal/exploratorio y tareas para concretar decisiones que dependan de datos.",
+      "questions": [
+        "Q11",
+        "Q15"
+      ],
+      "proposals": [
+        "PROV-009"
+      ],
+      "discussion": [
+        "DT05"
+      ],
+      "tasks": [
+        "F1.08",
+        "F1.11",
+        "F1.12"
+      ],
+      "refs": [
+        "experiments"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R16",
+      "group": "B",
+      "title": "Sesgos y límites de las conclusiones",
+      "ask": "¿Qué podremos afirmar con parejas históricas y qué seguirá sin demostrarse sobre desconocidos?",
+      "proposal": "Describir selección, supervivencia, recuerdo, hindsight y respuesta conjunta; no causalidad o validez prospectiva automática.",
+      "pending": "F1.13: análisis de sensibilidad y umbrales de interpretación/publicación por subgrupo. Seguimiento prospectivo no se añade por inercia.",
+      "expected_output": "Límites aceptados y qué resultados negativos se informarán.",
+      "questions": [
+        "Q15"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT02",
+        "DT05"
+      ],
+      "tasks": [
+        "F1.13"
+      ],
+      "refs": [
+        "literature",
+        "ethics"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R17",
+      "group": "C",
+      "title": "Diseño visual",
+      "ask": "¿Atractivo promedio o preferencia personalizada? ¿Qué fotos/evaluadores serán nuevos?",
+      "proposal": "CNN con transferencia y protocolo visual separado; 20–40 y escala1–5 son acuerdos operativos previos.",
+      "pending": "Datos/licencias/consentimiento/retirada, exposición, identidades, historial y cold start; muchas valoraciones no equivalen a muchos sujetos.",
+      "expected_output": "Pregunta y escenario evaluable antes de recoger esas etiquetas; arquitectura puede detallarse después.",
+      "questions": [
+        "Q07",
+        "Q12"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT08"
+      ],
+      "tasks": [
+        "F1.14",
+        "F6"
+      ],
+      "refs": [
+        "scope",
+        "ethics",
+        "experiments"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R18",
+      "group": "C",
+      "title": "Ranking y combinación",
+      "ask": "¿Qué relevancia bilateral externa y qué correspondencia de modalidades permiten evaluar una mejora?",
+      "proposal": "Comparar señales con referencia independiente; interés/aceptación no son calidad futura.",
+      "pending": "Pool, cobertura/negativos, pesos/normalización, etiquetas y cohortes comparables; si no lo son, experimentos separados.",
+      "expected_output": "Etiqueta y comparación realizables; no evaluar ranking con el mismo score que lo construye.",
+      "questions": [
+        "Q12"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT08"
+      ],
+      "tasks": [
+        "F1.14",
+        "F7"
+      ],
+      "refs": [
+        "experiments",
+        "literature"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R19",
+      "group": "C",
+      "title": "Asignación global si procede",
+      "ask": "¿Cuándo tiene sentido matching y qué objetivo/restricciones usamos?",
+      "proposal": "Separar Top-K individual, máximo peso y estabilidad; admitir no asignar cuando corresponda.",
+      "pending": "Grafo verdaderamente bipartito, elegibilidad, restricciones y opción de no participar; no particiones artificiales por género.",
+      "expected_output": "Condición de aplicabilidad y objetivo, o mantener solo ranking en el escenario elegido.",
+      "questions": [
+        "Q12"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT08"
+      ],
+      "tasks": [
+        "F1.14",
+        "F7"
+      ],
+      "refs": [
+        "scope",
+        "experiments"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R20",
+      "group": "C",
+      "title": "Modern Hopfield",
+      "ask": "¿Qué recupera/reordena y frente a qué referencia podría aportar valor?",
+      "proposal": "Mismos candidatos/señales frente a ordenación directa o similitud; resultado negativo aceptable.",
+      "pending": "Memoria/ajuste solo con entrenamiento, etiquetas independientes, arquitectura, métricas, cobertura y coste.",
+      "expected_output": "Tarea y criterio de éxito antes de seleccionar arquitectura concreta.",
+      "questions": [
+        "Q08",
+        "Q12"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT08"
+      ],
+      "tasks": [
+        "F1.14",
+        "F8"
+      ],
+      "refs": [
+        "experiments",
+        "literature"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R21",
+      "group": "C",
+      "title": "Demo y nuevos usuarios",
+      "ask": "¿Qué perfil/pool de candidatos entran y qué salida debe mostrar la demo mínima?",
+      "proposal": "Streamlit y sintéticos por defecto; límites e incertidumbre explícitos.",
+      "pending": "Procedencia legítima del pool, cold start, qué se muestra, acceso/local o eventual despliegue. Interfaz no valida el método.",
+      "expected_output": "Criterios mínimos del entregable sin prometer un servicio ya validado.",
+      "questions": [
+        "Q15"
+      ],
+      "proposals": [],
+      "discussion": [
+        "DT08"
+      ],
+      "tasks": [
+        "F9"
+      ],
+      "refs": [
+        "scope",
+        "ethics"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R22",
+      "group": "A",
+      "title": "Versión de entrega y publicación",
+      "ask": "¿Cómo se prepara y revisa el dataset anonimizado del entregable y quién accede?",
+      "proposal": "Trabajo seudonimizado separado de la versión de entrega; no publicación abierta automática.",
+      "pending": "Riesgo de reidentificación, grupos pequeños, custodia y acceso; sin fotos o microdatos personales en Git/Notion.",
+      "expected_output": "Responsable/proceso de entrega y revisión según protocolo.",
+      "questions": [
+        "Q07"
+      ],
+      "proposals": [
+        "PROV-008"
+      ],
+      "discussion": [
+        "DT06"
+      ],
+      "tasks": [
+        "F1.15",
+        "F3"
+      ],
+      "refs": [
+        "scope",
+        "ethics"
+      ],
+      "status": "Pendiente"
+    },
+    {
+      "id": "R23",
+      "group": "C",
+      "title": "Prioridades y cierre",
+      "ask": "¿Qué hay que preparar tras la reunión, con quién y para cuándo se acuerde?",
+      "proposal": "Priorizar F1.06/F1.09 y las condiciones para F2; conservar diez fases y296h previstas.",
+      "pending": "Fecha real de reunión, plazos y horas realizadas no comunicados. Registrar pendientes con responsable, evidencia y efecto en tareas.",
+      "expected_output": "Acciones/condiciones verificables; no marcar trabajo científico por crear recursos.",
+      "questions": [],
+      "proposals": [],
+      "discussion": [
+        "DT01",
+        "DT02",
+        "DT03",
+        "DT04",
+        "DT05",
+        "DT06",
+        "DT07",
+        "DT08"
+      ],
+      "tasks": [
+        "F1.16",
+        "F1.17"
+      ],
+      "refs": [
+        "roadmap"
+      ],
+      "status": "Pendiente"
+    }
+  ],
+  "task_map": {
+    "F1.01": {
+      "title": "F1.01 — Preparar la matriz de constructos y momentos T0/T1",
+      "url": "https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736",
+      "state": "Completado"
+    },
+    "F1.02": {
+      "title": "F1.02 — Comparar instrumentos españoles de personalidad",
+      "url": "https://app.notion.com/p/400512f7b51281ad9c9ed27073310107",
+      "state": "Completado"
+    },
+    "F1.03": {
+      "title": "F1.03 — Comparar instrumentos españoles de apego",
+      "url": "https://app.notion.com/p/400512f7b5128187b94fc67bc7f47507",
+      "state": "Completado"
+    },
+    "F1.04": {
+      "title": "F1.04 — Comparar instrumentos españoles de satisfacción",
+      "url": "https://app.notion.com/p/400512f7b5128192a8e3e3a69047aaf4",
+      "state": "Completado"
+    },
+    "F1.05": {
+      "title": "F1.05 — Preparar alternativas para calcular el target Q",
+      "url": "https://app.notion.com/p/400512f7b5128169ba2bd0ff71b9c25c",
+      "state": "Completado"
+    },
+    "F1.06": {
+      "title": "F1.06 — Proponer instrucciones T0 y ventanas T1 comparables",
+      "url": "https://app.notion.com/p/400512f7b51281bfa3cedcdd94aac43f",
+      "state": "Siguiente"
+    },
+    "F1.07": {
+      "title": "F1.07 — Concretar población, unidad de registro y reglas de inclusión",
+      "url": "https://app.notion.com/p/400512f7b51281e2bc3af160fb2f0aea",
+      "state": "Backlog"
+    },
+    "F1.08": {
+      "title": "F1.08 — Diseñar identificación de personas y particiones sin solapamiento",
+      "url": "https://app.notion.com/p/400512f7b51281018ac6f21c57c6ffcc",
+      "state": "Bloqueado"
+    },
+    "F1.09": {
+      "title": "F1.09 — Revisar variables y características del par frente a T0",
+      "url": "https://app.notion.com/p/400512f7b5128105afaede37933293c4",
+      "state": "Siguiente"
+    },
+    "F1.10": {
+      "title": "F1.10 — Sintetizar el estado del arte por preguntas del proyecto",
+      "url": "https://app.notion.com/p/400512f7b512810c90fcc4b9d68be37f",
+      "state": "Completado"
+    },
+    "F1.11": {
+      "title": "F1.11 — Relacionar preguntas, hipótesis y experimentos",
+      "url": "https://app.notion.com/p/400512f7b51281958306d3c7b776e62c",
+      "state": "Bloqueado"
+    },
+    "F1.12": {
+      "title": "F1.12 — Especificar evaluación, incertidumbre y prevención de fugas",
+      "url": "https://app.notion.com/p/400512f7b512816c9bd6cd974cb42cab",
+      "state": "Bloqueado"
+    },
+    "F1.13": {
+      "title": "F1.13 — Documentar sesgos y límites de generalización",
+      "url": "https://app.notion.com/p/400512f7b5128157be64e70104412979",
+      "state": "Backlog"
+    },
+    "F1.14": {
+      "title": "F1.14 — Delimitar las preguntas de visual, ranking y Modern Hopfield",
+      "url": "https://app.notion.com/p/400512f7b512813eb196f51d348e3b61",
+      "state": "Backlog"
+    },
+    "F1.15": {
+      "title": "F1.15 — Preparar el borrador de privacidad y gestión de datos",
+      "url": "https://app.notion.com/p/400512f7b512814abe80d6d9fbd95e3e",
+      "state": "Backlog"
+    },
+    "F1.16": {
+      "title": "F1.16 — Consolidar acuerdos del tutor en el diseño metodológico",
+      "url": "https://app.notion.com/p/400512f7b512810baad9c94b8fffcd21",
+      "state": "Bloqueado"
+    },
+    "F1.17": {
+      "title": "F1.17 — Verificar el cierre de F1 y el traspaso a F2",
+      "url": "https://app.notion.com/p/400512f7b512810fababfc88d1a6f259",
+      "state": "Bloqueado"
+    }
+  },
+  "coverage": {
+    "local_questions": 15,
+    "local_proposals": 9,
+    "meeting_topics": 23,
+    "components": 8
+  },
+  "suggested_agenda": [
+    [
+      "Mapa del proyecto",
+      3
+    ],
+    [
+      "Resultado Q e instrumentos",
+      10
+    ],
+    [
+      "Tiempos, población y faltantes",
+      8
+    ],
+    [
+      "Protocolo, identidad y piloto",
+      8
+    ],
+    [
+      "Evaluación y límites",
+      7
+    ],
+    [
+      "Visual, ranking y Hopfield",
+      6
+    ],
+    [
+      "Acuerdos, condiciones y tareas",
+      3
+    ]
+  ],
+  "notes_rows": [
+    {
+      "id": "R01",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.05",
+        "cierre-target"
+      ]
+    },
+    {
+      "id": "R02",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.04",
+        "cierre-instrumentos"
+      ]
+    },
+    {
+      "id": "R03",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.02",
+        "F1.09"
+      ]
+    },
+    {
+      "id": "R04",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.03",
+        "F1.06",
+        "F1.09"
+      ]
+    },
+    {
+      "id": "R05",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.06",
+        "F1.09"
+      ]
+    },
+    {
+      "id": "R06",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.06",
+        "cierre-target"
+      ]
+    },
+    {
+      "id": "R07",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.07"
+      ]
+    },
+    {
+      "id": "R08",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.07"
+      ]
+    },
+    {
+      "id": "R09",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.07"
+      ]
+    },
+    {
+      "id": "R10",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.08",
+        "F1.15"
+      ]
+    },
+    {
+      "id": "R11",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.15",
+        "cierre-institucional"
+      ]
+    },
+    {
+      "id": "R12",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "cierre-instrumentos",
+        "F2"
+      ]
+    },
+    {
+      "id": "R13",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F2",
+        "F1.09"
+      ]
+    },
+    {
+      "id": "R14",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.09",
+        "F1.11"
+      ]
+    },
+    {
+      "id": "R15",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.08",
+        "F1.11",
+        "F1.12"
+      ]
+    },
+    {
+      "id": "R16",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.13"
+      ]
+    },
+    {
+      "id": "R17",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.14",
+        "F6"
+      ]
+    },
+    {
+      "id": "R18",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.14",
+        "F7"
+      ]
+    },
+    {
+      "id": "R19",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.14",
+        "F7"
+      ]
+    },
+    {
+      "id": "R20",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.14",
+        "F8"
+      ]
+    },
+    {
+      "id": "R21",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F9"
+      ]
+    },
+    {
+      "id": "R22",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.15",
+        "F3"
+      ]
+    },
+    {
+      "id": "R23",
+      "agreement_or_condition": "",
+      "status": "Pendiente",
+      "responsible": "",
+      "agreed_date": "",
+      "evidence_or_followup": "",
+      "affected_tasks": [
+        "F1.16",
+        "F1.17"
+      ]
+    }
+  ]
+}

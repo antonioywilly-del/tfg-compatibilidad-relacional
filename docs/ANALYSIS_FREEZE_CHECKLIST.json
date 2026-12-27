@@ -1,0 +1,48 @@
+{
+  "status": "draft_not_executable",
+  "prepared_date": "2026-11-23",
+  "execution_ready": false,
+  "institutional_clearance_record": null,
+  "population_and_inclusion_version": null,
+  "instrument_and_instructions_version": null,
+  "scoring_and_missingness_rules": null,
+  "t0_reference_rule": null,
+  "t1_window_and_ab_compatibility_rule": null,
+  "primary_target_definition": null,
+  "target_sensitivities_selected": null,
+  "private_dataset_version_and_hash": null,
+  "identity_review_and_component_audit": null,
+  "real_outer_split_count": null,
+  "real_inner_split_strategy": null,
+  "split_seed_and_manifest": null,
+  "comparisons_and_search_budget": null,
+  "planned_primary_metric_from_experiments": "MAE; to ratify before freeze",
+  "planned_secondary_metrics": [
+    "RMSE",
+    "R2",
+    "Pearson",
+    "Spearman"
+  ],
+  "summary_weighting_estimand": null,
+  "uncertainty_procedure_level_replicates": null,
+  "subgroup_and_sensitivity_rules": null,
+  "prediction_clipping_rule": null,
+  "code_feature_environment_versions": null,
+  "freeze_author_and_source": null,
+  "freeze_date": null,
+  "note": "Null significa pendiente. El checklist documenta requisitos y no autoriza recogida, entrenamiento o selección científica. No incluir datos o identificadores reales.",
+  "supporting_documentary_protocols": {
+    "F1.19": "f1_19/ITEM_SELECTION_PROTOCOL_2026-11-25.json",
+    "candidate_bank": "f1_19/CANDIDATE_ITEM_BANK_2026-11-25.json",
+    "note": "Documentary proposals only; frozen values above remain null until adopted with evidence.",
+    "F1.18": "f1_18/SEM_MEASUREMENT_SPEC_2026-12-01.json",
+    "F1.20": "f1_20/TEMPORAL_PROTOCOL_SPEC_2026-12-01.json"
+  },
+  "working_T1_direction_selected_by_user": {
+    "date": "2026-12-01",
+    "id": "T1_30D_STATE_ANCHORED_WORKING_V1",
+    "record": "f1_20/USER_WINDOW_SELECTION_2026-12-01.json",
+    "status": "working_proposal_selected_not_formally_frozen",
+    "note": "Frozen-rule fields above remain null until instrument, operational rules, comparability and execution conditions are adopted."
+  }
+}

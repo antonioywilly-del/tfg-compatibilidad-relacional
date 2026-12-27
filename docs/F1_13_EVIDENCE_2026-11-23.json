@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-23",
+  "timezone": "Europe/Madrid",
+  "scope": "Documentación del TFG bajo anteproyecto presentado; ambos informantes ratificados el 23-11-2026",
+  "status": "borrador_documental_entregado_para_revision",
+  "new_scientific_decisions_adopted": false,
+  "participant_data_collected": false,
+  "notion_modified": false,
+  "code_or_schema_modified": false,
+  "institutional_contact_sent": false,
+  "ethics_authorization_confirmed": false,
+  "sources_note": "Revisión focal; no revisión sistemática ni adición retrospectiva al corpus de 42 referencias.",
+  "task": "F1.13",
+  "artifact": "docs/BIAS_AND_GENERALIZATION_PLAN.md",
+  "artifact_sha256": "7bc88217d0aef07895ec330b3a6dc08537bae109a2408ef77bf0ddbb0ea717eb",
+  "criteria": [
+    {
+      "id": "F1.13-C1",
+      "covered": true,
+      "evidence": "§2: mapa de selección por conveniencia/bilateral, supervivencia, recuerdo/hindsight, respuesta conjunta, método y cobertura."
+    },
+    {
+      "id": "F1.13-C2",
+      "covered": true,
+      "evidence": "§3: flujo, denominadores, N relaciones/personas/componentes, incertidumbre y sensibilidades condicionadas a soporte."
+    },
+    {
+      "id": "F1.13-C3",
+      "covered": true,
+      "evidence": "§§1 y 4: muestra de conveniencia, no causalidad y traslado no validado a desconocidos; formulaciones permitidas."
+    }
+  ],
+  "source_records": [
+    {
+      "id": "R2",
+      "citation": "Park, Impett y MacDonald (2021; online 2020)",
+      "doi": "10.1177/0146167220920167",
+      "url": "https://yoobinpark.weebly.com/uploads/1/1/8/5/118533365/participation_of_one_versus_two_members_of_a_romantic_couple_is_associated_with_breakup.pdf",
+      "read_date": "2026-11-20",
+      "scope": "Lectura directa focal del original: métodos/discusión/límites pp. 233–238.",
+      "limit": "Paneles observacionales; sin tasa de captación aplicable al TFG ni causalidad."
+    },
+    {
+      "id": "R3",
+      "citation": "Barton, Lavner, Stanley, Johnson y Rhoades (2020; online 2019)",
+      "doi": "10.1037/fam0000583",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31380689/",
+      "read_date": "2026-11-23",
+      "scope": "Resumen original y metadatos en PubMed.",
+      "limit": "No lectura íntegra; invitación aleatoria no equivale a asignación aleatoria de participación efectiva."
+    },
+    {
+      "id": "R4",
+      "citation": "Smyth, Peetz y Capaldi (2020)",
+      "doi": "10.1177/0265407520907150",
+      "url": "https://doi.org/10.1177/0265407520907150",
+      "read_date": "2026-11-20",
+      "scope": "Resumen editorial, no texto completo.",
+      "limit": "No extrapolar magnitud ni ventana óptima al TFG."
+    },
+    {
+      "id": "R5",
+      "citation": "Peetz, Shimizu y Royle (2022)",
+      "doi": "10.1177/02654075221084280",
+      "url": "https://journals.sagepub.com/doi/pdf/10.1177/02654075221084280",
+      "read_date": "2026-11-20",
+      "scope": "Métodos/resultados/límites del original, especialmente pp. 2599–2612.",
+      "limit": "Recuerdo de sentimientos, no verdad objetiva; no ventana óptima."
+    },
+    {
+      "id": "R6",
+      "citation": "Luo y Snider (2009)",
+      "doi": "10.1111/j.1467-9280.2009.02449.x",
+      "url": "https://web.mit.edu/curhan/www/docs/Articles/biases/Luo_Snider_Accuracy_Bias_Newlyweds.pdf",
+      "read_date": "2026-11-20",
+      "scope": "Métodos y resultados originales pp. 1334–1338.",
+      "limit": "Vigentes recién casados; percepción y autorrespuesta no intercambiables."
+    },
+    {
+      "id": "R8",
+      "citation": "Kim et al. (2026)",
+      "doi": "10.1371/journal.pone.0342451",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0342451",
+      "read_date": "2026-11-20",
+      "scope": "Métodos/resultados/límites del original editorial.",
+      "limit": "Diseño transversal; no demuestra que toda asociación sea artefacto ni valida Q bilateral."
+    }
+  ],
+  "qa": {
+    "utf8": true,
+    "replacement_characters": 0,
+    "local_links_checked": 8,
+    "local_links_missing": 0,
+    "documentary_criteria_covered": 3,
+    "semantic_review": "Mantiene ratificación bilateral, autorrespuesta, T0/T1, sin imputación T1, dependencia, ausencia de tasas/ventanas/umbrales/horas inventadas.",
+    "scientific_bias_control_demonstrated": false
+  },
+  "post_acta_documentary_notice": {
+    "date": "2026-11-23",
+    "report": "docs/POST_TUTOR_PROJECT_UPDATE_2026-11-23.md",
+    "artifact_sha256_after_precedence_notice": "73ae1fb6b5f3394572726bbad24c4337207fef9248ca7c654862aa9cd70eba7d",
+    "original_cut_retained": true
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "task": "F1.18",
+  "date": "2026-12-01",
+  "before": 63,
+  "after_expected": 66,
+  "records": [
+    {
+      "id": "F118-01",
+      "title": "Identification of Confirmatory Factor Analysis Models of Different Levels of Invariance for Ordered Categorical Outcomes",
+      "authors": "Hao Wu; Ryne Estabrook",
+      "year": 2016,
+      "doi": "10.1007/s11336-016-9506-0",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27402166/",
+      "theme": "03. Modelo de datos y variables",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Datos diádicos"
+      ],
+      "method": "Condiciones de identificación de CFA ordinal al imponer distintos niveles de invariancia.",
+      "application": "Especificar umbrales, cargas y normalizaciones antes de comparar satisfacción A/B o actual/finalizada.",
+      "limitations": "No valida el anclaje específico ni la RAS del TFG; A/B son bloques dependientes, no grupos independientes.",
+      "evidence": "Resumen primario completo leído; comprobación de título/autores/DOI. Lectura íntegra pendiente.",
+      "notes": "Idea para recordar: «Igualar parámetros ordinales puede cambiar también las restricciones necesarias para identificarlos».\n\nAporte al TFG: fundamenta la identificación/invariancia de la medida de satisfacción antes de interpretar una escala común.\n\nLímite: no convierte las restricciones propuestas en equivalencia psicológica demostrada; no aplicar automáticamente la receta continua de interceptos ni tratar A/B como muestras independientes.\n\nLectura: resumen primario completo y metadatos; texto íntegro pendiente. Desarrollo documental F1.18, sin ejecución empírica.",
+      "notion_url": "https://app.notion.com/p/429512f7b5128126998fd45960a8a712?pvs=204",
+      "origin": "Desarrollo F1.18,2026-12-01",
+      "priority": "Alta",
+      "review_status": "Leyendo",
+      "file_status": "Fuente primaria enlazada; sin descarga incorporada por esta entrega",
+      "classification": "Referencia metodológica; no adopción automática"
+    },
+    {
+      "id": "F118-02",
+      "title": "When Can Categorical Variables Be Treated as Continuous? A Comparison of Robust Continuous and Categorical SEM Estimation Methods Under Suboptimal Conditions",
+      "authors": "Mijke Rhemtulla; Patricia É. Brosseau-Liard; Victoria Savalei",
+      "year": 2012,
+      "doi": "10.1037/a0029315",
+      "url": "https://psychmodels.ucdavis.edu/sites/g/files/dgvnsk12156/files/inline-files/rhemtullabrosseauliardsavalei_pm.pdf",
+      "theme": "06. Evaluación y validación",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Muestras pequeñas e incertidumbre"
+      ],
+      "method": "Simulación que compara estimación robusta continua y categórica en condiciones de categorías/distribuciones subóptimas.",
+      "application": "Justificar el estudio de estimación ordinal y una sensibilidad continua para RAS, sin seleccionar estimador por resultados del test.",
+      "limitations": "No hay regla universal por número de categorías; no valida RAS bilateral o recuerdo T1 ni garantiza suficiencia muestral.",
+      "evidence": "PDF de autora, resumen, diseño y discusión focal pp370–371; no lectura lineal íntegra ni reproducción.",
+      "notes": "Idea para recordar: «Tener varias categorías no garantiza que tratarlas como números continuos sea inocuo».\n\nAporte al TFG: compara rutas robustas continuas y ordinales; ayuda a preparar WLSMV como candidata y la alternativa continua como sensibilidad predefinida.\n\nLímite: los resultados dependen de distribución, umbrales y condiciones de simulación. No trasladar un número de categorías o N como garantía para RAS/parejas.\n\nLectura: resumen, diseño y discusión focal del PDF de autora, pp370–371; sin lectura íntegra o código reproducido. F1.18.",
+      "notion_url": "https://app.notion.com/p/429512f7b5128123bce6d56b10b6ca3c?pvs=204",
+      "origin": "Desarrollo F1.18,2026-12-01",
+      "priority": "Alta",
+      "review_status": "Leyendo",
+      "file_status": "Fuente primaria enlazada; sin descarga incorporada por esta entrega",
+      "classification": "Referencia metodológica; no adopción automática"
+    },
+    {
+      "id": "F118-03",
+      "title": "How to Use a Monte Carlo Study to Decide on Sample Size and Determine Power",
+      "authors": "Linda K. Muthén; Bengt O. Muthén",
+      "year": 2002,
+      "doi": "10.1207/S15328007SEM0904_8",
+      "url": "https://www.statmodel.com/bmuthen/ED231e/RelatedArticles/Article_097.pdf",
+      "theme": "06. Evaluación y validación",
+      "subthemes": [
+        "Muestras pequeñas e incertidumbre",
+        "Psicometría y cuestionarios",
+        "Reproducibilidad"
+      ],
+      "method": "Diseño Monte Carlo para decidir N y potencia de un SEM según modelo, parámetros y proceso de datos.",
+      "application": "Planificar recuperación, sesgo, precisión y soluciones admisibles con tamaños de innertrain y dependencia relevantes.",
+      "limitations": "Los criterios numéricos de ejemplos no son universales; no demuestra que 250–400 relaciones basten para nuestro SEM ordinal.",
+      "evidence": "Fuente primaria de autores: lectura focal de justificación, método y criterios; no todas las tablas o reproducción.",
+      "notes": "Idea para recordar: «El tamaño que necesita un SEM se estudia para ese modelo y ese análisis, no por una cifra universal».\n\nAporte al TFG: diseñar simulaciones con el N de cada calibración, pérdida por omisiones, cargas y dependencia antes de analizar personas reales.\n\nLímite: no importar tolerancias de un ejemplo como estándares del TFG; simular un modelo gaussiano no verifica automáticamente WLSMV ordinal o componentes repetidas.\n\nLectura: justificación, método y criterios focales de fuente primaria de autores; no todas las tablas ni simulación ejecutada. F1.18.",
+      "notion_url": "https://app.notion.com/p/429512f7b51281aeb2e4c12a48981f73?pvs=204",
+      "origin": "Desarrollo F1.18,2026-12-01",
+      "priority": "Alta",
+      "review_status": "Leyendo",
+      "file_status": "Fuente primaria enlazada; sin descarga incorporada por esta entrega",
+      "classification": "Referencia metodológica; no adopción automática"
+    }
+  ],
+  "notion_URL_warning": "Tool mapped URL to userDefined:URL; saved links explicitly verified by schema-backed query."
+}

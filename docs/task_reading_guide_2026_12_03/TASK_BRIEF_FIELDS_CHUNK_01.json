@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-03",
+  "results": [
+    {
+      "id": "3ea512f7b51281449b04fe4926e8b855",
+      "title": "Cerrar target y ventana T1 de relaciones finalizadas",
+      "properties": {
+        "Resultado breve": "Pendiente de acuerdo final: propuestas y fuentes están preparadas.",
+        "Abrir entrega": "https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25",
+        "Revisar con": "Tutor",
+        "Qué revisar": "Revisar §§2–3: fijar copia, anclajes y clave de RAS/apego y cotejar etiquetas TIPI; registrar versión final."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8144-9b04-fe4926e8b855\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281459d0cc8185a1ed6cc",
+      "title": "Confirmar requisitos éticos y protocolo UMA",
+      "properties": {
+        "Resultado breve": "Expediente y anexos preparados; no consta resolución favorable en los recursos revisados.",
+        "Abrir entrega": "https://app.notion.com/p/422512f7b51281b68116cc0f83d26aed",
+        "Revisar con": "UMA",
+        "Qué revisar": "Mediante el tutor/IP: completar P01–P22, banco actualizado, privacidad y firmas; confirmar cauce y guardar respuesta."
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8145-9d0c-c8185a1ed6cc\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b51281a3ba10ea5b8c6862e1",
+      "title": "Crear estructura inicial de gestión en Notion",
+      "properties": {
+        "Resultado breve": "Bases, relaciones y vistas de gestión creadas.",
+        "Abrir entrega": "https://app.notion.com/p/3ea512f7b5128130a6c5ead120c9b352",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-81a3-ba10-ea5b8c6862e1\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "3ea512f7b5128107b4c1ee1d8b68aa0e",
+      "title": "Evaluar predictor y ablaciones con datos reales",
+      "properties": {
+        "Resultado breve": "Pendiente: modelos, ablaciones y sesgos con datos reales; métricas actuales solo sintéticas.",
+        "Abrir entrega": null,
+        "Revisar con": "Después",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"3ea512f7-b512-8107-b4c1-ee1d8b68aa0e\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281368fa4dbbe887fc736",
+      "title": "F1.01 — Preparar la matriz de constructos y momentos T0/T1",
+      "properties": {
+        "Resultado breve": "Matriz de constructos T0/T1 y correspondencia de 225 variables preparada.",
+        "Abrir entrega": "https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8136-8fa4-dbbe887fc736\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281ad9c9ed27073310107",
+      "title": "F1.02 — Comparar instrumentos españoles de personalidad",
+      "properties": {
+        "Resultado breve": "Comparación de personalidad entregada. TIPI de 10 ítems sustituyó después a BFI-2-S.",
+        "Abrir entrega": "https://app.notion.com/p/403512f7b51281168a3ce1e7542d03d9",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81ad-9c9e-d27073310107\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128187b94fc67bc7f47507",
+      "title": "F1.03 — Comparar instrumentos españoles de apego",
+      "properties": {
+        "Resultado breve": "Comparación de apego entregada; referente y copia exacta siguen por cerrar.",
+        "Abrir entrega": "https://app.notion.com/p/403512f7b51281448191e92ff1f3c2c8",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8187-b94f-c67bc7f47507\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128192a8e3e3a69047aaf4",
+      "title": "F1.04 — Comparar instrumentos españoles de satisfacción",
+      "properties": {
+        "Resultado breve": "Comparación de satisfacción entregada. Se mantiene la línea RAS7; copia y clave pendientes.",
+        "Abrir entrega": "https://app.notion.com/p/403512f7b512819f8260cc0264ca0ac0",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8192-a8e3-e3a69047aaf4\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b5128169ba2bd0ff71b9c25c",
+      "title": "F1.05 — Preparar alternativas para calcular el target Q",
+      "properties": {
+        "Resultado breve": "Alternativas de agregación comparadas; son antecedentes de la dirección posterior SEM.",
+        "Abrir entrega": "https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-8169-ba2b-d0ff71b9c25c\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    },
+    {
+      "id": "400512f7b51281bfa3cedcdd94aac43f",
+      "title": "F1.06 — Proponer instrucciones T0 y ventanas T1 comparables",
+      "properties": {
+        "Resultado breve": "Instrucciones T0 y alternativas T1 documentadas; F1.20 concreta después los 30 días.",
+        "Abrir entrega": "https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e",
+        "Revisar con": "Solo consulta",
+        "Qué revisar": null
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"400512f7-b512-81bf-a3ce-dcdd94aac43f\"}"
+          }
+        ],
+        "structuredContent": null,
+        "isError": false
+      }
+    }
+  ]
+}

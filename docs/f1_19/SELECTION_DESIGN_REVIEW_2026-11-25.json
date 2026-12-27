@@ -1,0 +1,546 @@
+{
+  "task": "F1.19",
+  "date": "2026-11-25",
+  "report": "docs/f1_19/SELECTION_DESIGN_REVIEW_2026-11-25.md",
+  "status": "documentary_design_proposed_not_executed",
+  "execution_ready": false,
+  "models_trained": false,
+  "items_selected": false,
+  "new_instruments_adopted_by_this_document": false,
+  "new_target_adopted": false,
+  "margins_adopted": false,
+  "code_changed": false,
+  "data_read": false,
+  "notion_written": false,
+  "shared_logs_written": false,
+  "scope": {
+    "proposal_hours_total": 296,
+    "new_hours_assigned": false,
+    "population": "250–400 historical relationships targeted, not independent doubled persons",
+    "bilateral_self_report": true,
+    "t0": "before relationship, retrospectively reconstructed",
+    "minimum_duration_months": 3,
+    "maximum_since_breakup_months": 12,
+    "minimum_age_at_start_and_response": 18,
+    "territory": "Spain"
+  },
+  "pool": {
+    "status": "conditional candidate versions/copies and scoring must be verified; TIPI10 length confirmed",
+    "per_person": {
+      "TIPI_T0": 10,
+      "ECR_T0": 12,
+      "RAS_T1": 7,
+      "total": 29
+    },
+    "per_dyad": {
+      "T0_items": 44,
+      "T1_items": 14,
+      "total": 58
+    },
+    "own_questions_controls_not_counted": true,
+    "same_mask_for_A_and_B": true,
+    "symbolic_aliases_only_not_current_schema": true,
+    "selection_groups_T0": [
+      {
+        "alias": "TIPI_01",
+        "members": [
+          "a_TIPI_01",
+          "b_TIPI_01"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_02",
+        "members": [
+          "a_TIPI_02",
+          "b_TIPI_02"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_03",
+        "members": [
+          "a_TIPI_03",
+          "b_TIPI_03"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_04",
+        "members": [
+          "a_TIPI_04",
+          "b_TIPI_04"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_05",
+        "members": [
+          "a_TIPI_05",
+          "b_TIPI_05"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_06",
+        "members": [
+          "a_TIPI_06",
+          "b_TIPI_06"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_07",
+        "members": [
+          "a_TIPI_07",
+          "b_TIPI_07"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_08",
+        "members": [
+          "a_TIPI_08",
+          "b_TIPI_08"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_09",
+        "members": [
+          "a_TIPI_09",
+          "b_TIPI_09"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "TIPI_10",
+        "members": [
+          "a_TIPI_10",
+          "b_TIPI_10"
+        ],
+        "role": "T0",
+        "family": "TIPI"
+      },
+      {
+        "alias": "ECR_01",
+        "members": [
+          "a_ECR_01",
+          "b_ECR_01"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_02",
+        "members": [
+          "a_ECR_02",
+          "b_ECR_02"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_03",
+        "members": [
+          "a_ECR_03",
+          "b_ECR_03"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_04",
+        "members": [
+          "a_ECR_04",
+          "b_ECR_04"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_05",
+        "members": [
+          "a_ECR_05",
+          "b_ECR_05"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_06",
+        "members": [
+          "a_ECR_06",
+          "b_ECR_06"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_07",
+        "members": [
+          "a_ECR_07",
+          "b_ECR_07"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_08",
+        "members": [
+          "a_ECR_08",
+          "b_ECR_08"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_09",
+        "members": [
+          "a_ECR_09",
+          "b_ECR_09"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_10",
+        "members": [
+          "a_ECR_10",
+          "b_ECR_10"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_11",
+        "members": [
+          "a_ECR_11",
+          "b_ECR_11"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      },
+      {
+        "alias": "ECR_12",
+        "members": [
+          "a_ECR_12",
+          "b_ECR_12"
+        ],
+        "role": "T0",
+        "family": "ECR"
+      }
+    ],
+    "RAS_not_input": true,
+    "legacy_schema_contains_item_bank": false,
+    "copy_domain_mapping_dependency": "instrument source specs; no unverified item text, key or omission rule imported here"
+  },
+  "objectives": {
+    "P": {
+      "primary": "select homologous T0 groups to predict a fixed Q_ref",
+      "loss": "MAE of inner held-out predictions, weighted by relationship",
+      "full_eligible": true,
+      "pvalue_selection": false,
+      "unbiased_performance_source": "outer test of complete procedure"
+    },
+    "M": {
+      "question": "measurement recovery vs complete score for each candidate length",
+      "primary_loss_proposed": "MAE normalized with fixed theoretical limits",
+      "diagnostics": [
+        "mean bias",
+        "RMSE",
+        "tail errors",
+        "content coverage",
+        "mask stability"
+      ],
+      "full_identity_error": 0,
+      "automatic_reduced_winner": false,
+      "without_prior_cost_or_tolerance": "report error–burden curves by length; do not choose a winning reduced form",
+      "part_whole_overlap_disclosed": true,
+      "empirical_calibrator": "fit only in appropriate training data; same scoring map for A/B",
+      "RAS_branch": "recover same complete RAS reference; not choose easier Q"
+    },
+    "Y": {
+      "owner": "F1.18",
+      "question": "meaning, identification, indicators and scoring of Q",
+      "selected_by_predictive_MAE": false,
+      "reduced_Q_used_to_validate_own_easier_prediction": false
+    }
+  },
+  "configuration_proposed": {
+    "K_outer_real": null,
+    "K_inner_real": null,
+    "K_gate": "freeze after component-size/number audit and before comparing model outcomes; no K selected by favorable score",
+    "seed_reference": 20260927,
+    "selector_model": "new Ridge-based homologous-group backward-elimination wrapper",
+    "ridge_alpha_fixed_proposed": 10,
+    "ridge_alpha_provenance": "src/tfg/compatibility/models.py:28 (legacy engineering reference, not baseline.json)",
+    "legacy_model_can_be_executed_on_item_bank_now": false,
+    "additional_hyperparameter_search_primary": false,
+    "minimum_content_guard_proposed": "at least one item in each of five TIPI domains and two ECR dimensions; requires verified mapping; not psychometric sufficiency",
+    "initial_group_count_max": 22,
+    "minimum_groups_under_proposed_guard": 7,
+    "pair_features_primary_recommended": false,
+    "unchanged_context": "same frozen eligible T0 context for all candidate masks; no controls/T1/identity",
+    "inner_aggregation": "pooled sum of absolute held-out errors / number of evaluable relationships, not unweighted average of unequal fold means",
+    "reference_sample": "same evaluable relationships across candidate masks in a comparison"
+  },
+  "P_procedure": [
+    {
+      "step": 1,
+      "operation": "audit eligibility/identities/duplicates and compute connected-person components before splitting"
+    },
+    {
+      "step": 2,
+      "operation": "freeze feasible outer/inner splits, rules, target reference and budgets; augment A/B only inside training"
+    },
+    {
+      "step": 3,
+      "operation": "for each outer fold, construct inner folds from outertrain components"
+    },
+    {
+      "step": 4,
+      "operation": "for each inner fold fit complete Q_ref measurement on innertrain T1, or use independent frozen calibration; apply to innervalidation T1 without re-estimation"
+    },
+    {
+      "step": 5,
+      "operation": "evaluate full-mask pipeline over inner folds; each learned transform/predictor fit only on that innertrain"
+    },
+    {
+      "step": 6,
+      "operation": "evaluate each allowed single homologous-group removal using same inner folds and Q_ref; choose lowest pooled MAE, exact tie canonical item ID"
+    },
+    {
+      "step": 7,
+      "operation": "continue through allowed lengths to content guard/max steps, keep path; no adaptive stop on first MAE increase"
+    },
+    {
+      "step": 8,
+      "operation": "choose full or path mask by lowest inner MAE; exact tie fewer groups then canonical IDs; no p-values, one-SE or invented epsilon"
+    },
+    {
+      "step": 9,
+      "operation": "refit Q_ref and selected pipeline on all outertrain; apply to outertest; outertest T1 only measures outcome with frozen parameters"
+    },
+    {
+      "step": 10,
+      "operation": "fit fixed comparators on same outertrain, record paired external predictions/masks/versions, not tune on outer results"
+    }
+  ],
+  "comparators": [
+    {
+      "id": "full_items",
+      "role": "primary paired reference",
+      "X": "all44 T0 items plus fixed context",
+      "Q": "same Q_ref"
+    },
+    {
+      "id": "selected_items",
+      "role": "procedure evaluated",
+      "X": "homologous mask plus same context",
+      "Q": "same Q_ref"
+    },
+    {
+      "id": "full_measures",
+      "role": "measurement representation reference",
+      "X": "complete5 TIPI domains+2 ECR dimensions per person with same context",
+      "Q": "same Q_ref"
+    },
+    {
+      "id": "dummy",
+      "role": "simple outcome baseline",
+      "X": "no target-derived information",
+      "Q": "same Q_ref"
+    }
+  ],
+  "SEM_coupling": {
+    "fit_inner_measurement_on_outertrain_before_inner_split": false,
+    "fit_on_each_innertrain_or_external_frozen_calibration": true,
+    "Q_ref_independent_of_X_mask": true,
+    "same_Q_ref_for_all_candidates_of_fold": true,
+    "cache_key": [
+      "private_dataset_version",
+      "instrument_and_Q_spec_version",
+      "innertrain_component_assignment"
+    ],
+    "cache_not_fit_with_validation": true,
+    "outertrain_measurement_refit_after_mask_choice": true,
+    "test_T1_used_only_to_score_fixed_measurement": true,
+    "T0_in_label_calculation": false,
+    "sign_origin_scale_anchor_required": true,
+    "if_fold_scores_not_comparable": "do not run supervised selector against SEM Q or pool its MAEs; resolve F1.18 first",
+    "Q_red_vs_Q_ref": "measurement/recovery question; keep full reference; do not select target by easier MAE"
+  },
+  "lineage_rules": [
+    "remove or recompute every score/derived feature depending on a removed item",
+    "no full-scale hidden feature carrying dropped items",
+    "no RAS, satisfaction, breakup, duration, windows, IDs or control flags in X",
+    "published keys/theoretical limits deterministic; every learned transform fit on current train",
+    "same relative item identities for A/B; no separate sex/position selector"
+  ],
+  "missingness": {
+    "T1_imputation_to_create_Q": false,
+    "complete_measure_reference": "valid under verified copy omission rules; same eligible sample across methods by construct",
+    "T0_input_imputation_for_prediction": "if allowed by protocol, fit only currenttrain; not an instrument prorating rule",
+    "zero_for_missing": false,
+    "stop_if_copy_omission_policy_unknown": true
+  },
+  "inference": {
+    "primary_delta": "MAE_selected - MAE_full_items on same outertest outcomes",
+    "ordinary_t_test_on_fold_scores": false,
+    "row_bootstrap": false,
+    "OOF_component_bootstrap": "conditional exploratory approximation; not all selection/retraining variance or guaranteed equivalence-test alpha",
+    "formal_equivalence_requires": [
+      "substantive estimand and justified margin frozen before results",
+      "valid dependent-data interval method",
+      "same target and scale",
+      "adequate independent components",
+      "fixed tested procedure or justified full-procedure resampling"
+    ],
+    "delta_Q": null,
+    "delta_M_bias": null,
+    "delta_M_individual_error": null,
+    "alpha_formal": null,
+    "equivalence_if_non_significant": false,
+    "noninferiority_rule": "upper one-sided interval bound for excess MAE < prespecified delta_Q",
+    "bilateral_equivalence_rule": "whole relevant confidence interval inside prespecified lower/upper margins",
+    "formal_evaluation_route_recommended_if_feasible": "reserve components for a frozen procedure; no percentage/new cohort imposed",
+    "if_no_valid_formal_route": "report exploratory paired differences/intervals, no equivalence conclusion"
+  },
+  "stability_outputs": [
+    "selection frequency by relative item",
+    "mask size distribution",
+    "overlap of masks",
+    "domain coverage",
+    "curve by retained length",
+    "fit/scoring failures"
+  ],
+  "final_list_warning": "outer-CV performance estimates selection procedure, not a consensus list invented after inspecting results; fixed final list needs distinct validation evidence",
+  "cost_example_not_K_recommendation": {
+    "groups_start": 22,
+    "groups_min": 7,
+    "max_removals": 15,
+    "removal_candidates_upper_bound": 225,
+    "full_plus_removal_masks_upper_bound": 226,
+    "K_outer_example": 5,
+    "K_inner_example": 3,
+    "inner_Ridge_fits_example_upper_bound": 3390,
+    "Q_full_calibration_cache_possible": true,
+    "excludes": [
+      "final comparator fits",
+      "bootstrap refitting",
+      "additional model searches"
+    ],
+    "hours_consumed_claimed": false
+  },
+  "contingencies": [
+    {
+      "id": "C01",
+      "trigger": "item-level bank absent or copy/key/omission unresolved",
+      "response": "prepare/verify bank; no training or assumed58-item dataset"
+    },
+    {
+      "id": "C02",
+      "trigger": "insufficient or giant connected components",
+      "response": "audit feasible K before outcomes; never split components; if infeasible no person-disjoint performance claim"
+    },
+    {
+      "id": "C03",
+      "trigger": "SEM not identified/admissible, same Q_ref missing, or anchors not comparable",
+      "response": "stop supervised selector against that Q; address F1.18; no silent global calibration or easier target"
+    },
+    {
+      "id": "C04",
+      "trigger": "reduced measurement has no preregistered acceptable cost/tolerance",
+      "response": "report curves/stability only; full reconstructs itself exactly"
+    },
+    {
+      "id": "C05",
+      "trigger": "full has smallest inner predictive MAE",
+      "response": "retain full; selection task may yield no reduction"
+    },
+    {
+      "id": "C06",
+      "trigger": "unstable masks or poor external reduction",
+      "response": "report instability/limits; do not cherry-pick items or alter subgroup rules on test"
+    },
+    {
+      "id": "C07",
+      "trigger": "no margin or inferential route to equivalence",
+      "response": "no equivalence conclusion; non-significance is not equivalence"
+    },
+    {
+      "id": "C08",
+      "trigger": "new model/hyperparameter search requested",
+      "response": "treat whole mask/model/parameter search inside training; update explicit budget/version before outcomes"
+    },
+    {
+      "id": "C09",
+      "trigger": "dropped-item lineage persists through a score or PAIR feature",
+      "response": "reject feature matrix before fit; remove/recompute with retained sources only"
+    }
+  ],
+  "sources": [
+    {
+      "id": "GONZALEZ2021",
+      "title": "Psychometric and Machine Learning Approaches to Reduce the Length of Scales",
+      "authors": [
+        "Oscar Gonzalez"
+      ],
+      "year": 2021,
+      "online_year": 2020,
+      "doi": "10.1080/00273171.2020.1781585",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7858701/",
+      "reading_actual": "abstract/method/results/limitations retrieved as indexed primary text; no supplementary code or execution",
+      "use": "measurement estimation vs score prediction; design and validation limits",
+      "limit": "different unidimensional questionnaire; no adopted TFG subset or cut-off"
+    },
+    {
+      "id": "CAWLEY2010",
+      "title": "On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation",
+      "authors": [
+        "Gavin C. Cawley",
+        "Nicola L. C. Talbot"
+      ],
+      "year": 2010,
+      "doi": null,
+      "url": "https://www.jmlr.org/papers/v11/cawley10a.html",
+      "reading_actual": "official abstract read in this task; project synthesis reused; no new full-PDF audit",
+      "use": "outer assessment of complete internally optimized selection procedure",
+      "limit": "does not prescribe item content, a feasible K or clinical margin"
+    },
+    {
+      "id": "LAKENS2018",
+      "title": "Equivalence Testing for Psychological Research: A Tutorial",
+      "authors": [
+        "Daniël Lakens",
+        "Anne M. Scheel",
+        "Peder M. Isager"
+      ],
+      "year": 2018,
+      "doi": "10.1177/2515245918770963",
+      "url": "https://journals.sagepub.com/doi/10.1177/2515245918770963",
+      "reading_actual": "abstract and opening sections on bounds, CI and SESOI read; not full tutorial/code",
+      "use": "predefine substantively meaningful margins; distinguish inconclusive from equivalent",
+      "limit": "ordinary iid tests not directly transplanted to dependent OOF errors; clustered route needs justification"
+    }
+  ],
+  "consulted_local_sha256": {
+    "AGENTS.md": "9c25f3579f901f9e3f250580f0021f9f8761ba3451aa9afc90859d35ef275322",
+    "docs/PROJECT_SCOPE.md": "eb1092674de3c4afb7dbdc25579a87b201cbe7796553fee653cc0d623bf4084f",
+    "docs/DECISIONS.md": "c26164a8f2b42c1d94da1284beab1d6cc98c940a8211f899f40f64d0dd1bbc7a",
+    "docs/EVALUATION_AND_FREEZE_PLAN.md": "6525c41b663f38dcf6096e511e4fff6a1058be03852e0e5424d2d80d7dbaa328",
+    "docs/research/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md": "051f18e16b206459d6521e50d97696c86576862989a00dc7b5e583d4b0aa32d5",
+    "src/tfg/compatibility/models.py": "63944f9c288e78cff36d13c7144b2f812ae6b53e18c9b8b35efa5d1786ee18a8"
+  },
+  "report_sha256": "eaa9d9474e5877383143b296cef70ac499635aed5a17f30b7e1db76678242b1b"
+}

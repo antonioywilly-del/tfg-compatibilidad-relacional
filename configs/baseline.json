@@ -1,0 +1,8 @@
+{
+  "seed": 20260927,
+  "n_relationships": 300,
+  "n_splits": 5,
+  "target": "harmonic_satisfaction_only_provisional",
+  "synthetic_only": true,
+  "models": ["dummy", "ridge", "random_forest", "gradient_boosting"]
+}

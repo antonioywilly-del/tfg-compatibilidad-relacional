@@ -1,0 +1,1904 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Relación histórica ML normalizada v0.1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "relationship_id",
+    "person_a_id",
+    "person_b_id",
+    "fecha_medicion",
+    "schema_version",
+    "is_synthetic",
+    "estado_relacion",
+    "duracion_relacion_meses",
+    "referente_satisfaccion",
+    "distancia_aproximada_km",
+    "calidad_relacion_0_100",
+    "consentimiento_a",
+    "respuesta_propia_a",
+    "mayor_edad_actual_a",
+    "satisfaccion_a",
+    "compromiso_a",
+    "confianza_a",
+    "atraccion_a_b",
+    "a_edad",
+    "a_zona",
+    "a_estudios",
+    "a_sector_profesional",
+    "a_situacion_laboral",
+    "a_big_five_o",
+    "a_big_five_c",
+    "a_big_five_e",
+    "a_big_five_a",
+    "a_big_five_n",
+    "a_apego_ansiedad",
+    "a_apego_evitacion",
+    "a_necesidad_autonomia",
+    "a_flexibilidad",
+    "a_estilo_conflicto",
+    "a_interes_deporte",
+    "a_interes_viajes",
+    "a_interes_naturaleza",
+    "a_interes_videojuegos",
+    "a_interes_cine",
+    "a_interes_musica",
+    "a_interes_lectura",
+    "a_interes_tecnologia",
+    "a_interes_cultura",
+    "a_interes_gastronomia",
+    "a_interes_ocio_nocturno",
+    "a_interes_actividades_sociales",
+    "a_valor_familia",
+    "a_valor_carrera",
+    "a_valor_estabilidad",
+    "a_valor_aventura",
+    "a_valor_independencia",
+    "a_valor_crecimiento_personal",
+    "a_valor_situacion_economica",
+    "a_valor_vida_social",
+    "a_valor_salud",
+    "a_modelo_relacion",
+    "a_objetivo_relacional",
+    "a_deseo_hijos",
+    "a_actitud_matrimonio",
+    "a_ritmo_relacion",
+    "a_contacto_deseado",
+    "a_encuentros_deseados",
+    "a_independencia_deseada",
+    "a_limites_amistades",
+    "a_limites_tiempo_individual",
+    "a_privacidad_deseada",
+    "a_espacio_personal",
+    "a_integracion_familiar",
+    "a_movilidad_geografica",
+    "a_preferencia_rutina",
+    "a_centralidad_trabajo",
+    "a_frecuencia_ocio_nocturno",
+    "a_horario_vital",
+    "a_preferencia_mascotas",
+    "a_preferencia_edad_min",
+    "a_preferencia_edad_max",
+    "a_distancia_maxima_km",
+    "a_preferencia_hijos",
+    "a_preferencia_objetivo_relacional",
+    "a_preferencia_rutina_pareja",
+    "a_preferencia_ocio_nocturno_pareja",
+    "a_preferencia_valor_familia_pareja",
+    "consentimiento_b",
+    "respuesta_propia_b",
+    "mayor_edad_actual_b",
+    "satisfaccion_b",
+    "compromiso_b",
+    "confianza_b",
+    "atraccion_b_a",
+    "b_edad",
+    "b_zona",
+    "b_estudios",
+    "b_sector_profesional",
+    "b_situacion_laboral",
+    "b_big_five_o",
+    "b_big_five_c",
+    "b_big_five_e",
+    "b_big_five_a",
+    "b_big_five_n",
+    "b_apego_ansiedad",
+    "b_apego_evitacion",
+    "b_necesidad_autonomia",
+    "b_flexibilidad",
+    "b_estilo_conflicto",
+    "b_interes_deporte",
+    "b_interes_viajes",
+    "b_interes_naturaleza",
+    "b_interes_videojuegos",
+    "b_interes_cine",
+    "b_interes_musica",
+    "b_interes_lectura",
+    "b_interes_tecnologia",
+    "b_interes_cultura",
+    "b_interes_gastronomia",
+    "b_interes_ocio_nocturno",
+    "b_interes_actividades_sociales",
+    "b_valor_familia",
+    "b_valor_carrera",
+    "b_valor_estabilidad",
+    "b_valor_aventura",
+    "b_valor_independencia",
+    "b_valor_crecimiento_personal",
+    "b_valor_situacion_economica",
+    "b_valor_vida_social",
+    "b_valor_salud",
+    "b_modelo_relacion",
+    "b_objetivo_relacional",
+    "b_deseo_hijos",
+    "b_actitud_matrimonio",
+    "b_ritmo_relacion",
+    "b_contacto_deseado",
+    "b_encuentros_deseados",
+    "b_independencia_deseada",
+    "b_limites_amistades",
+    "b_limites_tiempo_individual",
+    "b_privacidad_deseada",
+    "b_espacio_personal",
+    "b_integracion_familiar",
+    "b_movilidad_geografica",
+    "b_preferencia_rutina",
+    "b_centralidad_trabajo",
+    "b_frecuencia_ocio_nocturno",
+    "b_horario_vital",
+    "b_preferencia_mascotas",
+    "b_preferencia_edad_min",
+    "b_preferencia_edad_max",
+    "b_distancia_maxima_km",
+    "b_preferencia_hijos",
+    "b_preferencia_objetivo_relacional",
+    "b_preferencia_rutina_pareja",
+    "b_preferencia_ocio_nocturno_pareja",
+    "b_preferencia_valor_familia_pareja",
+    "datos_completos",
+    "respuesta_valida"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string",
+      "x-role": "CONTROL",
+      "x-block": "identidad",
+      "description": ""
+    },
+    "person_a_id": {
+      "type": "string",
+      "x-role": "CONTROL",
+      "x-block": "identidad",
+      "description": ""
+    },
+    "person_b_id": {
+      "type": "string",
+      "x-role": "CONTROL",
+      "x-block": "identidad",
+      "description": ""
+    },
+    "fecha_medicion": {
+      "type": "string",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": "ISO 8601 YYYY-MM-DD"
+    },
+    "schema_version": {
+      "type": "string",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": "",
+      "enum": [
+        "0.1.1"
+      ]
+    },
+    "is_synthetic": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    },
+    "estado_relacion": {
+      "type": "string",
+      "x-role": "T1_VALIDATION",
+      "x-block": "resultado",
+      "description": "",
+      "enum": [
+        "actual",
+        "finalizada"
+      ]
+    },
+    "duracion_relacion_meses": {
+      "type": "number",
+      "x-role": "T1_VALIDATION",
+      "x-block": "resultado",
+      "description": "",
+      "minimum": 1,
+      "maximum": 1200
+    },
+    "referente_satisfaccion": {
+      "type": "string",
+      "x-role": "T1_VALIDATION",
+      "x-block": "resultado",
+      "description": "Desde el inicio hasta la respuesta o la ruptura. DEC-067.",
+      "enum": [
+        "relacion_completa"
+      ]
+    },
+    "distancia_aproximada_km": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "Distancia declarada al inicio; no inferir de zona",
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "calidad_relacion_0_100": {
+      "type": "number",
+      "x-role": "T1_TARGET",
+      "x-block": "resultado",
+      "description": "",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "consentimiento_a": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    },
+    "respuesta_propia_a": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    },
+    "mayor_edad_actual_a": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    },
+    "satisfaccion_a": {
+      "type": "number",
+      "x-role": "T1_TARGET",
+      "x-block": "resultado",
+      "description": "",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "compromiso_a": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T1_TARGET",
+      "x-block": "resultado",
+      "description": "",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confianza_a": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T1_TARGET",
+      "x-block": "resultado",
+      "description": "",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "atraccion_a_b": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "EXPERIMENTAL_VISUAL",
+      "x-block": "visual",
+      "description": "",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "a_edad": {
+      "type": "integer",
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "Edad al inicio requerida para verificar elegibilidad adulta provisional",
+      "minimum": 18,
+      "maximum": 100
+    },
+    "a_zona": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "enum": [
+        "misma_provincia",
+        "otra_provincia",
+        "extranjero",
+        null
+      ]
+    },
+    "a_estudios": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "enum": [
+        "basicos",
+        "secundaria",
+        "fp",
+        "universidad",
+        "posgrado",
+        "otros",
+        null
+      ]
+    },
+    "a_sector_profesional": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "enum": [
+        "servicios",
+        "industria",
+        "educacion",
+        "salud",
+        "tecnologia",
+        "administracion",
+        "otros",
+        "no_aplica",
+        null
+      ]
+    },
+    "a_situacion_laboral": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "enum": [
+        "estudia",
+        "trabaja",
+        "desempleo",
+        "jubilacion",
+        "cuidados",
+        "otra",
+        null
+      ]
+    },
+    "a_big_five_o": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_big_five_c": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_big_five_e": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_big_five_a": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_big_five_n": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_apego_ansiedad": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_apego_evitacion": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_necesidad_autonomia": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "autonomia",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_flexibilidad": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "flexibilidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_estilo_conflicto": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "conflicto",
+      "description": "",
+      "enum": [
+        "resolver_inmediatamente",
+        "tomar_distancia",
+        "negociar",
+        "evitar",
+        "mixto",
+        null
+      ]
+    },
+    "a_interes_deporte": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_viajes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_naturaleza": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_videojuegos": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_cine": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_musica": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_lectura": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_tecnologia": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_cultura": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_gastronomia": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_ocio_nocturno": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_interes_actividades_sociales": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_familia": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_carrera": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_estabilidad": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_aventura": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_independencia": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_crecimiento_personal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_situacion_economica": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_vida_social": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_valor_salud": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_modelo_relacion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "enum": [
+        "monogamia",
+        "abierta",
+        "otra_no_monogamia_consensuada",
+        "otro",
+        "sin_definir",
+        null
+      ]
+    },
+    "a_objetivo_relacional": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "enum": [
+        "estable",
+        "largo_plazo",
+        "sin_definir",
+        "otro",
+        null
+      ]
+    },
+    "a_deseo_hijos": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "enum": [
+        "si",
+        "no",
+        "indeciso",
+        null
+      ]
+    },
+    "a_actitud_matrimonio": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "enum": [
+        "a_favor",
+        "indiferente",
+        "en_contra",
+        "indeciso",
+        null
+      ]
+    },
+    "a_ritmo_relacion": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_contacto_deseado": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_encuentros_deseados": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_independencia_deseada": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_limites_amistades": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "limites",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_limites_tiempo_individual": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "limites",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_privacidad_deseada": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "limites",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_espacio_personal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "limites",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_integracion_familiar": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_movilidad_geografica": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_preferencia_rutina": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_centralidad_trabajo": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_frecuencia_ocio_nocturno": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_horario_vital": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "enum": [
+        "matutino",
+        "intermedio",
+        "nocturno",
+        "variable",
+        null
+      ]
+    },
+    "a_preferencia_mascotas": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "enum": [
+        "si",
+        "no",
+        "indiferente",
+        null
+      ]
+    },
+    "a_preferencia_edad_min": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 18,
+      "maximum": 100
+    },
+    "a_preferencia_edad_max": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 18,
+      "maximum": 100
+    },
+    "a_distancia_maxima_km": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "a_preferencia_hijos": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "enum": [
+        "si",
+        "no",
+        "indeciso",
+        "indiferente",
+        null
+      ]
+    },
+    "a_preferencia_objetivo_relacional": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "enum": [
+        "estable",
+        "largo_plazo",
+        "sin_definir",
+        "otro",
+        "indiferente",
+        null
+      ]
+    },
+    "a_preferencia_rutina_pareja": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_preferencia_ocio_nocturno_pareja": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "a_preferencia_valor_familia_pareja": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "consentimiento_b": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    },
+    "respuesta_propia_b": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    },
+    "mayor_edad_actual_b": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    },
+    "satisfaccion_b": {
+      "type": "number",
+      "x-role": "T1_TARGET",
+      "x-block": "resultado",
+      "description": "",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "compromiso_b": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T1_TARGET",
+      "x-block": "resultado",
+      "description": "",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confianza_b": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T1_TARGET",
+      "x-block": "resultado",
+      "description": "",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "atraccion_b_a": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "EXPERIMENTAL_VISUAL",
+      "x-block": "visual",
+      "description": "",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "b_edad": {
+      "type": "integer",
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "Edad al inicio requerida para verificar elegibilidad adulta provisional",
+      "minimum": 18,
+      "maximum": 100
+    },
+    "b_zona": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "enum": [
+        "misma_provincia",
+        "otra_provincia",
+        "extranjero",
+        null
+      ]
+    },
+    "b_estudios": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "enum": [
+        "basicos",
+        "secundaria",
+        "fp",
+        "universidad",
+        "posgrado",
+        "otros",
+        null
+      ]
+    },
+    "b_sector_profesional": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "enum": [
+        "servicios",
+        "industria",
+        "educacion",
+        "salud",
+        "tecnologia",
+        "administracion",
+        "otros",
+        "no_aplica",
+        null
+      ]
+    },
+    "b_situacion_laboral": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "contexto",
+      "description": "",
+      "enum": [
+        "estudia",
+        "trabaja",
+        "desempleo",
+        "jubilacion",
+        "cuidados",
+        "otra",
+        null
+      ]
+    },
+    "b_big_five_o": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_big_five_c": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_big_five_e": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_big_five_a": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_big_five_n": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "personalidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_apego_ansiedad": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_apego_evitacion": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "apego",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_necesidad_autonomia": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "autonomia",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_flexibilidad": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "flexibilidad",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_estilo_conflicto": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "conflicto",
+      "description": "",
+      "enum": [
+        "resolver_inmediatamente",
+        "tomar_distancia",
+        "negociar",
+        "evitar",
+        "mixto",
+        null
+      ]
+    },
+    "b_interes_deporte": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_viajes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_naturaleza": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_videojuegos": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_cine": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_musica": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_lectura": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_tecnologia": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_cultura": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_gastronomia": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_ocio_nocturno": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_interes_actividades_sociales": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "intereses",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_familia": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_carrera": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_estabilidad": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_aventura": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_independencia": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_crecimiento_personal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_situacion_economica": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_vida_social": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_valor_salud": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "valores",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_modelo_relacion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "enum": [
+        "monogamia",
+        "abierta",
+        "otra_no_monogamia_consensuada",
+        "otro",
+        "sin_definir",
+        null
+      ]
+    },
+    "b_objetivo_relacional": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "enum": [
+        "estable",
+        "largo_plazo",
+        "sin_definir",
+        "otro",
+        null
+      ]
+    },
+    "b_deseo_hijos": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "enum": [
+        "si",
+        "no",
+        "indeciso",
+        null
+      ]
+    },
+    "b_actitud_matrimonio": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "proyecto_vital",
+      "description": "",
+      "enum": [
+        "a_favor",
+        "indiferente",
+        "en_contra",
+        "indeciso",
+        null
+      ]
+    },
+    "b_ritmo_relacion": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_contacto_deseado": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_encuentros_deseados": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_independencia_deseada": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "expectativas",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_limites_amistades": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "limites",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_limites_tiempo_individual": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "limites",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_privacidad_deseada": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "limites",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_espacio_personal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "limites",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_integracion_familiar": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_movilidad_geografica": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_preferencia_rutina": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_centralidad_trabajo": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_frecuencia_ocio_nocturno": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_horario_vital": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "enum": [
+        "matutino",
+        "intermedio",
+        "nocturno",
+        "variable",
+        null
+      ]
+    },
+    "b_preferencia_mascotas": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "estilo_de_vida",
+      "description": "",
+      "enum": [
+        "si",
+        "no",
+        "indiferente",
+        null
+      ]
+    },
+    "b_preferencia_edad_min": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 18,
+      "maximum": 100
+    },
+    "b_preferencia_edad_max": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 18,
+      "maximum": 100
+    },
+    "b_distancia_maxima_km": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 20000
+    },
+    "b_preferencia_hijos": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "enum": [
+        "si",
+        "no",
+        "indeciso",
+        "indiferente",
+        null
+      ]
+    },
+    "b_preferencia_objetivo_relacional": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "",
+      "enum": [
+        "estable",
+        "largo_plazo",
+        "sin_definir",
+        "otro",
+        "indiferente",
+        null
+      ]
+    },
+    "b_preferencia_rutina_pareja": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_preferencia_ocio_nocturno_pareja": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "b_preferencia_valor_familia_pareja": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-role": "T0_RAW",
+      "x-block": "preferencias",
+      "description": "Autoinforme retrospectivo T0; null = no recuerda/no responde",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "datos_completos": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    },
+    "respuesta_valida": {
+      "type": "boolean",
+      "x-role": "CONTROL",
+      "x-block": "protocolo",
+      "description": ""
+    }
+  }
+}

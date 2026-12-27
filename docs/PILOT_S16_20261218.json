@@ -1,0 +1,100 @@
+{
+  "version": "2026-12-18",
+  "decisiones": [
+    "DEC-066",
+    "DEC-067"
+  ],
+  "referente_satisfaccion": "relacion_completa",
+  "instrumento": "RAS de Moral (2008) adaptada para el piloto",
+  "fuente": "https://dialnet.unirioja.es/descarga/articulo/2585639.pdf#page=6",
+  "bloque": "T1",
+  "predictor": false,
+  "requiere_s15": "Sí, puedo valorarla en su conjunto",
+  "blanco": null,
+  "items": [
+    {
+      "campo": "ras7_01",
+      "pregunta": "¿Qué tal atendía tu pareja tus necesidades?",
+      "opciones": {
+        "1": "1 · Mal",
+        "2": "2",
+        "3": "3 · Término medio",
+        "4": "4",
+        "5": "5 · Extremadamente bien"
+      },
+      "invertir_en_analisis": false
+    },
+    {
+      "campo": "ras7_02",
+      "pregunta": "En general, ¿cómo de satisfecho/a te sentías con tu relación?",
+      "opciones": {
+        "1": "1 · Insatisfecho/a",
+        "2": "2",
+        "3": "3 · Término medio",
+        "4": "4",
+        "5": "5 · Muy satisfecho/a"
+      },
+      "invertir_en_analisis": false
+    },
+    {
+      "campo": "ras7_03",
+      "pregunta": "¿Cómo valorabas a tu pareja en comparación con las parejas de otras personas?",
+      "opciones": {
+        "1": "1 · Mal",
+        "2": "2",
+        "3": "3 · Término medio",
+        "4": "4",
+        "5": "5 · Excelente"
+      },
+      "invertir_en_analisis": false
+    },
+    {
+      "campo": "ras7_04",
+      "pregunta": "¿Con qué frecuencia deseabas no haber empezado esa relación?",
+      "opciones": {
+        "1": "1 · Nunca",
+        "2": "2",
+        "3": "3 · Con frecuencia",
+        "4": "4",
+        "5": "5 · Muy frecuentemente"
+      },
+      "invertir_en_analisis": true
+    },
+    {
+      "campo": "ras7_05",
+      "pregunta": "¿Hasta qué punto cumplía la relación las expectativas que tenías al empezar?",
+      "opciones": {
+        "1": "1 · En absoluto",
+        "2": "2",
+        "3": "3 · Término medio",
+        "4": "4",
+        "5": "5 · Totalmente"
+      },
+      "invertir_en_analisis": false
+    },
+    {
+      "campo": "ras7_06",
+      "pregunta": "¿Cuánto amabas a tu pareja?",
+      "opciones": {
+        "1": "1 · Muy poco",
+        "2": "2",
+        "3": "3 · Término medio",
+        "4": "4",
+        "5": "5 · Mucho"
+      },
+      "invertir_en_analisis": false
+    },
+    {
+      "campo": "ras7_07",
+      "pregunta": "¿Cuántos problemas había en vuestra relación?",
+      "opciones": {
+        "1": "1 · Muy pocos",
+        "2": "2",
+        "3": "3 · Lo normal",
+        "4": "4",
+        "5": "5 · Muchos"
+      },
+      "invertir_en_analisis": true
+    }
+  ]
+}

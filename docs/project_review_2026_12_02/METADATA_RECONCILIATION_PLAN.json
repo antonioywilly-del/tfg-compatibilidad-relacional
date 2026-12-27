@@ -1,0 +1,1685 @@
+{
+  "date": "2026-12-02",
+  "scope": "metadata only",
+  "planned_actions": [
+    {
+      "db": "Modelos TFG",
+      "id": "3ea512f7b51281419948d6da92a80e3f",
+      "title": "Ridge — sintético RAW + PAIR",
+      "order": null,
+      "before": {
+        "Notas": "Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica."
+      },
+      "properties": {
+        "Notas": "Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica.\n\n02-12-2026 — Alcance de esta ficha: SOLO prueba sintética de ingeniería v0.1, con Q armónica y contrato históricos; no evidencia empírica sobre personas ni comparación con el Q/SEM propuesto. Estado y métricas se conservan íntegros, sin entrenamiento nuevo. Para evaluación real faltan banco/protocolo, contrato migrado, Q defendible y datos/particiones por personas viables. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ]
+    },
+    {
+      "db": "Modelos TFG",
+      "id": "3ea512f7b5128146871ce660516e2d2d",
+      "title": "Dummy Regressor — sintético RAW + PAIR",
+      "order": null,
+      "before": {
+        "Notas": "Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica."
+      },
+      "properties": {
+        "Notas": "Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica.\n\n02-12-2026 — Alcance de esta ficha: SOLO prueba sintética de ingeniería v0.1, con Q armónica y contrato históricos; no evidencia empírica sobre personas ni comparación con el Q/SEM propuesto. Estado y métricas se conservan íntegros, sin entrenamiento nuevo. Para evaluación real faltan banco/protocolo, contrato migrado, Q defendible y datos/particiones por personas viables. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ]
+    },
+    {
+      "db": "Modelos TFG",
+      "id": "3ea512f7b51281499f9acc8f468a7b1f",
+      "title": "Gradient Boosting — sintético RAW + PAIR",
+      "order": null,
+      "before": {
+        "Notas": "Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica."
+      },
+      "properties": {
+        "Notas": "Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica.\n\n02-12-2026 — Alcance de esta ficha: SOLO prueba sintética de ingeniería v0.1, con Q armónica y contrato históricos; no evidencia empírica sobre personas ni comparación con el Q/SEM propuesto. Estado y métricas se conservan íntegros, sin entrenamiento nuevo. Para evaluación real faltan banco/protocolo, contrato migrado, Q defendible y datos/particiones por personas viables. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ]
+    },
+    {
+      "db": "Modelos TFG",
+      "id": "3ea512f7b51281c48b9dcb2bfa02d76a",
+      "title": "Random Forest — sintético RAW + PAIR",
+      "order": null,
+      "before": {
+        "Notas": "Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica."
+      },
+      "properties": {
+        "Notas": "Solo verificación de ingeniería. Métricas OOF de cinco folds person-disjoint; simetría A/B. No hay commit registrado ni conclusión científica.\n\n02-12-2026 — Alcance de esta ficha: SOLO prueba sintética de ingeniería v0.1, con Q armónica y contrato históricos; no evidencia empírica sobre personas ni comparación con el Q/SEM propuesto. Estado y métricas se conservan íntegros, sin entrenamiento nuevo. Para evaluación real faltan banco/protocolo, contrato migrado, Q defendible y datos/particiones por personas viables. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Precisar prueba sintética y vigencia del contrato, preservar métricas/estado"
+      ]
+    },
+    {
+      "db": "Variables Dataset",
+      "id": "3ea512f7b51281cfafb8dcc3855e8fc7",
+      "title": "b\\_big\\_five\\_n",
+      "order": null,
+      "before": {
+        "Notas": "Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). "
+      },
+      "properties": {
+        "Notas": "Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). \n\n02-12-2026 — DEC-036: dirección vigente TIPI-SPA de 10 ítems/persona, copia v2 documentada en F1.19. TIPI puntúa estabilidad emocional ES; este campo legado n representa emocionalidad negativa/neuroticismo, orientación opuesta. Conversión propuesta: N=8−ES en 1–7; normalizada N01=1−(ES−1)/6. No asignar ES directamente a n. Adaptación T0 anterior al inicio, omisiones, etiquetas y migración siguen pendientes; no se cambian nombre, rango, scoring activo o Estado. <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">F1.19 — Pool y selección de ítems</mention>"
+      },
+      "reason": [
+        "Orientación opuesta ES/N y migración pendiente, sin alterar contrato"
+      ]
+    },
+    {
+      "db": "Variables Dataset",
+      "id": "3ea512f7b512812e9c15f9ed8e4aa906",
+      "title": "duracion\\_relacion\\_meses",
+      "order": null,
+      "before": {
+        "Descripción": "Campo duracion\\_relacion\\_meses del contrato local v0.1; definición pendiente de validar cuando corresponda.",
+        "Notas": "Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). "
+      },
+      "properties": {
+        "Descripción": "Duración posterior como metadato de validación T1, excluida de X. El contrato v0.1 conserva su mínimo histórico; elegibilidad real requiere migración al criterio confirmado de tres meses.",
+        "Notas": "Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). \n\n02-12-2026 — DEC-039 confirmado el 23-11: mínimo tres meses de relación y, si finalizó, ruptura como máximo doce meses antes de CADA respuesta. El mínimo técnico de 1 de v0.1 es legado y no aplicable para admitir datos reales. El rango/validador de esta ficha no se modifica por esta corrección documental. Meses naturales, fronteras y rangos de fechas siguen como propuestas F1.20 por formalizar. <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">F1.20 — Ventana T1 y elegibilidad</mention>"
+      },
+      "reason": [
+        "Mínimo de 1 legado frente a mínimo de 3 confirmado; plazo de 12 meses por respuesta"
+      ]
+    },
+    {
+      "db": "Variables Dataset",
+      "id": "3ea512f7b51281acb7dbd86f5f278e29",
+      "title": "a\\_big\\_five\\_n",
+      "order": null,
+      "before": {
+        "Notas": "Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). "
+      },
+      "properties": {
+        "Notas": "Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). \n\n02-12-2026 — DEC-036: dirección vigente TIPI-SPA de 10 ítems/persona, copia v2 documentada en F1.19. TIPI puntúa estabilidad emocional ES; este campo legado n representa emocionalidad negativa/neuroticismo, orientación opuesta. Conversión propuesta: N=8−ES en 1–7; normalizada N01=1−(ES−1)/6. No asignar ES directamente a n. Adaptación T0 anterior al inicio, omisiones, etiquetas y migración siguen pendientes; no se cambian nombre, rango, scoring activo o Estado. <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">F1.19 — Pool y selección de ítems</mention>"
+      },
+      "reason": [
+        "Orientación opuesta ES/N y migración pendiente, sin alterar contrato"
+      ]
+    },
+    {
+      "db": "Variables Dataset",
+      "id": "3ea512f7b51281c48b4ceb005f6c946e",
+      "title": "ventana\\_t1",
+      "order": null,
+      "before": {
+        "Descripción": "Campo ventana\\_t1 del contrato local v0.1; definición pendiente de validar cuando corresponda.",
+        "Notas": "Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). "
+      },
+      "properties": {
+        "Descripción": "Enum de ventana T1 del contrato legado v0.1, conservado para trazabilidad; insuficiente para aplicar la propuesta temporal y sus metadatos nuevos.",
+        "Notas": "Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py). \n\n02-12-2026 — PROV-005: el investigador seleccionó el 01-12 como PROPUESTA DE TRABAJO los últimos treinta días hasta R0 común previo a cualquier T1, o ruptura E. El enum legado actual/ultimo_mes_pre_ruptura no acredita tarjeta común, límites, precisión, episodio o fecha de cada respuesta. Protocolo global/compatibilidad RAS/Q por formalizar; no se cambia aquí el enum, validador o contrato. <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">F1.20 — Ventana T1 y elegibilidad</mention>"
+      },
+      "reason": [
+        "Enum legado separado de propuesta seleccionada y metadatos pendientes"
+      ]
+    },
+    {
+      "db": "Variables Dataset",
+      "id": "3ea512f7b51281e992b5fc1ae034cf89",
+      "title": "calidad\\_relacion\\_0\\_100",
+      "order": null,
+      "before": {
+        "Descripción": "Campo calidad\\_relacion\\_0\\_100 del contrato local v0.1; definición pendiente de validar cuando corresponda.",
+        "Notas": "\\<p><br />Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py).<br />\\</p><br /><br />26-10-2026: F1.05 distingue fórmula operativa de propuesta documental. El contrato v0.1 conserva Q armónica; se propone A si se acuerda satisfacción media bilateral y H/G/mínimo como sensibilidad. PROV-001 sigue abierta; no cambia clase, rango, target activo ni validador. Informe: <mention url=\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\">Informe F1.05 — Definición y alternativas del target Q</mention>. Decisión provisional: <mention url=\"https://app.notion.com/p/405512f7b51281e7b49dca345f305814\">PROV-001</mention>"
+      },
+      "properties": {
+        "Descripción": "Identificador TARGET del contrato legado v0.1: Q armónica 0–100. Conservado para trazabilidad de ingeniería; no define el nuevo resultado real bajo la dirección SEM.",
+        "Notas": "VIGENCIA 02-12-2026: DEC-035 encarga desarrollar SEM con satisfacción bilateral T1; F1.18 propone un componente compartido y calibración fuera de muestra, aún no implementados/ratificados con datos reales. A/H/G/mínimo son antecedentes o comparadores; H solo sigue operativa en el legado sintético v0.1. El nombre/rango/clase/estado técnicos de esta ficha se conservan; no convierten un score latente en 0–100 o probabilidad ni habilitan recogida real. <mention url=\"https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f\">F1.18 — Modelo de medida SEM</mention>; <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>\n\nHISTORIAL CONSERVADO:\n\\<p><br />Solo metadatos; no se almacenan respuestas de participantes. Fuente técnica: src/tfg/data/[schema.py](http://schema.py).<br />\\</p><br /><br />26-10-2026: F1.05 distingue fórmula operativa de propuesta documental. El contrato v0.1 conserva Q armónica; se propone A si se acuerda satisfacción media bilateral y H/G/mínimo como sensibilidad. PROV-001 sigue abierta; no cambia clase, rango, target activo ni validador. Informe: <mention url=\"https://app.notion.com/p/405512f7b51281b0a67dcf0870346a66\">Informe F1.05 — Definición y alternativas del target Q</mention>. Decisión provisional: <mention url=\"https://app.notion.com/p/405512f7b51281e7b49dca345f305814\">PROV-001</mention>"
+      },
+      "reason": [
+        "Target armónico 0–100 identificado como legado; dirección SEM no implementada"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281088390f47a6c4a07a8",
+      "title": "EXP-008",
+      "order": null,
+      "before": {
+        "Resultados": "No ejecutado.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "No ejecutado.\n\n02-12-2026 — No se registra ejecución científica ni implementación validada de este experimento en esta actualización. Fusión/pesos, datos y relevancia independiente pendientes. No validar ranking con los mismos scores usados para construirlo; atracción recíproca y satisfacción posterior son resultados distintos.",
+        "Conclusión": "Sin conclusión científica sobre personas. Fusión/pesos, datos y relevancia independiente pendientes. No validar ranking con los mismos scores usados para construirlo; atracción recíproca y satisfacción posterior son resultados distintos. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281608a79d58b901199df",
+      "title": "EXP-005",
+      "order": null,
+      "before": {
+        "Resultados": "Existen diagnósticos sintéticos de integración. Análisis real pendiente.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "Existen diagnósticos sintéticos de integración. Análisis real pendiente.\n\n02-12-2026 — La evidencia registrada es de integración/ingeniería sintética legado; no se ejecutó aquí evaluación con participantes. T1 de treinta días es propuesta de trabajo elegida el 1-12: etapa reciente en vigentes frente a terminal en finalizadas. Igual longitud no prueba comparabilidad o invariancia; revisar estado al anclar/al responder antes de agrupar.",
+        "Conclusión": "Sin conclusión científica sobre personas. T1 de treinta días es propuesta de trabajo elegida el 1-12: etapa reciente en vigentes frente a terminal en finalizadas. Igual longitud no prueba comparabilidad o invariancia; revisar estado al anclar/al responder antes de agrupar. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281a0ab2dd1ced7bc9a3c",
+      "title": "EXP-006",
+      "order": null,
+      "before": {
+        "Resultados": "Existen diagnósticos sintéticos de integración. Análisis real pendiente.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "Existen diagnósticos sintéticos de integración. Análisis real pendiente.\n\n02-12-2026 — La evidencia registrada es de integración/ingeniería sintética legado; no se ejecutó aquí evaluación con participantes. Duración mínima de 3 meses y ruptura máxima de 12 por respuesta son criterios confirmados; duración es T1 de validación, nunca predictor. Análisis por duración depende de N y reglas previas, sin inferencia causal automática.",
+        "Conclusión": "Sin conclusión científica sobre personas. Duración mínima de 3 meses y ruptura máxima de 12 por respuesta son criterios confirmados; duración es T1 de validación, nunca predictor. Análisis por duración depende de N y reglas previas, sin inferencia causal automática. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281a89a2efdcddb83f087",
+      "title": "EXP-001",
+      "order": null,
+      "before": {
+        "Resultados": "Infraestructura verificada con sintéticos en la iteración 001. No son resultados científicos del experimento real.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "Infraestructura verificada con sintéticos en la iteración 001. No son resultados científicos del experimento real.\n\n02-12-2026 — La evidencia registrada es de integración/ingeniería sintética legado; no se ejecutó aquí evaluación con participantes. Evaluación real de perfiles T0 reconstruidos frente al Q que se ratifique pendiente; calibrador y selección dentro de train y tamaño por componentes por comprobar. No demuestra transferencia a desconocidos.",
+        "Conclusión": "Sin conclusión científica sobre personas. Evaluación real de perfiles T0 reconstruidos frente al Q que se ratifique pendiente; calibrador y selección dentro de train y tamaño por componentes por comprobar. No demuestra transferencia a desconocidos. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281a9b43cd63bdf4ff354",
+      "title": "EXP-004",
+      "order": null,
+      "before": {
+        "Resultados": "Existen diagnósticos sintéticos de integración. Análisis real pendiente.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "Existen diagnósticos sintéticos de integración. Análisis real pendiente.\n\n02-12-2026 — La evidencia registrada es de integración/ingeniería sintética legado; no se ejecutó aquí evaluación con participantes. Análisis real por edad/generación pendiente y condicionado a N/componentes y privacidad; no promete potencia, representatividad o separación causal edad/cohorte/duración.",
+        "Conclusión": "Sin conclusión científica sobre personas. Análisis real por edad/generación pendiente y condicionado a N/componentes y privacidad; no promete potencia, representatividad o separación causal edad/cohorte/duración. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281c0829af4cccdf57b23",
+      "title": "EXP-002",
+      "order": null,
+      "before": {
+        "Resultados": "Infraestructura verificada con sintéticos en la iteración 001. No son resultados científicos del experimento real.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "Infraestructura verificada con sintéticos en la iteración 001. No son resultados científicos del experimento real.\n\n02-12-2026 — La evidencia registrada es de integración/ingeniería sintética legado; no se ejecutó aquí evaluación con participantes. RAW/PAIR se compararán con misma población, particiones y Q_ref; derivados solo desde T0 disponible. La reducción de ítems no puede recibir features de preguntas retiradas.",
+        "Conclusión": "Sin conclusión científica sobre personas. RAW/PAIR se compararán con misma población, particiones y Q_ref; derivados solo desde T0 disponible. La reducción de ítems no puede recibir features de preguntas retiradas. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281d8869fec01bfcecb93",
+      "title": "EXP-009",
+      "order": null,
+      "before": {
+        "Resultados": "No ejecutado.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "No ejecutado.\n\n02-12-2026 — No se registra ejecución científica ni implementación validada de este experimento en esta actualización. Concretar tareas separadas de ranking, recuperación Hopfield y asignación/matching; el comparador genético de DEC-043 sigue por especificar. Requiere mismos candidatos/señales, etiquetas o objetivo independiente y presupuesto comparable; no se presupone ventaja.",
+        "Conclusión": "Sin conclusión científica sobre personas. Concretar tareas separadas de ranking, recuperación Hopfield y asignación/matching; el comparador genético de DEC-043 sigue por especificar. Requiere mismos candidatos/señales, etiquetas o objetivo independiente y presupuesto comparable; no se presupone ventaja. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281e783d1d2dc1543744a",
+      "title": "EXP-003",
+      "order": null,
+      "before": {
+        "Resultados": "Infraestructura verificada con sintéticos en la iteración 001. No son resultados científicos del experimento real.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "Infraestructura verificada con sintéticos en la iteración 001. No son resultados científicos del experimento real.\n\n02-12-2026 — La evidencia registrada es de integración/ingeniería sintética legado; no se ejecutó aquí evaluación con participantes. Ablaciones reales pendientes con mismo Q_ref y población; no seleccionar bloques/target con test ni interpretar las métricas sintéticas como aporte humano validado.",
+        "Conclusión": "Sin conclusión científica sobre personas. Ablaciones reales pendientes con mismo Q_ref y población; no seleccionar bloques/target con test ni interpretar las métricas sintéticas como aporte humano validado. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Experimentos TFG",
+      "id": "3ea512f7b51281ee8078cbe4f61f6fac",
+      "title": "EXP-007",
+      "order": null,
+      "before": {
+        "Resultados": "No ejecutado.",
+        "Conclusión": "No hay conclusión científica todavía."
+      },
+      "properties": {
+        "Resultados": "No ejecutado.\n\n02-12-2026 — No se registra ejecución científica ni implementación validada de este experimento en esta actualización. Protocolo visual, consentimiento específico, etiquetas dirigidas A→B/B→A, datos y presupuesto de comparación pendientes. El consentimiento tabular no autoriza fotos o valoraciones; CNN y transferencia no están validadas por esta ficha.",
+        "Conclusión": "Sin conclusión científica sobre personas. Protocolo visual, consentimiento específico, etiquetas dirigidas A→B/B→A, datos y presupuesto de comparación pendientes. El consentimiento tabular no autoriza fotos o valoraciones; CNN y transferencia no están validadas por esta ficha. DEC-042 difiere concreción de complementarios sin eliminarlos del anteproyecto; esta reconciliación no cambia Estado, métricas o presupuesto. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>"
+      },
+      "reason": [
+        "Evidencia sintética frente a evaluación real, condiciones y límites por experimento"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128101a227e9fcf8ccd7d9",
+      "title": "Persona A — Consentimiento informado individual",
+      "order": 1,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Notas": "La negativa termina inclusión. Completar información institucional antes de publicar."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Notas": "La negativa termina inclusión. Completar información institucional antes de publicar.\n\n02-12-2026 — Consentimiento individual todavía en diseño: cotejar información, versión, acreditación, privacidad y retirada con el IP y el cauce institucional actual antes de usarlo con personas. El paquete del 24-11 es una instantánea; esta ficha no acredita envío o dictamen favorable."
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128105ad50fac0f6891ce3",
+      "title": "Persona B — ¿Cuánta independencia deseabas mantener dentro de la pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 63,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128109a0fad7670772eca1",
+      "title": "Persona A — ¿Qué disposición tenías a cambiar de localidad por un proyecto de pareja? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 30,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512810abb4ed24f14a5f426",
+      "title": "¿La relación continúa actualmente o ha finalizado?",
+      "order": 83,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Notas": "T1\\_VALIDATION; nunca predictor."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Notas": "T1\\_VALIDATION; nunca predictor.\n\n02-12-2026 — Distinguir estado en la referencia temporal y al responder. Si termina después de R0 o entre respuestas, conservar la ventana común previa y marcar revisión; no combinar periodos diferentes. Esta pregunta única de diseño legado no recoge todavía todos los metadatos de F1.20. <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">F1.20 — Ventana T1 y elegibilidad</mention>"
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281179a13d78c17b80ca6",
+      "title": "Persona B — ¿Cuál era tu situación laboral principal?",
+      "order": 48,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512811eade4e1c46b50f873",
+      "title": "Persona A — ¿Vivías en la provincia de referencia del estudio, otra provincia o en el extranjero? (fijar provincia antes del piloto)",
+      "order": 6,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512811eb157da3680a8a153",
+      "title": "Persona B — ¿Deseabas tener hijos en algún momento?",
+      "order": 58,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512812898ecd628bf93dbec",
+      "title": "Persona B — ¿Cuánta participación de las familias deseabas en la vida de pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 68,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512812e8cf8dd56ef646008",
+      "title": "Persona A — Bloque Big Five: instrumento español pendiente de elegir y validar",
+      "order": 10,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Faltan ítems, versión española, instrucciones y scoring; este registro describe el bloque, no una escala lista para administrar.",
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Pregunta": "Persona A — Bloque Big Five: instrumento español pendiente de elegir y validar",
+        "Escala": "Candidatos provisionales; no introducir una autocalificación única por rasgo."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. TIPI-SPA de 10 ítems es la dirección vigente; no una autocalificación única por rasgo. La copia v2 y su clave se documentaron, pero aplicar recuerdo T0 y las reglas de omisión del TFG no hereda validación retrospectiva. Conservar dominios separados y orientación estabilidad emocional/neuroticismo; migración al formulario real pendiente. <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">F1.19 — Pool y selección de ítems</mention>",
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Pregunta": "Persona A — Personalidad TIPI-SPA de 10 ítems: adaptación retrospectiva T0 pendiente",
+        "Escala": "Dirección confirmada DEC-036: TIPI-SPA v2, diez ítems por persona y veinte por díada. Copia y clave documentadas en F1.19; etiquetas españolas de respuesta e instrucciones retrospectivas/omisiones por formalizar antes de administrar."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas",
+        "Vigencia y condición de diseño legado",
+        "TIPI10 por persona, sin selección o validación retrospectiva inventadas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128131a4e7fbb703125add",
+      "title": "Persona B — ¿Cuánta privacidad deseabas mantener en comunicaciones personales? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 66,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281359a15efc35f69af72",
+      "title": "Persona B — Antes de esta relación, ante desacuerdos cercanos, ¿cuál solía ser tu primera respuesta? No pienses en conflictos ocurridos con esta pareja.",
+      "order": 53,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128135ad27d9df0e5a2f63",
+      "title": "Persona A — ¿Con qué facilidad te adaptabas a cambios de planes? (1 mucha dificultad; 3 intermedia; 5 mucha facilidad)",
+      "order": 13,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128136b514ed3d8512baa3",
+      "title": "Persona A — ¿Qué patrón de actividad diaria describía mejor tus horarios habituales?",
+      "order": 34,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512813795aee27cc1aeee01",
+      "title": "Persona B — ¿Qué edad tenías al empezar la relación? (años cumplidos)",
+      "order": 44,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128137bd47d47007378264",
+      "title": "Persona B — ¿Qué importancia deseabas que otra persona diera a la familia? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 82,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512813cab83e96d706214d5",
+      "title": "Persona A — ¿Cuánta preferencia por una rutina previsible deseabas en otra persona? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 41,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128146a783f30b611a250a",
+      "title": "Persona B — ¿Qué importancia tenía disponer de tiempo a solas? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 65,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128149b962f5030518f4cc",
+      "title": "Persona A — ¿Cuánto contacto remoto deseabas? (1 menos de semanal; 2 semanal; 3 varios días/semana; 4 diario; 5 varias veces/día)",
+      "order": 22,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512814dbee0e7820a7ab379",
+      "title": "Persona A — ¿Querías convivir con mascotas?",
+      "order": 35,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512814f85b1ed432d2e8f5a",
+      "title": "Persona A — ¿Cuál era el nivel más alto de estudios que habías completado?",
+      "order": 7,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128153a5d7f228bb704eb4",
+      "title": "Persona A — ¿Cuál era la edad mínima que preferías para una posible pareja adulta?",
+      "order": 36,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281569e5ef05e8d8e9669",
+      "title": "Persona B — ¿Qué disposición tenías a cambiar de localidad por un proyecto de pareja? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 69,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281578a37cded1d5ae29d",
+      "title": "Persona A — ¿Qué modelo de relación deseabas al inicio? Abierta es una categoría específica; otra no monogamia consensuada evita doble selección.",
+      "order": 17,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128158b521de3a3cf0ec57",
+      "title": "Persona A — Al comenzar, ¿qué actividades te interesaban?",
+      "order": 15,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512815cad25c9ae0fac7e1f",
+      "title": "Persona B — Consentimiento informado individual",
+      "order": 3,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Notas": "La negativa termina inclusión. Completar información institucional antes de publicar."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Notas": "La negativa termina inclusión. Completar información institucional antes de publicar.\n\n02-12-2026 — Consentimiento individual todavía en diseño: cotejar información, versión, acreditación, privacidad y retirada con el IP y el cauce institucional actual antes de usarlo con personas. El paquete del 24-11 es una instantánea; esta ficha no acredita envío o dictamen favorable."
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512815d928fc8b326dafaa2",
+      "title": "Persona A — ¿Qué distancia máxima aproximada entre residencias aceptarías al iniciar una relación? (km; no responde si no puedes concretarlo)",
+      "order": 38,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512815e98aad07fdd220157",
+      "title": "Persona A — ¿Qué importancia tenía conservar tus amistades propias? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 25,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128162acc3cfdf7438c7a9",
+      "title": "Persona B — ¿Cuál era la edad mínima que preferías para una posible pareja adulta?",
+      "order": 75,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128165a7cee19dcc20aaad",
+      "title": "Persona B — ¿Tienes 18 años o más?",
+      "order": 4,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Pregunta": "Persona B — ¿Tienes 18 años o más?",
+        "Notas": "Restricción adulta provisional del protocolo."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Pregunta": "Persona B — ¿Tenías 18 años o más al inicio de la relación y los tienes al responder?",
+        "Notas": "Criterio confirmado por el investigador el 24-11-2026, DEC-044: 18 años o más al inicio de la relación Y al responder, incluidos los 18 exactos. El Estado de esta ficha corresponde a una pregunta de diseño legado; la edad no sigue siendo una decisión provisional. No exige fecha de nacimiento o DNI. Implementación, comprensión y acreditación del flujo pendientes."
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado",
+        "Mayoría de edad en ambos momentos ya confirmada"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512816b8d67e3670ec232c8",
+      "title": "Persona A — ¿Qué objetivo describía mejor lo que buscabas? Estable sin horizonte definido; largo plazo con intención de continuidad; sin definir; otro.",
+      "order": 18,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512816f8e81caa3e19dad9a",
+      "title": "Persona B — ¿Con qué frecuencia salías por ocio nocturno? (1 nunca; 2 menos de mensual; 3 mensual; 4 semanal; 5 varias veces/semana)",
+      "order": 72,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281728461dcd2e953b8b8",
+      "title": "Persona B — ¿Qué objetivo describía mejor lo que buscabas? Estable sin horizonte definido; largo plazo con intención de continuidad; sin definir; otro.",
+      "order": 57,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128178858ad2ded45a750b",
+      "title": "Persona A — ¿En qué sector desarrollabas tu actividad principal?",
+      "order": 8,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512817bb449e6cd822c2312",
+      "title": "Persona B — En general, ¿cuánta necesidad tenías de tomar tus propias decisiones? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 51,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512817c828ed95ec775a6f6",
+      "title": "Persona B — ¿Qué importancia tenía conservar tus amistades propias? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 64,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512817cb26ecfd6ef119c40",
+      "title": "Persona B — ¿Vivías en la provincia de referencia del estudio, otra provincia o en el extranjero? (fijar provincia antes del piloto)",
+      "order": 45,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512817dadacc233851d46fa",
+      "title": "¿Cuántos meses duró o lleva durando aproximadamente?",
+      "order": 84,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Notas": "Mínimo un mes; no implica calidad. T1\\_VALIDATION, nunca predictor."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Notas": "Criterio confirmado por el investigador el 23-11-2026, DEC-039: duración mínima de tres meses; si finalizó, máximo doce meses desde la ruptura en la fecha real de CADA respuesta. Sustituye el mínimo histórico de un mes. T1_VALIDATION, nunca predictor; duración no equivale a calidad. Cómputo por meses naturales, fechas aproximadas/episodios y casos límite son propuestas operativas F1.20 por formalizar. Diseño legado; no migración activa del contrato. <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">F1.20 — Ventana T1 y elegibilidad</mention>"
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado",
+        "Mínimo de 3 y máximo de 12 confirmados, separados de ventana T1"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512817f8dd0f02eb91bccbd",
+      "title": "Persona A — Al comenzar, ¿qué importancia tenía para ti cada uno de estos valores?",
+      "order": 16,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512817f9066e2bb3ef1c945",
+      "title": "Persona A — ¿Con qué frecuencia preferías que tu pareja saliera por ocio nocturno? (1 nunca; 2 menos de mensual; 3 mensual; 4 semanal; 5 varias veces/semana)",
+      "order": 42,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128184bda3e0af51d779b3",
+      "title": "Persona A — ¿Con qué frecuencia salías por ocio nocturno? (1 nunca; 2 menos de mensual; 3 mensual; 4 semanal; 5 varias veces/semana)",
+      "order": 33,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281859c5cf934a1721c8d",
+      "title": "Persona A — ¿Cuánta independencia deseabas mantener dentro de la pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 24,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128185be68cc28e73198c3",
+      "title": "Persona B — ¿Qué modelo de relación deseabas al inicio? Abierta es una categoría específica; otra no monogamia consensuada evita doble selección.",
+      "order": 56,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128186875ceff5e2c19738",
+      "title": "Persona A — Satisfacción relacional individual",
+      "order": 86,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Escala": "CSI-4/RAS u otra por decidir; normalización tras scoring.",
+        "Notas": "T1. No consensuar. Ventana actual/finalizada pendiente de cerrar; no imputar la respuesta del otro."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Escala": "Dirección DEC-037: línea española RAS de siete ítems. Copia íntegra, orden, rango/anclajes, clave y omisiones todavía pendientes de cierre; no normalizar automáticamente a 0–100 ni combinar versiones.",
+        "Notas": "T1: cada miembro informa solo de su propia satisfacción, de forma independiente y sin consenso; no imputar la respuesta del otro. El 01-12-2026 el investigador eligió como PROPUESTA DE TRABAJO los últimos treinta días de relación: hasta R0 común, fijado antes de cualquier respuesta T1, si vigente; o hasta la ruptura E si finalizada. No equivale a protocolo ratificado, adaptación RAS validada ni comparabilidad de etapas. Formalizar copia/instrucciones, extremos, fechas aproximadas, episodios y cambios de estado. Q sigue la dirección SEM, no una fórmula o normalización aprobada. <mention url=\"https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f\">F1.18 — Modelo de medida SEM</mention>; <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">F1.20 — Ventana T1 y elegibilidad</mention>"
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado",
+        "RAS7 como línea vigente y treinta días como propuesta elegida"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512818a9962db7a0690b77f",
+      "title": "Persona A — Bloque de apego global: ansiedad y evitación anteriores a esta relación",
+      "order": 11,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Faltan ítems, versión española, instrucciones y scoring; este registro describe el bloque, no una escala lista para administrar.",
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Pregunta": "Persona A — Bloque de apego global: ansiedad y evitación anteriores a esta relación",
+        "Escala": "Instrumento breve español pendiente; evitar apego a esta pareja desarrollado en T1."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. ECR-12 romántico es candidatura documentada; ECR-RS general es una alternativa de referente distinto, no una versión intercambiable. Evitar describir el apego a esta pareja aprendido después del inicio. La evidencia chilena no valida por sí sola el recuerdo T0 en España. Diseño de bloque, no instrumento listo. <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">F1.19 — Pool y selección de ítems</mention>",
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Pregunta": "Persona A — Apego previo: ECR-12 candidato; referente e instrucciones por cerrar",
+        "Escala": "Candidata: Spanish ECR-12 de 2020, orden cotejado en 2023; doce ítems y dos dimensiones, ansiedad/evitación. Copia, referente, condiciones de uso e instrucciones antes del inicio por ratificar; no escala definitiva elegida."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas",
+        "Vigencia y condición de diseño legado",
+        "Candidatura de apego y referente no definitivo"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b5128198bcbdeede5351de41",
+      "title": "Persona B — Satisfacción relacional individual",
+      "order": 88,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Escala": "CSI-4/RAS u otra por decidir; normalización tras scoring.",
+        "Notas": "T1. No consensuar. Ventana actual/finalizada pendiente de cerrar; no imputar la respuesta del otro."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Escala": "Dirección DEC-037: línea española RAS de siete ítems. Copia íntegra, orden, rango/anclajes, clave y omisiones todavía pendientes de cierre; no normalizar automáticamente a 0–100 ni combinar versiones.",
+        "Notas": "T1: cada miembro informa solo de su propia satisfacción, de forma independiente y sin consenso; no imputar la respuesta del otro. El 01-12-2026 el investigador eligió como PROPUESTA DE TRABAJO los últimos treinta días de relación: hasta R0 común, fijado antes de cualquier respuesta T1, si vigente; o hasta la ruptura E si finalizada. No equivale a protocolo ratificado, adaptación RAS validada ni comparabilidad de etapas. Formalizar copia/instrucciones, extremos, fechas aproximadas, episodios y cambios de estado. Q sigue la dirección SEM, no una fórmula o normalización aprobada. <mention url=\"https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f\">F1.18 — Modelo de medida SEM</mention>; <mention url=\"https://app.notion.com/p/429512f7b51281cc9864d50cbd212417\">F1.20 — Ventana T1 y elegibilidad</mention>"
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado",
+        "RAS7 como línea vigente y treinta días como propuesta elegida"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281998e61df9005a8a306",
+      "title": "Persona B — ¿A qué ritmo deseabas avanzar en compromiso? (1 muy lentamente; 3 intermedio; 5 muy rápidamente)",
+      "order": 60,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512819ba3d7f6b6acfb4585",
+      "title": "Persona B — ¿Qué distancia máxima aproximada entre residencias aceptarías al iniciar una relación? (km; no responde si no puedes concretarlo)",
+      "order": 77,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512819bb3fac12402cd2538",
+      "title": "Persona A — ¿Cuál era la edad máxima que preferías para una posible pareja adulta?",
+      "order": 37,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512819db90dfa447f857f3c",
+      "title": "Persona B — ¿Cuánta preferencia por una rutina previsible deseabas en otra persona? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 80,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b512819f962bcdf498aa9e63",
+      "title": "Persona A — ¿Cuál era tu situación laboral principal?",
+      "order": 9,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281a38668f0f1f988a65a",
+      "title": "Persona A — Antes de esta relación, ante desacuerdos cercanos, ¿cuál solía ser tu primera respuesta? No pienses en conflictos ocurridos con esta pareja.",
+      "order": 14,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281a39701f26e625c4d43",
+      "title": "Persona A — En general, ¿cuánta necesidad tenías de tomar tus propias decisiones? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 12,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281a3b86fc930bc9243bb",
+      "title": "Persona A — ¿Qué importancia deseabas que otra persona diera a la familia? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 43,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281a5b3bfcf795fa6ac7d",
+      "title": "Persona B — ¿Qué deseo de tener hijos preferías que tuviera una posible pareja?",
+      "order": 78,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281aa8a4fe6fa0a2401eb",
+      "title": "Persona B — ¿Con qué frecuencia deseabas veros? (1 menos de mensual; 2 mensual; 3 semanal; 4 varios días/semana; 5 diario)",
+      "order": 62,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281aa9aaad7b11cf592a6",
+      "title": "Persona A — ¿Qué edad tenías al empezar la relación? (años cumplidos)",
+      "order": 5,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281aaad6dd298c9cea6fc",
+      "title": "Persona B — ¿Querías convivir con mascotas?",
+      "order": 74,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281ae820ac32e71a82b43",
+      "title": "Persona A — ¿Has respondido personalmente tus propias preguntas?",
+      "order": 87,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Notas": "Control de autorrespuesta; no input del modelo."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Notas": "Control de autorrespuesta; no input del modelo.\n\n02-12-2026 — Cada miembro autorresponde y acepta por separado. Un código, cuenta o casilla no garantiza identidad o independencia; comprobar privacidad y enlace en el prototipo. El control no sustituye consentimiento ni autoriza a responder por la otra persona."
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281af9be9c8503f7a3a78",
+      "title": "Persona B — ¿Qué actitud tenías hacia casarte?",
+      "order": 59,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281b0bff8eae1aee17de9",
+      "title": "Persona A — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)",
+      "order": 32,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281b299adfbb17368ece4",
+      "title": "Persona A — ¿Deseabas tener hijos en algún momento?",
+      "order": 19,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281b7b74fe11bef235b48",
+      "title": "Persona A — ¿Cuánto preferías una rutina cotidiana previsible? (1 muy poco; 3 intermedio; 5 mucho)",
+      "order": 31,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281b89c0af2e05a6490b0",
+      "title": "Persona B — ¿Qué patrón de actividad diaria describía mejor tus horarios habituales?",
+      "order": 73,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281bc81a2e60132cacc67",
+      "title": "Persona B — ¿Cuánto contacto remoto deseabas? (1 menos de semanal; 2 semanal; 3 varios días/semana; 4 diario; 5 varias veces/día)",
+      "order": 61,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281bd9bcdfb2bbf8193a0",
+      "title": "Persona B — ¿En qué sector desarrollabas tu actividad principal?",
+      "order": 47,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281c5ad9ec9a0155b4e42",
+      "title": "Persona B — ¿Qué prioridad tenía el trabajo en tu vida? (1 muy baja; 3 intermedia; 5 muy alta)",
+      "order": 71,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281c7aa4af6c36932eebe",
+      "title": "Persona A — ¿Qué deseo de tener hijos preferías que tuviera una posible pareja?",
+      "order": 39,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281c884d9d06650e8d34b",
+      "title": "Persona B — ¿Has respondido personalmente tus propias preguntas?",
+      "order": 89,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Notas": "Control de autorrespuesta; no input del modelo."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Notas": "Control de autorrespuesta; no input del modelo.\n\n02-12-2026 — Cada miembro autorresponde y acepta por separado. Un código, cuenta o casilla no garantiza identidad o independencia; comprobar privacidad y enlace en el prototipo. El control no sustituye consentimiento ni autoriza a responder por la otra persona."
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281c9a0f5d230d1982f3a",
+      "title": "Persona B — Bloque Big Five: instrumento español pendiente de elegir y validar",
+      "order": 49,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Faltan ítems, versión española, instrucciones y scoring; este registro describe el bloque, no una escala lista para administrar.",
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Pregunta": "Persona B — Bloque Big Five: instrumento español pendiente de elegir y validar",
+        "Escala": "Candidatos provisionales; no introducir una autocalificación única por rasgo."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. TIPI-SPA de 10 ítems es la dirección vigente; no una autocalificación única por rasgo. La copia v2 y su clave se documentaron, pero aplicar recuerdo T0 y las reglas de omisión del TFG no hereda validación retrospectiva. Conservar dominios separados y orientación estabilidad emocional/neuroticismo; migración al formulario real pendiente. <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">F1.19 — Pool y selección de ítems</mention>",
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Pregunta": "Persona B — Personalidad TIPI-SPA de 10 ítems: adaptación retrospectiva T0 pendiente",
+        "Escala": "Dirección confirmada DEC-036: TIPI-SPA v2, diez ítems por persona y veinte por díada. Copia y clave documentadas en F1.19; etiquetas españolas de respuesta e instrucciones retrospectivas/omisiones por formalizar antes de administrar."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas",
+        "Vigencia y condición de diseño legado",
+        "TIPI10 por persona, sin selección o validación retrospectiva inventadas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281cb8d75d9a369d0c29b",
+      "title": "Persona B — ¿Qué importancia tenía disponer de espacio personal propio? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 67,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281cdad45f60a9980f360",
+      "title": "Persona B — ¿Qué objetivo relacional preferías que tuviera una posible pareja?",
+      "order": 79,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281d2b02adc6f8b2e4510",
+      "title": "Persona A — ¿Cuánta participación de las familias deseabas en la vida de pareja? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 29,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281d6af09d70dc56397d7",
+      "title": "Persona A — ¿Qué importancia tenía disponer de tiempo a solas? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 26,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281d7892cec1d5c465322",
+      "title": "Persona A — ¿Qué actitud tenías hacia casarte?",
+      "order": 20,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281d896dac19f674d12be",
+      "title": "Persona B — ¿Con qué frecuencia preferías que tu pareja saliera por ocio nocturno? (1 nunca; 2 menos de mensual; 3 mensual; 4 semanal; 5 varias veces/semana)",
+      "order": 81,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281d9af38e8806e7a5451",
+      "title": "Persona B — Al comenzar, ¿qué actividades te interesaban?",
+      "order": 54,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281ddad19f7b78b9bb5fa",
+      "title": "Persona B — Bloque de apego global: ansiedad y evitación anteriores a esta relación",
+      "order": 50,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Faltan ítems, versión española, instrucciones y scoring; este registro describe el bloque, no una escala lista para administrar.",
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Pregunta": "Persona B — Bloque de apego global: ansiedad y evitación anteriores a esta relación",
+        "Escala": "Instrumento breve español pendiente; evitar apego a esta pareja desarrollado en T1."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. ECR-12 romántico es candidatura documentada; ECR-RS general es una alternativa de referente distinto, no una versión intercambiable. Evitar describir el apego a esta pareja aprendido después del inicio. La evidencia chilena no valida por sí sola el recuerdo T0 en España. Diseño de bloque, no instrumento listo. <mention url=\"https://app.notion.com/p/423512f7b51281dca993ee4f5c315c25\">F1.19 — Pool y selección de ítems</mention>",
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Pregunta": "Persona B — Apego previo: ECR-12 candidato; referente e instrucciones por cerrar",
+        "Escala": "Candidata: Spanish ECR-12 de 2020, orden cotejado en 2023; doce ítems y dos dimensiones, ansiedad/evitación. Copia, referente, condiciones de uso e instrucciones antes del inicio por ratificar; no escala definitiva elegida."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas",
+        "Vigencia y condición de diseño legado",
+        "Candidatura de apego y referente no definitivo"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281ddb437d538b3afcc30",
+      "title": "Persona A — ¿Con qué frecuencia deseabas veros? (1 menos de mensual; 2 mensual; 3 semanal; 4 varios días/semana; 5 diario)",
+      "order": 23,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281df86f8ffb2a7ded498",
+      "title": "Persona A — ¿Qué objetivo relacional preferías que tuviera una posible pareja?",
+      "order": 40,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281dfbf66c393ab987e3e",
+      "title": "Persona B — ¿Cuál era el nivel más alto de estudios que habías completado?",
+      "order": 46,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281e3ab11f75ddaa4a0cf",
+      "title": "Persona B — ¿Cuál era la edad máxima que preferías para una posible pareja adulta?",
+      "order": 76,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281e3b7c7fbebb712c1d5",
+      "title": "Persona A — ¿Cuánta privacidad deseabas mantener en comunicaciones personales? (1 muy poca; 3 intermedia; 5 mucha)",
+      "order": 27,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281e4a354c7712303fd5b",
+      "title": "Persona A — ¿Tienes 18 años o más?",
+      "order": 2,
+      "before": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.",
+        "Pregunta": "Persona A — ¿Tienes 18 años o más?",
+        "Notas": "Restricción adulta provisional del protocolo."
+      },
+      "properties": {
+        "Fuente": "Borrador local v0.1: docs/FORM\\_[DESIGN.md](http://DESIGN.md) y scripts/build\\_design\\_[tables.py](http://tables.py). No es formulario definitivo.\n\n02-12-2026 — Reconciliación documental de DEC-032–045 y F1.18/19/20. DISEÑO LEGADO; no es formulario publicado, autorizado o listo para administrar. <mention url=\"https://app.notion.com/p/42a512f7b5128130b8f3f71511d758dc\">Revisión integral del proyecto — 02-12-2026</mention>",
+        "Pregunta": "Persona A — ¿Tenías 18 años o más al inicio de la relación y los tienes al responder?",
+        "Notas": "Criterio confirmado por el investigador el 24-11-2026, DEC-044: 18 años o más al inicio de la relación Y al responder, incluidos los 18 exactos. El Estado de esta ficha corresponde a una pregunta de diseño legado; la edad no sigue siendo una decisión provisional. No exige fecha de nacimiento o DNI. Implementación, comprensión y acreditación del flujo pendientes."
+      },
+      "reason": [
+        "Vigencia y condición de diseño legado",
+        "Mayoría de edad en ambos momentos ya confirmada"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281e6ba3adf918715211c",
+      "title": "Persona B — Al comenzar, ¿qué importancia tenía para ti cada uno de estos valores?",
+      "order": 55,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281ea8cb7cb3f0f335934",
+      "title": "Persona B — ¿Cuánto preferías una rutina cotidiana previsible? (1 muy poco; 3 intermedio; 5 mucho)",
+      "order": 70,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281f19013ffa36a345cea",
+      "title": "Persona A — ¿Qué importancia tenía disponer de espacio personal propio? (1 ninguna; 3 intermedia; 5 mucha)",
+      "order": 28,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281f9963acf86943cc5d9",
+      "title": "Persona B — ¿Con qué facilidad te adaptabas a cambios de planes? (1 mucha dificultad; 3 intermedia; 5 mucha facilidad)",
+      "order": 52,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    },
+    {
+      "db": "Formulario TFG",
+      "id": "3ea512f7b51281feb8cded8f72dc9fcd",
+      "title": "Persona A — ¿A qué ritmo deseabas avanzar en compromiso? (1 muy lentamente; 3 intermedio; 5 muy rápidamente)",
+      "order": 21,
+      "before": {
+        "Notas": "Responde personalmente pensando en el comienzo de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "properties": {
+        "Notas": "Responde personalmente pensando en el periodo antes del inicio de la relación, sin consenso. Pregunta propia provisional; revisar recuerdo, redundancia y carga en piloto."
+      },
+      "reason": [
+        "T0 anterior al inicio: sustitución literal mínima en Notas"
+      ]
+    }
+  ]
+}

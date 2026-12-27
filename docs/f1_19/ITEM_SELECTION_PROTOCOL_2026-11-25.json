@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "task": "F1.19",
+  "prepared_on": "2026-11-25",
+  "status": "documentary_proposal_not_frozen",
+  "execution_ready": false,
+  "collection_ready": false,
+  "approved_instrument_versions": false,
+  "real_items_selected": [],
+  "new_training": false,
+  "source_review": "SELECTION_DESIGN_REVIEW_2026-11-25.json",
+  "candidate_bank": "CANDIDATE_ITEM_BANK_2026-11-25.json",
+  "approved_direction": {
+    "TIPI_items_per_person": 10,
+    "bilateral_self_report": true,
+    "empirical_item_selection_with_TFG_data": true,
+    "T0": "pre_relationship_recalled",
+    "T1_window": null,
+    "Q_definition": null
+  },
+  "proposed_P": {
+    "algorithm": "greedy_backward_elimination",
+    "unit": "homologous_question_group_A_B",
+    "starting_T0_groups": 22,
+    "model": {
+      "class": "Ridge",
+      "alpha": 10,
+      "provenance": "src/tfg/compatibility/models.py:28; proposed fixed selector, not legacy contract execution"
+    },
+    "coverage_minimum": {
+      "each_of_5_TIPI_domains": 1,
+      "each_of_2_ECR_dimensions": 1,
+      "is_psychometric_validated_minimum": false
+    },
+    "inner_metric": "MAE over same evaluable relationships and same Q_ref",
+    "removal_tie_break": "lexicographic stable group IDs",
+    "path_choice": "min inner MAE; exact ties shorter mask then stable IDs",
+    "full_mask_is_candidate": true,
+    "forced_reduction": false,
+    "maximum_mask_evaluations_per_outer_development_path": 226,
+    "outer_folds": null,
+    "inner_folds": null,
+    "split_unit": "connected_person_component",
+    "seed": null,
+    "augmentation": "after split, training only, A/B weights 0.5",
+    "hyperparameter_search": false,
+    "removed_item_feature_lineage_forbidden": true,
+    "Q_calibration": "fit within each innertrain, shared across masks; refit within outertrain for outertest",
+    "legacy_clip_0_100_automatically_adopted": false
+  },
+  "M": {
+    "output": "error-length-content-stability curves; no winning reduced form without predeclared cost/length/tolerance",
+    "full_scale_part_whole_limit": true
+  },
+  "Y": {
+    "owner_task": "F1.18",
+    "select_by_T0_prediction": false,
+    "measurement_metric_comparability_required": true
+  },
+  "evaluation": {
+    "primary_metric_proposed": "MAE",
+    "same_Q_and_population_for_full_reduced": true,
+    "independent_fixed_form_validation_reserved": null,
+    "equivalence_margin": null,
+    "uncertainty_level": null,
+    "uncertainty_replicates": null,
+    "OOF_component_bootstrap_limitation": "conditional on fitted OOF predictions, not full retraining variability"
+  },
+  "version_manifest_template": {
+    "bank_version_hash": null,
+    "instructions_version_hash": null,
+    "scoring_missingness_version_hash": null,
+    "target_and_calibrator_version_hash": null,
+    "eligible_population_rules_version": null,
+    "selected_group_IDs": null,
+    "split_manifest_private_reference": null,
+    "seed_and_K": null,
+    "models_parameters_budget": null,
+    "code_environment_versions": null,
+    "outputs_aggregate_reference": null,
+    "private_dataset_hash_publication": false,
+    "real_participant_tokens_in_Git_or_Notion": false
+  },
+  "blocking_execution_gates": [
+    "instrument copies/anchors/keys/missingness and permissions frozen",
+    "F1.18 Q identified, out-of-sample scoreable and common metric",
+    "F1.20 T1 and eligibility implementation",
+    "institutional clearance, bilateral privacy and pilot protocol",
+    "real component viability and frozen selection/evaluation configuration"
+  ],
+  "scientific_decisions_closed": false,
+  "legacy_code_changed": false
+}
