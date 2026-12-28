@@ -211,13 +211,28 @@ class Custodia:
 
     @classmethod
     @_publica
-    def restaurar(cls, copia, destino, diario, *, archivo_clave=None):
+    def restaurar(cls, copia, destino, diario, *, archivo_clave=None, archivo_informes=None):
         """Recuperar a una ruta nueva y desactivar la generación anterior al confirmar."""
         _exigir(copia is not None, "Se requiere una copia firmada")
-        return cls._conectar(destino, diario, archivo_clave, copia=copia)
+        return cls._conectar(
+            destino,
+            diario,
+            archivo_clave,
+            copia=copia,
+            archivo_informes=archivo_informes,
+        )
 
     @classmethod
-    def _conectar(cls, base, diario, archivo_clave, *, nueva=False, copia=None):
+    def _conectar(
+        cls,
+        base,
+        diario,
+        archivo_clave,
+        *,
+        nueva=False,
+        copia=None,
+        archivo_informes=None,
+    ):
         _exigir(sqlite3.sqlite_version_info >= (3, 37, 0), "Se necesita SQLite 3.37 o superior")
         base = _ruta(base, existente=not nueva and copia is None)
         diario = _ruta(diario, existente=not nueva)
@@ -258,17 +273,121 @@ class Custodia:
             if nueva:
                 db.executescript(_SCHEMA.read_text(encoding="utf-8"))
                 db.executescript(_DIARIO)
+            recepcion_adjunta = False
+            if copia is not None:
+                tiene_e2 = (
+                    db.execute(
+                        "SELECT 1 FROM main.sqlite_master "
+                        "WHERE name IN ('forms_control', 'forms_historial', 'forms_cuarentena')"
+                    ).fetchone()
+                    is not None
+                )
+                if tiene_e2:
+                    _exigir(
+                        archivo_informes is not None,
+                        "La copia incluye el esquema de recepción E2 y exige archivo_informes compatible",
+                    )
+                    inf_path = _ruta(archivo_informes, existente=True)
+                    _exigir(
+                        inf_path.parent not in (base.parent, diario.parent, self._dir_clave)
+                        and inf_path.parent.stat().st_dev == base.parent.stat().st_dev,
+                        "La base externa de informes requiere carpeta separada en el mismo volumen local",
+                    )
+                    db.execute("ATTACH DATABASE ? AS recepcion", (_uri(inf_path),))
+                    recepcion_adjunta = True
+
+                    def _limpiar_recepcion():
+                        if db.in_transaction:
+                            db.rollback()
+                        try:
+                            db.execute("DETACH DATABASE recepcion")
+                        except sqlite3.Error:
+                            pass
+
+                    limpiar.callback(_limpiar_recepcion)
             db.execute("BEGIN IMMEDIATE")
-            if nueva:
-                inicial = (_id(), _id(), 0, 0)
-                sello = self._sello(*inicial, b"")
-                for tabla in ("main.instancia", "diario.control"):
-                    db.execute(f"INSERT INTO {tabla} VALUES (1,?,?,?,?,?)", (*inicial, sello))
-            self._identidad = tuple((p.stat().st_dev, p.stat().st_ino) for p in self._archivos)
-            self._comprobar(restaurando=copia is not None)
-            db.commit()
+            try:
+                if nueva:
+                    inicial = (_id(), _id(), 0, 0)
+                    sello = self._sello(*inicial, b"")
+                    for tabla in ("main.instancia", "diario.control"):
+                        db.execute(f"INSERT INTO {tabla} VALUES (1,?,?,?,?,?)", (*inicial, sello))
+                self._identidad = tuple((p.stat().st_dev, p.stat().st_ino) for p in self._archivos)
+                self._comprobar(restaurando=copia is not None)
+                if recepcion_adjunta:
+                    self._verificar_informes_en_tx()
+                db.commit()
+            except BaseException:
+                if db.in_transaction:
+                    db.rollback()
+                raise
+            if recepcion_adjunta:
+                db.execute("DETACH DATABASE recepcion")
             limpiar.pop_all()
         return self
+
+    def _verificar_informes_en_tx(self):
+        """Verifica correspondencia exacta de revisiones y firmas HMAC de recepcion.informes."""
+        db = self._db
+        tablas_e2 = {
+            r[0]
+            for r in db.execute(
+                "SELECT name FROM main.sqlite_master "
+                "WHERE name IN ('forms_control', 'forms_historial', 'forms_cuarentena')"
+            ).fetchall()
+        }
+        _exigir(
+            tablas_e2 == {"forms_control", "forms_historial", "forms_cuarentena"},
+            "Esquema E2 incompleto en la copia de custodia",
+        )
+        _exigir(
+            db.execute("PRAGMA recepcion.integrity_check").fetchall() == [("ok",)],
+            "La base externa de informes no supera integrity_check",
+        )
+        _exigir(
+            not db.execute("PRAGMA recepcion.foreign_key_check").fetchall(),
+            "La base externa de informes presenta claves externas inválidas",
+        )
+        uuid = self._estado("main.instancia")[0]
+        sello_esperado = _mac(self._key, "recepcion", uuid)
+        ident = db.execute("SELECT sello FROM recepcion.identidad").fetchall()
+        _exigir(
+            len(ident) == 1
+            and isinstance(ident[0][0], bytes)
+            and len(ident[0][0]) == 32
+            and hmac.compare_digest(sello_esperado, ident[0][0]),
+            "La identidad de la base externa de informes no coincide con la copia",
+        )
+        esperadas = {
+            r[0]
+            for r in db.execute(
+                "SELECT revision FROM main.forms_historial WHERE envio_id IS NOT NULL"
+            ).fetchall()
+        }
+        filas = db.execute(
+            "SELECT revision, entrada, control, t0, t1, firma FROM recepcion.informes"
+        ).fetchall()
+        _exigir(
+            len(filas) == len(esperadas),
+            "El recuento de informes externos no coincide con la copia",
+        )
+        vistas = set()
+        for rev, *datos, firma in filas:
+            _exigir(
+                rev in esperadas and rev not in vistas,
+                "Las revisiones de la base externa de informes no coinciden con la copia",
+            )
+            _exigir(
+                isinstance(firma, bytes)
+                and len(firma) == 32
+                and hmac.compare_digest(_mac(self._key, "informe", rev.hex(), *datos), firma),
+                "Firma HMAC inválida en la base externa de informes; restauración bloqueada",
+            )
+            vistas.add(rev)
+        _exigir(
+            vistas == esperadas,
+            "Faltan revisiones esperadas en la base externa de informes",
+        )
 
     def _sello(self, uuid, generacion, revision, seq, ultimo):
         return _mac(self._key, "estado", uuid, generacion, revision, seq, ultimo.hex())
@@ -484,6 +603,18 @@ class Custodia:
     def revocar(self, codigo):
         with self._transaccion(eventos=True):
             self._evento("REVOCAR", self._invitacion(codigo))
+
+    @_publica
+    def revocar_por_id(self, invitation_id: str):
+        """Revoca una invitación abierta por su ID interno sin requerir el código en claro."""
+        inv_id = _texto(invitation_id)
+        with self._transaccion(eventos=True) as db:
+            fila = db.execute(
+                "SELECT invitation_id FROM invitaciones_abiertas WHERE invitation_id=?",
+                (inv_id,),
+            ).fetchone()
+            _exigir(fila, "Invitación no disponible para revocación")
+            self._evento("REVOCAR", fila[0])
 
     @_publica
     def registrar_consentimiento(self, codigo, *, decision: bool, version: str,

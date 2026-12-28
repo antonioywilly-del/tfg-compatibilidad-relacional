@@ -1,0 +1,1716 @@
+"""Punto de entrada único del gestor operativo de custodia TFG (entorno TEST).
+
+Ofrece dos modos sobre los mismos servicios operativos (servicios.py):
+- Menú interactivo en español para PowerShell/consola en Windows.
+- Subcomandos CLI equivalentes para ejecución y verificación reproducible.
+
+Prohíbe explícitamente entorno REAL/PRODUCCION, claves incrustadas y conexión a Google.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+import getpass
+import json
+from pathlib import Path
+import sys
+from typing import Any, Callable
+
+from . import config as cfg_mod
+from . import consultas
+from . import demo_test
+from . import servicios
+from .store import Custodia, ErrorCustodia
+
+
+def _corto(identificador: str | None) -> str:
+    if not identificador:
+        return "-"
+    return identificador[:12] + "…" if len(identificador) > 12 else identificador
+
+
+def _json_limpio(obj: Any) -> str:
+    return json.dumps(obj, ensure_ascii=False, indent=2, default=str)
+
+
+def _leer_secreto_consola(prompt: str) -> str:
+    """Lee un código sensible sin mostrarlo en pantalla en consolas interactivas."""
+    if sys.stdin is not None and sys.stdin.isatty():
+        return getpass.getpass(prompt)
+    return sys.stdin.readline()
+
+
+def _leer_fecha_opcional(texto: str) -> datetime | None:
+    limpio = texto.strip()
+    if not limpio:
+        return None
+    try:
+        dt = datetime.fromisoformat(limpio.replace("Z", "+00:00"))
+    except ValueError:
+        raise ErrorCustodia(
+            "Formato de fecha inválido. Use ISO 8601 con zona horaria (p. ej. 2026-12-28T12:00:00Z)."
+        ) from None
+    if dt.utcoffset() is None:
+        raise ErrorCustodia("La fecha debe incluir zona horaria explícita (p. ej. Z o +01:00).")
+    return dt
+
+
+# ---------------------------------------------------------------------------
+# Interfaz de menú interactivo en español (PowerShell / consola Windows)
+# ---------------------------------------------------------------------------
+
+
+class MenuCustodia:
+    """Consola interactiva de custodia TEST. Delega toda la lógica en servicios.py."""
+
+    def __init__(
+        self,
+        *,
+        input_fn: Callable[[str], str] = input,
+        secret_input_fn: Callable[[str], str] | None = None,
+        output_fn: Callable[[str], None] = print,
+        config_inicial: cfg_mod.ConfigCustodia | None = None,
+        ruta_config_inicial: Path | None = None,
+    ) -> None:
+        self._input = input_fn
+        self._secret_input = (
+            secret_input_fn
+            if secret_input_fn is not None
+            else (_leer_secreto_consola if input_fn is input else input_fn)
+        )
+        self._out = output_fn
+        self.config: cfg_mod.ConfigCustodia | None = config_inicial
+        self.ruta_config: Path | None = ruta_config_inicial
+        self.sesion: Custodia | None = None
+        if config_inicial is not None and config_inicial.base.is_file() and config_inicial.diario.is_file():
+            self.sesion = servicios.abrir_custodia(config_inicial)
+
+    def cerrar(self) -> None:
+        if self.sesion is not None:
+            try:
+                self.sesion.cerrar()
+            except ErrorCustodia:
+                pass
+            self.sesion = None
+
+    def _linea(self, texto: str = "") -> None:
+        self._out(texto)
+
+    def _pedir(self, mensaje: str, *, defecto: str | None = None) -> str:
+        etiqueta = f"{mensaje} [{defecto}]: " if defecto is not None else f"{mensaje}: "
+        valor = self._input(etiqueta).lstrip("\ufeff").strip()
+        return valor if valor else (defecto or "")
+
+    def _pedir_secreto(self, mensaje: str) -> str:
+        return self._secret_input(f"{mensaje} (entrada oculta): ").lstrip("\ufeff").strip()
+
+    def _confirmar(self, pregunta: str) -> bool:
+        resp = self._input(f"{pregunta} [s/N]: ").lstrip("\ufeff").strip().casefold()
+        return resp in ("s", "si", "sí")
+
+    def _exigir_sesion(self) -> tuple[Custodia, cfg_mod.ConfigCustodia]:
+        if self.sesion is None or self.config is None:
+            raise ErrorCustodia(
+                "No hay ninguna custodia abierta. Use la opción 1 para abrir o inicializar una custodia TEST."
+            )
+        return self.sesion, self.config
+
+    def _seleccionar_de_lista(
+        self,
+        elementos: list[dict[str, Any]],
+        clave_id: str,
+        formateador: Callable[[dict[str, Any]], str],
+        etiqueta: str,
+        *,
+        permitir_vacio: bool = False,
+    ) -> str | None:
+        if not elementos:
+            self._linea(f"No hay {etiqueta} disponibles.")
+            return None
+        for idx, elem in enumerate(elementos, start=1):
+            self._linea(f"  [{idx}] {formateador(elem)}")
+        ayuda = "Número o ID (vacío para cancelar)" if not permitir_vacio else "Número o ID (vacío para omitir)"
+        eleccion = self._pedir(ayuda)
+        if not eleccion:
+            return None
+        if eleccion.isdigit():
+            num = int(eleccion)
+            if 1 <= num <= len(elementos):
+                return str(elementos[num - 1][clave_id])
+            raise ErrorCustodia("Número de selección fuera de rango.")
+        coincidencias = [
+            str(e[clave_id]) for e in elementos if str(e[clave_id]).startswith(eleccion)
+        ]
+        if len(coincidencias) == 1:
+            return coincidencias[0]
+        if len(coincidencias) > 1:
+            raise ErrorCustodia("El prefijo coincide con varios registros; indique más caracteres o el número.")
+        return eleccion
+
+    def _mostrar_cabecera(self) -> None:
+        estado = "ABIERTA" if self.sesion is not None else "SIN ABRIR"
+        ubicacion = str(self.config.base) if self.config is not None else "ninguna"
+        self._linea("")
+        self._linea("=" * 72)
+        self._linea("GESTOR DE CUSTODIA TFG — TEST")
+        self._linea("Modo exclusivo TEST con datos ficticios | Sin producción ni Google API")
+        self._linea("=" * 72)
+        self._linea(f"Sesión: {estado} | Contrato: {cfg_mod.CONTRATO_VERSION}")
+        self._linea(f"Base activa: {ubicacion}")
+        self._linea("-" * 72)
+        self._linea(" 1. Abrir o inicializar custodia")
+        self._linea(" 2. Gestión de participantes")
+        self._linea(" 3. Gestión de parejas y episodios")
+        self._linea(" 4. Invitaciones y consentimientos")
+        self._linea(" 5. Recibir lote ficticio")
+        self._linea(" 6. Panel de seguimiento")
+        self._linea(" 7. Incidencias y revisiones")
+        self._linea(" 8. Retiradas y propagaciones")
+        self._linea(" 9. Procesar y exportar datasets")
+        self._linea("10. Copias y restauración")
+        self._linea("11. Consultar vigencia de una exportación")
+        self._linea("12. Ayuda / diagnóstico")
+        self._linea(" 0. Salir")
+        self._linea("-" * 72)
+
+    def ejecutar(self) -> int:
+        try:
+            while True:
+                self._mostrar_cabecera()
+                try:
+                    opcion = self._pedir("Seleccione una opción")
+                except EOFError:
+                    self._linea("Fin de entrada detectado. Cerrando sesión TEST.")
+                    break
+                if opcion == "0":
+                    self._linea("Cerrando sesión y saliendo del gestor de custodia TEST.")
+                    break
+                acciones = {
+                    "1": self._menu_sesion,
+                    "2": self._menu_participantes,
+                    "3": self._menu_parejas_episodios,
+                    "4": self._menu_invitaciones_consentimientos,
+                    "5": self._menu_recibir_lote,
+                    "6": self._menu_panel,
+                    "7": self._menu_incidencias,
+                    "8": self._menu_retiradas,
+                    "9": self._menu_exportar,
+                    "10": self._menu_copias,
+                    "11": self._menu_vigencia,
+                    "12": self._menu_diagnostico,
+                }
+                handler = acciones.get(opcion)
+                if handler is None:
+                    self._linea("Opción no reconocida. Introduzca un número del 0 al 12.")
+                    continue
+                try:
+                    handler()
+                except ErrorCustodia as err:
+                    self._linea(f"\n[AVISO DE CUSTODIA] {err}")
+                except EOFError:
+                    self._linea("\nFin de entrada detectado. Cerrando sesión TEST.")
+                    break
+                except KeyboardInterrupt:
+                    self._linea(
+                        "\nOperación interrumpida por el usuario. Si había pasos previos ya "
+                        "confirmados (p. ej. inicialización o recepción de lote), esos cambios "
+                        "persisten; consulte el panel (opción 6) o el diagnóstico (opción 12) "
+                        "para verificar el estado actual."
+                    )
+                except Exception:
+                    self._linea(
+                        "\n[ERROR] No se pudo completar la operación. "
+                        "Revise los datos introducidos o el diagnóstico (opción 12)."
+                    )
+        except KeyboardInterrupt:
+            self._linea("\nInterrupción recibida. Cerrando sesión de custodia TEST.")
+        finally:
+            self.cerrar()
+        return 0
+
+    # --- Opción 1: Abrir o inicializar custodia ---
+
+    def _menu_sesion(self) -> None:
+        self._linea("\n--- 1. Abrir o inicializar custodia TEST ---")
+        self._linea(" a. Inicializar nueva custodia TEST (asistente desde carpeta raíz externa)")
+        self._linea(" b. Inicializar nueva custodia TEST (rutas individuales)")
+        self._linea(" c. Abrir custodia TEST existente desde archivo JSON de configuración")
+        self._linea(" d. Abrir custodia TEST existente indicando rutas")
+        self._linea(" e. Ver plantilla de configuración sin datos ni claves")
+        self._linea(" f. Cerrar sesión actual")
+        self._linea(" 0. Volver")
+        sub = self._pedir("Elija una acción").casefold()
+        if sub in ("", "0"):
+            return
+        if sub == "a":
+            self._asistente_inicializar_raiz()
+        elif sub == "b":
+            self._asistente_inicializar_individual()
+        elif sub == "c":
+            ruta = self._pedir("Ruta absoluta del archivo JSON de configuración TEST")
+            if not ruta:
+                return
+            conf = cfg_mod.cargar_configuracion(ruta)
+            self._abrir_y_activar(conf, Path(ruta).resolve())
+        elif sub == "d":
+            conf = self._pedir_rutas_config(nueva=False)
+            if conf is None:
+                return
+            self._abrir_y_activar(conf, None)
+        elif sub == "e":
+            self._linea(_json_limpio(cfg_mod.plantilla_configuracion()))
+        elif sub == "f":
+            self.cerrar()
+            self.config = None
+            self.ruta_config = None
+            self._linea("Sesión cerrada correctamente.")
+        else:
+            self._linea("Subopción no válida.")
+
+    def _asistente_inicializar_raiz(self) -> None:
+        self._linea("\nAsistente de nueva custodia TEST (carpeta raíz absoluta externa a Git y OneDrive).")
+        entorno = self._pedir("Entorno de operación (solo se admite TEST)", defecto="TEST")
+        cfg_mod.validar_entorno_test(entorno)
+        raiz = self._pedir("Carpeta raíz externa nueva o preparada (p. ej. C:\\CustodiaTFG_TEST\\sesion_01)")
+        if not raiz:
+            self._linea("Operación cancelada.")
+            return
+        zona = self._pedir("Zona horaria (UTC / Europe/Madrid / Atlantic/Canary)", defecto="UTC")
+        aviso = self._pedir("Versión de aviso TEST por defecto", defecto="TEST-1")
+        usar_archivo_clave = self._confirmar("¿Usar archivo de clave externa dedicado de 32 bytes?")
+        generar_clave = False
+        if usar_archivo_clave:
+            generar_clave = self._confirmar("¿Generar automáticamente una clave aleatoria nueva de 32 bytes?")
+        conf = cfg_mod.construir_config_desde_raiz(
+            raiz,
+            usar_archivo_clave=usar_archivo_clave,
+            zona_horaria=zona,
+            version_aviso_defecto=aviso,
+        )
+        ruta_cfg = Path(raiz).resolve() / "config_custodia_test.json"
+        self._linea("\nResumen de rutas separadas propuestas:")
+        for k, v in conf.to_dict().items():
+            self._linea(f"  {k}: {v}")
+        self._linea(f"  archivo_config_json: {ruta_cfg}")
+        if not self._confirmar("¿Inicializar esta custodia TEST?"):
+            self._linea("Inicialización cancelada.")
+            return
+        res = servicios.inicializar_custodia(
+            conf,
+            generar_clave=generar_clave,
+            ruta_config_json=ruta_cfg,
+        )
+        self._linea(f"\nCustodia TEST creada correctamente. Contrato: {res['version_contrato']}")
+        self._linea(f"Configuración guardada en: {res['config_guardada_en']}")
+        self._linea(res["aviso_seguridad"])
+        self._abrir_y_activar(conf, ruta_cfg)
+
+    def _pedir_rutas_config(self, *, nueva: bool) -> cfg_mod.ConfigCustodia | None:
+        entorno = self._pedir("Entorno de operación (solo TEST)", defecto="TEST")
+        cfg_mod.validar_entorno_test(entorno)
+        base = self._pedir("Ruta absoluta de base SQLite principal")
+        diario = self._pedir("Ruta absoluta del diario de protección (carpeta distinta, mismo volumen)")
+        informes = self._pedir("Ruta absoluta de base SQLite de informes (carpeta distinta, mismo volumen)")
+        clave = self._pedir("Ruta absoluta del archivo de clave de 32 bytes (vacío para usar TFG_CUSTODIA_HMAC_HEX)")
+        copias = self._pedir("Directorio absoluto para copias firmadas")
+        lotes = self._pedir("Directorio absoluto para lotes JSON ficticios")
+        exportaciones = self._pedir("Directorio absoluto para exportaciones")
+        if not all((base, diario, informes, copias, lotes, exportaciones)):
+            self._linea("Faltan rutas obligatorias. Operación cancelada.")
+            return None
+        zona = self._pedir("Zona horaria (UTC / Europe/Madrid / Atlantic/Canary)", defecto="UTC")
+        aviso = self._pedir("Versión de aviso TEST", defecto="TEST-1")
+        return cfg_mod.ConfigCustodia(
+            entorno="TEST",
+            base=Path(base),
+            diario=Path(diario),
+            informes=Path(informes),
+            archivo_clave=Path(clave) if clave else None,
+            dir_copias=Path(copias),
+            dir_lotes=Path(lotes),
+            dir_exportaciones=Path(exportaciones),
+            zona_horaria=zona,
+            version_aviso_defecto=aviso,
+        )
+
+    def _asistente_inicializar_individual(self) -> None:
+        conf = self._pedir_rutas_config(nueva=True)
+        if conf is None:
+            return
+        generar_clave = False
+        if conf.archivo_clave is not None and not conf.archivo_clave.exists():
+            generar_clave = self._confirmar("El archivo de clave no existe. ¿Generar clave aleatoria de 32 bytes?")
+        ruta_cfg_txt = self._pedir("Ruta externa donde guardar el JSON de configuración (vacío para omitir)")
+        ruta_cfg = Path(ruta_cfg_txt) if ruta_cfg_txt else None
+        if not self._confirmar("¿Confirmar inicialización de custodia TEST?"):
+            self._linea("Cancelado.")
+            return
+        res = servicios.inicializar_custodia(conf, generar_clave=generar_clave, ruta_config_json=ruta_cfg)
+        self._linea(f"\nCustodia TEST creada. Integridad OK: {res['integridad']['integridad_ok']}")
+        self._abrir_y_activar(conf, ruta_cfg.resolve() if ruta_cfg else None)
+
+    def _abrir_y_activar(self, conf: cfg_mod.ConfigCustodia, ruta_cfg: Path | None) -> None:
+        nueva_sesion = servicios.abrir_custodia(conf)
+        self.cerrar()
+        self.sesion = nueva_sesion
+        self.config = conf
+        self.ruta_config = ruta_cfg
+        est = consultas.estado_sesion(nueva_sesion)
+        self._linea(
+            f"\nSesión TEST abierta | Entorno: {conf.entorno} | Contrato: {conf.version_contrato} | "
+            f"Integridad: {'OK' if est['integridad_ok'] else 'REVISAR'} | "
+            f"Revisión: {est['revision']} | Secuencia diario: {est['secuencia_diario']}"
+        )
+
+    # --- Opción 2: Gestión de participantes ---
+
+    def _menu_participantes(self) -> None:
+        sesion, _ = self._exigir_sesion()
+        self._linea("\n--- 2. Gestión de participantes (seudónimos, sin datos identificativos) ---")
+        self._linea(" a. Dar de alta persona nueva y generar código personal")
+        self._linea(" b. Reconocer persona existente mediante su código personal")
+        self._linea(" c. Listar participantes registrados")
+        self._linea(" 0. Volver")
+        sub = self._pedir("Elija una acción").casefold()
+        if sub in ("", "0"):
+            return
+        if sub == "a":
+            if not self._confirmar("¿Dar de alta un nuevo participante ficticio TEST?"):
+                return
+            res = servicios.alta_participante(sesion)
+            self._linea("\nAlta completada:")
+            self._linea(f"  ID interno (seudónimo): {res['person_id']}")
+            self._linea(f"  CÓDIGO PERSONAL (mostrar UNA vez): {res['codigo_personal']}")
+            self._linea(f"  Nota: {res['nota_codigo_unico']}")
+            self._linea(f"  Identidad: {res['aviso_identidad']}")
+        elif sub == "b":
+            codigo = self._pedir_secreto("Introduzca el código personal (P-XXXX-XXXX-XXXX-XXXX)")
+            if not codigo:
+                return
+            det = servicios.reconocer_participante(sesion, codigo)
+            self._linea("\nParticipante reconocido (NO se ha creado una segunda identidad):")
+            self._linea(
+                f"  ID interno: {det['person_id']} | Estado: {det['estado']} | "
+                f"Rol fijado: {det['rol_fijado'] or 'sin asignar'} | Episodios: {len(det['episodios'])}"
+            )
+            for ep in det["episodios"]:
+                self._linea(
+                    f"    - Episodio {ep['relationship_id']} (rol {ep['role_hm']}) -> {ep['estado']}"
+                )
+            self._linea(f"  Aviso: {det['aviso_identidad']}")
+        elif sub == "c":
+            filas = servicios.listar_participantes(sesion)
+            if not filas:
+                self._linea("No hay participantes registrados todavía.")
+                return
+            self._linea(f"\nTotal de participantes: {len(filas)}")
+            for idx, p in enumerate(filas, start=1):
+                self._linea(
+                    f"  [{idx}] {p['person_id']} | rol={p['rol_fijado'] or '-'} | "
+                    f"episodios={p['num_episodios']} | estado={p['estado']}"
+                )
+        else:
+            self._linea("Subopción no válida.")
+
+    # --- Opción 3: Gestión de parejas y episodios ---
+
+    def _menu_parejas_episodios(self) -> None:
+        sesion, _ = self._exigir_sesion()
+        self._linea("\n--- 3. Gestión de parejas y episodios (roles explícitos H/M · DEC-072) ---")
+        self._linea(" a. Registrar nuevo episodio (vincular participante H y participante M)")
+        self._linea(" b. Listar pares canónicos (y control Q14)")
+        self._linea(" c. Listar episodios")
+        self._linea(" d. Consultar detalle seguro de un episodio")
+        self._linea(" 0. Volver")
+        sub = self._pedir("Elija una acción").casefold()
+        if sub in ("", "0"):
+            return
+        if sub == "a":
+            participantes = servicios.listar_participantes(sesion)
+            if len(participantes) < 2:
+                raise ErrorCustodia("Se necesitan al menos dos participantes registrados para crear un episodio.")
+            self._linea("\nSeleccione participante en posición H:")
+            pid_h = self._seleccionar_de_lista(
+                participantes,
+                "person_id",
+                lambda p: f"{p['person_id']} (rol={p['rol_fijado'] or '-'}, ep={p['num_episodios']}, {p['estado']})",
+                "participantes",
+            )
+            if not pid_h:
+                return
+            self._linea("\nSeleccione participante en posición M:")
+            pid_m = self._seleccionar_de_lista(
+                participantes,
+                "person_id",
+                lambda p: f"{p['person_id']} (rol={p['rol_fijado'] or '-'}, ep={p['num_episodios']}, {p['estado']})",
+                "participantes",
+            )
+            if not pid_m:
+                return
+            if not self._confirmar(f"¿Registrar episodio H={_corto(pid_h)} / M={_corto(pid_m)} y emitir invitaciones?"):
+                return
+            res = servicios.registrar_episodio(sesion, pid_h, pid_m)
+            self._linea("\nEpisodio registrado:")
+            self._linea(f"  ID de episodio: {res['relationship_id']}")
+            self._linea(f"  ID de par:      {res['pair_id']} (episodios en par: {res['episodios_en_par']})")
+            self._linea(f"  Estado actual:  {res['estado']}")
+            if res["aviso_q14"]:
+                self._linea(f"  [Q14] {res['aviso_q14']}")
+            self._linea("  CÓDIGOS DE INVITACIÓN (se muestran UNA sola vez):")
+            self._linea(f"    - Rol H ({res['miembros']['H']}): {res['invitaciones_emitidas']['H']}")
+            self._linea(f"    - Rol M ({res['miembros']['M']}): {res['invitaciones_emitidas']['M']}")
+            self._linea(f"  Instrucciones: {res['instrucciones_entrega']}")
+        elif sub == "b":
+            pares = servicios.listar_pares(sesion)
+            if not pares:
+                self._linea("No hay pares registrados.")
+                return
+            for idx, par in enumerate(pares, start=1):
+                marca = " [REVISION_Q14]" if par["en_q14"] else ""
+                self._linea(
+                    f"  [{idx}] par={par['pair_id']} | personas=({_corto(par['person_a_id'])}, "
+                    f"{_corto(par['person_b_id'])}) | episodios={par['num_episodios']}{marca}"
+                )
+        elif sub == "c":
+            eps = servicios.listar_episodios(sesion)
+            if not eps:
+                self._linea("No hay episodios registrados.")
+                return
+            for idx, ep in enumerate(eps, start=1):
+                self._linea(
+                    f"  [{idx}] {ep['relationship_id']} | estado={ep['estado']} | "
+                    f"H={_corto(ep['miembro_h'])} M={_corto(ep['miembro_m'])} | "
+                    f"envíos={ep['total_envios']} | inc_abiertas={ep['incidencias_abiertas']}"
+                )
+        elif sub == "d":
+            self._consultar_episodio_interactivo(sesion)
+        else:
+            self._linea("Subopción no válida.")
+
+    def _consultar_episodio_interactivo(self, sesion: Custodia) -> None:
+        eps = servicios.listar_episodios(sesion)
+        rid = self._seleccionar_de_lista(
+            eps,
+            "relationship_id",
+            lambda e: f"{e['relationship_id']} | estado={e['estado']} | envíos={e['total_envios']}",
+            "episodios",
+        )
+        if not rid:
+            return
+        det = servicios.consultar_episodio(sesion, rid)
+        self._linea(f"\nDetalle seguro del episodio {det['relationship_id']}:")
+        self._linea(
+            f"  Par: {det['pair_id']} | Estado backend: {det['estado']} | "
+            f"Q14: {'SÍ' if det['en_q14'] else 'NO'} | Retirado: {'SÍ' if det['retirado'] else 'NO'} | "
+            f"Cuarentena: {'SÍ' if det['en_cuarentena'] else 'NO'}"
+        )
+        self._linea(f"  Nota: {det['nota_elegibilidad']}")
+        for rol in ("H", "M"):
+            m = det["miembros"][rol]
+            self._linea(f"  Miembro {rol}: {m['person_id']} | envíos={m['total_envios']}")
+            for inv in m["invitaciones"]:
+                self._linea(
+                    f"    - Invitación {inv['invitation_id']} | estado={inv['estado_invitacion']} | "
+                    f"consentimiento={inv['estado_consentimiento']} (v={inv['version_consentimiento'] or '-'}) | "
+                    f"envíos={inv['num_envios']}"
+                )
+        if det["incidencias"]:
+            self._linea("  Incidencias asociadas:")
+            for inc in det["incidencias"]:
+                self._linea(
+                    f"    - {inc['incident_id']} [{inc['tipo']}] estado={inc['estado']} | {inc['motivo_sanitizado']}"
+                )
+        if det["retiradas_que_afectan"]:
+            self._linea("  Retiradas que bloquean este episodio:")
+            for ret in det["retiradas_que_afectan"]:
+                self._linea(
+                    f"    - {ret['withdrawal_id']} alcance={ret['alcance']} persona={_corto(ret['person_id'])}"
+                )
+
+    # --- Opción 4: Invitaciones y consentimientos ---
+
+    def _menu_invitaciones_consentimientos(self) -> None:
+        sesion, config = self._exigir_sesion()
+        self._linea("\n--- 4. Invitaciones y consentimientos ---")
+        self._linea(" a. Listar invitaciones (sin revelar códigos)")
+        self._linea(" b. Revocar invitación abierta")
+        self._linea(" c. Reemitir invitación (tras revocación)")
+        self._linea(" d. Consultar consentimientos por episodio o invitación")
+        self._linea(" e. Simular consentimiento (SOLO_SIMULACION_TEST)")
+        self._linea(" 0. Volver")
+        sub = self._pedir("Elija una acción").casefold()
+        if sub in ("", "0"):
+            return
+        if sub == "a":
+            invs = servicios.listar_invitaciones(sesion)
+            if not invs:
+                self._linea("No hay invitaciones registradas.")
+                return
+            for idx, i in enumerate(invs, start=1):
+                self._linea(
+                    f"  [{idx}] inv={i['invitation_id']} | ep={_corto(i['relationship_id'])} | "
+                    f"rol={i['role_hm']} | estado={i['estado_invitacion']} | "
+                    f"consent={i['estado_consentimiento']} | envíos={i['num_envios']}"
+                )
+        elif sub == "b":
+            vigentes = servicios.listar_invitaciones(sesion, solo_vigentes=True)
+            inv_id = self._seleccionar_de_lista(
+                vigentes,
+                "invitation_id",
+                lambda i: (
+                    f"inv={i['invitation_id']} | ep={_corto(i['relationship_id'])} | "
+                    f"rol={i['role_hm']} | persona={_corto(i['person_id'])}"
+                ),
+                "invitaciones vigentes",
+            )
+            if not inv_id:
+                return
+            if not self._confirmar(f"¿Revocar definitivamente la invitación {inv_id}?"):
+                self._linea("Revocación cancelada.")
+                return
+            res = servicios.revocar_invitacion(sesion, invitation_id=inv_id, confirmada=True)
+            self._linea(f"\n{res['aviso']}")
+        elif sub == "c":
+            eps = servicios.listar_episodios(sesion)
+            rid = self._seleccionar_de_lista(
+                eps,
+                "relationship_id",
+                lambda e: f"{e['relationship_id']} | estado={e['estado']} | H={_corto(e['miembro_h'])} M={_corto(e['miembro_m'])}",
+                "episodios",
+            )
+            if not rid:
+                return
+            det = servicios.consultar_episodio(sesion, rid)
+            rol = self._pedir("¿Para qué rol desea reemitir? (H/M)").upper()
+            if rol not in ("H", "M"):
+                raise ErrorCustodia("Debe indicar H o M.")
+            pid = det["miembros"][rol]["person_id"]
+            if not self._confirmar(f"¿Emitir una invitación nueva para rol {rol} en episodio {_corto(rid)}?"):
+                return
+            res = servicios.reemitir_invitacion(sesion, rid, pid, confirmada=True)
+            self._linea("\nNueva invitación emitida (se muestra UNA sola vez):")
+            self._linea(f"  Episodio: {res['relationship_id']} | Rol: {res['role_hm']}")
+            self._linea(f"  NUEVO CÓDIGO DE INVITACIÓN: {res['codigo_invitacion']}")
+            self._linea(f"  Nota: {res['nota_codigo_unico']}")
+            self._linea(f"  Instrucciones: {res['instrucciones_entrega']}")
+        elif sub == "d":
+            ep_filtro = self._pedir("ID de episodio para filtrar (vacío para todos)") or None
+            datos = servicios.consultar_consentimientos(sesion, episodio=ep_filtro)
+            for idx, r in enumerate(datos["registros"], start=1):
+                self._linea(
+                    f"  [{idx}] ep={_corto(r['relationship_id'])} rol={r['role_hm']} "
+                    f"inv={_corto(r['invitation_id'])} | estado={r['estado_consentimiento']} | "
+                    f"version={r['version'] or '-'} | desde={r['desde_utc'] or '-'} | hasta={r['hasta_utc'] or 'abierta'}"
+                )
+            res_rec = datos["resumen_recepcion_no_vinculada"]
+            self._linea(
+                f"  Recepción no vinculada -> negativas: {res_rec['negativas_no_vinculadas']}, "
+                f"insuficientes (SIN_EVIDENCIA): {res_rec['sin_evidencia_insuficiente']}, "
+                f"rechazos de consentimiento: {res_rec['rechazos_consentimiento']}"
+            )
+        elif sub == "e":
+            self._linea(
+                "\n[ADVERTENCIA] SOLO_SIMULACION_TEST: esta acción no sustituye la evidencia "
+                "real del formulario de Forms y solo existe para demostraciones en ensayo."
+            )
+            codigo = self._pedir_secreto("Código de invitación (XXXX-XXXX-XXXX)")
+            if not codigo:
+                return
+            dec_txt = self._pedir("Decisión simulada (si/no)", defecto="si").casefold()
+            if dec_txt not in ("si", "sí", "s", "no", "n"):
+                raise ErrorCustodia("Indique 'si' o 'no'.")
+            decision = dec_txt in ("si", "sí", "s")
+            version = self._pedir("Versión de aviso TEST-*", defecto=config.version_aviso_defecto)
+            desde = _leer_fecha_opcional(self._pedir("Fecha desde UTC ISO opcional (vacío=ahora)"))
+            hasta = _leer_fecha_opcional(self._pedir("Fecha hasta UTC ISO opcional (vacío=abierta)"))
+            if not self._confirmar("¿Confirma registrar esta SIMULACIÓN TEST de consentimiento?"):
+                return
+            res = servicios.simular_consentimiento_test(
+                sesion,
+                codigo,
+                decision=decision,
+                version=version,
+                desde=desde,
+                hasta=hasta,
+                confirmada_simulacion_test=True,
+            )
+            self._linea(f"\nEvidencia simulada registrada: {res['evidence_id']} (decisión={res['decision']})")
+            self._linea(res["aviso"])
+        else:
+            self._linea("Subopción no válida.")
+
+    # --- Opción 5: Recibir lote ficticio ---
+
+    def _seleccionar_lote_interactivo(self, config: cfg_mod.ConfigCustodia) -> Path | None:
+        disponibles = sorted(config.dir_lotes.glob("*.json")) if config.dir_lotes.is_dir() else []
+        if disponibles:
+            self._linea(f"\nLotes JSON encontrados en {config.dir_lotes}:")
+            for idx, p in enumerate(disponibles, start=1):
+                self._linea(f"  [{idx}] {p.name}")
+        eleccion = self._pedir("Número de la lista o ruta absoluta externa del lote JSON (vacío para cancelar)")
+        if not eleccion:
+            return None
+        if eleccion.isdigit():
+            num = int(eleccion)
+            if 1 <= num <= len(disponibles):
+                return disponibles[num - 1]
+            raise ErrorCustodia("Número de lote fuera de rango.")
+        return Path(eleccion)
+
+    def _menu_recibir_lote(self) -> None:
+        sesion, config = self._exigir_sesion()
+        self._linea("\n--- 5. Recibir lote ficticio (Forms API TEST sin conexión a Google) ---")
+        lote_path = self._seleccionar_lote_interactivo(config)
+        if lote_path is None:
+            return
+        previa = servicios.inspeccionar_lote_test(lote_path)
+        self._linea("\nValidación previa del lote TEST:")
+        self._linea(
+            f"  form_id={previa['form_id']} | aviso={previa['notice_version']} | "
+            f"entorno={previa['entorno']} | perfil={previa['perfil']} | tz={previa['timezone']}"
+        )
+        self._linea(
+            f"  páginas={previa['num_paginas']} | respuestas={previa['num_respuestas']} | "
+            f"IDs únicos={previa['ids_unicos']} | marcas repetidas={'SÍ' if previa['respuestas_con_misma_marca_temporal'] else 'NO'}"
+        )
+        if not self._confirmar("¿Procesar e incorporar este lote ficticio mediante recibir_test?"):
+            self._linea("Recepción cancelada.")
+            return
+        res = servicios.recibir_lote_test(sesion, config, lote_path)
+        r = res["resumen"]
+        self._linea("\nResumen de recepción TEST:")
+        self._linea(
+            f"  Leídas={r['leidas']} | Altas={r['altas']} | Repetidas={r['repetidas']} | "
+            f"Pares concordantes={r['pares_concordantes']}"
+        )
+        self._linea(
+            f"  Ediciones(cuarentena)={r['ediciones']} | Reenvíos={r['reenvios']} | "
+            f"Negativas={r['negativas']} | Sin evidencia={r['sin_evidencia']}"
+        )
+        self._linea(
+            f"  Códigos inválidos/revocados nuevos={res['codigos_invalidos_nuevos']} | "
+            f"Revisión={r['revision']} | Sin recuerdo={r['sin_recuerdo']} | Omisiones={r['omisiones']}"
+        )
+        self._linea(
+            f"  Incidencias nuevas={res['incidencias_nuevas_count']} | "
+            f"Episodios afectados={len(res['episodios_afectados'])}"
+        )
+        for ep in res["episodios_afectados"]:
+            self._linea(
+                f"    - Episodio {ep['relationship_id']}: {ep['estado_anterior']} -> {ep['estado_actual']}"
+            )
+
+    # --- Opción 6: Panel de seguimiento ---
+
+    def _menu_panel(self) -> None:
+        sesion, config = self._exigir_sesion()
+        p = servicios.panel_seguimiento(sesion, config)
+        self._linea("\n--- 6. Panel de seguimiento (estados reales del backend) ---")
+        self._linea(
+            f"  Participantes: {p['participantes']} (retirada global: {p['participantes_retirados_globales']}) | "
+            f"Pares: {p['pares']} (repetidos Q14: {p['pares_repetidos_q14']})"
+        )
+        self._linea(
+            f"  Episodios totales: {p['episodios_total']} | "
+            f"Sin envíos: {p['episodios_pendientes_sin_envios']} | "
+            f"Falta informe: {p['episodios_pendientes_falta_informe']}"
+        )
+        self._linea(
+            f"  Candidatos condicionales: {p['episodios_candidatos_condicionales']} | "
+            f"En revisión: {p['episodios_en_revision']} | "
+            f"Revisión Q14: {p['episodios_revision_q14']} | Retirados: {p['episodios_retirados']}"
+        )
+        self._linea(
+            f"  Invitaciones: total={p['invitaciones_total']} | válidas={p['invitaciones_validas']} | "
+            f"revocadas={p['invitaciones_revocadas']} | cuarentena={p['invitaciones_en_cuarentena']}"
+        )
+        self._linea(
+            f"  Respuestas recibidas (total historial): {p['respuestas_recibidas_total']} | "
+            f"Envíos vinculados: {p['envios_vinculados']} | Pendientes estimadas: {p['respuestas_pendientes_estimadas']}"
+        )
+        self._linea(
+            f"  Incidencias: activas={p['incidencias_activas']} | en revisión={p['incidencias_en_revision']} | "
+            f"resueltas={p['incidencias_resueltas']} | Retiradas={p['retiradas_total']} "
+            f"(propagaciones pendientes: {p['propagaciones_pendientes']})"
+        )
+        if p["exportaciones_conocidas"]:
+            self._linea("  Exportaciones en carpeta configurada:")
+            for exp in p["exportaciones_conocidas"]:
+                marca = "VIGENTE" if exp["vigente"] else "INVALIDADA/NO VIGENTE"
+                self._linea(
+                    f"    - {exp['nombre']}: {marca} | estado={exp['estado_exportacion']} | "
+                    f"elegibles={exp['elegibles_exportados']}"
+                )
+        self._linea(f"  Nota: {p['nota_diferencia_estados']}")
+        if self._confirmar("¿Consultar detalle seguro de un episodio concreto?"):
+            self._consultar_episodio_interactivo(sesion)
+
+    # --- Opción 7: Incidencias y revisiones ---
+
+    def _menu_incidencias(self) -> None:
+        sesion, _ = self._exigir_sesion()
+        self._linea("\n--- 7. Incidencias y revisiones ---")
+        self._linea(" a. Listar incidencias (con filtro opcional por episodio o estado)")
+        self._linea(" b. Registrar incidencia administrativa controlada")
+        self._linea(" c. Actualizar o resolver incidencia administrativa")
+        self._linea(" 0. Volver")
+        sub = self._pedir("Elija una acción").casefold()
+        if sub in ("", "0"):
+            return
+        if sub == "a":
+            ep = self._pedir("Filtrar por ID de episodio (vacío=todos)") or None
+            est = self._pedir("Filtrar por estado ACTIVA/EN_REVISION/RESUELTA (vacío=todos)") or None
+            filas = servicios.listar_incidencias(sesion, episodio=ep, estado=est)
+            if not filas:
+                self._linea("No se encontraron incidencias con ese filtro.")
+                return
+            for idx, i in enumerate(filas, start=1):
+                bloqueo = " [PENDIENTE_REGLA]" if i["bloqueo_pendiente_regla"] else ""
+                self._linea(
+                    f"  [{idx}] {i['incident_id']} | tipo={i['tipo']} | estado={i['estado']}{bloqueo} | "
+                    f"ep={_corto(i['relationship_id'])} | {i['motivo_sanitizado']}"
+                )
+                for n in i["notas_administrativas"]:
+                    self._linea(
+                        f"      nota [{n['accion']}/{n['codigo_motivo']}]: {n['detalle_sanitizado'] or '-'}"
+                    )
+        elif sub == "b":
+            self._linea(f"Tipos permitidos: {', '.join(consultas.TIPOS_INCIDENCIA)}")
+            tipo = self._pedir("Tipo de incidencia", defecto="REVISION").upper()
+            ref = self._pedir("Referencia estable del evento (sin PII ni códigos)")
+            if not ref:
+                return
+            ep = self._pedir("ID de episodio asociado (vacío si es general)") or None
+            self._linea(f"Motivos controlados: {', '.join(servicios.MOTIVOS_INCIDENCIA)}")
+            motivo = self._pedir("Código de motivo controlado", defecto="INCIDENCIA_OPERATIVA_TEST").upper()
+            nota = self._pedir("Anotación breve sanitizada (máx 160 chars, sin códigos ni PII, opcional)")
+            if not self._confirmar("¿Confirmar registro de incidencia administrativa?"):
+                return
+            res = servicios.registrar_incidencia_administrativa(
+                sesion,
+                tipo=tipo,
+                referencia_evento=ref,
+                episodio=ep,
+                codigo_motivo=motivo,
+                nota_sanitizada=nota,
+                confirmada=True,
+            )
+            aviso = "ya existía (idempotencia conservada)" if res["ya_existia"] else "creada"
+            self._linea(f"\nIncidencia {res['incident_id']} {aviso}.")
+        elif sub == "c":
+            abiertas = [
+                i for i in servicios.listar_incidencias(sesion) if i["estado"] != "RESUELTA"
+            ]
+            inc_id = self._seleccionar_de_lista(
+                abiertas,
+                "incident_id",
+                lambda i: (
+                    f"{i['incident_id']} | tipo={i['tipo']} | estado={i['estado']} | "
+                    f"ep={_corto(i['relationship_id'])}"
+                ),
+                "incidencias abiertas",
+            )
+            if not inc_id:
+                return
+            nuevo = self._pedir("Nuevo estado (EN_REVISION / RESUELTA)").upper()
+            self._linea(f"Motivos controlados: {', '.join(servicios.MOTIVOS_INCIDENCIA)}")
+            motivo = self._pedir("Código de motivo controlado", defecto="VERIFICACION_ADMINISTRATIVA").upper()
+            nota = self._pedir("Anotación breve sanitizada (sin códigos ni PII, opcional)")
+            if not self._confirmar(f"¿Confirmar cambio de {inc_id} a {nuevo}?"):
+                return
+            res = servicios.actualizar_incidencia_administrativa(
+                sesion,
+                inc_id,
+                nuevo,
+                codigo_motivo=motivo,
+                nota_sanitizada=nota,
+                confirmada=True,
+            )
+            self._linea(f"\nIncidencia actualizada: {res['incidencia']['incident_id']} -> {res['incidencia']['estado']}")
+            if res["aviso_bloqueo"]:
+                self._linea(f"  [PROTECCIÓN] {res['aviso_bloqueo']}")
+        else:
+            self._linea("Subopción no válida.")
+
+    # --- Opción 8: Retiradas y propagaciones ---
+
+    def _menu_retiradas(self) -> None:
+        sesion, config = self._exigir_sesion()
+        self._linea("\n--- 8. Retiradas y propagaciones (bloqueo lógico, sin borrado automático) ---")
+        self._linea(" a. Registrar retirada de un episodio concreto")
+        self._linea(" b. Registrar retirada global de una persona")
+        self._linea(" c. Listar retiradas y destinos pendientes")
+        self._linea(" d. Confirmar propagación ya comprobada en un destino")
+        self._linea(" 0. Volver")
+        sub = self._pedir("Elija una acción").casefold()
+        if sub in ("", "0"):
+            return
+        if sub in ("a", "b"):
+            personas = servicios.listar_participantes(sesion)
+            pid = self._seleccionar_de_lista(
+                personas,
+                "person_id",
+                lambda p: f"{p['person_id']} | rol={p['rol_fijado'] or '-'} | ep={p['num_episodios']} | {p['estado']}",
+                "participantes",
+            )
+            if not pid:
+                return
+            rid = None
+            if sub == "a":
+                det_p = consultas.detalle_participante(sesion, pid)
+                rid = self._seleccionar_de_lista(
+                    det_p["episodios"],
+                    "relationship_id",
+                    lambda e: f"{e['relationship_id']} | rol={e['role_hm']} | estado={e['estado']}",
+                    "episodios del participante",
+                )
+                if not rid:
+                    return
+            previa = servicios.previsualizar_retirada(sesion, pid, episodio=rid)
+            self._linea(f"\nPrevisualización de retirada ({previa['alcance']}):")
+            self._linea(f"  Episodios que quedarán bloqueados ({len(previa['episodios_que_se_bloquearan'])}):")
+            for e in previa["episodios_que_se_bloquearan"]:
+                self._linea(f"    - {e['relationship_id']} (estado actual: {e['estado_actual']})")
+            self._linea(f"  Destinos pendientes tras registro: {', '.join(previa['destinos_pendientes_tras_registro'])}")
+            self._linea(f"  Aviso: {previa['aviso']}")
+            if not self._confirmar("¿Ha comprobado la solicitud simulada y confirma registrar esta retirada?"):
+                self._linea("Retirada cancelada.")
+                return
+            res = servicios.registrar_retirada(sesion, pid, episodio=rid, confirmada=True, config=config)
+            self._linea(f"\nRetirada registrada: {res['withdrawal_id']}")
+            self._linea(f"  Propagaciones confirmadas: {', '.join(res['propagaciones_confirmadas'])}")
+            self._linea(f"  Propagaciones pendientes:  {', '.join(res['propagaciones_pendientes'])}")
+            if res["exportaciones_no_vigentes_detectadas"]:
+                self._linea(
+                    f"  Exportaciones invalidadas detectadas: {len(res['exportaciones_no_vigentes_detectadas'])}"
+                )
+            self._linea(f"  Aviso: {res['aviso']}")
+        elif sub == "c":
+            rets = servicios.listar_retiradas(sesion)
+            if not rets:
+                self._linea("No hay retiradas registradas.")
+                return
+            for idx, r in enumerate(rets, start=1):
+                self._linea(
+                    f"  [{idx}] {r['withdrawal_id']} | alcance={r['alcance']} | "
+                    f"persona={_corto(r['person_id'])} | confirmadas={','.join(r['propagaciones_confirmadas'])} | "
+                    f"pendientes={','.join(r['propagaciones_pendientes']) or 'ninguna'}"
+                )
+        elif sub == "d":
+            rets = [r for r in servicios.listar_retiradas(sesion) if r["propagaciones_pendientes"]]
+            wid = self._seleccionar_de_lista(
+                rets,
+                "withdrawal_id",
+                lambda r: (
+                    f"{r['withdrawal_id']} | alcance={r['alcance']} | "
+                    f"pendientes={','.join(r['propagaciones_pendientes'])}"
+                ),
+                "retiradas con propagaciones pendientes",
+            )
+            if not wid:
+                return
+            dest = self._pedir("Destino ya comprobado (RECEPCION / ANALISIS / EXPORTACIONES)").upper()
+            if not self._confirmar(
+                f"¿Declara haber verificado expresamente el efecto de la retirada en {dest}?"
+            ):
+                self._linea("Confirmación cancelada.")
+                return
+            res = servicios.confirmar_propagacion_retirada(
+                sesion,
+                wid,
+                dest,
+                verificada_manualmente=True,
+            )
+            self._linea(
+                f"\nPropagación confirmada ({dest}). Pendientes: "
+                f"{', '.join(res['propagaciones_pendientes']) or 'ninguna'}."
+            )
+            self._linea(res["aviso"])
+        else:
+            self._linea("Subopción no válida.")
+
+    # --- Opción 9: Procesar y exportar datasets ---
+
+    def _menu_exportar(self) -> None:
+        sesion, config = self._exigir_sesion()
+        self._linea("\n--- 9. Procesar lote completo TEST y exportar datasets X/y ---")
+        lote_path = self._seleccionar_lote_interactivo(config)
+        if lote_path is None:
+            return
+        previa = servicios.inspeccionar_lote_test(lote_path)
+        self._linea(
+            f"  Lote válido: form_id={previa['form_id']} | aviso={previa['notice_version']} | "
+            f"páginas={previa['num_paginas']} | respuestas={previa['num_respuestas']}"
+        )
+        nombre = self._pedir("Nombre para la nueva carpeta de salida (vacío=automático)") or None
+        if not self._confirmar("¿Ejecutar flujo E3 completo (ejecutar_test) y verificar vigencia?"):
+            self._linea("Exportación cancelada antes de procesar el lote.")
+            return
+        try:
+            res = servicios.procesar_y_exportar_test(sesion, config, lote_path, nombre_salida=nombre)
+        except ErrorCustodia as err:
+            raise ErrorCustodia(
+                f"{err}. Nota: si la recepción del lote ya se confirmó antes del fallo al exportar, "
+                "los registros recibidos persisten y puede repetir el lote sin duplicar altas."
+            ) from None
+        r = res["resultado"]
+        self._linea("\nExportación TEST finalizada:")
+        self._linea(f"  Ruta de salida:       {res['directorio_salida']}")
+        self._linea(f"  Estado publicación:   {r['estado']}")
+        self._linea(f"  Vigencia (vigente_test): {'VIGENTE' if res['vigente'] else 'NO VIGENTE'}")
+        self._linea(
+            f"  Elegibles={r['elegibles']} | Componentes={r['componentes']} | Reserva={r['reserva']}"
+        )
+        self._linea(f"  Elegibilidad detalle: {res['resumen_control'].get('elegibilidad', {})}")
+        for adv in res["advertencias"]:
+            self._linea(f"  [ADVERTENCIA] {adv}")
+        self._linea(f"  Contrato metodológico: {res['nota_metodologica']}")
+
+    # --- Opción 10: Copias y restauración ---
+
+    def _menu_copias(self) -> None:
+        self._linea("\n--- 10. Copias de seguridad firmadas y restauración ---")
+        self._linea(" a. Crear copia firmada de la base principal (Custodia.copia · solo E1)")
+        self._linea(" b. Comprobar una copia firmada existente")
+        self._linea(" c. Restaurar copia firmada hacia un destino nuevo")
+        self._linea(" d. Recuperar archivo JSON de configuración para una base ya restaurada")
+        self._linea(" 0. Volver")
+        sub = self._pedir("Elija una acción").casefold()
+        if sub in ("", "0"):
+            return
+        if sub == "a":
+            sesion, config = self._exigir_sesion()
+            nombre = self._pedir("Nombre del archivo de copia .sqlite (vacío=automático)") or None
+            if not self._confirmar("¿Generar copia firmada de la base principal?"):
+                return
+            res = servicios.crear_copia_base(sesion, config, nombre=nombre)
+            self._linea(f"\nCopia creada: {res['archivo_copia']}")
+            self._linea(f"Firma contigua: {res['archivo_firma']}")
+            self._linea(f"Aviso: {res['aviso_alcance']}")
+        elif sub in ("b", "c"):
+            if self.config is None:
+                raise ErrorCustodia("Cargue o abra primero la configuración de custodia (opción 1).")
+            copias = sorted(self.config.dir_copias.glob("*.sqlite")) if self.config.dir_copias.is_dir() else []
+            if copias:
+                self._linea(f"\nCopias en {self.config.dir_copias}:")
+                for idx, c in enumerate(copias, start=1):
+                    self._linea(f"  [{idx}] {c.name}")
+            eleccion = self._pedir("Número de la lista o ruta absoluta de la copia .sqlite")
+            if not eleccion:
+                return
+            if eleccion.isdigit():
+                num = int(eleccion)
+                if 1 <= num <= len(copias):
+                    ruta_copia = copias[num - 1]
+                else:
+                    raise ErrorCustodia("Número de copia fuera de rango.")
+            else:
+                ruta_copia = Path(eleccion)
+            ver = servicios.verificar_copia_base(self.config, ruta_copia)
+            self._linea("\nResultado de verificación de copia:")
+            self._linea(
+                f"  Firma HMAC: OK | Integridad SQLite: OK | "
+                f"Rev copia/diario: {ver['revision_copia']}/{ver['revision_diario']} | "
+                f"Seq copia/diario: {ver['secuencia_copia']}/{ver['secuencia_diario']}"
+            )
+            self._linea(
+                f"  Eventos a reaplicar: {ver['eventos_proteccion_a_reaplicar']} | "
+                f"Incluye E2: {'SÍ' if ver['incluye_recepcion_e2'] else 'NO'} | "
+                f"Informes compatibles: {'SÍ' if ver['informes_compatible'] else 'NO'}"
+            )
+            self._linea(f"  Compatible para restaurar: {'SÍ' if ver['compatible_restauracion'] else 'NO'}")
+            for m in ver["motivos_bloqueo"]:
+                self._linea(f"  [BLOQUEO] {m}")
+            self._linea(f"  Alcance: {ver['aviso_alcance']}")
+            if sub == "c":
+                if not ver["compatible_restauracion"]:
+                    self._linea("Restauración bloqueada. Revise los motivos anteriores.")
+                    return
+                destino = self._pedir("Ruta absoluta NUEVA para la base restaurada (.sqlite)")
+                if not destino:
+                    return
+                self._linea(
+                    "Al confirmar se cerrará la sesión actual, se restaurará hacia el nuevo destino, "
+                    "se reaplicarán retiradas/revocaciones del diario y se desactivará la generación anterior."
+                )
+                if not self._confirmar("¿Confirmar restauración hacia el destino nuevo?"):
+                    self._linea("Restauración cancelada antes de activar ninguna generación.")
+                    return
+                conf_anterior = self.config
+                ruta_cfg_anterior = self.ruta_config
+                self.cerrar()
+                try:
+                    res = servicios.restaurar_copia_base(
+                        conf_anterior,
+                        ruta_copia,
+                        destino,
+                        confirmada=True,
+                        ruta_config_actualizar=ruta_cfg_anterior,
+                    )
+                except BaseException:
+                    try:
+                        self._abrir_y_activar(conf_anterior, ruta_cfg_anterior)
+                        self._linea(
+                            "La restauración fue rechazada antes de activar una nueva generación; "
+                            "se ha reabierto la custodia anterior."
+                        )
+                    except ErrorCustodia:
+                        self._linea(
+                            "No se pudo reabrir automáticamente la custodia anterior; "
+                            "verifique el estado en el diagnóstico (opción 12)."
+                        )
+                    raise
+                nueva_conf = cfg_mod.ConfigCustodia.from_dict(res["nueva_config"])
+                ruta_activa = ruta_cfg_anterior if not res["config_pendiente"] else None
+                self._abrir_y_activar(nueva_conf, ruta_activa)
+                if res["config_pendiente"]:
+                    self._linea("\n[RESTAURACIÓN CONFIRMADA · CONFIGURACIÓN PENDIENTE]")
+                    self._linea(f"  Base ACTIVA actual: {res['base_activa']}")
+                    self._linea("  Generación anterior: DESACTIVADA")
+                    self._linea(f"  Motivo: {res['motivo_config_pendiente']}")
+                    self._linea(
+                        "  La sesión ya está abierta sobre el nuevo destino activo. "
+                        "Puede guardar ahora la configuración en otra ruta externa .json "
+                        "o recuperarla después con la opción 10 -> d."
+                    )
+                    ruta_alt = self._pedir(
+                        "Ruta externa .json alternativa para guardar la configuración (vacío para omitir ahora)"
+                    )
+                    if ruta_alt:
+                        rec_res = servicios.recuperar_configuracion_restaurada(
+                            nueva_conf,
+                            res["base_activa"],
+                            ruta_alt,
+                            confirmada=True,
+                            sobrescribir=True,
+                        )
+                        self.ruta_config = Path(rec_res["config_guardada"])
+                        self._linea(f"\n{rec_res['aviso']}")
+                else:
+                    self._linea(f"\n{res['aviso']}")
+                self._linea(
+                    f"  Retiradas vigentes: {res['retiradas_vigentes']} | "
+                    f"Episodios retirados: {res['episodios_retirados']} | "
+                    f"Invitaciones revocadas: {res['invitaciones_revocadas']}"
+                )
+        elif sub == "d":
+            if self.config is None:
+                ruta_ref = self._pedir("Ruta absoluta del archivo JSON de configuración anterior")
+                if not ruta_ref:
+                    return
+                conf_ref = cfg_mod.cargar_configuracion(ruta_ref)
+                ruta_defecto = str(Path(ruta_ref).resolve())
+            else:
+                conf_ref = self.config
+                ruta_defecto = str(self.ruta_config) if self.ruta_config is not None else None
+            base_act = self._pedir(
+                "Ruta absoluta de la base SQLite restaurada ACTIVA",
+                defecto=str(conf_ref.base),
+            )
+            if not base_act:
+                return
+            ruta_dest = self._pedir(
+                "Ruta externa .json donde guardar la configuración recuperada",
+                defecto=ruta_defecto,
+            )
+            if not ruta_dest:
+                return
+            if not self._confirmar("¿Verificar la base activa y guardar el archivo JSON de configuración?"):
+                self._linea("Operación cancelada antes de escribir cambios.")
+                return
+            rec_res = servicios.recuperar_configuracion_restaurada(
+                conf_ref,
+                base_act,
+                ruta_dest,
+                confirmada=True,
+                sobrescribir=True,
+            )
+            nueva_conf = cfg_mod.ConfigCustodia.from_dict(rec_res["nueva_config"])
+            self._abrir_y_activar(nueva_conf, Path(rec_res["config_guardada"]))
+            self._linea(f"\n{rec_res['aviso']}")
+        else:
+            self._linea("Subopción no válida.")
+
+    # --- Opción 11: Consultar vigencia de una exportación ---
+
+    def _menu_vigencia(self) -> None:
+        sesion, config = self._exigir_sesion()
+        self._linea("\n--- 11. Consultar vigencia de una exportación (vigente_test) ---")
+        dirs = (
+            [d for d in sorted(config.dir_exportaciones.iterdir()) if d.is_dir()]
+            if config.dir_exportaciones.is_dir()
+            else []
+        )
+        if dirs:
+            self._linea(f"Exportaciones en {config.dir_exportaciones}:")
+            for idx, d in enumerate(dirs, start=1):
+                self._linea(f"  [{idx}] {d.name}")
+        eleccion = self._pedir("Número de la lista o ruta absoluta del directorio de exportación")
+        if not eleccion:
+            return
+        if eleccion.isdigit():
+            num = int(eleccion)
+            if 1 <= num <= len(dirs):
+                ruta = dirs[num - 1]
+            else:
+                raise ErrorCustodia("Número fuera de rango.")
+        else:
+            ruta = Path(eleccion)
+        res = servicios.consultar_vigencia_exportacion(sesion, ruta)
+        self._linea(f"\nEstado de vigencia: {res['estado_vigencia']}")
+        self._linea(f"  Directorio: {res['directorio']}")
+        self._linea(f"  Motivo:     {res['motivo']}")
+        if res["resumen_control"]:
+            rc = res["resumen_control"]
+            self._linea(
+                f"  Resumen paquete -> estado={rc.get('estado')} | n={rc.get('n')} | "
+                f"componentes={rc.get('componentes')} | objetivo={rc.get('objetivo')} | "
+                f"q_sem={rc.get('q_sem')} | ratified={rc.get('ratified')}"
+            )
+
+    # --- Opción 12: Ayuda / diagnóstico ---
+
+    def _menu_diagnostico(self) -> None:
+        diag = servicios.diagnostico_sesion(self.sesion, self.config)
+        self._linea("\n--- 12. Ayuda y diagnóstico del gestor TEST ---")
+        self._linea(
+            f"  Entorno: {diag['entorno']} | Producción habilitada: {diag['produccion_habilitada']} | "
+            f"Conexión Google: {diag['conexion_google_habilitada']}"
+        )
+        self._linea(
+            f"  Contrato: {diag['version_contrato']} | Python: {diag['python_version']} | "
+            f"SQLite: {diag['sqlite_version']} | Sesión abierta: {diag['sesion_abierta']}"
+        )
+        if "ubicaciones" in diag:
+            self._linea("  Ubicaciones (sin mostrar secretos):")
+            for k, v in diag["ubicaciones"].items():
+                self._linea(f"    - {k}: {v}")
+        if "integridad_custodia" in diag:
+            ic = diag["integridad_custodia"]
+            self._linea(
+                f"  Integridad SQLite: {'OK' if ic['integridad_ok'] else 'ERROR'} | "
+                f"Revisión: {ic['revision']} | Secuencia diario: {ic['secuencia_diario']} | "
+                f"E2 inicializada: {ic['recepcion_e2_inicializada']}"
+            )
+        self._linea("  Límites y advertencias de seguridad:")
+        for adv in diag["advertencias_seguridad"]:
+            self._linea(f"    * {adv}")
+
+
+# ---------------------------------------------------------------------------
+# Subcomandos CLI equivalentes (reutilizan exactamente servicios.py)
+# ---------------------------------------------------------------------------
+
+
+class _ParserSanitizado(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        self.exit(2, "Argumentos CLI incorrectos. Consulte --help.\n")
+
+
+def _leer_codigo_stdin_o_prompt(usar_stdin: bool, etiqueta: str) -> str:
+    if usar_stdin:
+        linea = sys.stdin.readline().lstrip("\ufeff").strip()
+        if not linea:
+            raise ErrorCustodia("No se recibió ningún código por entrada estándar.")
+        return linea
+    valor = _leer_secreto_consola(f"{etiqueta} (entrada oculta): ").lstrip("\ufeff").strip()
+    if not valor:
+        raise ErrorCustodia("No se proporcionó ningún código.")
+    return valor
+
+
+def _emitir_resultado(datos: Any, *, como_json: bool) -> None:
+    if como_json:
+        print(_json_limpio(datos))
+        return
+    if isinstance(datos, list):
+        if not datos:
+            print("(sin registros)")
+            return
+        for idx, item in enumerate(datos, start=1):
+            print(f"[{idx}] {json.dumps(item, ensure_ascii=False, default=str)}")
+    elif isinstance(datos, dict):
+        for k, v in datos.items():
+            if isinstance(v, (dict, list)):
+                print(f"{k}: {json.dumps(v, ensure_ascii=False, default=str)}")
+            else:
+                print(f"{k}: {v}")
+    else:
+        print(datos)
+
+
+def _construir_parser() -> argparse.ArgumentParser:
+    parser = _ParserSanitizado(
+        prog="python -m tfg.custodia.gestor",
+        description=(
+            "Gestor operativo de custodia TFG en entorno exclusivo TEST. "
+            "Sin argumentos abre el menú interactivo en español."
+        ),
+    )
+    parser.add_argument("--config", type=Path, help="Archivo JSON externo de configuración TEST (para modo menú)")
+    sub = parser.add_subparsers(dest="comando")
+
+    # menu
+    p_menu = sub.add_parser("menu", help="Abrir el menú interactivo en español")
+    p_menu.add_argument("--config", type=Path, help="Archivo JSON externo de configuración TEST")
+
+    # plantilla
+    p_plant = sub.add_parser("plantilla", help="Mostrar la plantilla JSON de configuración TEST")
+    p_plant.add_argument("--json", action="store_true", dest="como_json")
+
+    # init
+    p_init = sub.add_parser("init", help="Inicializar una custodia TEST nueva en rutas externas")
+    p_init.add_argument("--entorno", default="TEST", help="Debe ser TEST (producción se rechaza)")
+    p_init.add_argument("--raiz", type=Path, help="Carpeta raíz externa para crear subcarpetas separadas")
+    p_init.add_argument("--base", type=Path)
+    p_init.add_argument("--diario", type=Path)
+    p_init.add_argument("--informes", type=Path)
+    p_init.add_argument("--archivo-clave", type=Path)
+    p_init.add_argument("--sin-archivo-clave", action="store_true", help="Usar variable TFG_CUSTODIA_HMAC_HEX")
+    p_init.add_argument("--copias", type=Path)
+    p_init.add_argument("--lotes", type=Path)
+    p_init.add_argument("--exportaciones", type=Path)
+    p_init.add_argument("--zona-horaria", default="UTC")
+    p_init.add_argument("--version-aviso", default="TEST-1")
+    p_init.add_argument("--generar-clave", action="store_true", help="Crear clave aleatoria nueva de 32 bytes")
+    p_init.add_argument("--config-salida", type=Path, help="Guardar configuración JSON externa en esta ruta")
+    p_init.add_argument("--json", action="store_true", dest="como_json")
+
+    def _add_common(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--config", type=Path, required=True, help="Archivo JSON externo de configuración TEST")
+        p.add_argument("--json", action="store_true", dest="como_json")
+
+    # diagnostico
+    p_diag = sub.add_parser("diagnostico", help="Mostrar diagnóstico de integridad y entorno TEST")
+    _add_common(p_diag)
+
+    # participante
+    p_part = sub.add_parser("participante", help="Gestión de participantes seudónimos")
+    sp_part = p_part.add_subparsers(dest="accion", required=True)
+    p_pa = sp_part.add_parser("alta", help="Dar de alta un participante nuevo")
+    _add_common(p_pa)
+    p_pr = sp_part.add_parser("reconocer", help="Reconocer participante por código personal (sin duplicar)")
+    _add_common(p_pr)
+    p_pr.add_argument("--codigo-stdin", action="store_true", help="Leer el código personal desde stdin")
+    p_pl = sp_part.add_parser("listar", help="Listar participantes registrados")
+    _add_common(p_pl)
+
+    # par
+    p_par = sub.add_parser("par", help="Consultar pares canónicos")
+    sp_par = p_par.add_subparsers(dest="accion", required=True)
+    p_par_l = sp_par.add_parser("listar", help="Listar pares y estado Q14")
+    _add_common(p_par_l)
+
+    # episodio
+    p_ep = sub.add_parser("episodio", help="Gestión de episodios H/M")
+    sp_ep = p_ep.add_subparsers(dest="accion", required=True)
+    p_ep_c = sp_ep.add_parser("crear", help="Registrar nuevo episodio con posiciones explícitas H/M")
+    _add_common(p_ep_c)
+    p_ep_c.add_argument("--h", required=True, dest="person_h_id", help="person_id en posición H")
+    p_ep_c.add_argument("--m", required=True, dest="person_m_id", help="person_id en posición M")
+    p_ep_l = sp_ep.add_parser("listar", help="Listar episodios")
+    _add_common(p_ep_l)
+    p_ep_d = sp_ep.add_parser("detalle", help="Detalle seguro de un episodio sin códigos ni respuestas")
+    _add_common(p_ep_d)
+    p_ep_d.add_argument("--episodio", required=True)
+
+    # invitacion
+    p_inv = sub.add_parser("invitacion", help="Gestión de invitaciones")
+    sp_inv = p_inv.add_subparsers(dest="accion", required=True)
+    p_inv_l = sp_inv.add_parser("listar", help="Listar invitaciones sin revelar códigos")
+    _add_common(p_inv_l)
+    p_inv_l.add_argument("--episodio")
+    p_inv_l.add_argument("--solo-vigentes", action="store_true")
+    p_inv_r = sp_inv.add_parser("revocar", help="Revocar invitación por ID o por código desde stdin")
+    _add_common(p_inv_r)
+    p_inv_r.add_argument("--invitation-id")
+    p_inv_r.add_argument("--codigo-stdin", action="store_true")
+    p_inv_r.add_argument("--confirmar", action="store_true")
+    p_inv_e = sp_inv.add_parser("reemitir", help="Reemitir invitación tras revocación")
+    _add_common(p_inv_e)
+    p_inv_e.add_argument("--episodio", required=True)
+    p_inv_e.add_argument("--persona", required=True)
+    p_inv_e.add_argument("--confirmar", action="store_true")
+
+    # consentimiento
+    p_cons = sub.add_parser("consentimiento", help="Consulta y simulación TEST de consentimientos")
+    sp_cons = p_cons.add_subparsers(dest="accion", required=True)
+    p_cons_c = sp_cons.add_parser("consultar", help="Consultar consentimientos")
+    _add_common(p_cons_c)
+    p_cons_c.add_argument("--episodio")
+    p_cons_c.add_argument("--invitation-id")
+    p_cons_s = sp_cons.add_parser("simular-test", help="Simular consentimiento (SOLO_SIMULACION_TEST)")
+    _add_common(p_cons_s)
+    p_cons_s.add_argument("--codigo-stdin", action="store_true")
+    p_cons_s.add_argument("--decision", choices=("si", "no"), required=True)
+    p_cons_s.add_argument("--version", required=True)
+    p_cons_s.add_argument("--desde")
+    p_cons_s.add_argument("--hasta")
+    p_cons_s.add_argument("--confirmar-simulacion-test", action="store_true")
+
+    # lote
+    p_lote = sub.add_parser("lote", help="Inspección y recepción de lotes ficticios TEST")
+    sp_lote = p_lote.add_subparsers(dest="accion", required=True)
+    p_lote_i = sp_lote.add_parser("inspeccionar", help="Validar manifiesto y estructura de un lote JSON")
+    p_lote_i.add_argument("--lote", type=Path, required=True)
+    p_lote_i.add_argument("--json", action="store_true", dest="como_json")
+    p_lote_r = sp_lote.add_parser("recibir", help="Recibir lote ficticio con recibir_test")
+    _add_common(p_lote_r)
+    p_lote_r.add_argument("--lote", type=Path, required=True)
+
+    # panel
+    p_panel = sub.add_parser("panel", help="Panel de seguimiento agregado")
+    _add_common(p_panel)
+
+    # incidencia
+    p_inc = sub.add_parser("incidencia", help="Gestión controlada de incidencias")
+    sp_inc = p_inc.add_subparsers(dest="accion", required=True)
+    p_inc_l = sp_inc.add_parser("listar", help="Listar incidencias")
+    _add_common(p_inc_l)
+    p_inc_l.add_argument("--episodio")
+    p_inc_l.add_argument("--estado")
+    p_inc_r = sp_inc.add_parser("registrar", help="Registrar incidencia administrativa")
+    _add_common(p_inc_r)
+    p_inc_r.add_argument("--tipo", required=True)
+    p_inc_r.add_argument("--referencia", required=True)
+    p_inc_r.add_argument("--episodio")
+    p_inc_r.add_argument("--motivo", default="INCIDENCIA_OPERATIVA_TEST")
+    p_inc_r.add_argument("--nota", default="")
+    p_inc_r.add_argument("--confirmar", action="store_true")
+    p_inc_a = sp_inc.add_parser("actualizar", help="Actualizar estado de una incidencia")
+    _add_common(p_inc_a)
+    p_inc_a.add_argument("--incident-id", required=True)
+    p_inc_a.add_argument("--estado", required=True)
+    p_inc_a.add_argument("--motivo", required=True)
+    p_inc_a.add_argument("--nota", default="")
+    p_inc_a.add_argument("--confirmar", action="store_true")
+
+    # retirada
+    p_ret = sub.add_parser("retirada", help="Retiradas lógicas y propagaciones")
+    sp_ret = p_ret.add_subparsers(dest="accion", required=True)
+    p_ret_p = sp_ret.add_parser("previsualizar", help="Previsualizar episodios afectados")
+    _add_common(p_ret_p)
+    p_ret_p.add_argument("--persona", required=True)
+    p_ret_p.add_argument("--episodio")
+    p_ret_r = sp_ret.add_parser("registrar", help="Registrar retirada previa confirmación")
+    _add_common(p_ret_r)
+    p_ret_r.add_argument("--persona", required=True)
+    p_ret_r.add_argument("--episodio")
+    p_ret_r.add_argument("--confirmar", action="store_true")
+    p_ret_c = sp_ret.add_parser("confirmar-propagacion", help="Confirmar propagación verificada")
+    _add_common(p_ret_c)
+    p_ret_c.add_argument("--retirada", required=True)
+    p_ret_c.add_argument("--destino", required=True)
+    p_ret_c.add_argument("--verificada", action="store_true")
+    p_ret_l = sp_ret.add_parser("listar", help="Listar retiradas")
+    _add_common(p_ret_l)
+
+    # exportar
+    p_exp = sub.add_parser("exportar", help="Procesar lote completo TEST y exportar datasets X/y")
+    _add_common(p_exp)
+    p_exp.add_argument("--lote", type=Path, required=True)
+    p_exp.add_argument("--destino", type=Path)
+    p_exp.add_argument("--nombre")
+
+    # vigencia
+    p_vig = sub.add_parser("vigencia", help="Comprobar vigencia de una exportación con vigente_test")
+    _add_common(p_vig)
+    p_vig.add_argument("--directorio", type=Path, required=True)
+
+    # copia
+    p_cop = sub.add_parser("copia", help="Copias firmadas (solo base principal E1) y restauración")
+    sp_cop = p_cop.add_subparsers(dest="accion", required=True)
+    p_cop_c = sp_cop.add_parser("crear", help="Crear copia firmada de la base principal")
+    _add_common(p_cop_c)
+    p_cop_c.add_argument("--destino", type=Path)
+    p_cop_c.add_argument("--nombre")
+    p_cop_v = sp_cop.add_parser("verificar", help="Verificar copia firmada y compatibilidad")
+    _add_common(p_cop_v)
+    p_cop_v.add_argument("--copia", type=Path, required=True)
+    p_cop_r = sp_cop.add_parser("restaurar", help="Restaurar copia hacia destino nuevo")
+    _add_common(p_cop_r)
+    p_cop_r.add_argument("--copia", type=Path, required=True)
+    p_cop_r.add_argument("--destino-nuevo", type=Path, required=True)
+    p_cop_r.add_argument("--confirmar", action="store_true")
+    p_cop_r.add_argument("--actualizar-config", action="store_true")
+    p_cop_r.add_argument(
+        "--config-destino",
+        type=Path,
+        help="Ruta externa .json alternativa donde guardar la configuración actualizada",
+    )
+    p_cop_rec = sp_cop.add_parser(
+        "recuperar-config",
+        help="Verificar una base ya restaurada contra el diario y guardar su JSON de configuración",
+    )
+    _add_common(p_cop_rec)
+    p_cop_rec.add_argument("--base-activa", type=Path, required=True)
+    p_cop_rec.add_argument("--config-salida", type=Path, help="Ruta destino .json (por defecto --config)")
+    p_cop_rec.add_argument("--confirmar", action="store_true")
+
+    # demo
+    p_demo = sub.add_parser("demo", help="Ejecutar demostración integral ficticia en carpeta externa")
+    p_demo.add_argument("--raiz", type=Path, required=True, help="Carpeta externa nueva para la demo")
+    p_demo.add_argument("--json", action="store_true", dest="como_json")
+
+    return parser
+
+
+def _ejecutar_cli(args: argparse.Namespace) -> int:
+    cmd = args.comando
+    if cmd in (None, "menu"):
+        conf = None
+        ruta_cfg = getattr(args, "config", None)
+        if ruta_cfg is not None:
+            conf = cfg_mod.cargar_configuracion(ruta_cfg)
+            ruta_cfg = ruta_cfg.resolve()
+        menu = MenuCustodia(config_inicial=conf, ruta_config_inicial=ruta_cfg)
+        return menu.ejecutar()
+
+    como_json = bool(getattr(args, "como_json", False))
+
+    if cmd == "plantilla":
+        _emitir_resultado(cfg_mod.plantilla_configuracion(), como_json=como_json)
+        return 0
+
+    if cmd == "demo":
+        res = demo_test.ejecutar_demostracion_completa(args.raiz)
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    if cmd == "lote" and args.accion == "inspeccionar":
+        res = servicios.inspeccionar_lote_test(args.lote)
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    if cmd == "init":
+        cfg_mod.validar_entorno_test(args.entorno)
+        if args.raiz is not None:
+            conf = cfg_mod.construir_config_desde_raiz(
+                args.raiz,
+                usar_archivo_clave=not args.sin_archivo_clave,
+                zona_horaria=args.zona_horaria,
+                version_aviso_defecto=args.version_aviso,
+            )
+            ruta_cfg = args.config_salida or (Path(args.raiz).resolve() / "config_custodia_test.json")
+        else:
+            if not all((args.base, args.diario, args.informes, args.copias, args.lotes, args.exportaciones)):
+                raise ErrorCustodia(
+                    "Indique --raiz o bien todas las rutas (--base, --diario, --informes, --copias, --lotes, --exportaciones)."
+                )
+            conf = cfg_mod.ConfigCustodia(
+                entorno=args.entorno,
+                base=args.base,
+                diario=args.diario,
+                informes=args.informes,
+                archivo_clave=None if args.sin_archivo_clave else args.archivo_clave,
+                dir_copias=args.copias,
+                dir_lotes=args.lotes,
+                dir_exportaciones=args.exportaciones,
+                zona_horaria=args.zona_horaria,
+                version_aviso_defecto=args.version_aviso,
+            )
+            ruta_cfg = args.config_salida
+        res = servicios.inicializar_custodia(
+            conf,
+            generar_clave=args.generar_clave,
+            ruta_config_json=ruta_cfg,
+        )
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    conf = cfg_mod.cargar_configuracion(args.config)
+
+    if cmd == "copia" and args.accion == "verificar":
+        res = servicios.verificar_copia_base(conf, args.copia)
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    if cmd == "copia" and args.accion == "restaurar":
+        ruta_cfg_act = (
+            args.config_destino
+            if args.config_destino is not None
+            else (args.config.resolve() if args.actualizar_config else None)
+        )
+        res = servicios.restaurar_copia_base(
+            conf,
+            args.copia,
+            args.destino_nuevo,
+            confirmada=args.confirmar,
+            ruta_config_actualizar=ruta_cfg_act,
+        )
+        _emitir_resultado(res, como_json=como_json)
+        if res.get("config_pendiente"):
+            print(
+                f"AVISO: {res['aviso']}",
+                file=sys.stderr,
+            )
+            return 3
+        return 0
+
+    if cmd == "copia" and args.accion == "recuperar-config":
+        ruta_salida = args.config_salida if args.config_salida is not None else args.config.resolve()
+        res = servicios.recuperar_configuracion_restaurada(
+            conf,
+            args.base_activa,
+            ruta_salida,
+            confirmada=args.confirmar,
+            sobrescribir=True,
+        )
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    with servicios.abrir_custodia(conf) as sesion:
+        if cmd == "diagnostico":
+            res = servicios.diagnostico_sesion(sesion, conf)
+        elif cmd == "participante":
+            if args.accion == "alta":
+                res = servicios.alta_participante(sesion)
+            elif args.accion == "reconocer":
+                codigo = _leer_codigo_stdin_o_prompt(args.codigo_stdin, "Código personal")
+                res = servicios.reconocer_participante(sesion, codigo)
+            else:
+                res = servicios.listar_participantes(sesion)
+        elif cmd == "par":
+            res = servicios.listar_pares(sesion)
+        elif cmd == "episodio":
+            if args.accion == "crear":
+                res = servicios.registrar_episodio(sesion, args.person_h_id, args.person_m_id)
+            elif args.accion == "listar":
+                res = servicios.listar_episodios(sesion)
+            else:
+                res = servicios.consultar_episodio(sesion, args.episodio)
+        elif cmd == "invitacion":
+            if args.accion == "listar":
+                res = servicios.listar_invitaciones(
+                    sesion,
+                    episodio=args.episodio,
+                    solo_vigentes=args.solo_vigentes,
+                )
+            elif args.accion == "revocar":
+                codigo = (
+                    _leer_codigo_stdin_o_prompt(True, "Código de invitación")
+                    if args.codigo_stdin
+                    else None
+                )
+                res = servicios.revocar_invitacion(
+                    sesion,
+                    invitation_id=args.invitation_id,
+                    codigo=codigo,
+                    confirmada=args.confirmar,
+                )
+            else:
+                res = servicios.reemitir_invitacion(
+                    sesion,
+                    args.episodio,
+                    args.persona,
+                    confirmada=args.confirmar,
+                )
+        elif cmd == "consentimiento":
+            if args.accion == "consultar":
+                res = servicios.consultar_consentimientos(
+                    sesion,
+                    episodio=args.episodio,
+                    invitation_id=args.invitation_id,
+                )
+            else:
+                codigo = _leer_codigo_stdin_o_prompt(args.codigo_stdin, "Código de invitación")
+                res = servicios.simular_consentimiento_test(
+                    sesion,
+                    codigo,
+                    decision=args.decision == "si",
+                    version=args.version,
+                    desde=_leer_fecha_opcional(args.desde or ""),
+                    hasta=_leer_fecha_opcional(args.hasta or ""),
+                    confirmada_simulacion_test=args.confirmar_simulacion_test,
+                )
+        elif cmd == "lote":
+            res = servicios.recibir_lote_test(sesion, conf, args.lote)
+        elif cmd == "panel":
+            res = servicios.panel_seguimiento(sesion, conf)
+        elif cmd == "incidencia":
+            if args.accion == "listar":
+                res = servicios.listar_incidencias(
+                    sesion,
+                    episodio=args.episodio,
+                    estado=args.estado,
+                )
+            elif args.accion == "registrar":
+                res = servicios.registrar_incidencia_administrativa(
+                    sesion,
+                    tipo=args.tipo,
+                    referencia_evento=args.referencia,
+                    episodio=args.episodio,
+                    codigo_motivo=args.motivo,
+                    nota_sanitizada=args.nota,
+                    confirmada=args.confirmar,
+                )
+            else:
+                res = servicios.actualizar_incidencia_administrativa(
+                    sesion,
+                    args.incident_id,
+                    args.estado,
+                    codigo_motivo=args.motivo,
+                    nota_sanitizada=args.nota,
+                    confirmada=args.confirmar,
+                )
+        elif cmd == "retirada":
+            if args.accion == "previsualizar":
+                res = servicios.previsualizar_retirada(sesion, args.persona, episodio=args.episodio)
+            elif args.accion == "registrar":
+                res = servicios.registrar_retirada(
+                    sesion,
+                    args.persona,
+                    episodio=args.episodio,
+                    confirmada=args.confirmar,
+                    config=conf,
+                )
+            elif args.accion == "confirmar-propagacion":
+                res = servicios.confirmar_propagacion_retirada(
+                    sesion,
+                    args.retirada,
+                    args.destino,
+                    verificada_manualmente=args.verificada,
+                )
+            else:
+                res = servicios.listar_retiradas(sesion)
+        elif cmd == "exportar":
+            res = servicios.procesar_y_exportar_test(
+                sesion,
+                conf,
+                args.lote,
+                destino=args.destino,
+                nombre_salida=args.nombre,
+            )
+        elif cmd == "vigencia":
+            res = servicios.consultar_vigencia_exportacion(sesion, args.directorio)
+        elif cmd == "copia":
+            res = servicios.crear_copia_base(
+                sesion,
+                conf,
+                destino=args.destino,
+                nombre=args.nombre,
+            )
+        else:
+            raise ErrorCustodia("Subcomando no reconocido.")
+    _emitir_resultado(res, como_json=como_json)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _construir_parser()
+    args = parser.parse_args(argv)
+    try:
+        return _ejecutar_cli(args)
+    except ErrorCustodia as err:
+        print(f"Error de custodia TEST: {err}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        print("Operación cancelada por el usuario.", file=sys.stderr)
+        return 130
+    except Exception:
+        print("No se pudo completar la operación solicitada en el gestor TEST.", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

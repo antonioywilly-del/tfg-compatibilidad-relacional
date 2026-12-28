@@ -1,0 +1,15 @@
+{
+  "_aviso": "Plantilla de configuración exclusivamente TEST. Sustituya las rutas de ejemplo por directorios absolutos locales fuera de Git y de OneDrive. Nunca escriba claves HMAC ni códigos de participantes en este archivo.",
+  "entorno": "TEST",
+  "version_contrato": "0.2.0-hm-draft / custodia-v1-TEST",
+  "descripcion": "Sesión de ensayo local TEST (sin participantes reales)",
+  "base": "C:\\CustodiaTFG_TEST\\sesion_01\\base\\custodia_test.sqlite",
+  "diario": "C:\\CustodiaTFG_TEST\\sesion_01\\diario\\diario_proteccion.sqlite",
+  "informes": "C:\\CustodiaTFG_TEST\\sesion_01\\informes\\informes_test.sqlite",
+  "archivo_clave": "C:\\CustodiaTFG_TEST\\sesion_01\\clave\\custodia_test.key",
+  "dir_copias": "C:\\CustodiaTFG_TEST\\sesion_01\\copias",
+  "dir_lotes": "C:\\CustodiaTFG_TEST\\sesion_01\\lotes",
+  "dir_exportaciones": "C:\\CustodiaTFG_TEST\\sesion_01\\exportaciones",
+  "zona_horaria": "UTC",
+  "version_aviso_defecto": "TEST-1"
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from contextlib import contextmanager, ExitStack
 from dataclasses import dataclass
+import hmac
 import json
 from pathlib import Path
 
@@ -74,15 +75,26 @@ def _json(obj):
 
 def _integridad(s, db):
     # Un respaldo de custodia no sustituye al fichero privado de respuestas.
-    esperado = db.execute("SELECT count(*) FROM forms_historial WHERE envio_id IS NOT NULL").fetchone()
-    _exigir(db.execute("SELECT count(*) FROM recepcion.informes").fetchone() == esperado)
-    filas = db.execute("""SELECT i.* FROM recepcion.informes i
-                          JOIN forms_historial h USING(revision) WHERE h.envio_id IS NOT NULL""")
-    total = 0
+    esperadas = {
+        r[0]
+        for r in db.execute(
+            "SELECT revision FROM forms_historial WHERE envio_id IS NOT NULL"
+        ).fetchall()
+    }
+    filas = db.execute(
+        "SELECT revision, entrada, control, t0, t1, firma FROM recepcion.informes"
+    ).fetchall()
+    _exigir(len(filas) == len(esperadas))
+    vistas = set()
     for rev, *datos, firma in filas:
-        total += 1
-        _exigir(_mac(s._key, "informe", rev.hex(), *datos) == firma)
-    _exigir(total == esperado[0])
+        _exigir(rev in esperadas and rev not in vistas)
+        _exigir(
+            isinstance(firma, bytes)
+            and len(firma) == 32
+            and hmac.compare_digest(_mac(s._key, "informe", rev.hex(), *datos), firma)
+        )
+        vistas.add(rev)
+    _exigir(vistas == esperadas)
 
 
 @contextmanager
@@ -113,6 +125,8 @@ def _almacen(s, archivo):
                 _integridad(s, db)
             limpiar.pop_all()
         finally:
+            if db.in_transaction:
+                db.rollback()
             db.execute("DETACH DATABASE recepcion")
 
 

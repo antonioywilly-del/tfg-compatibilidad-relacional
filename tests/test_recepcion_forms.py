@@ -409,7 +409,14 @@ def test_copia_e1_y_diario_con_recepcion(lote, tmp_path):
     l.s.copia(copia)
     l.s.retirar(l.h)
     base, diario = l.s._archivos
-    with Custodia.restaurar(copia, base.with_name("recuperada.sqlite"), diario) as otra:
+    # P1.2: una copia con esquema E2 exige archivo_informes antes de cambiar la generación activa.
+    with pytest.raises(ErrorCustodia):
+        Custodia.restaurar(copia, base.with_name("sin_informes.sqlite"), diario)
+    assert not base.with_name("sin_informes.sqlite").exists()
+    assert l.s.estado(l.r) == "RETIRADA"
+    with Custodia.restaurar(
+        copia, base.with_name("recuperada.sqlite"), diario, archivo_informes=l.archivo
+    ) as otra:
         resultado = recibir_test(otra, l.archivo, l.form, l.man, Fuente([a, b]))
         assert resultado.repetidas == 2 and not resultado.altas
         assert otra.estado(l.r) == "RETIRADA" and l.cs["H"] not in otra.registro()
