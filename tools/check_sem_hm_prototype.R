@@ -1,8 +1,8 @@
 # Comprobacion exclusivamente ficticia; nunca ejecuta sobre datos personales.
 .libPaths(c("D:/TFG/tmp/R-sem-library", .libPaths()))
 source("scripts/sem_dyadic_hm.R")
-dir.create("docs/sem_hm", recursive = TRUE, showWarnings = FALSE)
-sink("docs/sem_hm/VERIFICATION.txt", split = TRUE)
+dir.create("docs/06_modelos_y_variable_objetivo/estudio_sem_q", recursive = TRUE, showWarnings = FALSE)
+sink("docs/06_modelos_y_variable_objetivo/estudio_sem_q/VERIFICATION_SEM_HM.txt", split = TRUE)
 cat("Comprobacion ficticia 2026-12-05\n")
 cat("CSV de origen: encabezados solamente\n")
 invisible(parse(file = "scripts/sem_dyadic_hm.R"))

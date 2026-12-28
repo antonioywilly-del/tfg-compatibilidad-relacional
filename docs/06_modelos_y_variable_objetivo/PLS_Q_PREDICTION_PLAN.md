@@ -1,5 +1,7 @@
 # Q compuesto y predicción con PLS-SEM
 
+**28-12-2026 · DEC-073.** El investigador fija la jerarquía operativa de la variable objetivo $Q$: **`M05_025` como modelo principal** (`0,75 × media + 0,25 × mín` en escala `0–100`, 7/7 ítems RAS-7 por miembro), **`M01`** (media aritmética 50/50 en `0–100`) como **baseline** y **`PLS-SEM`** como **alternativa exploratoria**. La implementación exacta de `M05_025` y `M01` está en [target_candidates.py](../../src/tfg/data/target_candidates.py); `PLS-SEM` se evalúa como comparador/alternativa sin alterar la etiqueta `Q` principal al contrastar modelos supervisados.
+
 12-12-2026 · Desarrollo documental de DEC-055. El investigador solicita usar un modelo compuesto de PLS-SEM para la predicción de Q. Esa dirección queda registrada; la receta, los pesos, las rutas y el software concretos que siguen son recomendaciones pendientes de elección y validación. No se estiman participantes ni se cambia el Excel por inferencia.
 
 Resumen incorporado al [informe existente de F1.18 en Notion](https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f) y a su tarea, conservando el historial y los estados.

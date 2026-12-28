@@ -1,5 +1,7 @@
 # Evaluación de necesidad de EIPD y análisis de riesgos
 
+**28-12-2026 · DEC-072.** El Estudio A queda delimitado explícitamente a **parejas heterosexuales** con roles binarios `H` (hombre) y `M` (mujer). Esta condición de inclusión implica que la mera participación en A permite inferir orientación sexual (posible categoría especial del **art. 9 del RGPD**). Revisar con el IP y el DPD la base jurídica y excepción aplicable (p. ej. consentimiento explícito en `03A`), reflejar el criterio en `01`/`02A`/`03A` y `S02` y no inferir ni almacenar etiquetas adicionales innecesarias.
+
 **19-12-2026 · DEC-069. Ampliación preliminar para revisión del DPD.** El cribado histórico inferior se refiere a A. En A revisar la preferencia opcional de exclusividad y evitar su tratamiento sin consentimiento explícito. Para B revisar por separado los siguientes riesgos antes de admitir imágenes. No se da por cerrada la EIPD.
 
 | Riesgo de B | Medida propuesta | Prueba pendiente |

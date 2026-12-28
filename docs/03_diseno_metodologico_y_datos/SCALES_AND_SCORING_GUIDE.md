@@ -1,6 +1,8 @@
 # Guía de las escalas del cuestionario: TIPI10, ECR12 y RAS7
 
-**27-12-2026 · DEC-066, DEC-067 y DEC-070 (`F4.01`).** El scoring determinista de las tres escalas está implementado y verificado en [src/tfg/data/scoring.py](../../src/tfg/data/scoring.py) (sin imputación ni redondeo previo). Se utiliza **TIPI-SPA v2** (10 ítems, 1–7), **Spanish ECR-12** orden 2023 (12 ítems, 1–7, referente general a relaciones anteriores) y **RAS-7 de Moral (2008) adaptada** a toda la relación (7 ítems, 1–5, inversión única `6 − x` en ítems 4 y 7; ver [PILOT_S16_20261218.json](../04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json)). **Pendiente antes de abrir recogida** ([PILOT_QA_20261219.md](../04_formulario_y_custodia/PILOT_QA_20261219.md)): conciliar con el tutor las diferencias de redacción en RAS ítems 3 y 5 (copia del 18-12 vs. CSV del 19-12), revisar «Comprensiva, calido/a» en TIPI 7 y fijar la regla definitiva de incompletos.
+**28-12-2026 · DEC-071 (`PILOT_S16` alineado con `PILOT_CSV_20261219.json`).** El investigador adopta como **principal** la redacción variada vigente de **Google Forms A** (en `RAS-7` combina presente/pasado, compara la *relación* en `ras7_03` y omite *«que tenías al empezar»* en `ras7_05`; en `TIPI-7` conserva `7. Comprensiva, calido/a.`, frente al texto literal «Comprensiva, amable.» de Renau et al., 2013; corrección opcional de la tilde pendiente si se edita el formulario).
+
+**27-12-2026 · DEC-066, DEC-067 y DEC-070 (`F4.01`).** El scoring determinista de las tres escalas está implementado y verificado en [src/tfg/data/scoring.py](../../src/tfg/data/scoring.py) (sin imputación ni redondeo previo). Se utiliza **TIPI-SPA v2** (10 ítems, 1–7), **Spanish ECR-12** orden 2023 (12 ítems, 1–7, referente general a relaciones anteriores) y **RAS-7 de Moral (2008) adaptada** a toda la relación (7 ítems, 1–5, inversión única `6 − x` en ítems 4 y 7; ver [PILOT_S16_20261218.json](../04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json)). **Pendiente antes de abrir recogida** ([PILOT_QA_20261219.md](../04_formulario_y_custodia/PILOT_QA_20261219.md)): fijar la regla definitiva de incompletos.
 
 **Documento base · 7 de diciembre de 2026.** Guía para comprender qué mide cada escala, qué variables genera y cómo calcular sus puntuaciones. No sustituye el cierre del protocolo ni valida psicométricamente la adaptación retrospectiva.
 
@@ -75,7 +77,7 @@ La frase introductoria es «Me veo a mí mismo/a como a una persona…». La ref
 | `tipi_04` | Ansiosa, fácilmente alterable. | Estabilidad emocional | Inversa: `8 − x4` |
 | `tipi_05` | Abierta a nuevas experiencias, polifacética. | Apertura a la experiencia | Directa |
 | `tipi_06` | Reservada, callada. | Extraversión | Inversa: `8 − x6` |
-| `tipi_07` | Comprensiva, amable. | Afabilidad | Directa |
+| `tipi_07` | Comprensiva, amable. *(en Forms A, redacción principal `DEC-071`: «7. Comprensiva, calido/a.»)* | Afabilidad | Directa |
 | `tipi_08` | Desorganizada, descuidada. | Responsabilidad | Inversa: `8 − x8` |
 | `tipi_09` | Serena, emocionalmente estable. | Estabilidad emocional | Directa |
 | `tipi_10` | Tradicional, poco imaginativa. | Apertura a la experiencia | Inversa: `8 − x10` |
@@ -205,7 +207,7 @@ Se adopta para S16 la RAS de Moral (México, 2008) adaptada. Las demás opciones
 
 ### 5.2. Los siete contenidos de referencia
 
-La tabla resume los contenidos de Moral (2008). Los [enunciados adaptados y anclajes para S16](../04_formulario_y_custodia/PILOT_S15_S16_20261217.md) mantienen el orden de su [tabla 1, p. 6](https://dialnet.unirioja.es/descarga/articulo/2585639.pdf#page=6).
+La tabla resume los contenidos originales de Moral (2008). Los **enunciados principales vigentes del piloto (`DEC-071`)** son los de Google Forms A, sincronizados en [PILOT_S16_20261218.json](../04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json) y [PILOT_CSV_20261219.json](../04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261219.json), manteniendo el orden de la [tabla 1, p. 6](https://dialnet.unirioja.es/descarga/articulo/2585639.pdf#page=6).
 
 | Posición en ese antecedente | Contenido resumido | Sentido de una respuesta mayor |
 | ---: | --- | --- |
@@ -228,11 +230,11 @@ González-Rivera (2020) informa de una RAS de siete ítems con respuestas 1–5 
 | Variante documentada 1–5, orden con 4 y 7 negativos | `x4R = 6 − x4`; `x7R = 6 − x7` | Siete valores orientados: 7–35 | Suma dividida entre 7: 1–5 | Clave de esa variante, no trasladar a otro orden sin cotejo |
 | Posible copia 1–7 | `8 − x` en los ítems que su clave confirme | Siete valores orientados: 7–49 | Suma dividida entre 7: 1–7 | Aritmética condicionada; clave y orden españoles completos pendientes |
 
-**Si la copia confirma siete ítems en el orden 1–5 anterior**, el cálculo sería:
+**Receta operativa vigente (`DEC-066`/`DEC-067`/`DEC-071`, rango 1–5 e inversión de 4 y 7):**
 
 `S = (x1 + x2 + x3 + (6 − x4) + x5 + x6 + (6 − x7)) / 7`
 
-Si confirma el mismo orden y respuestas 1–7, las dos inversiones usarían `8 − x`. El denominador seguiría siendo **7**, porque hay siete ítems: no se divide entre cinco por tener cinco opciones de respuesta.
+*(Si en el futuro se comparase con una copia alternativa en escala 1–7 del mismo orden, las inversiones usarían `8 − x` y el denominador seguiría siendo 7.)*
 
 La media y la suma son dos formas aritméticamente equivalentes de expresar una misma receta completa. Conviene conservar ambas con nombre y rango explícitos; aquí la media facilita explicar el resultado. No se fija con ello el scorer definitivo ni una transformación del target.
 

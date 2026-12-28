@@ -1,7 +1,7 @@
 # Propuesta metodologica 2026-12-05; no importar datos personales a Git/Notion.
 # source() define funciones y sintaxis: no instala paquetes, estima ni exporta datos.
 # Dependencias de estimacion: lavaan, semTools; lectura de versiones: jsonlite.
-# Ver docs/SEM_DYADIC_HM.md. Las claves solo valen para las copias confirmadas.
+# Ver docs/06_modelos_y_variable_objetivo/SEM_DYADIC_HM.md. Las claves solo valen para las copias confirmadas.
 
 item_names <- function(prefix, numbers, role) {
   sprintf("%s_%02d_%s", prefix, numbers, role)

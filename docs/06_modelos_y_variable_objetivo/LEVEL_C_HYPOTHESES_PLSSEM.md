@@ -31,7 +31,7 @@ Las explicaciones siguientes son **derivaciones para este proyecto**, no resulta
 | **Predicción previa del TFG** | Características T0 anteriores al inicio, recordadas hoy | Módulos que relacionan características propias/de la pareja y sus combinaciones con satisfacción posterior |
 | **Explicación del funcionamiento de una relación existente** | Procesos vividos después de iniciarse, medidos adicionalmente | Coordinación, respuesta a necesidades o experiencias compartidas como posibles mecanismos |
 
-Un proceso ocurrido antes de la ventana RAS pero después de iniciarse la pareja **sigue sin ser T0**. Para una mediación temporal haría falta especificar una medición intermedia anterior al resultado, no renombrar parte de T1. Si mediador y satisfacción se recuerdan sobre los mismos 30 días, solo se estudiaría una asociación indirecta compatible con varias direcciones.
+Un proceso ocurrido antes de T1 pero después de iniciarse la pareja **sigue sin ser T0**. Para una mediación temporal haría falta especificar una medición intermedia anterior al resultado, no renombrar parte de T1. *(Nota vigente `DEC-039`/`DEC-067`: T1 cubre la relación completa sin ventana fija de 30 días, con duración mínima de tres meses y ruptura ≤ 12 meses; si mediador y satisfacción global se reconstruyen retrospectivamente en el mismo cuestionario, solo se estudiaría una asociación indirecta compatible con varias direcciones.)*
 
 Se mantienen dos resultados individuales, `S_H` y `S_M`. No se añade un factor global de compatibilidad ni se decide Q. Las flechas propuestas no identifican causalidad: permanecen confusión, recuerdo retrospectivo, selección de relaciones formadas y dependencia entre personas.
 

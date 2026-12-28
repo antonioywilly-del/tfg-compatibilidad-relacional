@@ -50,7 +50,7 @@ def classify(name):
     raise AssertionError((name, role))
 
 rows = [(name, *classify(name)) for name in columns]
-target = ROOT / "docs/SEM_DYADIC_HM.md"
+target = ROOT / "docs/06_modelos_y_variable_objetivo/SEM_DYADIC_HM.md"
 marker = "<!-- COLUMN_CLASSIFICATION_START -->"
 text = target.read_text(encoding="utf-8").split(marker)[0].rstrip()
 table = [marker, "", "| Columna exacta | Clase | Bloque/factor | Justificación |", "| --- | --- | --- | --- |"]

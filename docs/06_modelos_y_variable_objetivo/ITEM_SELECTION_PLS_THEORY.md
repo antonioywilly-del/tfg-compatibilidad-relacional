@@ -147,7 +147,7 @@ Como condición operativa ya documentada, la selección y cualquier puntuación 
 
 Las dos personas responden por sí mismas. Sus respuestas pertenecen a la misma relación y no se convierten en dos parejas independientes. Si una persona aparece en distintas relaciones, la dependencia también debe quedar registrada. Se mantienen identidades estables y particiones por componentes de personas, excluyendo los identificadores de los predictores.
 
-T0 se refiere a antes del inicio, aunque se recuerde hoy. T1 recoge satisfacción en la ventana posterior que se formalice. La opción de trabajo de30 días comunes ya está documentada, pero copia, ancla y comparabilidad deben revisarse dentro del protocolo. El estado vigente o finalizado puede cambiar el recuerdo y la selección de participantes; no se resuelve mezclando todas las respuestas sin comprobaciones.
+T0 se refiere a antes del inicio, aunque se recuerde hoy. T1 recoge satisfacción global sobre la relación completa, sin ventana fija de 30 días (`DEC-067`, sustituyendo la opción histórica de 30 días del 01-12), con duración mínima de tres meses de calendario y ruptura ≤ 12 meses en finalizadas (`DEC-039`), redacción principal de Forms A (`DEC-071`), parejas heterosexuales `H`/`M` (`DEC-072`) y jerarquía provisional de $Q$ (`M05_025` principal provisional, `M01` de referencia y `PLS-SEM` exploratorio, `DEC-073`). El estado vigente o finalizado puede cambiar el recuerdo y la selección de participantes; no se resuelve mezclando todas las respuestas sin comprobaciones.
 
 Estas condiciones proceden del marco y los protocolos existentes. No se define aquí cómo se representarán los roles o sus efectos en un futuro PLS-SEM.
 
@@ -179,19 +179,19 @@ El próximo trabajo documental será aclarar definiciones, discrepancias y texto
 | --- | --- |
 | `MANUAL/Dataset/Variables_dtype.xlsx` | Fuente principal:153 filas de inventario y categorías de Diccionario. No contiene respuestas de participantes. |
 | `MANUAL/Dataset/Variables.xlsx` | Antecedente del listado; permite seguir la procedencia sin sustituir el archivo elegido por el investigador. |
-| `docs/PROJECT_SCOPE.md` y anteproyecto presentado | Mantienen objetivos, separación T0/T1, entregables, fases y296 horas. |
-| `docs/F1_19_ITEM_SELECTION_PROTOCOL.md` y `docs/f1_19/` | Protocolo previo de selección, fuente TIPI, claves y condiciones de validación. |
-| `docs/bibliography/STATE_OF_THE_ART.md` | Distingue satisfacción, compatibilidad predictiva, atracción y permanencia. |
+| `docs/01_gestion_y_alcance/PROJECT_SCOPE.md` y anteproyecto presentado | Mantienen objetivos, separación T0/T1, entregables, fases y 296 horas. |
+| `docs/03_diseno_metodologico_y_datos/F1_19_ITEM_SELECTION_PROTOCOL.md` y `docs/03_diseno_metodologico_y_datos/seleccion_items/` | Protocolo previo de selección, fuente TIPI, claves y condiciones de validación. |
+| `docs/02_bibliografia_y_estado_del_arte/STATE_OF_THE_ART.md` | Distingue satisfacción, compatibilidad predictiva, atracción y permanencia. |
 | Comparaciones de instrumentos de personalidad, apego y satisfacción | Ayudan a justificar versiones y límites de la evidencia, sin dar por cerrado el instrumento. |
-| `docs/DATASET_HM_DESIGN.md` y plantilla H/M0.3 | Explican la representación posterior de232 columnas; no son232 preguntas. |
-| F1.01, F1.18 y F1.20 | Aportan matriz de constructos, antecedentes de medida/viabilidad y ventana temporal. |
-| `docs/SEM_DYADIC_HM.md` y prototipos Ωnyx/lavaan | Antecedentes técnicos de AFC/APIM. No son un diseño PLS-SEM adoptado. |
+| `docs/08_archivo_historico/dataset_legado/DATASET_HM_DESIGN.md` y plantilla H/M 0.3 | Explican la representación histórica de 232 columnas; no son 232 preguntas. |
+| F1.01, F1.18 y F1.20 | Aportan matriz de constructos, antecedentes de medida/viabilidad y elegibilidad/T1. |
+| `docs/06_modelos_y_variable_objetivo/SEM_DYADIC_HM.md` y prototipos Ωnyx/lavaan | Antecedentes técnicos de AFC/APIM. No son un diseño PLS-SEM adoptado. |
 | Google Forms y seguimiento existente de Notion | Destinos posteriores de redacción y gestión. Esta entrega no publica ni cambia el formulario. |
 
 Los enlaces a las páginas existentes se incluyen en la versión de Notion. El gráfico asociado permite mover los diez nodos temáticos —nueve candidatos y el objetivo— sin dibujar conexiones. Su posición sirve para organizar la revisión, no expresa causalidad, importancia ni una arquitectura estadística.
 
 ## 12. Trazabilidad de esta entrega
 
-Fuente revisada sin modificar: `Variables_dtype.xlsx`, SHA-256 `f3c7a6f8f07f3a42652f570822ba4d3cde141665d8ae7ba3101423369f83404c`. La extracción de metadatos y correspondencias se conserva en `docs/item_selection_pls_20261206/SOURCE_METADATA.json`.
+Fuente revisada sin modificar: `Variables_dtype.xlsx`, SHA-256 `f3c7a6f8f07f3a42652f570822ba4d3cde141665d8ae7ba3101423369f83404c`. La extracción de metadatos y correspondencias se conserva en `docs/06_modelos_y_variable_objetivo/mapa_constructos_pls/SOURCE_METADATA.json`.
 
 Se registra DEC-051 por la petición explícita de preparar candidatos para PLS-SEM y fijar satisfacción como objetivo conceptual, manteniendo abierto el modelo. No se cambia el alcance, el stack comprometido, los siete objetivos, cuatro entregables, diez fases o296 horas; no se completan trabajo científico, selección empírica o validación por crear este documento.

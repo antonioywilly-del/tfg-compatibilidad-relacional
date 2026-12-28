@@ -14,7 +14,7 @@ La ejecución del constructor confirma la separación estructural: introducir va
 
 El principal trabajo pendiente es semántico: asegurar que cada respuesta se refiere a características **anteriores al inicio**, distinguir lo propio de lo deseado en otra persona y concretar instrumentos/normalización. La expresión generada «apego global», las categorías «otro/indeciso» y varias preguntas cercanas requieren revisión. Los resúmenes tienen redundancias exactas y pesos iguales provisionales; se documentan, sin eliminar campos. Los ajustes dirigidos cubren siete aspectos declarativos y no constituyen aceptación mutua, elegibilidad completa ni calidad futura observada.
 
-El [CSV exhaustivo](VARIABLE_PAIR_FEATURE_AUDIT.csv) contiene una fila por nombre técnico con procedencia, orientación, operación, linaje, tiempos, uso, faltantes, fundamento y acciones candidatas. La [evidencia verificable](../VARIABLE_PAIR_FEATURE_AUDIT_EVIDENCE_2026-11-23.json) conserva recuentos, comprobaciones y hashes. La auditoría cumple sus tres criterios documentales; las decisiones científicas siguen abiertas.
+El [CSV exhaustivo](VARIABLE_PAIR_FEATURE_AUDIT.csv) contiene una fila por nombre técnico con procedencia, orientación, operación, linaje, tiempos, uso, faltantes, fundamento y acciones candidatas. La evidencia verificable (`VARIABLE_PAIR_FEATURE_AUDIT_EVIDENCE_2026-11-23.json`, *histórico en Git `4753e25`*) conserva recuentos, comprobaciones y hashes. La auditoría cumple sus tres criterios documentales; las decisiones científicas siguen abiertas.
 
 ## 1. Fuentes, alcance y significado de la cobertura
 

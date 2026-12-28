@@ -40,7 +40,7 @@ No se escribieron títulos, notas, estados de lectura, prioridades, resúmenes, 
 
 Antes de escribir se guardaron esquema, vistas y las 42 filas completas. Se añadieron las nuevas opciones junto a las antiguas, se pobló cada ficha, se comprobó que todas tenían un único tema y después se convirtió Tema a selección única con siete opciones. No quedaron fichas vacías ni etiquetas antiguas activas en Tema.
 
-- [Copia previa y correspondencia de las 42 referencias](../bibliography/notion_tema_migration_2026-10-21.json): permite recuperar las etiquetas originales; no debe reescribirse como si fuera el estado actual.
-- [Comprobación posterior](../bibliography/notion_tema_verification_2026-10-21.json): filas finales, tipos, conteos, vistas y comparación de las demás propiedades. Sin diferencias no explicadas; única edición externa observada conservada en NOTAS de N33.
+- Copia previa y correspondencia de las 42 referencias (`notion_tema_migration_2026-10-21.json`, *histórico en Git `4753e25`*): permite recuperar las etiquetas originales; no debe reescribirse como si fuera el estado actual.
+- Comprobación posterior (`notion_tema_verification_2026-10-21.json`, *histórico en Git `4753e25`*): filas finales, tipos, conteos, vistas y comparación de las demás propiedades. Sin diferencias no explicadas; única edición externa observada conservada en NOTAS de N33.
 
 La recuperación de la clasificación anterior debe limitarse a Tema: reponer su tipo/opciones originales y los valores por ID del snapshot, conservando las notas y avances de lectura posteriores. No restaurar filas completas sobre el trabajo nuevo del investigador.

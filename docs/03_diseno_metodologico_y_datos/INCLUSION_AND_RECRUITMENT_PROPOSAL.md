@@ -1,12 +1,14 @@
 # F1.07 — Población, unidad de registro e inclusión
 
+**28-12-2026 · DEC-072.** El investigador establece explícitamente que el Estudio A se dirige **únicamente a parejas heterosexuales** con roles binarios distinguibles **`H` = hombre** y **`M` = mujer** (ratifica como criterio de inclusión `DEC-049`). Explicitar este filtro en la invitación/`S02` de Google Forms A, en los documentos éticos `01`/`02A`/`03A` y revisar el impacto bajo el art. 9 del RGPD en la EIPD antes de reclutar.
+
 **18-12-2026 · DEC-067.** [S15 y S16](../04_formulario_y_custodia/PILOT_S15_S16_20261217.md). Cada persona valora la relación en su conjunto desde el inicio hasta su respuesta si sigue vigente o hasta la ruptura si terminó. Se retiran la ventana fija y la tarjeta común. Se conserva T0 anterior al inicio. Las propuestas temporales anteriores quedan como historial. [Reglas de elegibilidad](F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md).
 
 **Histórico F1.20 del 01-12-2026. Propuesta sustituida por DEC-067.** [Calendarización y ventana](F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md). El investigador selecciona explícitamente el01-12 como propuesta de trabajo los últimos30 días comunes, hastaR0si vigente o rupturaEsi terminó. PROV-005 se precisa y conservaProvisional para el protocolo global; reglas de calendario/extremos/episodios, copia/adaptaciónRAS/Q y comparabilidad deben formalizarse. Duración alR0actual/Efinal; recencia12meses en CADArespuesta real. Fechasaproximadas por rangos y evento común reconocido; incertidumbre de límite/conflicto→revisión, sin fabricarQ.32casos/18checks de ingeniería no validan recuerdo. Resto de inclusión/captación/protocolo continúa por cerrar.
 
 **Vigencia 23-11-2026, posterior al acta y a las aclaraciones del investigador:** TIPI-SPA10 por persona, selección estadística de ítems con datos TFG, duración mínima3 meses y ruptura máxima12 meses; T0 anterior al inicio, una observación por par y estudio SEM para Q. RAS7 se mantiene como línea. Copias, ventanaT1 y modelo exacto siguen por concretar. [Consolidación y orden de trabajo](../08_archivo_historico/cortes_anteriores/POST_TUTOR_PROJECT_UPDATE_2026-11-23.md). El prototipo v0.1 es legado de ingeniería y no habilita recogida real.
 
-**23-11-2026. Entregable documental: reglas y propuesta para cierre, sin apertura de recogida.** Fuentes: [alcance](../01_gestion_y_alcance/PROJECT_SCOPE.md), [DECISIONS](../01_gestion_y_alcance/DECISIONS.md), [F1.06](../08_archivo_historico/ventana_30d_sustituida/TEMPORAL_PROTOCOL_PROPOSAL.md), [contrato](DATASET.md), [ratificación bilateral](../BILATERAL_CONFIRMATION_2026-11-23.json) y acta consultada. Los valores pendientes son condiciones que faltan para publicar el protocolo; no se rellenan por conveniencia.
+**23-11-2026. Entregable documental: reglas y propuesta para cierre, sin apertura de recogida.** Fuentes: [alcance](../01_gestion_y_alcance/PROJECT_SCOPE.md), [DECISIONS](../01_gestion_y_alcance/DECISIONS.md), [F1.06](../08_archivo_historico/ventana_30d_sustituida/TEMPORAL_PROTOCOL_PROPOSAL.md), [contrato](DATASET.md), ratificación bilateral (`BILATERAL_CONFIRMATION_2026-11-23.json`, *histórico en Git `4753e25`*) y acta consultada. Los valores pendientes son condiciones que faltan para publicar el protocolo; no se rellenan por conveniencia.
 
 ## 1. Qué está acordado y qué debe resolverse
 
@@ -16,12 +18,12 @@
 | Aproximadamente 250–400 relaciones | Anteproyecto/DEC-004 | Objetivo de relaciones; 500–800 participaciones persona–relación si todas tienen dos miembros, no necesariamente personas distintas |
 | Ambos miembros responden por sí mismos | DEC-006, ratificado por el investigador el 23-11 | No sustituir B por lo que A cree que respondería |
 | Actuales y finalizadas | DEC-008 | La posibilidad de incluir finalizadas se conserva; la falta de colaboración no crea una etiqueta negativa |
-| Mínimo histórico de un mes | DEC-010 y prototipo | El acta sugiere revisar relaciones de pocos meses, pero no da un nuevo límite. La regla final continúa pendiente de precisar |
-| Adultos hoy y al inicio | PROV-006; restricción implementada en v0.1 | Propuesta conservadora para el protocolo, pendiente de cierre institucional; no se autoriza incluir menores |
+| Mínimo histórico de un mes (`DEC-010`) | **Sustituido por `DEC-039` (23-11-2026):** duración mínima **3 meses** de calendario y máximo **12 meses** desde la ruptura en finalizadas | Aplicado en `src/tfg/data/temporal.py` y `forms_hm.py` (`DEC-067` mantiene la valoración global) |
+| Adultos hoy y al inicio | **Confirmado por `DEC-044` (24-11-2026):** 18+ años al inicio y al responder | Aplicado en `S02` y `contract_hm.py`; no se autoriza incluir menores |
 | Una relación por par inicialmente | Desarrollo operativo/contrato v0.1; Q14 | La definición de episodio y las reconciliaciones requieren cierre; no se suman silenciosamente |
 | Población y canales concretos | Q10; acta sobre grupos y muestreo | Ámbito geográfico, marco lingüístico, captación, cuotas y criterio de parada pendientes |
 
-Las comparaciones F1.02–04 preparan versiones españolas; la propuesta es exigir comprensión de la versión finalmente acordada y capacidad de autorrespuesta. Esto no establece representatividad nacional ni una restricción de orientación, género o composición de pareja que el anteproyecto no impone. No se hereda el alcance heterosexual de antecedentes antiguos.
+Las comparaciones F1.02–04 preparan versiones españolas; la propuesta exige comprensión de la versión finalmente acordada y capacidad de autorrespuesta. Esto no establece representatividad nacional. **Por `DEC-072` (28-12-2026), el Estudio A se limita a parejas heterosexuales con roles binarios `H` (hombre) y `M` (mujer)**, resolviendo la incoherencia previa con `contract_hm.py` y `forms_hm.py`. Este criterio debe figurar explícitamente en la invitación, `S02` y el expediente ético antes de iniciar la recogida.
 
 ## 2. Unidad, fuentes y captación propuesta
 
@@ -54,7 +56,9 @@ La siguiente tabla especifica decisiones operativas de revisión, no una nueva i
 
 ## 4. Parámetros que impiden congelar el protocolo real
 
-Faltan población/canales/criterio de parada; regla adulta definitiva; duración mínima revisada; definición de inicio/episodio; referencia T1 y tolerancia A/B; instrumento/omisiones; gestión de identidad incierta y circuito institucional. Su ausencia no se oculta con valores del prototipo. El plan puede quedar documentado; el formulario final y la importación real no pueden declararse cerrados.
+> **Actualización de criterios vigentes (`DEC-039`, `DEC-044`, `DEC-045`, `DEC-067`, `DEC-071`–`DEC-073`):** quedan ya fijados la residencia en España, mayoría de edad `18+` al inicio y al responder, parejas heterosexuales `H`/`M`, **duración mínima de 3 meses de calendario**, **ruptura ≤ 12 meses** en relaciones finalizadas, valoración T1 sobre la **relación completa sin ventana de 30 días**, redacción principal de Forms A y jerarquía provisional de $Q$ (`M05_025` principal provisional, `M01` de referencia, `PLS-SEM` exploratorio, pendientes de ratificación del tutor). Siguen pendientes para congelar el protocolo real: canales de captación y criterio de parada, regla definitiva de respuestas incompletas, tolerancia/resolución de discordancias bilaterales y circuito ético-institucional autorizado (`F2.07`/CEUMA/DPD).
+
+*Registro histórico de pendientes del 23-11-2026 (conservado para trazabilidad):* Faltan población/canales/criterio de parada; regla adulta definitiva; duración mínima revisada; definición de inicio/episodio; referencia T1 y tolerancia A/B; instrumento/omisiones; gestión de identidad incierta y circuito institucional. Su ausencia no se oculta con valores del prototipo. El plan puede quedar documentado; el formulario final y la importación real no pueden declararse cerrados.
 
 No se establece un máximo universal de años desde la ruptura ni un nuevo mínimo de meses. F1.06 ya muestra que una ruptura reciente puede tener T0 remoto y que un mes natural puede tener 28/29 días. El acta contiene una frase temporal incompleta: precisa respuesta antes de usarla como filtro.
 

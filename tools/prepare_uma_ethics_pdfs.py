@@ -7,14 +7,14 @@ from reportlab.pdfgen import canvas
 from reportlab.pdfbase.pdfmetrics import stringWidth
 
 ROOT=Path(__file__).resolve().parents[1]
-DATA=json.loads((ROOT/'docs/ethics/UMA_FORM_VALUES_2026-11-24.json').read_text(encoding='utf-8'))
+DATA=json.loads((ROOT/'docs/05_etica_y_privacidad/expediente_uma/UMA_FORM_VALUES_2026-11-24.json').read_text(encoding='utf-8'))
 SRC=ROOT/DATA['originals_folder']
 OUT=ROOT/'output/ethics_uma/2026-11-24/expediente'
 OUT.mkdir(parents=True,exist_ok=True)
 RUNTIME=Path('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies')
 TMP=ROOT/'tmp/ethics_uma_2026-11-24/filled_render'
 TMP.mkdir(parents=True,exist_ok=True)
-verification_path=ROOT/'docs/ethics/UMA_PDF_FIELD_VERIFICATION_2026-11-24.json'
+verification_path=ROOT/'docs/05_etica_y_privacidad/expediente_uma/UMA_PDF_FIELD_VERIFICATION_2026-11-24.json'
 only_source=sys.argv[1] if len(sys.argv)>1 else None
 reports=[]
 if only_source and verification_path.exists():
@@ -132,7 +132,7 @@ for spec in DATA['forms']:
     assert z.returncode==0,z.stderr
     assert len(list(rendered.glob('page-*.png')))==len(check.pages)
     reports.append({'source':spec['source'],'output':str(target.relative_to(ROOT)),'source_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'output_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'pages':len(check.pages),'canonical_fields':len(fields),'widgets':widgets,'filled_fields':len(values),'all_values_and_appearances_valid':True,'interactive':True,'capacity':capacity,'render_folder':str(rendered.relative_to(ROOT)),'visual_review':'pending'})
-out=ROOT/'docs/ethics/UMA_PDF_FIELD_VERIFICATION_2026-11-24.json'
+out=ROOT/'docs/05_etica_y_privacidad/expediente_uma/UMA_PDF_FIELD_VERIFICATION_2026-11-24.json'
 out.write_text(json.dumps({'date':'2026-11-24','summary_words':DATA['summary_word_count'],'files':reports,'signatures_created':False,'originals_modified':False,'submission_ready':False},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({'forms':len(reports),'pages':sum(x['pages'] for x in reports),'filled':sum(x['filled_fields'] for x in reports),'canonical_and_widget_check':'pass','visual_review':'pending'},ensure_ascii=False))
 

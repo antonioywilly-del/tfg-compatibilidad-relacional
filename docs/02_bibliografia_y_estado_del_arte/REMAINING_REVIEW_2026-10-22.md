@@ -476,6 +476,6 @@ Copia local de consulta: `Bibliografía/01. Principal/04. Arquitectura y modelos
 
 Los registros anteriores del catálogo y de la revisión del 15-10-2026 se conservan como historial. El registro guiado contiene ahora 34 referencias distintas. No se alteran DECISIONS, ROADMAP ni el protocolo por una lectura bibliográfica.
 
-[Registro de repaso guiado](GUIDED_REVIEW.md) · [Verificación detallada de este lote](../bibliography/review_2026-10-22.json).
+[Registro de repaso guiado](GUIDED_REVIEW.md) · Verificación detallada de este lote (`review_2026-10-22.json`, *histórico en Git `4753e25`*).
 
 Próximo paso sugerido, pendiente de acuerdo científico: convertir la bibliografía prioritaria en una matriz de instrumentos, constructos y tiempos T0/T1 para discutir con el tutor. No se da por seleccionado un cuestionario ni por fijada la fórmula de Q.

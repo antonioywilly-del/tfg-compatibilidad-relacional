@@ -1,8 +1,8 @@
 # Fuentes y alcance de revisión
 
-**Vigencia — 27-12-2026:** el catálogo contiene **76 fichas** en Notion tras añadir **Moral de la Rubia (2008)** (RAS-7 española/mexicana, `DEC-066`) sobre las 75 fichas previas (66 anteriores + 9 adiciones SEM/PLS de F1.10 del 07-12). [Síntesis SEM/PLS](SEM_PLS_UPDATE_2026-12-07.md) y [lecturas focales](lecturas_sem_pls/READING_NOTES.md). Biblioteca actual: `MANUAL/Bibliografía` (local, excluida de Git).
+**Vigencia — 28-12-2026:** el catálogo contiene **76 fichas** tanto en Notion como en [catalog.json](catalog.json) tras sincronizar **Moral de la Rubia (2008)** (RAS-7 española/mexicana, `DEC-066`/`DEC-071`) sobre las 75 fichas previas (66 anteriores + 9 adiciones SEM/PLS de F1.10 del 07-12). [Síntesis SEM/PLS](SEM_PLS_UPDATE_2026-12-07.md) y [lecturas focales](lecturas_sem_pls/READING_NOTES.md). Biblioteca actual: `MANUAL/Bibliografía` (local, excluida de Git).
 
-- **Adición 27-12-2026 (`DEC-066`):** José Moral de la Rubia (2008). *Validación de la Escala de Valoración de la Relación en una muestra mexicana*. Revista Electrónica de Metodología Aplicada, 13(1), 1–12. [Dialnet](https://dialnet.unirioja.es/descarga/articulo/2585639.pdf) (Tabla 1, p. 6: ítems y anclajes RAS-7 adaptados al piloto del Estudio A; diferencias de redacción en ítems 3 y 5 pendientes de cierre con el tutor).
+- **Adición (`DEC-066`/`DEC-071`, sincronizada en `catalog.json` el 28-12-2026):** José Moral de la Rubia (2008). *Validación de la Escala de Valoración de la Relación en una muestra mexicana*. Revista Electrónica de Metodología Aplicada, 13(1), 1–12. DOI: `10.17811/rema.13.1.2008.1-12` · [Dialnet](https://dialnet.unirioja.es/descarga/articulo/2585639.pdf) (Tabla 1, p. 6: ítems y anclajes RAS-7 adaptados al piloto del Estudio A; redacción variada vigente de Forms A adoptada como principal por `DEC-071`).
 
 ## Revisión bibliográfica vigente — 15-10-2026
 
@@ -90,7 +90,7 @@ Tres adiciones metodológicas,66referencias en catálogo; se conserva lectura fo
 
 ## Ampliación F1.10 — SEM y PLS, 07-12-2026
 
-Nueve obras nuevas, sin duplicar las66 fichas previas: catálogo vigente75. Los enlaces .url se guardan en la biblioteca actual `MANUAL/Bibliografía`; no se atribuyen PDF descargados o lecturas íntegras. La correspondencia local/Notion y las notas se guardan en `docs/bibliography/f1_10_sem_20261207/`.
+Nueve obras nuevas, sin duplicar las 66 fichas previas (en aquel corte: 75; hoy **76** tras Moral 2008). Los enlaces `.url` se guardan en la biblioteca actual `MANUAL/Bibliografía`; no se atribuyen PDF descargados o lecturas íntegras. La correspondencia local/Notion y las notas del 07-12 (`docs/bibliography/f1_10_sem_20261207/`) se conservan en el historial Git `4753e25`.
 
 - **F110SEM-01** James C. Anderson; David W. Gerbing (1988). *Structural equation modeling in practice: A review and recommended two-step approach*. [Fuente primaria](https://doi.org/10.1037/0033-2909.103.3.411) · [DOI](https://doi.org/10.1037/0033-2909.103.3.411) · [Ficha Notion](https://app.notion.com/p/42e512f7b512815a90a8d62061d9e786?pvs=204). Consulta focal y límites en el registro de lectura.
 - **F110SEM-02** Felix D. Schönbrodt; Sarah Humberg; Steffen Nestler (2018). *Testing Similarity Effects with Dyadic Response Surface Analysis*. [Fuente primaria](https://epub.ub.uni-muenchen.de/60773/) · [DOI](https://doi.org/10.1002/per.2169) · [Ficha Notion](https://app.notion.com/p/42e512f7b512819c8e9cfb04cc698c22?pvs=204). Consulta focal y límites en el registro de lectura.

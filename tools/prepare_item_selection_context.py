@@ -38,7 +38,7 @@ meta = dict(date="2026-12-06", source=str(source), sha256=hashlib.sha256(source.
             inventory_rows=len(rows), groups=out, raw_personal_fields=76, raw_t0_fields=69,
             raw_t1_fields=7, source_modified=False, model_designed=False,
             duplicate_names=[list(k) for k,v in Counter((r["table"],r["name"]) for r in rows).items() if v>1])
-folder = root / "docs/item_selection_pls_20261206"
+folder = root / "docs/06_modelos_y_variable_objetivo/mapa_constructos_pls"
 folder.mkdir(parents=True, exist_ok=True)
 (folder / "SOURCE_METADATA.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({k:v for k,v in meta.items() if k != "groups"},ensure_ascii=False))

@@ -2,7 +2,7 @@
 
 **1-12-2026. Especificación y comprobación de ingeniería aisladas; sin activar filtros de recogida.** Se mantiene el [anteproyecto](../../01_gestion_y_alcance/PROJECT_SCOPE.md). El investigador confirmó duración mínima de **tres meses** y, para finalizadas, hasta **doce meses desde ruptura**. Durante esta tarea eligió como dirección de trabajo los **últimos30días de relación**, hasta una fecha común en vigentes o hasta la ruptura en finalizadas. Esa elección no equivale a ratificación del tutor, copia RAS adaptada validada, piloto realizado o equivalencia demostrada entre estados.
 
-La aritmética de meses, extremos diarios, R0 preemitido y tratamiento de incertidumbre siguientes son **propuestas operativas versionadas**. El [JSON de reglas](CALENDAR_RULE_REVIEW_2026-12-01.json), [verificador](../../../tools/verify_f1_20_temporal_rules.py) y [evidencia](../../f1_20/TEMPORAL_ENGINEERING_CHECK_2026-12-01.json) distinguen lo confirmado de lo propuesto. No se modifican esquema, generador, importador, formulario o modelos activos.
+La aritmética de meses, extremos diarios, R0 preemitido y tratamiento de incertidumbre siguientes son **propuestas operativas versionadas**. El [JSON de reglas](CALENDAR_RULE_REVIEW_2026-12-01.json), [verificador](../../../tools/verify_f1_20_temporal_rules.py) y evidencia (`TEMPORAL_ENGINEERING_CHECK_2026-12-01.json`, *histórico en Git `4753e25`*) distinguen lo confirmado de lo propuesto. No se modifican esquema, generador, importador, formulario o modelos activos.
 
 ## 1. Cinco referencias distintas
 

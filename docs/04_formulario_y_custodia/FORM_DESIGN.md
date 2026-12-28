@@ -1,6 +1,6 @@
 # Diseño del formulario del Estudio A (Google Forms)
 
-**Corte vigente: 27-12-2026 (`DEC-054`–`DEC-068`).** **Recepción pausada (`0` participantes reales).** El formulario está construido y verificado técnicamente con pareja ficticia en [PILOT_QA_20261219.md](PILOT_QA_20261219.md), pero **no está autorizado para abrir recogida** hasta cerrar los hallazgos de apertura y el trámite ético UMA ([ETHICS.md](../05_etica_y_privacidad/ETHICS.md)).
+**Corte vigente: 28-12-2026 (`DEC-054`–`DEC-073`).** **Recepción pausada (`0` participantes reales).** El formulario está construido y verificado técnicamente con pareja ficticia en [PILOT_QA_20261219.md](PILOT_QA_20261219.md), y su **redacción variada vigente es la principal (`DEC-071`)**, pero **no está autorizado para abrir recogida** hasta cerrar los hallazgos de apertura y el trámite ético UMA ([ETHICS.md](../05_etica_y_privacidad/ETHICS.md)).
 
 - [Original UMA (pausado)](https://docs.google.com/forms/d/1AycldWc0ZhjHdbUWk-BX1_EWFPtH16c3S-lfAryEfQ0/edit) · [Mapa detallado de secciones](GOOGLE_FORM_PILOT_STRUCTURE.md) · [Esquema CSV de 81 columnas](esquemas_piloto/PILOT_CSV_20261219.json)
 
@@ -17,7 +17,7 @@
 | Bloque | Pantallas / Contenido | Campos analíticos |
 | --- | --- | --- |
 | `S00`–`S01` | Bienvenida, información por capas (`DEC-056`, `DEC-057`), decisión voluntaria y casilla obligatoria de consentimiento (la negativa dirige a Salida). | Control (`consentimiento`, versión) |
-| `S02` | Cribado de elegibilidad (`DEC-044`/`DEC-045`): 18+ años ahora, 18+ al inicio y respuesta desde España. | Control (`mayor_ahora`, `mayor_inicio`, `desde_espana`) |
+| `S02` | Cribado de elegibilidad (`DEC-044`/`DEC-045`/`DEC-072`): 18+ años ahora, 18+ al inicio y respuesta desde España. **Pendiente antes de abrir:** explicitar en `S02`/invitación el criterio de parejas heterosexuales (`H`/`M`). | Control (`mayor_ahora`, `mayor_inicio`, `desde_espana`) |
 | `S03` | Comprobación de referencia y código individual de invitación para esa relación (`DEC-058`/`DEC-059`). | Control (`referencia_confirmada`; `codigo` retirado tras custodia) |
 | `S04` | Estado actual (`vigente`/`finalizada`), fechas declaradas por separado (`AAAA`, `AAAA-MM` o `AAAA-MM-DD`), mínimo de 3 meses y máximo de 12 meses desde ruptura si finalizada (`DEC-039`). | Control temporal |
 | `S05`–`S06` | Instrucción común de recuerdo T0 anterior al inicio + 5 variables de contexto (`edad`, `zona`, `estudios`, `situacion_laboral`, `sector_profesional` condicional) y `distancia_declarada` en 5 tramos 0–4 (`DEC-061`). | 5 `t0_persona` + distancia |
@@ -34,7 +34,7 @@ Extraídos del ensayo técnico [PILOT_QA_20261219.md](PILOT_QA_20261219.md) y pe
 
 1. **Aviso legal definitivo y autorización ética:** sustituir `TAB-2026-12-13-DRAFT` por el texto aprobado tras revisar el expediente conjunto A+B (`DEC-069`), la EIPD y el RAT con tutor/CEUMA/DPD (`forms_hm.py` bloquea versiones `DRAFT` por defecto).
 2. **Botón «Enviar» en salidas/negativa:** Google Forms mantiene visible «Enviar» en pantallas de consulta y salida; hay que acordar y probar en entorno controlado el procedimiento para envíos improcedentes (incluida negativa inicial).
-3. **Copia única de RAS-7 y TIPI 7:** conciliar las diferencias detectadas entre la copia del 18-12 y el CSV del 19-12 en RAS ítems 3 y 5, revisar «Comprensiva, calido/a» en TIPI 7 y fijar la regla de incompletos.
+3. **Regla de incompletos y criterio de inclusión `H`/`M`:** la redacción variada de `RAS-7` y `TIPI-7` en Forms A ya quedó adoptada como principal (`DEC-071`, con revisión opcional de tilde `calido/a` → `cálido/a` en `TIPI-7`). Queda por fijar la regla definitiva de incompletos y explicitar el criterio de parejas heterosexuales (`DEC-072`) en `S02`/invitación y en el expediente ético.
 4. **Entorno autorizado y piloto humano (`F2.07` → Piloto → `F2.09`):** desplegar custodia en cuenta autorizada, comprobar fatiga/legibilidad en móvil físico (TIPI y ECR superan los 4.900–6.000 px en 390×844) y medir duración real y pérdidas bilaterales antes de congelar la versión de `F3`.
 
-*Nota histórica:* las entregas parciales de construcción (`S00`–`S14`) y las tablas del borrador `v0.1.1` se conservan archivadas en [docs/archive/pilot_deliveries/](../08_archivo_historico/entregas_piloto_anteriores/) y [docs/archive/dataset_legacy/](../08_archivo_historico/dataset_legado/).
+*Nota histórica:* las entregas parciales de construcción (`S00`–`S14`) y las tablas del borrador `v0.1.1` se conservan archivadas en [08_archivo_historico/entregas_piloto_anteriores/](../08_archivo_historico/entregas_piloto_anteriores/) y [08_archivo_historico/dataset_legado/](../08_archivo_historico/dataset_legado/).

@@ -1,6 +1,6 @@
 # Plan experimental y registro de ejecución
 
-**Corte vigente: 27-12-2026 (`DEC-049`–`DEC-070`, `F4.01`).** Marco de referencia: [PROJECT_SCOPE.md](../01_gestion_y_alcance/PROJECT_SCOPE.md). Todos los resultados ejecutados hasta hoy son de **ingeniería sintética** (`0` participantes reales).
+**Corte vigente: 28-12-2026 (`DEC-049`–`DEC-073`, `F4.01`, Entregas 1–3 de custodia `TEST`).** Marco de referencia: [PROJECT_SCOPE.md](../01_gestion_y_alcance/PROJECT_SCOPE.md). Todos los resultados ejecutados hasta hoy son de **ingeniería sintética en entorno `TEST`** (`0` participantes reales; **conexión autenticada a Google Forms API y despliegue de producción pendientes**).
 
 ---
 
@@ -10,7 +10,9 @@
 2. **Atracción visual y fusión (`OBJ-05`):** ¿cómo rinde una CNN por transferencia en el Estudio B independiente (`DEC-069`: 40–80 personas, 1 foto, escala 1–5, borrado al cierre) y qué aporta combinar compatibilidad y señal visual?
 3. **Recomendación y Modern Hopfield (`OBJ-06`):** ¿cómo comparan ranking directo, matching bipartito/comparador genético (`F7.01`) y recuperación asociativa con Modern Hopfield evaluados sobre relevancia independiente?
 
-**Límite poblacional vigente (`DEC-039`, `DEC-044`, `DEC-045`):** el Estudio A observa únicamente relaciones en España de personas mayores de edad (18+ al inicio y al responder) que llegaron a formarse, duraron **al menos 3 meses de calendario** y, si finalizaron, terminaron hace **12 meses o menos**. No representa todos los pares posibles ni valida automáticamente predicción prospectiva en desconocidos.
+**Límite poblacional vigente (`DEC-039`, `DEC-044`, `DEC-045`, `DEC-072`):** el Estudio A observa únicamente relaciones de **parejas heterosexuales (`H`/`M`)** en España de personas mayores de edad (18+ al inicio y al responder) que llegaron a formarse, duraron **al menos 3 meses de calendario** y, si finalizaron, terminaron hace **12 meses o menos**. No representa todos los pares posibles ni valida automáticamente predicción prospectiva en desconocidos.
+
+**Jerarquía de objetivo $Q$ (`DEC-073`, pendiente de ratificación formal con el tutor):** **`M05_025`** principal (`0,75 × media + 0,25 × mín` en escala `0–100`), **`M01`** (media 50/50) como *baseline*, y **`PLS-SEM`** (`DEC-055`) como alternativa exploratoria.
 
 ---
 
@@ -34,8 +36,12 @@
 
 1. **Pipeline tabular sintético legado (`v0.1.1`, `configs/baseline.json`):** semilla `20260927`, `N=300` relaciones artificiales, 5 folds por componentes, 4 modelos × 9 variantes (`RAW`, `RAW + PAIR` y 7 ablaciones = 180 ajustes OOF). Aislado desde `F4.01` en [cli.py](../../src/tfg/cli.py) y auditable con `scripts/verify_run.py --output <dir>`. Resumen en `experiments/synthetic_summary.md`.
 2. **Prototipo SEM ordinal (`src/tfg/sem/ordinal.py`, 03-12):** ajuste marginal ML aproximado y puntuación EAP verificados contra Monte Carlo, gradiente analítico y separación T0/T1 ([sem/SYNTHETIC_CHECK.json](../06_modelos_y_variable_objetivo/estudio_sem_q/SYNTHETIC_CHECK.json)).
-3. **Sensibilidad T1 y AFC ordinal (`v043` `T12.9.6`–`T12.9.10` + `target_candidates.py`, 20–27 dic):** comparación sintética en escenarios `E01`–`E10` de **20 variantes en 11 familias (`M00`–`M10`)** — medias descriptivas, mínimo, geométrica, armónica, penalizadas, AFC ordinal `lavaan` (`M06`–`M08`), TRI ordinal (`M09`) y compuesto prefijado (`M10`) — con concordancia Spearman/Kendall $\tau_b$. Ninguna regla está ratificada todavía como $Q$ definitiva.
-4. **Ingesta Forms A y contrato `v0.2-hm` (`F4.01`, 27-12):** suite unificada de **107 pruebas y 15 subpruebas en verde** (`pytest`) verificando aislamiento de CLI, reglas temporales `DEC-039`/`DEC-067`, scoring TIPI/ECR-12/RAS-7, derivados T0 (Jaccard 13, ajustes, conflictos) y rechazos *fail-closed*.
+3. **Sensibilidad T1 y AFC ordinal (`v043` `T12.9.6`–`T12.9.10` + `target_candidates.py`, 20–28 dic):** comparación sintética en escenarios `E01`–`E10` de **20 variantes en 11 familias (`M00`–`M10`)** — medias descriptivas, mínimo, geométrica, armónica, penalizadas, AFC ordinal `lavaan` (`M06`–`M08`), TRI ordinal (`M09`) y compuesto prefijado (`M10`) — con concordancia Spearman/Kendall $\tau_b$. Por `DEC-073`, `M05_025` es el modelo principal de $Q$, `M01` el *baseline* y `PLS-SEM` la alternativa exploratoria (`ratified=False` hasta confirmación formal del tutor).
+4. **Ingesta Forms A y contrato `v0.2-hm` (`F4.01`, 27-12):** suite verificada de aislamiento de CLI, reglas temporales `DEC-039`/`DEC-067` (mínimo 3 meses, ruptura ≤ 12 meses, T1 relación completa sin ventana de 30 días), scoring TIPI/ECR-12/RAS-7, derivados T0 (Jaccard 13, ajustes, conflictos) y rechazos *fail-closed* (107 pruebas y 15 subpruebas en el corte del 27-12).
+5. **Custodia persistente SQLite, recepción incremental simulada y flujo `Forms JSON ficticio → X/y` (Entregas 1–3, 28-12, entorno `TEST`):**
+   - *Arquitectura persistente y recepción (`E1`–`E2`):* `configs/custodia_piloto.sql`, `src/tfg/custodia/store.py`, `src/tfg/data/forms_api.py` y `src/tfg/custodia/recepcion.py` verificados en Windows con material ficticio (HMAC-SHA-256 con clave externa, diario de retiradas/propagaciones, copias `.mac`, restauración verificada, paginación simulada de `forms.responses.list`, cuarentena de ediciones/reenvíos y base SQLite separada de informes).
+   - *Matriz `X`/`y`, particiones y controles de fugas (`E3`):* `src/tfg/custodia/flujo_test.py` y `src/tfg/evaluation/matriz_hm.py` sobre lote JSON ficticio (`tests/fixtures/forms_a_e3_test.json`) proyectan **29 predictores relacionales T0 → 46 características** (`28` numéricas + `15` indicadores `bl_*` de conflictos + `3` indicadores `indecision_hijos`, `indecision_matrimonio`, `ausente_jaccard`), unifican `M05_025` con `target_candidates.compute_primary_q_from_items` (7/7 ítems RAS, sin doble inversión ni truncamiento de fraccionarios) junto a `M01` de referencia (`q_sem=None`, `ratified=False`, `PLS-SEM` exploratorio), construyen **componentes conexas antes del filtro de $Q$**, reparten en **4 pliegues de desarrollo + bloque 0 de reserva (~20 %)** con `GroupKFold(n_splits=5, shuffle=False)`, ajustan estandarización de 25 continuas y mediana de Jaccard estrictamente en *train* y prueban ausencia de fugas (modificar T1 no altera `X`; alterar validación/reserva no altera el ajuste de *train*; linaje T0 auditado en `linaje.json`; sello `vigente_test`).
+   - *Límite `TEST` vs. producción:* no se entrena ningún modelo predictivo ni se usa conexión autenticada real a Google Forms ni datos de personas reales (`0` participantes).
 
 ---
 

@@ -53,3 +53,25 @@ Entregables/
 *.xlsx
 *.xls
 *.docx
+# Credenciales y claves
+*.pem
+*.key
+*.p12
+*.pfx
+*.hmac
+*.mac
+credentials.json
+credentials_*.json
+client_secret*.json
+service_account*.json
+service-account*.json
+token.json
+token_*.json
+oauth_token*.json
+secrets/
+keys/
+*.bundle
+
+# Datos administrativos locales del expediente UMA (conservar solo en local)
+docs/05_etica_y_privacidad/expediente_uma/UMA_CONFIRMED_INPUTS_2026-11-24.json
+docs/05_etica_y_privacidad/expediente_uma/UMA_FORM_VALUES_2026-11-24.json

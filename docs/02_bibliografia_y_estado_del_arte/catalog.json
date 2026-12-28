@@ -552,7 +552,7 @@
             "Actitudes/valores y heterogeneidad de semejanza",
             "Autoexpansión y diversidad de experiencias"
           ],
-          "report": "docs/LEVEL_C_HYPOTHESES_PLSSEM.md",
+          "report": "docs/06_modelos_y_variable_objetivo/LEVEL_C_HYPOTHESES_PLSSEM.md",
           "limits": "No valida preguntas propias, signos universales, mediaciones ni PLS-SEM; mantiene laguna directa E01/E04."
         }
       ]
@@ -2237,6 +2237,38 @@
       "cited_in_memory": true,
       "memory_section": "https://app.notion.com/p/3ea512f7b5128180904be28afae5a5c7",
       "citation_status": "Citada en el borrador F1.10; no implica lectura íntegra o revisión del tutor"
+    },
+    {
+      "id": "DEC066-01",
+      "title": "Validación de la Escala de Valoración de la Relación en una muestra mexicana",
+      "authors": "José Moral de la Rubia",
+      "year": 2008,
+      "venue": "Revista Electrónica de Metodología Aplicada, 13(1), 1–12",
+      "doi": "10.17811/rema.13.1.2008.1-12",
+      "url": "https://dialnet.unirioja.es/descarga/articulo/2585639.pdf",
+      "theme": "02. Diseño del dataset",
+      "subthemes": [
+        "Psicometría y cuestionarios",
+        "Satisfacción relacional"
+      ],
+      "method": "Validación psicométrica de la Escala de Valoración de la Relación (RAS-7, formato 1–5) en muestra mexicana.",
+      "application": "Base de los siete ítems y anclajes RAS-7 adaptados en S16 del piloto del Estudio A (DEC-066, DEC-067, DEC-071).",
+      "limitations": "Muestra marital mexicana; la adaptación retrospectiva y la redacción variada de Forms A (DEC-071) requieren validación empírica propia.",
+      "evidence": "Tabla 1, p. 6 verificada focalmente para ítems y anclajes; no se atribuye lectura íntegra ni validación retrospectiva española.",
+      "type": "Artículo",
+      "additional_urls": [],
+      "notion_url": "",
+      "origin": "Adición DEC-066 (sincronizada en catalog.json el 28-12-2026)",
+      "priority": "Alta",
+      "review_status": "Leyendo",
+      "classification": "Instrumento principal",
+      "folder": "MANUAL/Bibliografía/01. Principal/02. Diseño del dataset",
+      "path": "",
+      "file_status": "Acceso online verificado (Dialnet PDF); sin PDF versionado en Git",
+      "notes": "Fuente de RAS-7 en S16 (DEC-066). Redacción variada vigente de Forms A adoptada como principal por DEC-071 (28-12-2026).",
+      "cited_in_memory": true,
+      "memory_section": "",
+      "citation_status": "Citada en documentación vigente y Notion (76 fichas)"
     }
   ],
   "updates": [
@@ -2246,7 +2278,7 @@
       "baseline_reviewed_corpus": 42,
       "added": 21,
       "live_catalog_count": 63,
-      "report": "docs/POST_TUTOR_PROJECT_UPDATE_2026-11-23.md",
+      "report": "docs/08_archivo_historico/cortes_anteriores/POST_TUTOR_PROJECT_UPDATE_2026-11-23.md",
       "preserve_original_review_date": true
     },
     {
@@ -2254,7 +2286,7 @@
       "reason": "Desarrollo F1.18: identificación ordinal, estimación y tamaño muestral",
       "added": 3,
       "live_catalog_count": 66,
-      "report": "docs/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md",
+      "report": "docs/06_modelos_y_variable_objetivo/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md",
       "preserve_original_notes_and_review_statuses": true
     },
     {
@@ -2262,7 +2294,7 @@
       "reason": "Ampliación solicitada de F1.10: SEM, APIM, DRSA, PLS y selección de ítems",
       "added": 9,
       "live_catalog_count": 75,
-      "report": "docs/bibliography/SEM_PLS_UPDATE_2026-12-07.md",
+      "report": "docs/02_bibliografia_y_estado_del_arte/SEM_PLS_UPDATE_2026-12-07.md",
       "preserve_original_notes_and_review_statuses": true,
       "systematic_review": false
     },
@@ -2271,7 +2303,16 @@
       "reason": "Exploración E01-E07 y ampliación focal N03",
       "added": 0,
       "live_catalog_count": 75,
-      "report": "docs/LEVEL_C_HYPOTHESES_PLSSEM.md",
+      "report": "docs/06_modelos_y_variable_objetivo/LEVEL_C_HYPOTHESES_PLSSEM.md",
+      "preserve_original_notes_and_review_statuses": true,
+      "systematic_review": false
+    },
+    {
+      "date": "2026-12-28",
+      "reason": "Sincronización de Moral de la Rubia (2008) en catalog.json (DEC-066/DEC-071)",
+      "added": 1,
+      "live_catalog_count": 76,
+      "report": "docs/02_bibliografia_y_estado_del_arte/REFERENCES.md",
       "preserve_original_notes_and_review_statuses": true,
       "systematic_review": false
     }

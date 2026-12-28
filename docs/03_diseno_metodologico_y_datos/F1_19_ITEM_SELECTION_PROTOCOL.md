@@ -127,7 +127,7 @@ Este diseño aporta al expediente UMA la carga inicial condicionada58, la autorr
 - [TIPI: copia, clave y evidencia](seleccion_items/TIPI_SOURCE_SPEC_2026-11-25.md).
 - [Apego/satisfacción: versiones, IDs y fuentes](seleccion_items/ATTACHMENT_SATISFACTION_POOL_2026-11-25.md).
 - [Revisión estadística ampliada](seleccion_items/SELECTION_DESIGN_REVIEW_2026-11-25.md).
-- [Protocolo estructurado](seleccion_items/ITEM_SELECTION_PROTOCOL_2026-11-25.json), [banco de posiciones por rol](seleccion_items/CANDIDATE_ITEM_BANK_2026-11-25.json), [evidencia de entrega](../f1_19/F1_19_EVIDENCE_2026-11-25.json).
+- [Protocolo estructurado](seleccion_items/ITEM_SELECTION_PROTOCOL_2026-11-25.json), [banco de posiciones por rol](seleccion_items/CANDIDATE_ITEM_BANK_2026-11-25.json), evidencia de entrega (`F1_19_EVIDENCE_2026-11-25.json`, *histórico en Git `4753e25`*).
 
 Estas referencias desarrollan la bibliografía existente deF1.02/03/04 y la ampliación del23-11; no se declara una lectura íntegra de todas las obras por citarlas. Las discrepancias se conservan con procedencia, sin cambiar las63fichas de lectura existentes.
 

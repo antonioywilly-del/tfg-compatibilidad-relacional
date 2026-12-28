@@ -1,5 +1,34 @@
 # Registro de decisiones
 
+## DEC-073 — Jerarquía de variable objetivo Q: M05_025 principal, M01 baseline y PLS-SEM exploratorio, 28-12-2026
+
+**Fuente:** decisión explícita del investigador al resolver la auditoría de discrepancias del 28-12-2026.
+
+**Decisión vigente:**
+- **Modelo principal de Q:** **`M05_025`** (media penalizada al mínimo con peso `w = 0,25` en escala `0–100`): `Q = 0,75 × ((x + y) / 2) + 0,25 × mín(x, y) = media − |x − y| / 8 = 0,625 × mín(x, y) + 0,375 × máx(x, y)`, donde `x = 25 × (R_H − 1)` y `y = 25 × (R_M − 1)` con `7/7` ítems RAS-7 orientados por miembro (equivalente exacto en sumas enteras `a, b ∈ 7..35`: `25 × (5 × (mín − 7) + 3 × (máx − 7)) / 56`).
+- **Baseline de Q:** **`M01`** (media aritmética bilateral 50/50 en escala `0–100`: `(x + y) / 2`).
+- **Alternativa exploratoria:** **`PLS-SEM`** (`DEC-055`), manteniendo la exigencia de no comparar predictores con etiquetas calibradas por `X` ni alterar el estimando principal al evaluar modelos.
+
+**Implementación y límites:** funciones `compute_primary_q_m05_025()`, `compute_primary_q_from_items()` y `compute_baseline_q_m01()` añadidas en `src/tfg/data/target_candidates.py` con roles explícitos (`principal`/`baseline`/`exploratorio`). `q_sem` permanece `None` por defecto en la ingesta (`allow_populated_q=False`) y `ratified=False` hasta la ratificación formal con el tutor y la ejecución analítica. Las restantes variantes (`M02`–`M04`, `M05_050/075`, `M06`–`M10`) se conservan para sensibilidad.
+
+## DEC-072 — Población de parejas heterosexuales con roles binarios H/M, 28-12-2026
+
+**Fuente:** decisión explícita del investigador al resolver la auditoría de discrepancias del 28-12-2026.
+
+**Decisión vigente:** el Estudio A se circunscribe a **parejas heterosexuales** con roles binarios distinguibles **`H` = hombre** y **`M` = mujer** (ratifica y eleva a criterio de inclusión el formato de `DEC-049`).
+
+**Impacto y pendientes obligatorios:** resuelve la incoherencia previa entre `contract_hm.py`/`forms_hm.py` y `INCLUSION_AND_RECRUITMENT_PROPOSAL.md`. Antes de abrir la recogida se debe: (a) explicitar este criterio de inclusión en la invitación/`S02` de Google Forms A y en los PDFs del expediente ético conjunto (`01`, `02A`, `03A` en `MANUAL/Comite etica/`), y (b) revisar con el DPD el art. 9 del RGPD en la EIPD, dado que la composición de la pareja permite inferir orientación sexual. No cambia los 7 objetivos, 4 entregables, 10 fases ni 296 horas previstas.
+
+## DEC-071 — Redacción variada de Google Forms A como versión principal, 28-12-2026
+
+**Fuente:** decisión explícita del investigador al resolver la auditoría de discrepancias del 28-12-2026.
+
+**Decisión vigente:** se adopta como **principal** la redacción variada vigente en **Google Forms A** (registrada en `docs/04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261219.json`), por tratarse de una modificación intencional del investigador:
+- En **RAS-7 (`S16`, `ras7_01`–`07`):** redacción adaptada que combina presente y pasado (`atiende/atendía`, `sientes/sentías`, `es/era`, `deseas/deseabas`, `cumple/cumplía`, `amas/amabas`, `hay/había`), compara la *relación* en `ras7_03` y omite *«que tenías al empezar»* en `ras7_05`. Se mantienen los anclajes 1–5 y la inversión `6 − x` en `ras7_04` y `ras7_07` (`DEC-066`, `DEC-067`).
+- En **TIPI-SPA v2 (`S07`):** prevalece el enunciado vigente del formulario (p. ej. `tipi_07`: `7. Comprensiva, calido/a.`). Se documenta como revisión editorial menor opcional corregir la tilde `calido/a` → `cálido/a` (si se edita en Forms, regenerar `PILOT_CSV`).
+
+**Efecto:** actualizado `docs/04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json` (versión `2026-12-28`) para coincidir literalmente con `PILOT_CSV_20261219.json` y verificado mediante prueba automatizada en `tests/test_satisfaccion_global.py`.
+
 ## DEC-070 — Consolidación Git, aislamiento CLI v0.1 e integración contractual v0.2-hm (F4.01), 27-12-2026
 
 **Fuente:** decisión explícita del investigador al ejecutar `F4.01`.
@@ -37,7 +66,9 @@ El investigador elige [Moral (México, 2008), tabla 1, p. 6](https://dialnet.uni
 
 Conservar las respuestas brutas individuales T1 en `ras7_01`–`ras7_07`. Los ítems 4 y 7 tienen sentido desfavorable. La orientación posterior para satisfacción es 6 − x en ambos. No se calcula la puntuación en Forms. La gestión de incompletos y el objetivo bilateral quedan abiertos.
 
-## DEC-065 — Periodo individual de valoración, 17-12-2026
+## DEC-065 — Periodo individual de valoración *(sustituida por DEC-067)*, 17-12-2026
+
+> **Sustituida en su componente de 30 días por `DEC-067` (18-12-2026).** Se conserva el control de recorrido `S15` (valoración, consulta, falta de recuerdo y omisión voluntaria) aplicado ahora a toda la relación.
 
 El investigador solicita S15–S16 y pide decidir la versión de RAS tras comparar las alternativas. En [S15](../04_formulario_y_custodia/PILOT_S15_S16_20261217.md) se aplica el periodo de F1.20 y se conserva la declaración separada de fechas de DEC-058. La pregunta obligatoria distingue comprensión y recuerdo suficientes, consulta, falta de recuerdo y omisión voluntaria. Solo la primera opción permite la valoración. La pregunta es de control y queda fuera de los predictores.
 
@@ -200,7 +231,7 @@ Escalas, fórmula del target, ventanas T1 y arquitectura CNN/Hopfield continúan
 | DEC-002 | Solo variables T0 pueden utilizarse como inputs. |
 | DEC-003 | Cada observación representa una relación histórica. |
 | DEC-004 | Objetivo de aproximadamente 250–400 relaciones. |
-| DEC-005 | Se utilizará un único formulario por pareja. |
+| DEC-005 | Histórico: un único formulario por pareja; **precisada y sustituida por `DEC-054`/`DEC-058`** (dos envíos individuales separados vinculados por código en custodia). |
 | DEC-006 | Dentro del formulario cada miembro responde personalmente sus secciones. |
 | DEC-007 | Documentar el posible sesgo de rellenar el formulario conjuntamente. |
 | DEC-008 | Se aceptan relaciones actuales y finalizadas. |
@@ -215,7 +246,7 @@ Escalas, fórmula del target, ventanas T1 y arquitectura CNN/Hopfield continúan
 | DEC-017 | Generar features explícitas del par. |
 | DEC-018 | Preferencias permiten ajuste A→B y B→A. |
 | DEC-019 | MBTI, Eneagrama, signos zodiacales y equivalentes no son predictores principales. |
-| DEC-020 | Experimento visual con aproximadamente 20–40 participantes. |
+| DEC-020 | Histórico: aproximadamente 20–40 participantes visuales; **sustituida por `DEC-069`** (40–80 personas, 1 foto por participante, borrado al cierre). |
 | DEC-021 | Atractivo físico inicialmente de 1 a 5. |
 | DEC-022 | Compatibilidad y atracción mutua son señales distintas. |
 | DEC-023 | CNN con transfer learning. |
@@ -305,13 +336,13 @@ Se incorpora [PROV-005](https://app.notion.com/p/40c512f7b512816080a5fc5a72fef88
 
 El investigador confirma en esta conversación: «Nos quedamos con la propuesta de ambos responden». Se ratifica DEC-006 para el estudio principal: cada miembro aporta sus propias respuestas y satisfacción de una misma relación, con la referencia temporal que se acuerde. Se mantienen la unidad relacional y los acuerdos compatibles DEC-003/005/008; no se crea un identificador duplicado ni se adopta la alternativa de informante único. [Ratificación en Notion](https://app.notion.com/p/3ea512f7b512812191bbfe7dce84b26d).
 
-El usuario comunicó el 20-11 que había realizado la revisión con el tutor. El [acta](https://app.notion.com/p/405512f7b5128167891acd7db4a12746), consultada el 23-11, contiene anotaciones y conserva todos los estados Pendiente; fecha exacta de reunión/asistentes no informados. Sus menciones a TIPI-SPA20, selección de ítems, ecuaciones estructurales, ventanas, muestreo, algoritmo genético y posible omisión del piloto necesitan concreción antes de su adopción. La confirmación de ambos informantes no cierra esos puntos, las PROV o los criterios de tareas. [Evidencia](../BILATERAL_CONFIRMATION_2026-11-23.json).
+El usuario comunicó el 20-11 que había realizado la revisión con el tutor. El [acta](https://app.notion.com/p/405512f7b5128167891acd7db4a12746), consultada el 23-11, contiene anotaciones y conserva todos los estados Pendiente; fecha exacta de reunión/asistentes no informados. Sus menciones a TIPI-SPA20, selección de ítems, ecuaciones estructurales, ventanas, muestreo, algoritmo genético y posible omisión del piloto necesitan concreción antes de su adopción. La confirmación de ambos informantes no cierra esos puntos, las PROV o los criterios de tareas. Evidencia (`BILATERAL_CONFIRMATION_2026-11-23.json`, *histórico en Git `4753e25`*).
 
 ## Avance documental autónomo — 23-11-2026
 
-Por autorización del investigador para avanzar en las tareas que no requieran decisiones nuevas, se preparan las ocho entregas F1.07/08/09/11/12/13/14/15 y los borradores parciales F1.16/F1.17. El [índice de entregas](../08_archivo_historico/cortes_anteriores/F1_TASKS.md) y el [registro de ejecución](../F1_EXECUTION_LOG.json) conservan resultados, verificaciones y estado de sincronización. Completar criterios de un informe documental no confirma su selección científica ni cierra F1.
+Por autorización del investigador para avanzar en las tareas que no requieran decisiones nuevas, se preparan las ocho entregas F1.07/08/09/11/12/13/14/15 y los borradores parciales F1.16/F1.17. El [índice de entregas](../08_archivo_historico/cortes_anteriores/F1_TASKS.md) y el registro de ejecución (`F1_EXECUTION_LOG.json`, *histórico en Git `4753e25`*) conservan resultados, verificaciones y estado de sincronización. Completar criterios de un informe documental no confirma su selección científica ni cierra F1.
 
-La fuente del núcleo bilateral es el mensaje explícito del investigador del 23-11, «Nos quedamos con la propuesta de ambos responden», ya registrado en DEC-006 y [su evidencia](../BILATERAL_CONFIRMATION_2026-11-23.json). Este avance no añade DEC ni convierte PROV-001–009 o las notas del acta en acuerdos confirmados. No se adoptan TIPI-SPA20, selección de ítems, SEM, otra ventana/duración, cuotas, un genético o la supresión del piloto por inferencia.
+La fuente del núcleo bilateral es el mensaje explícito del investigador del 23-11, «Nos quedamos con la propuesta de ambos responden», ya registrado en DEC-006 y su evidencia (`BILATERAL_CONFIRMATION_2026-11-23.json`, *histórico en Git `4753e25`*). Este avance no añade DEC ni convierte PROV-001–009 o las notas del acta en acuerdos confirmados. No se adoptan TIPI-SPA20, selección de ítems, SEM, otra ventana/duración, cuotas, un genético o la supresión del piloto por inferencia.
 
 Se documentan [inclusión](../03_diseno_metodologico_y_datos/INCLUSION_AND_RECRUITMENT_PROPOSAL.md), [identidad](../03_diseno_metodologico_y_datos/IDENTITY_AND_SPLIT_PROTOCOL.md), [auditoría T0/PAIR](../03_diseno_metodologico_y_datos/VARIABLE_PAIR_FEATURE_AUDIT.md), [preguntas/experimentos](../07_arquitectura_y_experimentos/RESEARCH_EXPERIMENT_MATRIX.md), [evaluación y congelación](../07_arquitectura_y_experimentos/EVALUATION_AND_FREEZE_PLAN.md), [sesgos](../07_arquitectura_y_experimentos/BIAS_AND_GENERALIZATION_PLAN.md), [visual/ranking/Hopfield](../07_arquitectura_y_experimentos/VISUAL_RANKING_HOPFIELD_QUESTIONS.md) y [gestión de datos](../05_etica_y_privacidad/DATA_MANAGEMENT_PROTOCOL_DRAFT.md). La congelación real sigue pendiente, con execution_ready=false; la consulta institucional queda redactada sin destinatario específico confirmado ni envío. F1.16/F1.17 permanecen bloqueadas por los cierres científicos/institucionales. No se cambian contratos, Q operativa, fuentes T0/T1, corridas o alcance; las verificaciones nuevas son de ingeniería con ejemplos ficticios.
 
@@ -367,7 +398,7 @@ El investigador selecciona explícitamente el01-12 como propuesta de trabajo los
 
 ## DEC-046 — Calendario de entrega y defensa 2027
 
-**Confirmado por el investigador** en la revisión iniciada el 2 de diciembre de 2026: febrero corresponde a la entrega; la defensa será en marzo. Segundo llamamiento: solicitud y memoria del **8 al 19 de febrero de 2027**, informe del tutor hasta el **23 de febrero** y defensa del **8 al 18 de marzo**. El día individual sigue por asignar. [Calendario oficial ETSI Informática](https://www.uma.es/etsi-informatica/info/162386/calendario-tfg-2026-27/) y [aclaración literal](../project_review_2026_12_02/SCHEDULE_AND_USER_CLARIFICATION.json). [Registro Notion](https://app.notion.com/p/42a512f7b51281d58cb2eb2046a85aa8).
+**Confirmado por el investigador** en la revisión iniciada el 2 de diciembre de 2026: febrero corresponde a la entrega; la defensa será en marzo. Segundo llamamiento: solicitud y memoria del **8 al 19 de febrero de 2027**, informe del tutor hasta el **23 de febrero** y defensa del **8 al 18 de marzo**. El día individual sigue por asignar. [Calendario oficial ETSI Informática](https://www.uma.es/etsi-informatica/info/162386/calendario-tfg-2026-27/) y aclaración literal (`SCHEDULE_AND_USER_CLARIFICATION.json`, *histórico en Git `4753e25`*). [Registro Notion](https://app.notion.com/p/42a512f7b51281d58cb2eb2046a85aa8).
 
 **Impacto:** separar entrega de defensa y conservar margen de revisión. Borrador completo el 31 de enero es una meta interna propuesta; no es un plazo oficial o un compromiso acordado del tutor. Las 296 horas son el presupuesto original, no horas restantes. No cambian objetivos, entregables, fases ni metodología por esta decisión administrativa. [Revisión y plan condicionado](../08_archivo_historico/cortes_anteriores/PROJECT_REVIEW_2026-12-02.md).
 
@@ -378,7 +409,7 @@ El investigador selecciona explícitamente el01-12 como propuesta de trabajo los
 
 **Aplicación:** [F2_TASKS](F2_TASKS.md) y la fase existente de Notion reúnen once tareas operativas (cinco reutilizadas y seis nuevas F2.04–09), más dos cierres compartidos con F1. Se distinguen banco candidato, instrucciones, consentimiento, entorno autorizado, integración de versión candidata, comprobación con ficticios, piloto y corrección/congelación. Las dependencias se actualizan para que la captación de F3 espere a la versión de recogida. No se fijan copias de instrumentos, Q, cuenta, plazos de conservación, fechas ni horas reales por inferencia.
 
-**Impacto:** F1/F2 permanecen En progreso y conservan 35/30 horas previstas; no son horas restantes. F1 sigue con tres cierres abiertos. Se conservan estados e identificadores anteriores, sin duplicar bases ni restaurar la tarea de instrumentos eliminada. Consulta de vuelta: 49 tareas activas, dependencias sin ciclos o destinos ausentes. [Evidencia](../f2/F2_TASK_BREAKDOWN_VERIFICATION_2026-12-03.json).
+**Impacto:** F1/F2 permanecen En progreso y conservan 35/30 horas previstas; no son horas restantes. F1 sigue con tres cierres abiertos. Se conservan estados e identificadores anteriores, sin duplicar bases ni restaurar la tarea de instrumentos eliminada. Consulta de vuelta: 49 tareas activas, dependencias sin ciclos o destinos ausentes. Evidencia (`F2_TASK_BREAKDOWN_VERIFICATION_2026-12-03.json`, *histórico en Git `4753e25`*).
 
 ## DEC-047 — Base ECR-12 del diseño del dataset, 03-12-2026
 
