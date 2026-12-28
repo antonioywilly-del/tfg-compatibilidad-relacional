@@ -23,7 +23,14 @@ from tfg.data.forms_hm import (
 )
 from tfg.data.scoring import orient_ras7, score_ras7, score_t0_scales
 from tfg.data.target_candidates import (
+    BASELINE_Q_CODE,
     CANDIDATE_MODELS,
+    CANDIDATE_MODELS_BY_CODE,
+    EXPLORATORY_Q_ALTERNATIVE,
+    PRIMARY_Q_CODE,
+    compute_baseline_q_m01,
+    compute_primary_q_from_items,
+    compute_primary_q_m05_025,
     evaluate_descriptive_candidates,
     evaluate_weighted_composite,
     rank_agreement,
@@ -375,17 +382,29 @@ def test_hm_derived_edge_cases_and_lineage():
 def test_target_candidates_m00_m10_and_rank_agreement():
     assert len(CANDIDATE_MODELS) == 11
     assert all(not m.ratified for m in CANDIDATE_MODELS)
+    assert PRIMARY_Q_CODE == "M05_025"
+    assert BASELINE_Q_CODE == "M01"
+    assert EXPLORATORY_Q_ALTERNATIVE == "PLS-SEM"
+    assert CANDIDATE_MODELS_BY_CODE["M05"].role == "principal"
+    assert CANDIDATE_MODELS_BY_CODE["M01"].role == "baseline"
+    assert CANDIDATE_MODELS_BY_CODE["M10"].role == "exploratorio"
 
     r = evaluate_descriptive_candidates(5.0, 1.0)
     assert r["M01"] == pytest.approx(50.0)
     assert r["M02"] == pytest.approx(0.0)
     assert r["M03_A"] == pytest.approx(0.0)
     assert r["M04_A"] == pytest.approx(0.0)
+    assert r["M05_025"] == pytest.approx(37.5)
     assert r["M05_050"] == pytest.approx(25.0)
+    assert compute_baseline_q_m01(5.0, 1.0) == pytest.approx(50.0)
+    assert compute_primary_q_m05_025(5.0, 1.0) == pytest.approx(37.5)
+    assert compute_primary_q_m05_025(1.0, 5.0) == pytest.approx(37.5)
+    assert compute_primary_q_m05_025(1.0, 1.0) == pytest.approx(0.0)
+    assert compute_primary_q_m05_025(5.0, 5.0) == pytest.approx(100.0)
     assert evaluate_descriptive_candidates(1.0, 5.0) == {**r, "H": 1.0, "M": 5.0}
     assert evaluate_descriptive_candidates(1.0, 1.0)["M04_A"] == 0.0
 
-    # M10 con pesos iguales reproduce exactamente M01 y M05_050
+    # M10 con pesos iguales reproduce exactamente M01 y M05_050, y Q_M05_025 coincide con fracción exacta v043
     w_eq = [1 / 7] * 7
     items_h = [5, 4, 3, 2, 5, 4, 1]
     items_m = [2, 3, 4, 4, 3, 2, 5]
@@ -395,6 +414,9 @@ def test_target_candidates_m00_m10_and_rank_agreement():
     desc = evaluate_descriptive_candidates(mh, mm)
     assert m10["mean_0_100"] == pytest.approx(desc["M01"])
     assert m10["penalized_0_100"] == pytest.approx(desc["M05_050"])
+    q_exact = compute_primary_q_from_items(items_h, items_m)
+    assert q_exact == pytest.approx(desc["M05_025"])
+    assert q_exact == pytest.approx(desc["M01"] - desc["distancia"] * 25.0 / 8.0)
 
     with pytest.raises(ValueError):
         evaluate_weighted_composite(items_h, items_m, [0.2] * 7)
@@ -408,3 +430,37 @@ def test_target_candidates_m00_m10_and_rank_agreement():
     assert rev["spearman"] == pytest.approx(-1.0)
     assert rev["kendall_tau_b"] == pytest.approx(-1.0)
     assert rev["inversion_rate"] == pytest.approx(1.0)
+
+
+def test_primary_q_from_items_tie_symmetry_100_25_and_validation():
+    # 100 / 25 -> M05_025 = 53.125 y M01 = 62.5 (ítems brutos con 4 y 7 invertidos: 1->5, 5->1)
+    raw_100 = [5, 5, 5, 1, 5, 5, 1]
+    raw_25 = [2, 2, 2, 4, 2, 2, 4]
+    assert compute_primary_q_from_items(raw_100, raw_25) == 53.125
+    assert compute_baseline_q_m01(sum(orient_ras7(raw_100)) / 7, sum(orient_ras7(raw_25)) / 7) == 62.5
+    # Inversión H/M mantiene M05_025 idéntico
+    assert compute_primary_q_from_items(raw_25, raw_100) == 53.125
+
+    # Empates exactos (0, 50, 100 y suma orientada empatada con ítems distintos)
+    raw_0 = [1, 1, 1, 5, 1, 1, 5]
+    raw_50_a = [3, 3, 3, 3, 3, 3, 3]
+    raw_50_b = [5, 1, 4, 4, 2, 3, 2]  # orientados: [5,1,4,2,2,3,4] -> suma 21 -> 50.0
+    assert compute_primary_q_from_items(raw_0, raw_0) == 0.0
+    assert compute_primary_q_from_items(raw_50_a, raw_50_a) == 50.0
+    assert compute_primary_q_from_items(raw_100, raw_100) == 100.0
+    assert compute_primary_q_from_items(raw_50_a, raw_50_b) == 50.0
+
+    # Sin doble inversión: orientados pasados con items_already_oriented=True igualan a brutos con False
+    ori_h = orient_ras7(raw_100)
+    ori_m = orient_ras7(raw_25)
+    assert compute_primary_q_from_items(ori_h, ori_m, items_already_oriented=True) == 53.125
+    assert compute_primary_q_from_items(ori_h, ori_m, items_already_oriented=False) != 53.125
+
+    # Exigir 7/7 ítems y rechazar valores fraccionarios sin truncarlos
+    for bad in ([5, 5, 5, 1, 5, 5], [5, 5, 5, None, 5, 5, 1], [5, 5, 3.5, 1, 5, 5, 1]):
+        with pytest.raises(ValueError):
+            compute_primary_q_from_items(bad, raw_25, items_already_oriented=False)
+        with pytest.raises(ValueError):
+            compute_primary_q_from_items(bad, ori_m, items_already_oriented=True)
+    with pytest.raises(ValueError):
+        evaluate_weighted_composite([5, 5, 3.5, 5, 5, 5, 5], ori_m, [1 / 7] * 7, items_already_oriented=True)

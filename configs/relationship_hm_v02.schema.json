@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Contrato relacional H/M 0.2.0-hm-draft",
-  "description": "Contrato de recogida y preparación H/M integrado desde v043 (DEC-049..067). Separa estrictamente T0 y T1; q_sem permanece sin ratificar.",
+  "description": "Contrato de recogida y preparación H/M (parejas heterosexuales con roles binarios H=hombre y M=mujer, DEC-049/DEC-072), redacción principal de Forms A (DEC-071) y jerarquía de Q (M05_025 principal, M01 baseline, PLS-SEM exploratorio; DEC-073). Separa estrictamente T0 y T1; q_sem permanece None por defecto en ingesta hasta cierre con el tutor.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -89,7 +89,7 @@
     "q_sem": {
       "x-role": "T1_CANDIDATE_Q",
       "x-block": "resultado",
-      "description": "Pendiente de ratificación con el tutor",
+      "description": "Q principal: M05_025 (DEC-073); M01 baseline y PLS-SEM exploratorio. Ratificación tutor pendiente",
       "type": [
         "number",
         "null"

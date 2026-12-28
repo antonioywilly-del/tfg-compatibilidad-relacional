@@ -40,12 +40,15 @@ def test_referente_global_fuera_de_predictores():
 def test_diccionario_de_s16():
     root = Path(__file__).resolve().parents[1]
     spec = json.loads((root / "docs/04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json").read_text(encoding="utf-8"))
+    csv_spec = json.loads((root / "docs/04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261219.json").read_text(encoding="utf-8"))
+    assert "DEC-071" in spec["decisiones"]
     assert spec["referente_satisfaccion"] == "relacion_completa"
     assert spec["blanco"] is None and spec["predictor"] is False
     items = spec["items"]
     assert [x["campo"] for x in items] == [f"ras7_{i:02d}" for i in range(1, 8)]
     assert [x["campo"] for x in items if x["invertir_en_analisis"]] == ["ras7_04", "ras7_07"]
     for item in items:
+        assert item["pregunta"] == csv_spec["columnas"][item["campo"]]
         assert list(item["opciones"]) == list("12345")
         for value, label in item["opciones"].items():
             assert value == label.split(" · ")[0]

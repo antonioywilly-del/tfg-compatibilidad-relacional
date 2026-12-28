@@ -1,19 +1,28 @@
-"""Especificaciones y evaluadores de reglas candidatas de T1/Q (M00–M10 de v043).
+"""Especificaciones y evaluadores de reglas de T1/Q (M00–M10 de v043; DEC-073).
 
-Integrado desde MANUAL/SCRIPTS/custodia/V04/v043/tfg_procesamiento/{modelos,descriptivas,sensibilidad}.py.
-Ninguna regla figura como Q definitiva ratificada: este módulo expone el catálogo de
-especificaciones, los agregadores descriptivos/compuestos y las métricas de concordancia
-de orden para análisis de sensibilidad y futuras evaluaciones una vez ratificado el estimando.
+Integrado desde MANUAL/SCRIPTS/custodia/V04/v043/tfg_procesamiento/{modelos,objetivo_m05,descriptivas,sensibilidad}.py.
+Por DEC-073 (28-12-2026), el investigador fija:
+- Modelo principal de Q: M05_025 = 0.75 * media + 0.25 * min (escala 0..100, 7/7 ítems RAS por miembro).
+- Baseline de Q: M01 (media aritmética 50/50 en escala 0..100).
+- Alternativa exploratoria: PLS-SEM (DEC-055).
+`ratified=False` se mantiene hasta la ratificación formal con el tutor.
 """
 from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+from fractions import Fraction
 from math import comb, isfinite, sqrt
 from statistics import correlation, fmean
 from typing import Sequence
 
 from tfg.data.scoring import orient_ras7
+
+
+PRIMARY_Q_CODE = "M05_025"
+PRIMARY_Q_MIN_WEIGHT = 0.25
+BASELINE_Q_CODE = "M01"
+EXPLORATORY_Q_ALTERNATIVE = "PLS-SEM"
 
 
 @dataclass(frozen=True)
@@ -24,6 +33,7 @@ class CandidateTargetSpec:
     input_matrix: str
     rule: str
     caution: str
+    role: str = "sensibilidad"
     ratified: bool = False
 
 
@@ -35,6 +45,7 @@ CANDIDATE_MODELS: tuple[CandidateTargetSpec, ...] = (
         "MEDIAS",
         "Conservar las dos medias individuales. Comparar un modelo con dos salidas, sin imponer Q.",
         "Dos perspectivas. No existe una etiqueta única en esta referencia.",
+        role="referencia",
     ),
     CandidateTargetSpec(
         "M01",
@@ -42,7 +53,8 @@ CANDIDATE_MODELS: tuple[CandidateTargetSpec, ...] = (
         "Media aritmética",
         "MEDIAS",
         "Dar el mismo peso a las dos satisfacciones orientadas y llevar la media a la escala 0–100.",
-        "Una valoración alta compensa una baja. Mantener el desacuerdo por separado.",
+        "Baseline de Q (DEC-073). Una valoración alta compensa una baja; mantener desacuerdo aparte.",
+        role="baseline",
     ),
     CandidateTargetSpec(
         "M02",
@@ -70,11 +82,12 @@ CANDIDATE_MODELS: tuple[CandidateTargetSpec, ...] = (
     ),
     CandidateTargetSpec(
         "M05",
-        "Sensibilidad",
+        "Principal (M05_025) / Sensibilidad",
         "Media con peso al mínimo",
         "MEDIAS",
         "Combinar media y mínimo con un peso fijado antes del análisis: (1 - w)*media + w*min.",
-        "Familia entre M01 y M02. Nunca escoger el peso según el rendimiento predictivo de X.",
+        "M05_025 (w=0,25) es el modelo principal de Q (DEC-073); w=0,50/0,75 quedan como sensibilidad. Nunca escoger w según X.",
+        role="principal",
     ),
     CandidateTargetSpec(
         "M06",
@@ -99,6 +112,7 @@ CANDIDATE_MODELS: tuple[CandidateTargetSpec, ...] = (
         "ITEMS",
         "Explorar un componente general y componentes específicos por miembro.",
         "Con dos bloques puede faltar identificación; exigir demostración y simulación o descartarlo.",
+        role="exploratorio",
     ),
     CandidateTargetSpec(
         "M09",
@@ -114,7 +128,8 @@ CANDIDATE_MODELS: tuple[CandidateTargetSpec, ...] = (
         "Compuesto con pesos prefijados",
         "ITEMS",
         "Aplicar un mismo vector de pesos prefijados (no aprendidos de T0) a los 7 ítems orientados.",
-        "Sin fundamento para pesos distintos, mantener pesos iguales (equivale a M01/M05).",
+        "Sin fundamento para pesos distintos, mantener pesos iguales (equivale a M01/M05). PLS-SEM es alternativa exploratoria (DEC-073).",
+        role="exploratorio",
     ),
 )
 
@@ -129,12 +144,57 @@ def _check_range(val: object, low: float, high: float, name: str) -> float:
     return float(val)
 
 
+def _check_likert_int(val: object, low: int, high: int, name: str) -> int:
+    """Valida un ítem Likert entero en [low, high], rechazando fraccionarios sin truncarlos."""
+    if isinstance(val, bool) or not isinstance(val, (int, float)) or not isfinite(val):
+        raise ValueError(f"{name} fuera de rango entero [{low}, {high}]: {val!r}")
+    if isinstance(val, float) and not val.is_integer():
+        raise ValueError(f"{name} no puede ser fraccionario: {val!r}")
+    ival = int(val)
+    if not (low <= ival <= high):
+        raise ValueError(f"{name} fuera de rango entero [{low}, {high}]: {val!r}")
+    return ival
+
+
 def penalized_mean(x: float, y: float, min_weight: float) -> float:
     """Combina media aritmética y mínimo en escala 0..100: (1 - w)*media + w*min."""
     x_v = _check_range(x, 0.0, 100.0, "x")
     y_v = _check_range(y, 0.0, 100.0, "y")
     w_v = _check_range(min_weight, 0.0, 1.0, "min_weight")
     return (1.0 - w_v) * ((x_v + y_v) / 2.0) + w_v * min(x_v, y_v)
+
+
+def compute_baseline_q_m01(mean_ras_h: float, mean_ras_m: float) -> float:
+    """Baseline Q = M01 (media aritmética bilateral 50/50 en escala 0..100, DEC-073)."""
+    h = _check_range(mean_ras_h, 1.0, 5.0, "mean_ras_h")
+    m = _check_range(mean_ras_m, 1.0, 5.0, "mean_ras_m")
+    return (25.0 * (h - 1.0) + 25.0 * (m - 1.0)) / 2.0
+
+
+def compute_primary_q_m05_025(mean_ras_h: float, mean_ras_m: float) -> float:
+    """Q principal = M05_025 (0.75 * media + 0.25 * min en escala 0..100, DEC-073)."""
+    h = _check_range(mean_ras_h, 1.0, 5.0, "mean_ras_h")
+    m = _check_range(mean_ras_m, 1.0, 5.0, "mean_ras_m")
+    return penalized_mean(25.0 * (h - 1.0), 25.0 * (m - 1.0), PRIMARY_Q_MIN_WEIGHT)
+
+
+def compute_primary_q_from_items(
+    ras_items_h: Sequence[int],
+    ras_items_m: Sequence[int],
+    *,
+    items_already_oriented: bool = False,
+) -> float:
+    """Calcula Q_M05_025 exacto desde 7/7 ítems RAS por miembro (compatible con v043 objetivo_m05)."""
+    if items_already_oriented:
+        if len(ras_items_h) != 7 or len(ras_items_m) != 7:
+            raise ValueError("Se requieren 7 ítems RAS orientados por miembro.")
+        oh = tuple(_check_likert_int(v, 1, 5, "item_h") for v in ras_items_h)
+        om = tuple(_check_likert_int(v, 1, 5, "item_m") for v in ras_items_m)
+    else:
+        oh = orient_ras7(ras_items_h)
+        om = orient_ras7(ras_items_m)
+    bajo, alto = sorted((sum(oh), sum(om)))
+    return float(Fraction(25 * (5 * (bajo - 7) + 3 * (alto - 7)), 56))
 
 
 def evaluate_descriptive_candidates(
@@ -185,8 +245,8 @@ def evaluate_weighted_composite(
     if items_already_oriented:
         if len(ras_items_h) != 7 or len(ras_items_m) != 7:
             raise ValueError("Se requieren 7 ítems RAS orientados por miembro.")
-        oh = tuple(int(_check_range(v, 1, 5, "item_h")) for v in ras_items_h)
-        om = tuple(int(_check_range(v, 1, 5, "item_m")) for v in ras_items_m)
+        oh = tuple(_check_likert_int(v, 1, 5, "item_h") for v in ras_items_h)
+        om = tuple(_check_likert_int(v, 1, 5, "item_m") for v in ras_items_m)
     else:
         oh = orient_ras7(ras_items_h)
         om = orient_ras7(ras_items_m)

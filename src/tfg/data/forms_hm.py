@@ -1,13 +1,15 @@
 """Ingesta y vinculación H/M para exportaciones CSV de Google Forms A (contrato v0.2-hm).
 
 Unifica la lógica de tools/qa_forms_pilot.py, tools/check_pilot_entry.py y v043:
-- Valida las 81 cabeceras únicas de Forms A (docs/04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261219.json).
+- Valida las 81 cabeceras únicas de Forms A (docs/04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261219.json;
+  redacción variada adoptada como principal en DEC-071).
 - Resuelve invitaciones mediante un registro privado externo `codigo -> (person_id, relationship_id, role_hm)`
+  para parejas heterosexuales con roles binarios H (hombre) y M (mujer) (DEC-049, DEC-072),
   sin inferir jamás el rol H/M a partir del orden en el CSV y eliminando el código bruto de toda salida.
 - Aplica doble evidencia de consentimiento (forms_consent.YES + CONSENT_TEXT), autorrespuesta individual,
   criterios de cribado (18+ inicio/ahora, España, mínimo 3 meses, ruptura <= 12 meses), calendario exacto
   (DEC-067), puntuación T0/T1 (sin imputación) y derivados T0 H/M.
-- Deja q_sem = None y ras_valid = None hasta el cierre metodológico con el tutor.
+- Deja q_sem = None y ras_valid = None en ingesta hasta habilitar M05_025 (DEC-073) tras cierre con el tutor.
 """
 from __future__ import annotations
 

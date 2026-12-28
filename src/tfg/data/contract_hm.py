@@ -345,7 +345,13 @@ def _build_relationship_specs() -> dict[str, FieldSpec]:
         "ruptura_observada": FieldSpec("T1_VALIDATION", "resultado", "integer", 0, 1, nullable=False),
         "referente_satisfaccion": FieldSpec("T1_VALIDATION", "resultado", "string", choices=("relacion_completa",), nullable=False),
         "distancia_inicial_tramo": FieldSpec("T0_RAW", "contexto", "integer", 0, 4, nullable=True),
-        "q_sem": FieldSpec("T1_CANDIDATE_Q", "resultado", "number", nullable=True, description="Pendiente de ratificación con el tutor"),
+        "q_sem": FieldSpec(
+            "T1_CANDIDATE_Q",
+            "resultado",
+            "number",
+            nullable=True,
+            description="Q principal: M05_025 (DEC-073); M01 baseline y PLS-SEM exploratorio. Ratificación tutor pendiente",
+        ),
     }
     for prefix in ("h", "m"):
         for name, spec in HM_PERSON_FIELDS.items():
@@ -619,7 +625,9 @@ def validate_hm_tables(
         if d_common is not None and not (ent_h.get("distancia_declarada") == ent_m.get("distancia_declarada") == d_common):
             raise ValueError(f"distancia_inicial_tramo contradice las declaraciones H/M en {rid}.")
         if not allow_populated_q and rel.get("q_sem") is not None:
-            raise ValueError(f"q_sem debe quedar None hasta ratificar la regla Q con el tutor ({rid}).")
+            raise ValueError(
+                f"q_sem debe quedar None en ingesta hasta habilitar cálculo M05_025 (DEC-073) / cierre con el tutor ({rid})."
+            )
 
         pair_key = frozenset((ph, pm))
         unordered_pairs[pair_key] += 1
@@ -669,8 +677,10 @@ def export_hm_schema(path: str | Path) -> Path:
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "title": f"Contrato relacional H/M {CONTRACT_VERSION}",
         "description": (
-            "Contrato de recogida y preparación H/M integrado desde v043 (DEC-049..067). "
-            "Separa estrictamente T0 y T1; q_sem permanece sin ratificar."
+            "Contrato de recogida y preparación H/M (parejas heterosexuales con roles binarios H=hombre y M=mujer, "
+            "DEC-049/DEC-072), redacción principal de Forms A (DEC-071) y jerarquía de Q (M05_025 principal, "
+            "M01 baseline, PLS-SEM exploratorio; DEC-073). Separa estrictamente T0 y T1; q_sem permanece None "
+            "por defecto en ingesta hasta cierre con el tutor."
         ),
         "type": "object",
         "additionalProperties": False,

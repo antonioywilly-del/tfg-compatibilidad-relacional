@@ -8,7 +8,7 @@ import sqlite3
 
 from tools.check_pilot_entry import ALPHABET, CODE, issue_code
 
-SCHEMA = Path(__file__).resolve().parents[1] / "configs" / "custodia_piloto.sql"
+SCHEMA = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "custodia_piloto_legacy.sql"
 PERSONAL = re.compile(r"P-[A-HJ-NP-Z2-9]{4}(?:-[A-HJ-NP-Z2-9]{4}){3}")
 
 

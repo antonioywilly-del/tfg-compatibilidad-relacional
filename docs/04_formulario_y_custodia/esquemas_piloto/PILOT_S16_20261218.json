@@ -1,11 +1,14 @@
 {
-  "version": "2026-12-18",
+  "version": "2026-12-28",
   "decisiones": [
     "DEC-066",
-    "DEC-067"
+    "DEC-067",
+    "DEC-071"
   ],
+  "fuente_redaccion_principal": "PILOT_CSV_20261219.json",
+  "nota_version": "Redacción variada vigente de Google Forms A adoptada como principal por DEC-071 (28-12-2026); sustituye los enunciados del 18-12 conservando anclajes 1–5 e inversión de ítems 4 y 7.",
   "referente_satisfaccion": "relacion_completa",
-  "instrumento": "RAS de Moral (2008) adaptada para el piloto",
+  "instrumento": "RAS de Moral (2008) adaptada en Google Forms A (redacción principal DEC-071)",
   "fuente": "https://dialnet.unirioja.es/descarga/articulo/2585639.pdf#page=6",
   "bloque": "T1",
   "predictor": false,
@@ -14,7 +17,7 @@
   "items": [
     {
       "campo": "ras7_01",
-      "pregunta": "¿Qué tal atendía tu pareja tus necesidades?",
+      "pregunta": "¿Qué tanto atiende/atendía tu pareja tus necesidades?",
       "opciones": {
         "1": "1 · Mal",
         "2": "2",
@@ -26,7 +29,7 @@
     },
     {
       "campo": "ras7_02",
-      "pregunta": "En general, ¿cómo de satisfecho/a te sentías con tu relación?",
+      "pregunta": "En general, ¿cómo de satisfecho/a te sientes/sentías con vuestra relación?",
       "opciones": {
         "1": "1 · Insatisfecho/a",
         "2": "2",
@@ -38,7 +41,7 @@
     },
     {
       "campo": "ras7_03",
-      "pregunta": "¿Cómo valorabas a tu pareja en comparación con las parejas de otras personas?",
+      "pregunta": "¿Qué tan buena es/era vuestra relación comparada con las demás?",
       "opciones": {
         "1": "1 · Mal",
         "2": "2",
@@ -50,7 +53,7 @@
     },
     {
       "campo": "ras7_04",
-      "pregunta": "¿Con qué frecuencia deseabas no haber empezado esa relación?",
+      "pregunta": "¿Con qué frecuencia deseas/deseabas no haber empezado vuestra relación?",
       "opciones": {
         "1": "1 · Nunca",
         "2": "2",
@@ -62,7 +65,7 @@
     },
     {
       "campo": "ras7_05",
-      "pregunta": "¿Hasta qué punto cumplía la relación las expectativas que tenías al empezar?",
+      "pregunta": "¿Hasta qué punto vuestra relación cumple/cumplía tus expectativas?",
       "opciones": {
         "1": "1 · En absoluto",
         "2": "2",
@@ -74,7 +77,7 @@
     },
     {
       "campo": "ras7_06",
-      "pregunta": "¿Cuánto amabas a tu pareja?",
+      "pregunta": "¿Cuánto amas/amabas a tu pareja?",
       "opciones": {
         "1": "1 · Muy poco",
         "2": "2",
@@ -86,7 +89,7 @@
     },
     {
       "campo": "ras7_07",
-      "pregunta": "¿Cuántos problemas había en vuestra relación?",
+      "pregunta": "¿Cuántos problemas hay/había en vuestra relación?",
       "opciones": {
         "1": "1 · Muy pocos",
         "2": "2",
