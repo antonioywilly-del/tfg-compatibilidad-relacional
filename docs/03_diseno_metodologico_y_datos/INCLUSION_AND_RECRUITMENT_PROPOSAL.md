@@ -1,5 +1,7 @@
 # F1.07 — Población, unidad de registro e inclusión
 
+**29-12-2026 · DEC-075 (PEND-03, opción A):** mantener 80 preguntas, sin filtro A05b. Texto a incorporar en invitación y S00–S02: «El Estudio A se centra en relaciones de pareja heterosexuales entre un hombre y una mujer que cumplan los criterios de inclusión indicados.» Verificar texto y ratificar ante tutor/DPD antes de la recogida.
+
 **28-12-2026 · DEC-072.** El investigador establece explícitamente que el Estudio A se dirige **únicamente a parejas heterosexuales** con roles binarios distinguibles **`H` = hombre** y **`M` = mujer** (ratifica como criterio de inclusión `DEC-049`). Explicitar este filtro en la invitación/`S02` de Google Forms A, en los documentos éticos `01`/`02A`/`03A` y revisar el impacto bajo el art. 9 del RGPD en la EIPD antes de reclutar.
 
 **18-12-2026 · DEC-067.** [S15 y S16](../04_formulario_y_custodia/PILOT_S15_S16_20261217.md). Cada persona valora la relación en su conjunto desde el inicio hasta su respuesta si sigue vigente o hasta la ruptura si terminó. Se retiran la ventana fija y la tarjeta común. Se conserva T0 anterior al inicio. Las propuestas temporales anteriores quedan como historial. [Reglas de elegibilidad](F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md).

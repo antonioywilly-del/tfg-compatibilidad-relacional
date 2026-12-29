@@ -494,3 +494,23 @@ def test_destino_con_archivos_residuales_no_se_reutiliza(rutas):
     with pytest.raises(ErrorCustodia):
         Custodia.crear(base, diario)
     assert resto.read_bytes() == b"ficticio" and not base.exists() and not diario.exists()
+
+
+def test_pend01_registra_version_nueva_y_no_modifica_custodia_anterior(sesion, rutas, tmp_path, monkeypatch):
+    from tfg.data.forms_hm import FORM_VERSION
+    _, _, _, cs = episodio(sesion)
+    informar(sesion, cs["H"], "revision-nueva")
+    with sesion._transaccion() as db:
+        assert db.execute("SELECT version_formulario FROM envios").fetchall() == [(FORM_VERSION,)]
+    old_sql = tmp_path / "schema_antiguo.sql"
+    old_sql.write_text(store._SCHEMA.read_text(encoding="utf-8").replace(FORM_VERSION, "PILOT_CSV_20261219"), encoding="utf-8")
+    monkeypatch.setattr(store, "_SCHEMA", old_sql)
+    antigua = tmp_path / "antigua"; antigua.mkdir(mode=0o700)
+    diario = tmp_path / "diario_antiguo"; diario.mkdir(mode=0o700)
+    with Custodia.crear(antigua / "base.sqlite", diario / "diario.sqlite") as s:
+        _, _, _, codigos = episodio(s)
+        ev = consentir(s, codigos["H"])
+        with pytest.raises(ErrorCustodia, match="revisión anterior"):
+            s.registrar_envio(codigos["H"], evidencia=ev, referencia="no-mezclar")
+        with s._transaccion() as db:
+            assert db.execute("SELECT count(*) FROM envios").fetchone() == (0,)

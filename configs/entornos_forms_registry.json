@@ -14,7 +14,7 @@
           "alias": "Formulario A · TEST API",
           "estado": "TEST_AUTORIZADO",
           "contract_version": "0.2.0-hm-draft",
-          "spec_version": "FORM-A-P2.01-v1.1",
+          "spec_version": "FORM-A-P2.01-v1.2",
           "notice_version_esperada": "TEST-FORM-A-V1",
           "timezone_esperada": "Europe/Madrid",
           "fecha_autorizacion": "2026-12-28",
@@ -42,7 +42,7 @@
           "alias": "Formulario A · candidato definitivo",
           "estado": "PRODUCCION_BLOQUEADO",
           "contract_version": "0.2.0-hm-draft",
-          "spec_version": "FORM-A-P2.01-v1.1",
+          "spec_version": "FORM-A-P2.01-v1.2",
           "notice_version_esperada": "PROD-FORM-A-V1",
           "timezone_esperada": "Europe/Madrid",
           "motivo_bloqueo": "Reservado exclusivamente para el estudio real tras completar P3-A/P3-B/P3-C/P3-D y aprobaciones institucionales."

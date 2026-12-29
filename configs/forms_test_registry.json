@@ -8,7 +8,7 @@
       "alias": "Formulario A · TEST API",
       "estado": "TEST_AUTORIZADO",
       "contract_version": "0.2.0-hm-draft",
-      "spec_version": "FORM-A-P2.01-v1.1",
+      "spec_version": "FORM-A-P2.01-v1.2",
       "notice_version_esperada": "TEST-FORM-A-V1",
       "timezone_esperada": "Europe/Madrid",
       "fecha_autorizacion": "2026-12-28",

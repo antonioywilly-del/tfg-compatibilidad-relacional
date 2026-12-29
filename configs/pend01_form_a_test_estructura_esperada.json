@@ -1,0 +1,44 @@
+{
+  "estado": "PENDIENTE_CAPTURA_FORMS_GET_NO_OPERATIVO",
+  "spec_version": "FORM-A-P2.01-v1.2",
+  "base_manifest_spec_version": "FORM-A-P2.01-v1.1",
+  "preguntas_modificadas": {
+    "tipi_02": {
+      "codigo": "A20",
+      "question_id_previo": "46ba33df",
+      "titulo_esperado": "2. Colérico/a, discutidor/a."
+    },
+    "tipi_03": {
+      "codigo": "A21",
+      "question_id_previo": "1702b5d1",
+      "titulo_esperado": "3. Fiable, autodisciplinado/a."
+    },
+    "tipi_05": {
+      "codigo": "A23",
+      "question_id_previo": "332ebc2c",
+      "titulo_esperado": "5. Abierto/a a nuevas experiencias, polifacético/a."
+    },
+    "tipi_07": {
+      "codigo": "A25",
+      "question_id_previo": "64c7ebf5",
+      "titulo_esperado": "7. Comprensivo/a, amable."
+    },
+    "tipi_10": {
+      "codigo": "A28",
+      "question_id_previo": "21267a6c",
+      "titulo_esperado": "10. Tradicional, poco imaginativo/a."
+    }
+  },
+  "orden_final_esperado": [
+    "Salida",
+    "Consulta con el equipo",
+    "Gracias por participar"
+  ],
+  "navegacion_esperada": {
+    "A80 afirmativo": "Pantalla 27 (Gracias por participar)",
+    "A80 no/duda": "Pantalla 26 (Consulta con el equipo)",
+    "fin_de_salida": "Pantalla 1 (sin enviar)",
+    "fin_de_consulta": "Pantalla 1 (sin enviar)"
+  },
+  "limite_api": "forms.get no expone navegación al final de las pantallas; comprobar en interfaz TEST y candidato."
+}

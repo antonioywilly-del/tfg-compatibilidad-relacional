@@ -2,12 +2,12 @@
 
 | Campo | Valor |
 | --- | --- |
-| **Identificador de especificación** | `FORM-A-P2.01-v1.1` *(resueltas `DISC-01`–`DISC-07`)* |
+| **Identificador de especificación** | `FORM-A-P2.01-v1.2` *(resueltas `DISC-01`–`DISC-07`; revisión PEND-01/03/04/05 pendiente de ratificación y comprobación API/UI)* |
 | **Estado** | **Candidata cerrada para integración `TEST` en P2 · Recepción real pausada (`0` participantes reales)** |
-| **Fecha de corte** | `28-12-2026` |
+| **Fecha de corte** | `29-12-2026` |
 | **Contrato de datos asociado** | `v0.2-hm` (`0.2.0-hm-draft`, `configs/relationship_hm_v02.schema.json`) |
-| **Fuentes vinculantes** | [PILOT_CSV_20261219.json](esquemas_piloto/PILOT_CSV_20261219.json) · [PILOT_S09_S11_20261216.json](esquemas_piloto/PILOT_S09_S11_20261216.json) · [PILOT_S12_S14_20261217.json](esquemas_piloto/PILOT_S12_S14_20261217.json) · [PILOT_S16_20261218.json](esquemas_piloto/PILOT_S16_20261218.json) · [FORMULARIO_A_SPEC_V1.json](esquemas_piloto/FORMULARIO_A_SPEC_V1.json) |
-| **Decisiones incorporadas** | `DEC-032`, `DEC-033`, `DEC-034`, `DEC-036`, `DEC-037`, `DEC-039`, `DEC-044`, `DEC-045`, `DEC-047`, `DEC-049`, `DEC-054`, `DEC-056`–`DEC-064`, `DEC-066`–`DEC-073` |
+| **Fuentes vinculantes** | [PILOT_CSV_20261229.json](esquemas_piloto/PILOT_CSV_20261229.json) (revisión de diseño; snapshot original del 19-12 preservado) · [PILOT_S09_S11_20261216.json](esquemas_piloto/PILOT_S09_S11_20261216.json) · [PILOT_S12_S14_20261217.json](esquemas_piloto/PILOT_S12_S14_20261217.json) · [PILOT_S16_20261218.json](esquemas_piloto/PILOT_S16_20261218.json) · [FORMULARIO_A_SPEC_V1.json](esquemas_piloto/FORMULARIO_A_SPEC_V1.json) |
+| **Decisiones incorporadas** | `DEC-032`, `DEC-033`, `DEC-034`, `DEC-036`, `DEC-037`, `DEC-039`, `DEC-044`, `DEC-045`, `DEC-047`, `DEC-049`, `DEC-054`, `DEC-056`–`DEC-064`, `DEC-066`–`DEC-077` |
 | **Ámbito del bloque P2** | **Exclusivamente Formulario A (calidad relacional tabular).** El ensayo visual del Formulario B (`DEC-069`) queda fuera de este bloque y tendrá integración propia. |
 
 > [!IMPORTANT]
@@ -39,7 +39,7 @@ X.csv (49 columnas T0), y.csv (M05_025 provisional), M01.csv y particiones perso
 | --- | ---: | --- |
 | Pantallas (secciones de Google Forms) | **27** (`S00`–`S19` sin `S18`, más `CONSULTA` y `SALIDA`) | `PILOT_QA_20261219.md` |
 | Preguntas únicas en Forms | **80** (`A01`–`A80`) | `len(spec.titles) - 1 == 80` (`forms_api.py`) |
-| Columnas en contrato CSV / API | **81** (`fecha_respuesta` + `A01`–`A80`) | `PILOT_CSV_20261219.json` |
+| Columnas en contrato CSV / API | **81** (`fecha_respuesta` + `A01`–`A80`) | `PILOT_CSV_20261229.json` |
 | Opciones totales cerradas | **409** | `tests/test_formulario_a_spec.py` |
 | Obligatorias siempre (control / salto) | **14** (`A01`–`A10`, `A17`, `A58`, `A72`, `A80`) | Navegación y `forms_consent.py` / `forms_hm.py` |
 | Obligatorias condicionales (rama activa) | **3** (`A11`, `A12` en finalizadas; `A59` mín. 1 si `A58 = Sí`) | `forms_hm.py` |
@@ -70,15 +70,15 @@ X.csv (49 columnas T0), y.csv (M05_025 provisional), M01.csv y particiones perso
 
 | Pantalla | Código | Bloque | Preguntas | Regla de continuación |
 | ---: | --- | --- | --- | --- |
-| 1 | `S00`–`S01a` | Entrada y consentimiento | `A01` | `Sí` → 2 · `No` → 27 (`SALIDA`) |
+| 1 | `S00`–`S01a` | Entrada y consentimiento | `A01` | `Sí` → 2 · `No` → 25 (`SALIDA`) |
 | 2 | `S01b` | Consentimiento expreso | `A02` | Marcada obligatoria → 3 |
-| 3 | `S02a` | Cribado edad actual | `A03` | `Sí` → 4 · `No` → 27 (`SALIDA`) |
-| 4 | `S02b` | Cribado edad al inicio | `A04` | `Sí` → 5 · `No` → 27 (`SALIDA`) |
-| 5 | `S02c` | Cribado territorio (España) | `A05` | `Sí` → 6 · `No` → 27 (`SALIDA`) |
+| 3 | `S02a` | Cribado edad actual | `A03` | `Sí` → 4 · `No` → 25 (`SALIDA`) |
+| 4 | `S02b` | Cribado edad al inicio | `A04` | `Sí` → 5 · `No` → 25 (`SALIDA`) |
+| 5 | `S02c` | Cribado territorio (España) | `A05` | `Sí` → 6 · `No` → 25 (`SALIDA`) |
 | 6 | `S03a` | Confirmación de referencia | `A06` | Primera respuesta + código → 7 · Reenvío/duda → 26 (`CONSULTA`) |
-| 7 | `S03b`–`S04a` | Código, inicio y mínimo 3m | `A07`, `A08`, `A09` | `A09 = Sí` → 8 · `No` → 27 (`SALIDA`) · `Duda/NR` → 26 (`CONSULTA`) |
+| 7 | `S03b`–`S04a` | Código, inicio y mínimo 3m | `A07`, `A08`, `A09` | `A09 = Sí` → 8 · `No` → 25 (`SALIDA`) · `Duda/NR` → 26 (`CONSULTA`) |
 | 8 | `S04b` | Estado actual | `A10` | `Vigente` → 10 · `Finalizada` → 9 · `Duda` → 26 (`CONSULTA`) |
-| 9 | `S04-F` | Ruptura y máximo 12m | `A11`, `A12` | `A12 = Sí` → 10 · `No` → 27 (`SALIDA`) · `Duda/NR` → 26 (`CONSULTA`) |
+| 9 | `S04-F` | Ruptura y máximo 12m | `A11`, `A12` | `A12 = Sí` → 10 · `No` → 25 (`SALIDA`) · `Duda/NR` → 26 (`CONSULTA`) |
 | 10 | `S05` | Instrucción retrospectiva T0 | *(sin preguntas)* | Continuar → 11 |
 | 11 | `S06a` | Contexto T0 y distancia | `A13`–`A17` | `A17` empleo (3 opciones) → 12 · Resto (7 opciones) → 13 |
 | 12 | `S06b` | Sector profesional (cond.) | `A18` | Continuar → 13 |
@@ -93,10 +93,10 @@ X.csv (49 columnas T0), y.csv (M05_025 provisional), M01.csv y particiones perso
 | 21 | `S14` | Preferencias sobre pareja T0 | `A64`–`A71` | Continuar → 22 |
 | 22 | `S15` | Transición T1 (relación completa) | `A72` | `Sí` → 23 · `Duda` → 26 (`CONSULTA`) · `No recuerdo`/`Prefiero no` → 24 |
 | 23 | `S16` | Satisfacción global (RAS-7) | `A73`–`A79` | Continuar → 24 |
-| 24 | `S17` | Declaración individual | `A80` | `Sí individual` → 25 · `No individual` / `Duda` → 26 (`CONSULTA`) |
-| 25 | `S19` | Finalización, envío y retirada | *(sin preguntas)* | Botón **Enviar** (`S18` omitida por `DEC-068`) |
-| 26 | `CONSULTA` | Dudas, corrección o no individual | *(sin preguntas)* | Instrucción de cerrar sin pulsar «Enviar»; contacto `a.vera.3@uma.es` |
-| 27 | `SALIDA` | Negativa o no elegible | *(sin preguntas)* | Instrucción de cerrar sin pulsar «Enviar» |
+| 24 | `S17` | Declaración individual | `A80` | `Sí individual` → 27 · `No individual` / `Duda` → 26 (`CONSULTA`) |
+| 25 | `SALIDA` | Negativa o no elegible | *(sin preguntas)* | Cerrar; si pulsa Siguiente, volver a la pantalla 1 sin enviar |
+| 26 | `CONSULTA` | Dudas, corrección o no individual | *(sin preguntas)* | Cerrar y consultar al equipo; si pulsa Siguiente, volver a la pantalla 1 sin enviar |
+| 27 | `S19` | Gracias por participar | *(sin preguntas)* | Único botón **Enviar** previsto (`S18` omitida por `DEC-068`) |
 
 ### 2.2. Diagrama de navegación condicional
 
@@ -119,25 +119,25 @@ flowchart TD
     P22["P22 · S15: A72 Valoración relación completa (T1)"]
     P23["P23 · S16: A73-A79 RAS-7 (1-5)"]
     P24["P24 · S17: A80 Declaración individual"]
-    P25["P25 · S19: Finalización y Enviar"]
+    P25["P25 · SALIDA (cerrar sin enviar)"]
     P26["P26 · CONSULTA (cerrar sin enviar)"]
-    P27["P27 · SALIDA (cerrar sin enviar)"]
+    P27["P27 · S19: Gracias por participar / Enviar"]
 
     P1 -- "Sí" --> P2
-    P1 -- "No" --> P27
+    P1 -- "No" --> P25
     P2 --> P35
     P35 -- "Todo Sí" --> P6
-    P35 -- "Algún No" --> P27
+    P35 -- "Algún No" --> P25
     P6 -- "Sí, primera vez" --> P7
     P6 -- "Reenvío / Duda" --> P26
     P7 -- "A09 = Sí" --> P8
-    P7 -- "A09 = No" --> P27
+    P7 -- "A09 = No" --> P25
     P7 -- "A09 = Duda / NR" --> P26
     P8 -- "Seguimos juntos" --> P10
     P8 -- "Ha terminado" --> P9
     P8 -- "Duda" --> P26
     P9 -- "A12 = Sí" --> P10
-    P9 -- "A12 = No" --> P27
+    P9 -- "A12 = No" --> P25
     P9 -- "A12 = Duda / NR" --> P26
     P10 --> P11
     P11 -- "A17 empleo (3 opc.)" --> P12
@@ -152,20 +152,22 @@ flowchart TD
     P22 -- "No recuerdo / Prefiero no" --> P24
     P22 -- "Duda" --> P26
     P23 --> P24
-    P24 -- "Sí, individual" --> P25
+    P24 -- "Sí, individual" --> P27
     P24 -- "No / Duda" --> P26
+    P25 -- "Siguiente, sin enviar" --> P1
+    P26 -- "Siguiente, sin enviar" --> P1
 ```
 
 ### 2.3. Motivos de exclusión, cuarentena y revisión (Forms ↔ `recepcion.py` ↔ `flujo_test.py`)
 
 | Origen / situación | Comportamiento en Google Forms | Estado en E2 (`recepcion.py`) | Estado en E3 (`flujo_test.py`) |
 | --- | --- | --- | --- |
-| `A01 = No, prefiero salir` | Dirige a P27 (`SALIDA`); si pulsa «Enviar» igualmente, Forms registra fila mínima. | `NEGATIVA` (0 informes, 0 altas consentimiento, sin buscar código). | Excluido (no llega a informes). |
+| `A01 = No, prefiero salir` | Dirige a P25 (`SALIDA`); se debe cerrar sin enviar. Si un envío negativo llega por otra vía, se rechaza. | `NEGATIVA` (0 informes, 0 altas consentimiento, sin buscar código). | Excluido (no llega a informes). |
 | Falta `A01` o `A02`, texto alterado o versión distinta | Impedido por obligatoriedad si el formulario está bien configurado; atrapado por `forms_consent.py`. | `SIN_EVIDENCIA` + incidencia `CONSENTIMIENTO`. | Excluido. |
 | Edición posterior (`createTime != lastSubmittedTime`) o cambio de contenido con mismo `responseId` | Desactivado en configuración; si ocurre, detectado por `forms_api.py`. | `EDICION` (cuarentena en `forms_cuarentena`, bloquea código y episodio). | Excluido (`SIN_DOS_INFORMES_AUTORIZADOS` / cuarentena). |
 | Mismo código de invitación usado con dos `responseId` distintos | Aviso en `A06`; si ocurre, detectado por `recepcion.py`. | `REENVIO` + incidencia `REENVIO`. | Excluido / revisión. |
 | Código mal formado, desconocido, revocado o emitido después del envío | Regex en `A07`; verificación HMAC en custodia. | `CODIGO_INVALIDO` + incidencia (sin registrar código en texto claro). | Excluido. |
-| Incumple `A03`, `A04`, `A05`, `A09`, `A12` o falla calendario (`2024-02-31`, `NR`, `<3m`, `>12m`) | Saltos a P26/P27; si se envía o hay fecha imposible/ambigua, `forms_hm.py` y `temporal.py` rechazan. | `REVISION` + incidencia `REVISION`. | Excluido. |
+| Incumple `A03`, `A04`, `A05`, `A09`, `A12` o falla calendario (`2024-02-31`, `NR`, `<3m`, `>12m`) | Saltos a P26/P25; si se envía o hay fecha imposible/ambigua, `forms_hm.py` y `temporal.py` rechazan. | `REVISION` + incidencia `REVISION`. | Excluido. |
 | Respuestas residuales tras retroceder (`fin_declarado` en vigente, `sector_profesional` sin empleo, `intereses` sin `A58=Sí`, `ras7_*` sin `A72=Sí`) | Posible si el participante retrocede en Forms. | `REVISION` (`forms_hm.py` rechaza *fail-closed*). | Excluido. |
 | `preferencia_edad_min > preferencia_edad_max` o edad `< 18` o `> 120` | Forms no valida entre `A64` y `A65`; `forms_hm.py` y `contract_hm.py` rechazan. | `REVISION`. | Excluido. |
 | `A80` ≠ `Sí, he respondido de forma individual` | Dirige a P26 (`CONSULTA`); si envía, `forms_hm.py` rechaza. | `REVISION`. | Excluido. |
@@ -177,7 +179,7 @@ flowchart TD
 | Falta algún dato T0 necesario para las 46 columnas de `X` (excepto `jaccard_intereses`) | Permitido en Forms al ser opcionales. | `ACEPTADA`. | `REVISION_T0` (regla conservadora de E3; ver [Sección 7](#7-auditoría-de-discrepancias-y-tensiones-forms--metodología--python)). |
 
 > [!WARNING]
-> **Comportamiento del botón «Enviar» en Pantallas 26 y 27:** Google Forms muestra el botón «Enviar» en las secciones terminales `CONSULTA` y `SALIDA`. Aunque `recepcion.py` rechaza y nunca enlaza esos envíos (`NEGATIVA`/`SIN_EVIDENCIA`/`REVISION`), **descartar localmente no borra el registro remoto en Google Forms**. Este punto permanece en `PEND-05` antes de recoger respuestas de personas reales.
+> **PEND-05 · DEC-077 (edición manual comunicada, no verificada):** P25 SALIDA y P26 CONSULTA regresan a P1 si se continúa; P27 Gracias por participar es la única sección con envío previsto. Volver a P1 no garantiza limpiar las respuestas del navegador. La ruta A80 afirmativa debe saltar directamente a P27. Comprobar todos los saltos y el cierre sin envío en interfaz; `forms.get` no acredita el salto por defecto al finalizar una sección. E2 mantiene el rechazo de envíos improcedentes y la supresión remota sigue pendiente de protocolo autorizado. 
 
 ---
 
@@ -186,7 +188,7 @@ flowchart TD
 1. **Criterios de inclusión vigentes (`DEC-039`, `DEC-044`, `DEC-045`, `DEC-072`):**
    - **Edad:** 18 años o más al responder (`A03`) y 18 años o más al iniciar la relación (`A04`). Sin techo científico de edad (cota técnica `120` en `contract_hm.py`).
    - **Territorio:** participación desde España (`A05`).
-   - **Población y roles (`DEC-072`):** **parejas heterosexuales** con roles binarios distinguibles **`H` = hombre** y **`M` = mujer**, asignados explícitamente en custodia (`role_hm`) y nunca inferidos por orden de envío. *Pendiente de decisión `PEND-03`:* explicitar este criterio en la invitación y en los textos de `S00`–`S02` manteniendo 80 preguntas (Opción A, compatible sin cambios de esquema) o añadir pregunta filtro `A05b` (Opción B, 81 preguntas).
+   - **Población y roles (`DEC-072`):** **parejas heterosexuales** con roles binarios distinguibles **`H` = hombre** y **`M` = mujer**, asignados explícitamente en custodia (`role_hm`) y nunca inferidos por orden de envío. **PEND-03 / DEC-075:** el investigador eligió Opción A: explicitar el criterio en la invitación y `S00`–`S02`, mantener 80 preguntas, sin A05b. Falta confirmar los textos y ratificación tutor/DPD.
    - **Duración y recencia (`DEC-039`, `DEC-067`):** mínimo **3 meses de calendario** (hasta la respuesta propia si sigue vigente; hasta la ruptura si terminó) y, si terminó, máximo **12 meses de calendario** desde la ruptura hasta la respuesta propia de cada miembro.
    - **Unicidad por par (`Q14`, `DEC-033`):** máximo una observación por par no ordenado `{person_h_id, person_m_id}`.
 2. **Consentimiento por capas (`DEC-056`, `DEC-057`, `LAYERED_NOTICE_AND_FORMS_CONSENT.md`):**
@@ -227,18 +229,18 @@ flowchart TD
 
 | Cód. | Bloque (P.) | Enunciado literal en Google Forms A | Variable y tabla Python | Rol / Uso `X` | Tipo Forms / Python | Oblig. | Opciones literales → codificación Python | Regla de validación, saltos y exclusión |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `A01` | `S00`–`S01a` (P1) | ¿Quieres participar voluntariamente en este estudio? | `participacion` → `control_respuesta.consentimiento` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí, quiero participar` → `True` · `No, prefiero salir` → `False` | `Sí` → P2; `No` → P27 (`SALIDA`). Junto con `A02` conforma la doble evidencia de `forms_consent.py`. Si `No` enviado → `NEGATIVA` (0 informes, sin resolver código). |
+| `A01` | `S00`–`S01a` (P1) | ¿Quieres participar voluntariamente en este estudio? | `participacion` → `control_respuesta.consentimiento` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí, quiero participar` → `True` · `No, prefiero salir` → `False` | `Sí` → P2; `No` → P25 (`SALIDA`). Junto con `A02` conforma la doble evidencia de `forms_consent.py`. Si `No` enviado → `NEGATIVA` (0 informes, sin resolver código). |
 | `A02` | `S01b` (P2) | Consentimiento para el tratamiento de mis datos | `control_respuesta.consentimiento` | `CONTROL` · No en `X` | `CHECKBOX` (sin «Otra») → `bool` | Sí | `He leído la información del estudio y consiento que la Universidad de Málaga trate mis datos para la investigación tabular descrita.` → `True` | Descripción exacta obligatoria: `Versión de la información: <notice_version>`. Validación estricta en `forms_consent._validate_form()`. Continúa a P3. Sin marcar o alterada → `SIN_EVIDENCIA`. *(Ver `PEND-04`.)* |
-| `A03` | `S02a` (P3) | ¿Tienes 18 años o más en este momento? | `Entrada.mayor_ahora` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí` → `True` · `No` → `False` | `DEC-044`. `Sí` → P4; `No` → P27 (`SALIDA`). En `forms_hm.py` debe ser `True`. |
-| `A04` | `S02b` (P4) | ¿Tenías 18 años o más cuando comenzó esta relación? | `Entrada.mayor_inicio` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí` → `True` · `No` → `False` | `DEC-044`. `Sí` → P5; `No` → P27 (`SALIDA`). En `forms_hm.py` debe ser `True`. |
-| `A05` | `S02c` (P5) | ¿Estás respondiendo desde España? | `Entrada.desde_espana` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí` → `True` · `No` → `False` | `DEC-045`. `Sí` → P6; `No` → P27 (`SALIDA`). En `forms_hm.py` debe ser `True`. *(Reflejo de `DEC-072` parejas heterosexuales `H`/`M` en `PEND-03`.)* |
+| `A03` | `S02a` (P3) | ¿Tienes 18 años o más en este momento? | `Entrada.mayor_ahora` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí` → `True` · `No` → `False` | `DEC-044`. `Sí` → P4; `No` → P25 (`SALIDA`). En `forms_hm.py` debe ser `True`. |
+| `A04` | `S02b` (P4) | ¿Tenías 18 años o más cuando comenzó esta relación? | `Entrada.mayor_inicio` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí` → `True` · `No` → `False` | `DEC-044`. `Sí` → P5; `No` → P25 (`SALIDA`). En `forms_hm.py` debe ser `True`. |
+| `A05` | `S02c` (P5) | ¿Estás respondiendo desde España? | `Entrada.desde_espana` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí` → `True` · `No` → `False` | `DEC-045`. `Sí` → P6; `No` → P25 (`SALIDA`). En `forms_hm.py` debe ser `True`. *(Reflejo de `DEC-072` parejas heterosexuales `H`/`M` en `PEND-03`.)* |
 | `A06` | `S03a` (P6) | ¿Tienes tu propio código, sabes a qué etapa de la relación se refiere y es la primera vez que respondes sobre ella? | `Entrada.referencia_confirmada` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí, puedo identificarla y es mi primera respuesta` → `True` · `Ya respondí o quiero corregir mi envío` → consulta · `Me falta el código o tengo dudas sobre la relación o la etapa` → consulta | Solo la 1.ª opción pasa a P7 y es admitida en `forms_hm.py`; las otras dos dirigen a P26 (`CONSULTA`) y si se envían pasan a `REVISION`. |
 | `A07` | `S03b`–`S04a` (P7) | Código individual para esta relación (tres grupos de cuatro caracteres, separados por guiones) | Custodia → `(person_id, relationship_id, role_hm)` *(eliminado de salidas)* | `CONTROL` · Prohibido en `X`/tablas | `TEXT` (respuesta corta) → HMAC custodia | Sí | *(texto libre validado por regex)* | Regex Forms y Python: `^[A-HJ-NP-Z2-9]{4}(-[A-HJ-NP-Z2-9]{4}){2}$` (sin `0,1,I,O`). Debe existir abierto en `E1`, `emitida_utc <= creada`, no reutilizado (`REENVIO`). Nunca introducir código personal `P-...`. |
 | `A08` | `S03b`–`S04a` (P7) | ¿Cuándo empezó esta relación? Escribe AAAA, AAAA-MM o AAAA-MM-DD. Si no recuerdas el año, escribe NR y elige la opción de duda. | `Entrada.inicio_declarado` + `relaciones.inicio_precision` | `CONTROL` · No en `X` | `TEXT` → `Span` (`day`/`month`/`year`) | Sí | *(texto `AAAA`, `AAAA-MM`, `AAAA-MM-DD` o `NR`)* | Regex Forms: `^(NR\|[12][0-9]{3}(-(0[1-9]\|1[0-2])(-(0[1-9]\|[12][0-9]\|3[01]))?)?)$`. `temporal.py` rechaza fechas imposibles (`2024-02-31`), `NR`, futuras o ambiguas (`REVIEW` → `REVISION`) y exige solapamiento bilateral `spans_overlap(H, M)`. |
-| `A09` | `S03b`–`S04a` (P7) | ¿La relación duró al menos tres meses o, si sigue vigente, lleváis ya tres meses o más? | `Entrada.minimo_3m` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí` → `True` · `No` → `False` · `Tengo dudas o he escrito NR` → consulta | `DEC-039`/`DEC-067`. `Sí` → P8; `No` → P27 (`SALIDA`); `Duda/NR` → P26 (`CONSULTA`). `forms_hm.py` exige `True` + comprobación de calendario `>= 3` meses. |
+| `A09` | `S03b`–`S04a` (P7) | ¿La relación duró al menos tres meses o, si sigue vigente, lleváis ya tres meses o más? | `Entrada.minimo_3m` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí` → `True` · `No` → `False` · `Tengo dudas o he escrito NR` → consulta | `DEC-039`/`DEC-067`. `Sí` → P8; `No` → P25 (`SALIDA`); `Duda/NR` → P26 (`CONSULTA`). `forms_hm.py` exige `True` + comprobación de calendario `>= 3` meses. |
 | `A10` | `S04b` (P8) | ¿En qué situación está hoy esa relación? | `control_respuesta.estado_declarado` + `relaciones.ruptura_observada` | `CONTROL` / `T1_VALIDATION` · No en `X` | `RADIO` → `str` | Sí | `Seguimos juntos` → `vigente` (`ruptura=0`) · `La relación ha terminado` → `finalizada` (`ruptura=1`) · `Tengo dudas sobre la situación o la etapa` → consulta | `Seguimos juntos` → P10 (`S05`); `La relación ha terminado` → P9 (`S04-F`); `Duda` → P26 (`CONSULTA`). H y M deben coincidir o `REVISION_CONCORDANCIA`. |
 | `A11` | `S04-F` (P9) | ¿Cuándo terminó esta relación? Escribe AAAA, AAAA-MM o AAAA-MM-DD. Si no recuerdas el año, escribe NR y elige la opción de duda. | `Entrada.fin_declarado` + `relaciones.fin_precision` | `CONTROL` · No en `X` | `TEXT` → `Span \| None` | Cond. (Sí si `finalizada`) | *(texto `AAAA`, `AAAA-MM`, `AAAA-MM-DD` o `NR`)* | Misma regex que `A08`. Si `vigente` debe estar vacío (residuo → `REVISION`). Si `finalizada`, `temporal.py` valida calendario, `inicio <= fin`, duración `>= 3m`, recencia `<= 12m` hasta `dia_local` y solapamiento bilateral H/M. |
-| `A12` | `S04-F` (P9) | ¿Han pasado doce meses o menos desde la ruptura hasta hoy? | `Entrada.maximo_12m` | `CONTROL` · No en `X` | `RADIO` → `bool \| None` | Cond. (Sí si `finalizada`) | `Sí` → `True` · `No` → `False` · `Tengo dudas o he escrito NR` → consulta | `DEC-039`/`DEC-067`. `Sí` → P10; `No` → P27 (`SALIDA`); `Duda/NR` → P26 (`CONSULTA`). Debe ser `None` si `vigente` y `True` si `finalizada`. |
+| `A12` | `S04-F` (P9) | ¿Han pasado doce meses o menos desde la ruptura hasta hoy? | `Entrada.maximo_12m` | `CONTROL` · No en `X` | `RADIO` → `bool \| None` | Cond. (Sí si `finalizada`) | `Sí` → `True` · `No` → `False` · `Tengo dudas o he escrito NR` → consulta | `DEC-039`/`DEC-067`. `Sí` → P10; `No` → P25 (`SALIDA`); `Duda/NR` → P26 (`CONSULTA`). Debe ser `None` si `vigente` y `True` si `finalizada`. |
 
 ### 5.2. Contexto previo T0 y distancia (`S05`–`S06`, Pantallas 10–12, `A13`–`A18`)
 
@@ -261,15 +263,15 @@ flowchart TD
 | Cód. | Bloque (P.) | Enunciado literal en Google Forms A | Variable (`t0_persona`) | Dimensión T0 / Uso `X` | Orientación en `scoring.py` | Regla y notas |
 | --- | --- | --- | --- | --- | --- | --- |
 | `A19` | `S07` (P13) | 1. Extravertido/a, entusiasta. | `tipi_01` | `big_five_e` → `dif_abs_big_five_e` | Directa (`x1`) | TIPI-SPA v2 (Renau et al., 2013), referente T0 anterior al inicio (`DEC-036`/`062`/`071`). Requiere 2/2 ítems del rasgo; sin imputar. |
-| `A20` | `S07` (P13) | 2. Crítico/a, discutidor/a. | `tipi_02` | `big_five_a` → `dif_abs_big_five_a` | **Inversa (`8 − x2`)** | Redacción vigente Forms A (`DEC-071`). |
-| `A21` | `S07` (P13) | 3. Fiable, auto-disciplinado/a. | `tipi_03` | `big_five_c` → `dif_abs_big_five_c` | Directa (`x3`) | `big_five_c = (x3 + (8 − x8)) / 2`. |
+| `A20` | `S07` (P13) | 2. Colérico/a, discutidor/a. | `tipi_02` | `big_five_a` → `dif_abs_big_five_a` | **Inversa (`8 − x2`)** | Redacción S07 revisada (`DEC-074`), pendiente de ratificación. |
+| `A21` | `S07` (P13) | 3. Fiable, autodisciplinado/a. | `tipi_03` | `big_five_c` → `dif_abs_big_five_c` | Directa (`x3`) | `big_five_c = (x3 + (8 − x8)) / 2`. |
 | `A22` | `S07` (P13) | 4. Ansioso/a, fácilmente alterable. | `tipi_04` | `big_five_n` → `dif_abs_big_five_n` | Directa hacia `N` (`x4`) | `big_five_n` mide Neuroticismo (`8 − ES`), por lo que `x4` suma directo y `x9` se invierte. |
-| `A23` | `S07` (P13) | 5. Abierta a nuevas experiencias, complejo/a. | `tipi_05` | `big_five_o` → `dif_abs_big_five_o` | Directa (`x5`) | Redacción vigente Forms A (`DEC-071`). |
+| `A23` | `S07` (P13) | 5. Abierto/a a nuevas experiencias, polifacético/a. | `tipi_05` | `big_five_o` → `dif_abs_big_five_o` | Directa (`x5`) | Redacción S07 revisada (`DEC-074`), pendiente de ratificación. |
 | `A24` | `S07` (P13) | 6. Reservado/a, callado/a. | `tipi_06` | `big_five_e` → `dif_abs_big_five_e` | **Inversa (`8 − x6`)** | `big_five_e = (x1 + (8 − x6)) / 2`. |
-| `A25` | `S07` (P13) | 7. Comprensiva, calido/a. | `tipi_07` | `big_five_a` → `dif_abs_big_five_a` | Directa (`x7`) | Redacción principal `DEC-071`. Corrección opcional de tilde `calido/a` → `cálido/a` en `PEND-01` (exige sincronizar `PILOT_CSV`). |
+| `A25` | `S07` (P13) | 7. Comprensivo/a, amable. | `tipi_07` | `big_five_a` → `dif_abs_big_five_a` | Directa (`x7`) | Redacción revisada `DEC-074`, pendiente de ratificación y comprobación Forms. |
 | `A26` | `S07` (P13) | 8. Desorganizado/a, descuidado/a. | `tipi_08` | `big_five_c` → `dif_abs_big_five_c` | **Inversa (`8 − x8`)** | `big_five_c = (x3 + (8 − x8)) / 2`. |
 | `A27` | `S07` (P13) | 9. Sereno/a, emocionalmente estable. | `tipi_09` | `big_five_n` → `dif_abs_big_five_n` | **Inversa hacia `N` (`8 − x9`)** | `big_five_n = (x4 + (8 − x9)) / 2 = 8 − ES`. |
-| `A28` | `S07` (P13) | 10. Tradicional, poco creativo/a. | `tipi_10` | `big_five_o` → `dif_abs_big_five_o` | **Inversa (`8 − x10`)** | `big_five_o = (x5 + (8 − x10)) / 2`. |
+| `A28` | `S07` (P13) | 10. Tradicional, poco imaginativo/a. | `tipi_10` | `big_five_o` → `dif_abs_big_five_o` | **Inversa (`8 − x10`)** | `big_five_o = (x5 + (8 − x10)) / 2`. |
 | `A29` | `S08` (P14) | 1. Cuando mi pareja comienza a establecer mayor intimidad, me doy cuenta que tiendo a cerrarme. | `ecr12_01` | `apego_evitacion` → `dif_abs_apego_evitacion` | Directa (`x1`) | Spanish ECR-12 (Guzmán-González et al., 2020; orden 2023; pos. 5/36). Referente: parejas anteriores en general (excluye esta relación; omisible si primera relación). *(Tensión `REVISION_T0` en `PEND-02`.)* |
 | `A30` | `S08` (P14) | 2. Me preocupa que mi pareja no se interese por mí tanto como yo me intereso por ella. | `ecr12_02` | `apego_ansiedad` → `dif_abs_apego_ansiedad` | Directa (`x2`) | Pos. 6/36. Ansiedad exige 6/6 ítems sin imputar. |
 | `A31` | `S08` (P14) | 3. Me preocupa bastante la posibilidad de perder a mi pareja. | `ecr12_03` | `apego_ansiedad` → `dif_abs_apego_ansiedad` | Directa (`x3`) | Pos. 8/36. |
@@ -338,9 +340,9 @@ flowchart TD
 | `A77` | `S16` (P23) | ¿Hasta qué punto vuestra relación cumple/cumplía tus expectativas? | `t1_persona.ras7_05` | `T1_RAW` · Prohibido en `X` | `RADIO` → `int (1..5) \| None` | No (cond.) | `1 · En absoluto` → `1` · `2` → `2` · `3 · Término medio` → `3` · `4` → `4` · `5 · Totalmente` → `5` | **Directo.** Redacción `DEC-071` (sin «que tenías al empezar»). |
 | `A78` | `S16` (P23) | ¿Cuánto amas/amabas a tu pareja? | `t1_persona.ras7_06` | `T1_RAW` · Prohibido en `X` | `RADIO` → `int (1..5) \| None` | No (cond.) | `1 · Muy poco` → `1` · `2` → `2` · `3 · Término medio` → `3` · `4` → `4` · `5 · Mucho` → `5` | **Directo.** |
 | `A79` | `S16` (P23) | ¿Cuántos problemas hay/había en vuestra relación? | `t1_persona.ras7_07` | `T1_RAW` · Prohibido en `X` | `RADIO` → `int (1..5) \| None` | No (cond.) | `1 · Muy pocos` → `1` · `2` → `2` · `3 · Lo normal` → `3` · `4` → `4` · `5 · Muchos` → `5` | **INVERSO (`6 − x` una sola vez en `scoring.py`).** En Forms y `t1_persona` se guarda el bruto `1..5`. |
-| `A80` | `S17` (P24) | ¿Has respondido personalmente y por separado, sin acordar tus respuestas con tu pareja o expareja? | `control_respuesta.respuesta_propia` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí, he respondido de forma individual` → `True` *(→ P25)* · `No, no he respondido de forma individual` → `False` *(→ P26)* · `Tengo dudas o necesito corregir algo` → consulta *(→ P26)* | `DEC-068`. Solo la 1.ª opción pasa a P25 (`S19`) y es admitida en `forms_hm.py`; las otras dos dirigen a P26 (`CONSULTA`) y si se envían pasan a `REVISION`. |
+| `A80` | `S17` (P24) | ¿Has respondido personalmente y por separado, sin acordar tus respuestas con tu pareja o expareja? | `control_respuesta.respuesta_propia` | `CONTROL` · No en `X` | `RADIO` → `bool` | Sí | `Sí, he respondido de forma individual` → `True` *(→ P27)* · `No, no he respondido de forma individual` → `False` *(→ P26)* · `Tengo dudas o necesito corregir algo` → consulta *(→ P26)* | `DEC-068`. Solo la 1.ª opción pasa a P27 (`S19`) y es admitida en `forms_hm.py`; las otras dos dirigen a P26 (`CONSULTA`) y si se envían pasan a `REVISION`. |
 
-*(Pantalla 25 · `S19` Finalización sin preguntas —`S18` omitida por `DEC-068`— incluye agradecimiento neutro, créditos de TIPI/ECR/RAS y contacto de retirada `a.vera.3@uma.es`; Pantallas 26 `CONSULTA` y 27 `SALIDA` son secciones terminales sin preguntas.)*
+*(Pantalla 27 · `S19` Gracias por participar sin preguntas incluye agradecimiento, créditos y contacto de retirada; Pantallas 25 `SALIDA` y 26 `CONSULTA` carecen de preguntas y retornan a P1 si se continúa.)*
 
 ---
 
@@ -417,17 +419,17 @@ Se mantiene `MANUAL/Dataset/Inventario/Variables_dtype.xlsx` intacto como antece
 
 ## 8. Decisiones pendientes de ratificación (tutor, CEUMA y DPD)
 
-Ninguno de los puntos siguientes se da por aprobado. Todos **quedan desacoplados del ensayo técnico `TEST` de P2** (que usa exclusivamente datos ficticios y prefijos `TEST-*`), pero **bloquean la apertura del formulario original UMA y la recogida con personas reales (`F3`)**:
+Las decisiones técnicas del investigador PEND-03/05 están documentadas; ninguna ratificación institucional se da por aprobada. Todos **quedan desacoplados del ensayo técnico `TEST` de P2** (que usa exclusivamente datos ficticios y prefijos `TEST-*`), pero **bloquean la apertura del formulario original UMA y la recogida con personas reales (`F3`)**:
 
 | ID | Decisión pendiente | Responsable | ¿Bloquea P2 (`TEST`)? | ¿Bloquea recogida real (`F3`)? | Impacto en Formulario A y Python |
 | --- | --- | --- | :---: | :---: | --- |
-| `PEND-01` | Ratificación formal de `DEC-071` (redacción variada Forms A en `RAS-7` y `TIPI`) y corrección editorial opcional `calido/a` → `cálido/a` en `A25` (`tipi_07`). | Tutor | No | Sí | Si se edita `A25`, actualizar al unísono Google Forms, `PILOT_CSV_20261219.json`, `FORMULARIO_A_SPEC_V1.json` y el manifiesto de `question_ids`. |
+| `PEND-01` | Ratificación de `DEC-074` (cinco enunciados TIPI revisados) y `DEC-071` (RAS). Verificación API de la edición manual pendiente. | Tutor | No | Sí | Especificación y código v1.2 preparados; congelar un nuevo manifiesto mediante forms.get y usar custodia TEST dedicada a esa versión. |
 | `PEND-02` | Regla definitiva de respuestas incompletas y casos límite (`Q13`): `S08` ECR-12 en primera relación (`DISC-02`), `A64`/`A65` vacíos por «sin límite» (`DISC-01`), `no_decidido` en `A41`/`A69` (`DISC-03`), discrepancia en `A16`, parciales TIPI/ECR/RAS y definición de `ras_valid`. | Tutor | No | Sí | Determina si `matriz_hm.py` mantiene `REVISION_T0` estricto o incorpora indicadores/reglas de imputación en *train*. Nunca imputar T1. |
-| `PEND-03` | Reflejo operativo de `DEC-072` (parejas heterosexuales `H`/`M`) en `S02`/invitación y valoración art. 9 RGPD. | Tutor + DPD/CEUMA | No | Sí | Elegir entre **Opción A** (explicitar en invitación, `S00`–`S01` y descripción de `S02`, manteniendo **80 preguntas**) u **Opción B** (añadir filtro obligatorio `A05b` → **81 preguntas** y actualizar `PILOT_CSV`, `forms_hm.py`, `forms_api.py` y `contract_hm.py`). |
-| `PEND-04` | Aprobación del aviso legal definitivo (`TAB-2026-12-13-DRAFT` → candidato `TAB-2027-01-V1`), armonización `A02` (1 casilla) vs. `03A` (3 autorizaciones), plazos de conservación y garantías de entorno/transferencias. | CEUMA + DPD UMA + Tutor | No | Sí | En P2 usar `notice_version = "TEST-..."`. Si DPD cambia el texto de `A02` o exige 3 casillas, actualizar `forms_consent.py` y tests. |
-| `PEND-05` | Protocolo operativo frente al botón «Enviar» en Pantallas 26 (`CONSULTA`) y 27 (`SALIDA`) y supresión remota de negativas/envíos improcedentes en Google Forms. | Tutor + UMA/DPD | No | Sí | Definir procedimiento documentado de borrado remoto en Google Forms (complementario al rechazo local en `recepcion.py`). |
-| `PEND-06` | Ratificación formal de `DEC-073`: `M05_025` como $Q$ principal, `M01` como *baseline* y `PLS-SEM` como alternativa exploratoria. | Tutor | No | Sí | Mantener `q_sem = None` en ingesta y `ratified = False` hasta ratificación. |
-| `PEND-07` | Revisión del referente provisional de `A48` (`contacto_habitual` = persona cercana) y validación en piloto humano (`F2.09`) de comprensión, duración real y fatiga móvil. | Tutor + Piloto autorizado | No | Sí | Ajustar duración declarada en Capa 1/2 (hoy borrador `5–15 min` sin medir) y evaluar formato vertical de `S07`/`S08` tras pruebas reales. |
+| `PEND-03` | Reflejo operativo de `DEC-072` (parejas heterosexuales `H`/`M`) en `S02`/invitación y valoración art. 9 RGPD. | Tutor + DPD/CEUMA | No | Sí | **Opción A elegida** (DEC-075): texto en invitación y S00–S02; 80 preguntas. Verificar texto y ratificar antes de producción. |
+| `PEND-04` | Aprobación del aviso legal definitivo (`TAB-2026-12-13-DRAFT` → candidato `TAB-2027-01-V1`), armonización `A02` (1 casilla) vs. `03A` (3 autorizaciones), plazos de conservación y garantías de entorno/transferencias. | CEUMA + DPD UMA + Tutor | No | Sí | DEC-076: pospuesto; consentimientos y extracciones de A y B independientes. En TEST mantener aviso y A02; aprobación del consentimiento A sigue siendo requisito real. |
+| `PEND-05` | Verificar nueva navegación de P25 (`SALIDA`), P26 (`CONSULTA`) y P27 (`S19`); supresión remota de envíos improcedentes. | Tutor + UMA/DPD | No | Sí | DEC-077: edición manual comunicada, verificar ambos formularios; procedimiento de supresión autorizado pendiente. Mantener rechazo local. |
+| `PEND-06` | Ratificación formal de `DEC-073`: `M05_025` como $Q$ principal, `M01` como *baseline* y `PLS-SEM` como alternativa exploratoria. | Tutor | No | Sí | El investigador confirma mantener DEC-073 el 29-12. Mantener `q_sem = None` en ingesta y `ratified = False` hasta ratificación. |
+| `PEND-07` | Revisión del referente provisional de `A48` (`contacto_habitual` = persona cercana) y validación en piloto humano (`F2.09`) de comprensión, duración real y fatiga móvil. | Tutor + Piloto autorizado | No | Sí | El investigador confirma mantener A48 sin cambios, descriptiva fuera de X. Ajustar duración de Capa 1/2 (borrador `5–15 min`) y evaluar formato vertical solo tras piloto autorizado. |
 
 ---
 
@@ -446,7 +448,7 @@ Antes de conectar la descarga masiva de pruebas en P2.03, ejecutar estos **5 rec
 | `UX-01` | Ordenador | **Vigente completa con empleo e intereses:** `A01=Sí` → `A02` → `A03–A05=Sí` → `A06=Sí` → `A07` código TEST → `A08=2024-06` → `A09=Sí` → `A10=Seguimos juntos` → `A17=Estudiaba y trabajaba` → `A18` → TIPI/ECR/S09–S11 completos → `A58=Sí` → `A59` (3 marcas) → S13–S14 (incl. `A66=5`, `A67` múltiple, `A71` múltiple) → `A72=Sí` → RAS-7 7/7 → `A80=Sí` → Enviar. | Verificar claridad de anclajes cambiantes en `S16`, ausencia de salto a `S04-F`, obligatoriedad exacta (poder dejar vacías las 63 opcionales si se desea), teclado y pegado de código `A07`, recepción correcta en Google Forms API. | Total + parciales (`S00–S04`, `S05–S08`, `S09–S14`, `S15–S19`). |
 | `UX-02` | Móvil físico | **Finalizada completa con omisiones legítimas:** `A10=La relación ha terminado` → `A11=2026-06-15` → `A12=Sí` → `A13=NR` → `A17=Estudiaba sin trabajar` (salta `A18`) → `S08` ECR-12 en blanco (primera relación) → `A58=Ninguno de la lista` (salta `A59`) → `A64` y `A65` con rango válido → `A72=Sí` → RAS-7 7/7 → `A80=Sí` → Enviar. | Medir fatiga de scroll en `S07` (~4.938 px) y `S08` (~6.089 px), legibilidad de los horarios en `A60`/`A70`, aparición de teclado numérico/estándar en `A13`/`A64`/`A65`, ausencia de espacios finales por autocorrector, deselección limpia de opciones. | Total + parciales por bloque + valoración de fatiga móvil. |
 | `UX-03` | Móvil físico | **Retroceso y cambio de rama:** entrar en `A17=empleo` → marcar `A18` → volver atrás y cambiar `A17=Estudiaba sin trabajar`; entrar en `A58=Sí` → marcar `A59` → volver atrás y cambiar `A58=No lo recuerdo`; entrar en `A72=Sí` → marcar `A73` → volver atrás y cambiar `A72=Prefiero no valorar`. | Comprobar si Google Forms conserva respuestas residuales ocultas al enviar y verificar que `forms_hm.py` / `recepcion.py` las detecta y envía a `REVISION` (*fail-closed*). | N/A (prueba funcional). |
-| `UX-04` | Ordenador o móvil | **Rutas de `CONSULTA` (P26) y `SALIDA` (P27):** probar `A01=No`, `A03=No`, `A06=duda`, `A09=duda/NR`, `A10=duda`, `A72=duda`, `A80=No`. | Verificar que las instrucciones de cerrar sin pulsar «Enviar» son inequívocas; realizar 1 envío intencional de negativa en el entorno `TEST` para confirmar que `recepcion.py` lo clasifica en `NEGATIVA` con 0 informes y sin resolver código. | N/A (prueba funcional). |
+| `UX-04` | Ordenador o móvil | **Rutas de `CONSULTA` (P26) y `SALIDA` (P25):** probar `A01=No`, `A03=No`, `A06=duda`, `A09=duda/NR`, `A10=duda`, `A72=duda`, `A80=No`. | Verificar que ambas rutas solo ofrecen continuar a P1, que cerrar no genera respuesta y que A80 afirmativo llega directamente a P27. Probar rechazo de negativa con fixture local, no forzar un envío remoto. | N/A (prueba funcional). |
 | `UX-05` | Ordenador | **Errores de entrada típicos:** código `A07` con `0`/`O`/`I`, fecha `2024-02-31`, edad `17` y `125`, `A64=36` y `A65=21`. | Verificar qué rechaza la regex nativa de Google Forms (`A07`, `17`, `125`) y qué atrapa Python (`2024-02-31`, `36 > 21`) enviando a `REVISION`. | N/A (prueba funcional). |
 
 **Criterio de cierre de P2.01 → paso a P2.02:** con la especificación `FORM-A-P2.01-v1.0` y su contraparte estructurada [FORMULARIO_A_SPEC_V1.json](esquemas_piloto/FORMULARIO_A_SPEC_V1.json) verificadas por `pytest` (`tests/test_formulario_a_spec.py`), queda cerrado el contenido y contrato del Formulario A para crear la copia real de pruebas (`TEST-*`) y obtener su manifiesto de IDs reales en P2.02.

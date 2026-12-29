@@ -16,6 +16,6 @@
   "google_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfKGAkOnVXsyvoUdFND6XfhOAPLDDZKYcs0ZtsdvgMKiFP3AA/viewform",
   "google_ruta_credenciales": "C:\\CustodiaTFG_TEST\\google_oauth\\client_secret_test.json",
   "google_ruta_token": "C:\\CustodiaTFG_TEST\\google_oauth\\token_forms_test.json",
-  "google_ruta_manifiesto": "C:\\CustodiaTFG_TEST\\google_oauth\\manifiesto_form_a_test_api_v2.json",
+  "google_ruta_manifiesto": "C:\\CustodiaTFG_TEST\\google_oauth\\manifiesto_form_a_test_api_v2_v1_2.json",
   "google_retencion_lote_horas": 24
 }

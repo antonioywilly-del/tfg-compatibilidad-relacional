@@ -1,5 +1,7 @@
 # Estructura de la versión piloto de Google Forms
 
+**29-12-2026 · DEC-074–077:** [diseño consolidado v1.2](PEND_CONSOLIDACION_20261229.md): 80 preguntas, 27 pantallas; Salida 25, Consulta 26, Gracias por participar 27. Edición comunicada, pendiente de verificar API e interfaz. Las entregas fechadas inferiores son históricas.
+
 **18-12-2026 · DEC-068.** S17 y S19 incorporadas sin S18. Se comprobaron en vista previa las tres opciones de S17 y el acceso desde S16 o por omisión en S15. 80 preguntas y 27 pantallas. Recepción pausada, cero respuestas.
 
 **18-12-2026 · DEC-067.** [S15 y S16](PILOT_S15_S16_20261217.md). Valoración general y RAS de Moral en pantallas 22 y 23. Cierre provisional, consulta y salida en 24–26. Las notas fechadas anteriores son históricas.

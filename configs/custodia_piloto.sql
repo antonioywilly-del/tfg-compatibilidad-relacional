@@ -84,7 +84,7 @@ CREATE TABLE envios (
     evidence_id TEXT NOT NULL,
     referencia_opaca BLOB NOT NULL UNIQUE CHECK (length(referencia_opaca) = 32),
     fecha_utc INTEGER NOT NULL,
-    version_formulario TEXT NOT NULL CHECK (version_formulario = 'PILOT_CSV_20261219'),
+    version_formulario TEXT NOT NULL CHECK (version_formulario = 'PILOT_CSV_20261229'),
     FOREIGN KEY (invitation_id,evidence_id) REFERENCES consentimientos(invitation_id,evidence_id)
 ) STRICT;
 

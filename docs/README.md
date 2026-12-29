@@ -24,3 +24,5 @@ La carpeta `docs/` está organizada en **8 bloques numerados** que siguen el ord
 ## Reglas rápidas de mantenimiento
 - **No mover ni borrar** los 4 archivos JSON de `04_formulario_y_custodia/esquemas_piloto/`: los importan directamente `src/tfg/data/forms_hm.py`, `tools/qa_forms_pilot.py` y `tests/test_satisfaccion_global.py`.
 - **Nunca guardar datos personales, fotografías, códigos reales ni PDFs firmados** dentro de `docs/` ni en Git (ver [`.gitignore`](../.gitignore)).
+
+**Última revisión PEND-01/03/04/05:** [Consolidación y verificación](04_formulario_y_custodia/PEND_CONSOLIDACION_20261229.md).  [Revisión TIPI 29-12-2026](04_formulario_y_custodia/PEND01_TIPI_REVISION_20261229.md) (v1.2; pendiente de captura autenticada y ratificación).

@@ -70,11 +70,11 @@ Estos puntos requieren evaluación externa y constancia documental. No atribuyen
 |---|---|
 | PEND-01 | Redacción Forms A de DEC-071 y tilde en A25. Sincronizar contrato y manifiesto si cambia. |
 | PEND-02 | Incompletos, casos límite T0/T1 y RAS. Incluir Q13, revisión Q14 y tratamiento de ediciones en el protocolo. |
-| PEND-03 | Aplicación H/M de DEC-072 en S02 y revisión del art. 9 con los órganos competentes. |
-| PEND-04 | Aviso definitivo aprobado y forma de acreditar consentimiento. |
-| PEND-05 | Consulta y salida, envíos involuntarios, negativas y tratamiento remoto. |
-| PEND-06 | Ratificación de M05_025 y M01, alcance exploratorio de PLS-SEM y criterios del tutor. |
-| PEND-07 | Referente de A48, duración y fatiga móvil en piloto humano autorizado. |
+| PEND-03 | Opción A decidida (DEC-075); verificar texto H/M en invitación/S00–S02 y revisión art. 9. |
+| PEND-04 | DEC-076: pospuesto, A/B independientes; autorización del aviso A sigue bloqueando producción. |
+| PEND-05 | DEC-077: edición manual comunicada; verificar P25/P26 → P1 y A80 afirmativo → P27; supresión remota autorizada pendiente. |
+| PEND-06 | Investigador confirma DEC-073; ratificación del tutor de M05_025, M01, PLS-SEM exploratorio. |
+| PEND-07 | Investigador mantiene A48 descriptiva sin cambios; ratificación y prueba de comprensión/duración en piloto humano autorizado. |
 
 - [ ] Revisión independiente de resultados y decisión de apertura separada. Ningún campo de configuración permite activar producción en esta versión.
 

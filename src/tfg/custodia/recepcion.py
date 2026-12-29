@@ -142,7 +142,7 @@ def _guardar_informe(s, rev, bundle):
 def _adaptar(s, filas, version):
     try:
         return forms_hm.ingest_forms_rows(
-            filas, s.registro(version=version), form_version="PILOT_CSV_20261219",
+            filas, s.registro(version=version), form_version=forms_hm.FORM_VERSION,
             consent_version=version, compute_derived=False)
     except (ValueError, KeyError):
         # Algunos errores originales contienen valores del cuestionario.
@@ -224,6 +224,11 @@ def _confirmar(db, form, contrato):
 
 
 def _procesar(s, db, manifest, vistos):
+    # The questionnaire version is a genuine instrument boundary. Never update historical tables
+    # in place or accept the new version into a pre-revision database.
+    esquema_envios = db.execute("SELECT sql FROM main.sqlite_master WHERE type='table' AND name='envios'").fetchone()
+    _exigir(bool(esquema_envios and forms_hm.FORM_VERSION in esquema_envios[0]),
+             "Custodia de una revisión anterior: conserve su historial y prepare una instancia TEST nueva para el instrumento vigente")
     resumen = Resumen(leidas=len(vistos))
     form = _mac(s._key, "formulario", manifest["form_id"])
     contrato = _mac(s._key, "contrato", _json(manifest))

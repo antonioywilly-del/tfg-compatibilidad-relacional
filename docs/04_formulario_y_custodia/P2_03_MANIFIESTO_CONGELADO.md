@@ -1,5 +1,7 @@
 # P2.03 · Manifiesto congelado del Formulario A y verificación estructural
 
+**Corte histórico 28-12-2026 (v1.1):** el manifiesto auténtico previo permanece intacto y ya no es operacional bajo la especificación v1.2. Generar y comprobar el nuevo desde forms.get: [consolidación](PEND_CONSOLIDACION_20261229.md).
+
 | Campo | Valor |
 | --- | --- |
 | **Bloque** | `P2.03` · Congelación del manifiesto y verificación previa a recepción |

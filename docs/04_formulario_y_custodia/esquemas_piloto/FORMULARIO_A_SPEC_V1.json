@@ -1,7 +1,7 @@
 {
-  "spec_id": "FORM-A-P2.01-v1.1",
-  "estado": "CANDIDATA_P2_EN_VALIDACION",
-  "fecha_corte": "2026-12-28",
+  "spec_id": "FORM-A-P2.01-v1.2",
+  "estado": "CANDIDATA_PEND01_VERIFICACION_API_Y_RATIFICACION_PENDIENTES",
+  "fecha_corte": "2026-12-29",
   "contrato_datos": "0.2.0-hm-draft",
   "entorno_autorizado_actual": "TEST_SOLO_FICTICIOS",
   "participantes_reales": 0,
@@ -33,7 +33,11 @@
     "DEC-070",
     "DEC-071",
     "DEC-072",
-    "DEC-073"
+    "DEC-073",
+    "DEC-074",
+    "DEC-075",
+    "DEC-076",
+    "DEC-077"
   ],
   "resumen_metricas": {
     "pantallas": 27,
@@ -77,7 +81,8 @@
       "preguntas": [
         "A01"
       ],
-      "continuacion_por_defecto": "Según respuesta A01"
+      "continuacion_por_defecto": "Según respuesta A01",
+      "criterio_inclusion_texto_propuesto": "El Estudio A se centra en relaciones de pareja heterosexuales entre un hombre y una mujer que cumplan los criterios de inclusión indicados."
     },
     {
       "pantalla": 2,
@@ -97,7 +102,8 @@
       "preguntas": [
         "A03"
       ],
-      "continuacion_por_defecto": "Según respuesta A03"
+      "continuacion_por_defecto": "Según respuesta A03",
+      "criterio_inclusion_texto_propuesto": "El Estudio A se centra en relaciones de pareja heterosexuales entre un hombre y una mujer que cumplan los criterios de inclusión indicados."
     },
     {
       "pantalla": 4,
@@ -366,11 +372,11 @@
     },
     {
       "pantalla": 25,
-      "codigo": "S19",
-      "bloque": "Cierre y control",
-      "titulo": "Finalización, envío y retirada (S18 omitida por DEC-068)",
+      "codigo": "SALIDA",
+      "bloque": "Salida controlada",
+      "titulo": "Salida sin participar (negativa o criterio de inclusión incumplido)",
       "preguntas": [],
-      "continuacion_por_defecto": "Enviar formulario"
+      "continuacion_por_defecto": "Pantalla 1 (S00-S01a); instrucción de cerrar sin enviar; no borrar respuestas previas del navegador automáticamente."
     },
     {
       "pantalla": 26,
@@ -378,15 +384,15 @@
       "bloque": "Salida controlada",
       "titulo": "Consulta con el equipo (dudas, corrección, NR, no individual)",
       "preguntas": [],
-      "continuacion_por_defecto": "Cerrar sin pulsar Enviar (si se envía: REVISION en recepcion.py)"
+      "continuacion_por_defecto": "Pantalla 1 (S00-S01a); instrucción de cerrar sin enviar; no borrar respuestas previas del navegador automáticamente."
     },
     {
       "pantalla": 27,
-      "codigo": "SALIDA",
-      "bloque": "Salida controlada",
-      "titulo": "Salida sin participar (negativa o criterio de inclusión incumplido)",
+      "codigo": "S19",
+      "bloque": "Cierre y control",
+      "titulo": "Finalización, envío y retirada (S18 omitida por DEC-068)",
       "preguntas": [],
-      "continuacion_por_defecto": "Cerrar sin pulsar Enviar (si se envía: NEGATIVA/SIN_EVIDENCIA/REVISION)"
+      "continuacion_por_defecto": "Enviar formulario (única sección con envío previsto)."
     }
   ],
   "preguntas": [
@@ -412,7 +418,7 @@
       "trata_ausencia": "Obligatoria en Forms; si falta o no coincide -> SIN_EVIDENCIA / rechazo",
       "navegacion": {
         "Sí, quiero participar": "Pantalla 2 (S01b)",
-        "No, prefiero salir": "Pantalla 27 (SALIDA)"
+        "No, prefiero salir": "Pantalla 25 (SALIDA)"
       },
       "regla": "Doble evidencia obligatoria junto con A02 en forms_consent.py y forms_hm.py. 'No' -> NEGATIVA en recepcion.py (0 informes, sin resolver código).",
       "tension_o_pendiente": "Sustituir aviso TAB-2026-12-13-DRAFT por TEST-* en P2 y por versión aprobada (candidata TAB-2027-01-V1) tras CEUMA/DPD."
@@ -464,7 +470,7 @@
       "trata_ausencia": "Obligatoria en Forms; ausente o False -> rechazo",
       "navegacion": {
         "Sí": "Pantalla 4 (S02b)",
-        "No": "Pantalla 27 (SALIDA)"
+        "No": "Pantalla 25 (SALIDA)"
       },
       "regla": "Criterio DEC-044: 18+ años al responder. Solo 'Sí' continúa; 'No' -> Salida (si se envía, rechazo en forms_hm.py).",
       "tension_o_pendiente": null
@@ -491,7 +497,7 @@
       "trata_ausencia": "Obligatoria en Forms; ausente o False -> rechazo",
       "navegacion": {
         "Sí": "Pantalla 5 (S02c)",
-        "No": "Pantalla 27 (SALIDA)"
+        "No": "Pantalla 25 (SALIDA)"
       },
       "regla": "Criterio DEC-044: 18+ años al inicio de la relación. Solo 'Sí' continúa; 'No' -> Salida.",
       "tension_o_pendiente": null
@@ -518,10 +524,10 @@
       "trata_ausencia": "Obligatoria en Forms; ausente o False -> rechazo",
       "navegacion": {
         "Sí": "Pantalla 6 (S03a)",
-        "No": "Pantalla 27 (SALIDA)"
+        "No": "Pantalla 25 (SALIDA)"
       },
       "regla": "Criterio DEC-045: respuesta desde España. Solo 'Sí' continúa; 'No' -> Salida.",
-      "tension_o_pendiente": "DEC-072 (parejas heterosexuales H/M): explicitar en S00-S02 e invitación (80 preguntas) o añadir filtro A05b (81 preguntas) tras confirmar con tutor/DPD."
+      "tension_o_pendiente": "DEC-075: Opción A decidida por el investigador; explicitar DEC-072 en invitación y S00-S02; no añadir filtro A05b. Pendientes comprobación de textos y ratificación tutor/DPD."
     },
     {
       "codigo": "A06",
@@ -617,7 +623,7 @@
       "trata_ausencia": "Obligatoria en Forms; No/duda -> salida/REVISION",
       "navegacion": {
         "Sí": "Pantalla 8 (S04b)",
-        "No": "Pantalla 27 (SALIDA)",
+        "No": "Pantalla 25 (SALIDA)",
         "Tengo dudas o he escrito NR": "Pantalla 26 (CONSULTA)"
       },
       "regla": "Filtro DEC-039/DEC-067: mínimo 3 meses de calendario. Solo 'Sí' pasa a A10 y es aceptado por forms_hm.py.",
@@ -696,7 +702,7 @@
       "trata_ausencia": "Vacío obligatorio en vigente; No/duda en finalizada -> salida/REVISION",
       "navegacion": {
         "Sí": "Pantalla 10 (S05)",
-        "No": "Pantalla 27 (SALIDA)",
+        "No": "Pantalla 25 (SALIDA)",
         "Tengo dudas o he escrito NR": "Pantalla 26 (CONSULTA)"
       },
       "regla": "Filtro DEC-039/DEC-067 en relaciones finalizadas: <= 12 meses de calendario desde la ruptura hasta hoy. Debe quedar vacío si vigente.",
@@ -911,7 +917,7 @@
       "pantalla": 13,
       "seccion": "S07",
       "clave_piloto": "tipi_02",
-      "enunciado_forms": "2. Crítico/a, discutidor/a.",
+      "enunciado_forms": "2. Colérico/a, discutidor/a.",
       "tabla_destino": "t0_persona",
       "variable_destino": "tipi_02",
       "rol": "T0_RAW",
@@ -933,14 +939,14 @@
       "trata_ausencia": "Blanco -> None (agrupa no recuerdo / omisión; no codificar como 0 ni 4)",
       "navegacion": null,
       "regla": "TIPI-SPA v2 (Renau et al., 2013), orden original, referente T0 anterior al inicio (DEC-036/062/071). Guardar bruto 1..7 sin invertir en Forms. Inverso (8 - x) para big_five_a. Sin imputación: falta de ítem -> big_five_a=None.",
-      "tension_o_pendiente": null
+      "tension_o_pendiente": "PEND-01: nueva redacción de diseño comunicada por investigador; verificación de Forms y ratificación del tutor pendientes."
     },
     {
       "codigo": "A21",
       "pantalla": 13,
       "seccion": "S07",
       "clave_piloto": "tipi_03",
-      "enunciado_forms": "3. Fiable, auto-disciplinado/a.",
+      "enunciado_forms": "3. Fiable, autodisciplinado/a.",
       "tabla_destino": "t0_persona",
       "variable_destino": "tipi_03",
       "rol": "T0_RAW",
@@ -962,7 +968,7 @@
       "trata_ausencia": "Blanco -> None (agrupa no recuerdo / omisión; no codificar como 0 ni 4)",
       "navegacion": null,
       "regla": "TIPI-SPA v2 (Renau et al., 2013), orden original, referente T0 anterior al inicio (DEC-036/062/071). Guardar bruto 1..7 sin invertir en Forms. Directo para big_five_c. Sin imputación: falta de ítem -> big_five_c=None.",
-      "tension_o_pendiente": null
+      "tension_o_pendiente": "PEND-01: nueva redacción de diseño comunicada por investigador; verificación de Forms y ratificación del tutor pendientes."
     },
     {
       "codigo": "A22",
@@ -998,7 +1004,7 @@
       "pantalla": 13,
       "seccion": "S07",
       "clave_piloto": "tipi_05",
-      "enunciado_forms": "5. Abierta a nuevas experiencias, complejo/a.",
+      "enunciado_forms": "5. Abierto/a a nuevas experiencias, polifacético/a.",
       "tabla_destino": "t0_persona",
       "variable_destino": "tipi_05",
       "rol": "T0_RAW",
@@ -1020,7 +1026,7 @@
       "trata_ausencia": "Blanco -> None (agrupa no recuerdo / omisión; no codificar como 0 ni 4)",
       "navegacion": null,
       "regla": "TIPI-SPA v2 (Renau et al., 2013), orden original, referente T0 anterior al inicio (DEC-036/062/071). Guardar bruto 1..7 sin invertir en Forms. Directo para big_five_o. Sin imputación: falta de ítem -> big_five_o=None.",
-      "tension_o_pendiente": null
+      "tension_o_pendiente": "PEND-01: nueva redacción de diseño comunicada por investigador; verificación de Forms y ratificación del tutor pendientes."
     },
     {
       "codigo": "A24",
@@ -1056,7 +1062,7 @@
       "pantalla": 13,
       "seccion": "S07",
       "clave_piloto": "tipi_07",
-      "enunciado_forms": "7. Comprensiva, calido/a.",
+      "enunciado_forms": "7. Comprensivo/a, amable.",
       "tabla_destino": "t0_persona",
       "variable_destino": "tipi_07",
       "rol": "T0_RAW",
@@ -1078,7 +1084,7 @@
       "trata_ausencia": "Blanco -> None (agrupa no recuerdo / omisión; no codificar como 0 ni 4)",
       "navegacion": null,
       "regla": "TIPI-SPA v2 (Renau et al., 2013), orden original, referente T0 anterior al inicio (DEC-036/062/071). Guardar bruto 1..7 sin invertir en Forms. Directo para big_five_a. Sin imputación: falta de ítem -> big_five_a=None.",
-      "tension_o_pendiente": "DEC-071 fija redacción vigente Forms A ('Comprensiva, calido/a.'); corrección editorial opcional de tilde 'cálido/a' requiere actualizar a la vez PILOT_CSV y manifiesto."
+      "tension_o_pendiente": "PEND-01: nueva redacción de diseño comunicada por investigador; verificación de Forms y ratificación del tutor pendientes."
     },
     {
       "codigo": "A26",
@@ -1143,7 +1149,7 @@
       "pantalla": 13,
       "seccion": "S07",
       "clave_piloto": "tipi_10",
-      "enunciado_forms": "10. Tradicional, poco creativo/a.",
+      "enunciado_forms": "10. Tradicional, poco imaginativo/a.",
       "tabla_destino": "t0_persona",
       "variable_destino": "tipi_10",
       "rol": "T0_RAW",
@@ -1165,7 +1171,7 @@
       "trata_ausencia": "Blanco -> None (agrupa no recuerdo / omisión; no codificar como 0 ni 4)",
       "navegacion": null,
       "regla": "TIPI-SPA v2 (Renau et al., 2013), orden original, referente T0 anterior al inicio (DEC-036/062/071). Guardar bruto 1..7 sin invertir en Forms. Inverso (8 - x) para big_five_o. Sin imputación: falta de ítem -> big_five_o=None.",
-      "tension_o_pendiente": null
+      "tension_o_pendiente": "PEND-01: nueva redacción de diseño comunicada por investigador; verificación de Forms y ratificación del tutor pendientes."
     },
     {
       "codigo": "A29",
@@ -2607,7 +2613,7 @@
       "patron_forms": null,
       "trata_ausencia": "Obligatoria en Forms; negativa/duda/vacío -> REVISION",
       "navegacion": {
-        "Sí, he respondido de forma individual": "Pantalla 25 (S19 · Finalización y Enviar)",
+        "Sí, he respondido de forma individual": "Pantalla 27 (S19 · Finalización y Enviar)",
         "No, no he respondido de forma individual": "Pantalla 26 (CONSULTA)",
         "Tengo dudas o necesito corregir algo": "Pantalla 26 (CONSULTA)"
       },
@@ -2618,11 +2624,11 @@
   "decisiones_pendientes_tutor_institucion": [
     {
       "id": "PEND-01",
-      "tema": "Ratificación formal de DEC-071 (redacción Forms A) y tilde opcional en A25 (tipi_07)",
+      "tema": "Ratificación formal de DEC-074: revisión de cinco enunciados TIPI en S07; mantiene RAS adaptada de DEC-071. Edición manual comunicada por investigador; verificación API y ratificación pendientes.",
       "responsable": "Tutor",
       "bloquea_p2_test": false,
       "bloquea_recogida_real": true,
-      "impacto_tecnico": "Si se cambia 'calido/a' -> 'cálido/a' en Forms, actualizar al unísono PILOT_CSV_20261219.json, FORMULARIO_A_SPEC_V1.json y manifiesto."
+      "impacto_tecnico": "Congelar manifiesto TEST nuevo v1.2 desde forms.get y usar una custodia TEST nueva con respuestas de la misma versión. No mezclar versiones ni habilitar candidato real."
     },
     {
       "id": "PEND-02",
@@ -2638,7 +2644,7 @@
       "responsable": "Tutor + DPD/CEUMA",
       "bloquea_p2_test": false,
       "bloquea_recogida_real": true,
-      "impacto_tecnico": "Decidir entre Opción A (explicitar en invitación, S00-S01 y descripción de S02, manteniendo 80 preguntas) u Opción B (añadir filtro obligatorio A05b -> 81 preguntas y actualizar forms_hm/forms_api/PILOT_CSV)."
+      "impacto_tecnico": "DEC-075: investigador elige Opción A, 80 preguntas; incorporar texto de inclusión en invitación y S00-S02. Pendientes confirmación de textos e informe tutor/DPD; no se añade A05b."
     },
     {
       "id": "PEND-04",
@@ -2646,15 +2652,15 @@
       "responsable": "CEUMA + DPD UMA + Tutor",
       "bloquea_p2_test": false,
       "bloquea_recogida_real": true,
-      "impacto_tecnico": "Sustituir TAB-2026-12-13-DRAFT. Si el DPD exige texto distinto en A02 o 3 casillas separadas, actualizar CONSENT_TEXT / forms_consent.py y tests."
+      "impacto_tecnico": "DEC-076: pospuesto el cierre legal; A y B tienen consentimientos y extracción independientes. Sigue bloqueando recogida real de A. No modificar A02, versión TEST o crear extracción B aquí."
     },
     {
       "id": "PEND-05",
-      "tema": "Procedimiento operativo ante el botón 'Enviar' en pantallas de Consulta (26) y Salida (27)",
+      "tema": "Nueva navegación Salida (25), Consulta (26), Gracias por participar (27); verificación funcional y protocolo de supresión remota.",
       "responsable": "Tutor + UMA/DPD",
       "bloquea_p2_test": false,
       "bloquea_recogida_real": true,
-      "impacto_tecnico": "Descartar localmente en recepcion.py no borra la respuesta remota en Google Forms; fijar pauta de borrado remoto y retención de negativas."
+      "impacto_tecnico": "DEC-077: investigador comunica cambios manuales; salidas a S01 (sin envío), A80 afirmativo directo a S19; comprobar en ambos formularios. Mantener rechazo E2, establecer supresión manual autorizada y comprobación remota. No autoriza producción."
     },
     {
       "id": "PEND-06",
@@ -2662,7 +2668,7 @@
       "responsable": "Tutor",
       "bloquea_p2_test": false,
       "bloquea_recogida_real": true,
-      "impacto_tecnico": "Mantener q_sem=None en ingesta y ratified=False hasta ratificación formal."
+      "impacto_tecnico": "El investigador confirma mantener DEC-073 (M05_025 principal provisional, M01 referencia, PLS-SEM exploratorio). Mantener q_sem=None en ingesta y ratified=False hasta ratificación formal."
     },
     {
       "id": "PEND-07",
@@ -2670,7 +2676,7 @@
       "responsable": "Tutor + Piloto autorizado (F2.09)",
       "bloquea_p2_test": false,
       "bloquea_recogida_real": true,
-      "impacto_tecnico": "Medir tiempo real (actual estimación 5-15 min sin medir) y fatiga de scroll vertical en S07 (4.938 px) y S08 (6.089 px) en teléfonos físicos."
+      "impacto_tecnico": "El investigador confirma conservar A48 sin cambios, descriptiva y fuera de X. Ratificar referente y evaluar comprensión, duración y fatiga únicamente en piloto humano autorizado."
     }
   ]
 }

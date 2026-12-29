@@ -1,5 +1,28 @@
 # Registro de decisiones
 
+## Confirmación PEND-06 y PEND-07 · 29-12-2026
+
+El investigador confirma mantener DEC-073 (M05_025 provisional principal, M01 referencia, PLS-SEM exploratorio) y conservar A48 sin más cambios, descriptiva fuera de X. No se altera Q, A48, puntuaciones ni el código de análisis. La ratificación del tutor y la futura prueba de comprensión/duración del piloto autorizado siguen pendientes.
+
+## DEC-077 — PEND-05 · navegación de salida y cierre, 29-12-2026
+
+El investigador comunica que ha reordenado las tres secciones finales de Forms: 25 Salida, 26 Consulta con el equipo, 27 Gracias por participar. Salida/Consulta regresan a la sección inicial, y la ruta normal tras A80 afirmativo salta directamente a la sección final (único envío previsto). Confirmar en ambos formularios los saltos por opción, los saltos por defecto, instrucciones y autoguardado; regresar no elimina automáticamente respuestas previas. Mantener validación E2 y protocolo de supresión remota pendiente. No se acredita verificación viva ni se autoriza producción.
+
+## DEC-076 — PEND-04 · separación de estudios y aplazamiento, 29-12-2026
+
+El investigador pospone PEND-04 en esta iteración: A y B disponen de consentimientos diferentes y se diseñarán extracciones distintas. No se mezcla B con A, no se modifica A02 ni se considera aprobado el aviso del Estudio A. Persisten los requisitos de consentimiento y autorización institucional antes de captar datos reales.
+
+## DEC-075 — PEND-03 · opción A, 29-12-2026
+
+El investigador elige informar del criterio H/M de DEC-072 en invitación y descripciones S00–S02, manteniendo las 80 preguntas sin A05b ni una nueva variable de orientación. Texto y procedimiento de inclusión pendientes de comprobación, y criterio/uso de datos potencialmente sensibles pendientes de ratificación institucional. Los roles siguen explícitos, no inferidos.
+
+## DEC-074 — Revisión de redacción TIPI para PEND-01, 29-12-2026
+
+El investigador ha comunicado haber editado manualmente el formulario TEST y el candidato definitivo siguiendo la propuesta de cinco cambios A20, A21, A23, A25 y A28. Se prepara el contrato de diseño FORM-A-P2.01-v1.2, pendiente de contrastar la captura autenticada de Forms y de ratificar con el tutor. Se recuperan los descriptores de TIPI-SPA v2 en los ítems 2, 5, 7 y 10, con ajuste de género coherente, y se regulariza la grafía de autodisciplinado/a. No cambian el orden, escalas 1–7, clave de inversión, instrucciones retrospectivas, criterios de elegibilidad, Q ni las 49 columnas. Se mantienen los enunciados ECR-12 y RAS-7, incluida la adaptación de DEC-071 y DEC-067. La aplicación retrospectiva y la adaptación de redacción no son una nueva validación psicométrica.
+
+La revisión sustituye únicamente la parte TIPI de DEC-071. El snapshot auténtico del 19-12, el manifiesto TEST v1.1 y los resultados de ese ensayo son históricos. El nuevo esquema se identifica como PILOT_CSV_20261229; generar manifiesto TEST v1.2 desde la estructura real, con una instancia de ensayo limpia y sin mezclar respuestas anteriores. El formulario candidato sigue cerrado y PRODUCCION bloqueada. Esta decisión no cierra la aprobación formal PEND-01.
+
+
 ## DEC-073 — Jerarquía de variable objetivo Q: M05_025 principal, M01 baseline y PLS-SEM exploratorio, 28-12-2026
 
 **Fuente:** decisión explícita del investigador al resolver la auditoría de discrepancias del 28-12-2026.

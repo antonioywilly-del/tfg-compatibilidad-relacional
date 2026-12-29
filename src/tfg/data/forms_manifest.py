@@ -27,7 +27,7 @@ from typing import Any, Mapping
 from . import contract_hm, forms_consent, forms_hm
 
 MANIFEST_VERSION = "2.0"
-SPEC_VERSION = "FORM-A-P2.01-v1.1"
+SPEC_VERSION = "FORM-A-P2.01-v1.2"
 ZONAS_HORARIAS_VALIDAS = ("Europe/Madrid", "Atlantic/Canary", "UTC")
 _SIMULATED_FORM_ID_RE = re.compile(r"TEST-[A-Za-z0-9_-]{1,80}")
 _SIMULATED_PREPROD_FORM_ID_RE = re.compile(r"PREPROD-[A-Za-z0-9_-]{1,80}")
@@ -764,6 +764,12 @@ def verificar_formulario_contra_manifiesto(
                 manifest.get("contract_version"),
             )
         )
+    if manifest.get("spec_version") != SPEC_VERSION:
+        diferencias.append(DiferenciaEstructura(
+            "VERSION_ESPECIFICACION", "spec_version",
+            "Revisión del instrumento incompatible; congele el manifiesto vigente y no mezcle ensayos anteriores.",
+            SPEC_VERSION, manifest.get("spec_version"),
+        ))
     ent_eval = (
         str(entorno_esperado).strip().upper()
         if entorno_esperado is not None

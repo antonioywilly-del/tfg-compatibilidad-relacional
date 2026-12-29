@@ -1,5 +1,7 @@
 # Custodia de códigos del piloto
 
+**DEC-075 · PEND-03:** antes de emitir una invitación real, aplicar criterio de inclusión H/M del Estudio A y comunicarlo en la invitación; no registrar una nueva variable de orientación ni deducirla del orden. Sin autorización institucional no se emiten invitaciones reales.
+
 **Actualización de estado — 28-12-2026 (Entregas 1–3 en entorno `TEST`, sin producción).**
 - **Formulario A:** las secciones `S05`–`S19` (sin `S18`) están montadas y verificadas técnicamente en Google Forms A ([PILOT_QA_20261219.md](PILOT_QA_20261219.md)); la redacción variada vigente es la principal (`DEC-071`) y el Estudio A aplica roles binarios `H`/`M` (`DEC-072`). La recepción permanece pausada (`0` participantes reales).
 - **Custodia persistente SQLite (Entrega 1 · [CUSTODIA_PERSISTENTE.md](CUSTODIA_PERSISTENTE.md)):** `configs/custodia_piloto.sql` contiene ya el esquema persistente para bases nuevas y `src/tfg/custodia/store.py` (`Custodia`, `ErrorCustodia`) implementa base principal + diario externo de retiradas/revocaciones/propagaciones (`BEGIN IMMEDIATE`, `journal_mode=DELETE`, `synchronous=FULL`), huellas HMAC-SHA-256 con clave externa (`archivo_clave` o `TFG_CUSTODIA_HMAC_HEX`), roles `H`/`M`, control `Q14`, vigencias UTC, copias firmadas `.mac` y restauración verificada. El esquema histórico en memoria del 14-12 se conserva en `tests/fixtures/custodia_piloto_legacy.sql` para `tools/custodia_piloto.py` y `tests/test_custodia_piloto.py`.

@@ -1,5 +1,7 @@
 # P2.02 · Dos formularios separados en Google Forms y lista de comprobación
 
+**Corte histórico 28-12-2026 (v1.1):** los resultados de esta lista no acreditan las modificaciones manuales posteriores del 29-12. Para v1.2, repetir comprobación según [consolidación](PEND_CONSOLIDACION_20261229.md).
+
 | Campo | Valor |
 | --- | --- |
 | **Bloque** | `P2.02` · Separación de instancias reales en Google Forms (Estudio A) |

@@ -23,7 +23,7 @@ def _load_spec() -> dict:
 
 def test_especificacion_v1_estructura_y_recuentos():
     doc = _load_spec()
-    assert doc["spec_id"] == "FORM-A-P2.01-v1.1"
+    assert doc["spec_id"] == "FORM-A-P2.01-v1.2"
     assert doc["contrato_datos"] == contract_hm.CONTRACT_VERSION
     assert doc["participantes_reales"] == 0
     assert len(doc["pantallas"]) == 27
@@ -135,3 +135,15 @@ def test_dominios_y_campos_t0_coherentes_con_contract_hm():
     assert len(pendientes) >= 6
     assert all(p["bloquea_recogida_real"] is True for p in pendientes)
     assert all(p["bloquea_p2_test"] is False for p in pendientes)
+
+
+def test_pend01_preserva_snapshot_historico_y_versiona_nuevo():
+    anterior = json.loads((DOCS_PILOTO / "PILOT_CSV_20261219.json").read_text(encoding="utf-8"))
+    actual = json.loads((DOCS_PILOTO / "PILOT_CSV_20261229.json").read_text(encoding="utf-8"))
+    assert anterior["sha256_csv"] and actual["sha256_csv"] is None
+    assert forms_hm.FORM_VERSION == "PILOT_CSV_20261229"
+    diferencias = {k for k in anterior["columnas"] if anterior["columnas"][k] != actual["columnas"][k]}
+    assert diferencias == {"tipi_02", "tipi_03", "tipi_05", "tipi_07", "tipi_10"}
+    assert anterior["dominios"] == actual["dominios"]
+    assert anterior["tablas"] == actual["tablas"]
+    assert forms_hm.load_forms_spec().titles == actual["columnas"]

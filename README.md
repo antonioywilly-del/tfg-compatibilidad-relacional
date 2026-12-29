@@ -1,5 +1,7 @@
 # Predicción de Compatibilidad Relacional y Recomendación de Emparejamientos mediante Aprendizaje Automático Multimodal
 
+**29-12-2026 (DEC-074–077):** PEND-01/03/04/05 consolidados; orden final Salida, Consulta, Gracias por participar. PEND-03 opción A; PEND-04 pospuesto con A/B independientes.  revisión de cinco enunciados TIPI en el esquema Formulario A `FORM-A-P2.01-v1.2`, pendiente de verificar `forms.get` y ratificación. Se conserva el snapshot anterior como historial. PRODUCCION bloqueada.
+
 Este proyecto se desarrolla bajo el **anteproyecto presentado V2.1**, incorporado como referencia principal el 2026-10-15. [Alcance, objetivos, entregables, tecnologías y 296 horas previstas](docs/01_gestion_y_alcance/PROJECT_SCOPE.md). Los materiales anteriores son antecedentes; las decisiones no especificadas en la propuesta siguen sujetas a su registro metodológico.
 
 La [revisión histórica del 2 de diciembre](docs/08_archivo_historico/cortes_anteriores/PROJECT_REVIEW_2026-12-02.md) y el [corte vigente del 27 de diciembre](https://app.notion.com/p/443512f7b51281fb80e4c59257934372) distinguen acuerdos, especificaciones y ejecución. Hay infraestructura tabular con **300 relaciones totalmente sintéticas** (`v0.1` aislada) y contrato real `v0.2-hm` verificado con casos sintéticos; no hay resultados científicos con personas reales. Se estudian características anteriores al inicio, recordadas retrospectivamente. H0–100 pertenece al prototipo legado.

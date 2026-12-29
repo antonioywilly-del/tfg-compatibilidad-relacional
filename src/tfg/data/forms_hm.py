@@ -1,7 +1,7 @@
 """Ingesta y vinculación H/M para exportaciones CSV de Google Forms A (contrato v0.2-hm).
 
 Unifica la lógica de tools/qa_forms_pilot.py, tools/check_pilot_entry.py y v043:
-- Valida las 81 cabeceras únicas de Forms A (docs/04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261219.json;
+- Valida las 81 cabeceras únicas de Forms A (docs/04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261229.json;
   redacción variada adoptada como principal en DEC-071).
 - Resuelve invitaciones mediante un registro privado externo `codigo -> (person_id, relationship_id, role_hm)`
   para parejas heterosexuales con roles binarios H (hombre) y M (mujer) (DEC-049, DEC-072),
@@ -42,6 +42,8 @@ from tfg.data.temporal import (
     spans_overlap,
 )
 from tfg.features.hm_derived import compute_hm_pair_features
+
+FORM_VERSION = "PILOT_CSV_20261229"
 
 INVITATION_CODE_RE = re.compile(r"[A-HJ-NP-Z2-9]{4}(?:-[A-HJ-NP-Z2-9]{4}){2}")
 
@@ -105,7 +107,7 @@ def _default_docs_dir() -> Path:
 
 def load_forms_spec(docs_dir: str | Path | None = None) -> FormsSpec:
     base = Path(docs_dir) if docs_dir is not None else _default_docs_dir()
-    meta = json.loads((base / "PILOT_CSV_20261219.json").read_text(encoding="utf-8"))
+    meta = json.loads((base / f"{FORM_VERSION}.json").read_text(encoding="utf-8"))
     s09_s11 = json.loads((base / "PILOT_S09_S11_20261216.json").read_text(encoding="utf-8"))
     s12_s14 = json.loads((base / "PILOT_S12_S14_20261217.json").read_text(encoding="utf-8"))
     ras_spec = json.loads((base / "PILOT_S16_20261218.json").read_text(encoding="utf-8"))

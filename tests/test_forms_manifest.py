@@ -147,7 +147,7 @@ def test_congelar_y_verificar_manifiesto_v2_completo():
     assert man["manifest_version"] == "2.0"
     assert man["form_id"] == FORM_ID_TEST_REAL
     assert man["contract_version"] == "0.2.0-hm-draft"
-    assert man["spec_version"] == "FORM-A-P2.01-v1.1"
+    assert man["spec_version"] == "FORM-A-P2.01-v1.2"
     assert len(man["question_ids"]) == 80
     assert len(man["question_id_to_variable"]) == 80
     assert len(man["sections"]) == 27
@@ -410,3 +410,29 @@ def test_manifiesto_real_test_api_congelado_es_integro():
     )
     assert reg["modo"] == "INSTANCIA_REAL_TEST_AUTORIZADA"
 
+
+
+def test_pend01_tipi_revision_nueva_y_manifiesto_antiguo_bloqueado():
+    from copy import deepcopy
+    form = _construir_forms_get_completo()
+    man = forms_manifest.construir_manifiesto_desde_forms_get(form, notice_version="TEST-FORM-A-V1")
+    assert man["spec_version"] == "FORM-A-P2.01-v1.2"
+    expected = {"tipi_02": "2. Colérico/a, discutidor/a.", "tipi_03": "3. Fiable, autodisciplinado/a.",
+                "tipi_05": "5. Abierto/a a nuevas experiencias, polifacético/a.",
+                "tipi_07": "7. Comprensivo/a, amable.", "tipi_10": "10. Tradicional, poco imaginativo/a."}
+    for key, title in expected.items():
+        assert man["questions"][man["question_ids"][key]]["title"] == title
+    assert forms_manifest.verificar_formulario_contra_manifiesto(form, man).valido
+    anterior = deepcopy(man)
+    anterior["spec_version"] = "FORM-A-P2.01-v1.1"
+    keys = ("form_id", "contract_version", "spec_version", "notice_version", "decision_question_id",
+            "consent_question_id", "questions", "sections", "conditional_jumps")
+    anterior["normalized_spec_sha256"] = forms_manifest._sha256_canonico(forms_manifest._payload_huella(**{k: anterior[k] for k in keys}))
+    ver = forms_manifest.verificar_formulario_contra_manifiesto(form, anterior)
+    assert not ver.valido and any(d.codigo == "VERSION_ESPECIFICACION" for d in ver.diferencias)
+    viejo = deepcopy(form)
+    for item in viejo["items"]:
+        if item.get("title") == expected["tipi_07"]:
+            item["title"] = "7. Comprensiva, calido/a."
+    with pytest.raises(ValueError):
+        forms_manifest.construir_manifiesto_desde_forms_get(viejo, notice_version="TEST-FORM-A-V1")

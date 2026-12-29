@@ -15,7 +15,7 @@ import sqlite3
 import time
 
 from tfg.data.contract_hm import ROLES_HM
-from tfg.data.forms_hm import INVITATION_CODE_RE
+from tfg.data.forms_hm import INVITATION_CODE_RE, FORM_VERSION
 
 _ROOT = Path(__file__).resolve().parents[3]
 _SCHEMA = _ROOT / "configs" / "custodia_piloto.sql"
@@ -866,10 +866,13 @@ class Custodia:
         """Anota solo una referencia opaca ya verificada. Sin recepción de lotes en E1."""
         huella = _mac(self._key, "envio", _texto(referencia))
         with self._transaccion(escritura=True) as db:
+            esquema_envios = db.execute("SELECT sql FROM main.sqlite_master WHERE type='table' AND name='envios'").fetchone()
+            _exigir(bool(esquema_envios and FORM_VERSION in esquema_envios[0]),
+                     "Custodia de una revisión anterior: prepare una instancia TEST nueva para el instrumento vigente")
             inv = self._invitacion(codigo)
             envio = _id()
             db.execute("INSERT INTO envios VALUES (?,?,?,?,?,?)",
-                       (envio, inv, evidencia, huella, _utc(fecha), "PILOT_CSV_20261219"))
+                       (envio, inv, evidencia, huella, _utc(fecha), FORM_VERSION))
             return envio
 
     @_publica
