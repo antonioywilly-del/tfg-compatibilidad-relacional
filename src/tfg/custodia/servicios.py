@@ -31,6 +31,7 @@ from .config import (
     guardar_configuracion,
     purgar_lotes_temporales_google,
     validar_destino_configuracion,
+    validar_destino_lote_nuevo,
     validar_entorno_test,
     validar_ruta_externa_segura,
     validar_version_aviso_test,
@@ -982,6 +983,36 @@ def sincronizar_google_forms_test(
         )
         raise ErrorCustodia(f"Sincronización Google Forms TEST bloqueada: {err}") from None
 
+    # Validar destino de guardado de lote ANTES de descargar o escribir nada.
+    archivos_extra = tuple(
+        p for p in (refs["credenciales"], refs["token"], refs["manifiesto"]) if p is not None
+    )
+    dirs_extra = tuple(
+        p.parent for p in (refs["credenciales"], refs["token"]) if p is not None
+    )
+    destino_lote: Path | None = None
+    if guardar_lote is not None:
+        destino_lote = validar_destino_lote_nuevo(
+            config,
+            guardar_lote,
+            archivos_extra_protegidos=archivos_extra,
+            directorios_extra_protegidos=dirs_extra,
+        )
+    elif conservar_lote_temporal and config.google_retencion_lote_horas > 0:
+        etiqueta = (
+            f"{PREFIJO_LOTE_TMP_GOOGLE}"
+            + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+            + "_"
+            + secrets.token_hex(3)
+            + ".json"
+        )
+        destino_lote = validar_destino_lote_nuevo(
+            config,
+            config.dir_lotes / etiqueta,
+            archivos_extra_protegidos=archivos_extra,
+            directorios_extra_protegidos=dirs_extra,
+        )
+
     try:
         kwargs: dict[str, Any] = {"registry_path": registry_path}
         if http_fn is not None:
@@ -1015,28 +1046,21 @@ def sincronizar_google_forms_test(
         )
         raise ErrorCustodia(f"Sincronización Google Forms TEST bloqueada: {err}") from None
 
-    # Purgar lotes temporales vencidos antes de guardar uno nuevo si procede.
+    # Purgar lotes temporales vencidos antes de escribir el nuevo lote validado sin sobrescribir.
     purga = purgar_lotes_temporales_google(config)
     ruta_lote_guardado: str | None = None
-    destino_lote: Path | None = None
-    if guardar_lote is not None:
-        destino_lote = Path(guardar_lote)
-    elif conservar_lote_temporal and config.google_retencion_lote_horas > 0:
-        etiqueta = (
-            f"{PREFIJO_LOTE_TMP_GOOGLE}"
-            + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-            + "_"
-            + secrets.token_hex(3)
-            + ".json"
-        )
-        destino_lote = config.dir_lotes / etiqueta
-
     if destino_lote is not None:
+        destino_lote = validar_destino_lote_nuevo(
+            config,
+            destino_lote,
+            archivos_extra_protegidos=archivos_extra,
+            directorios_extra_protegidos=dirs_extra,
+        )
         lote_json = {"manifiesto": manifiesto, "formulario": formulario, "paginas": paginas}
         guardado = escribir_archivo_privado(
             destino_lote,
             json.dumps(lote_json, ensure_ascii=False),
-            sobrescribir=True,
+            sobrescribir=False,
         )
         ruta_lote_guardado = str(guardado)
 
@@ -1389,6 +1413,56 @@ def plan_propagacion_retirada_google_test(
     }
 
 
+def _resolver_destino_exportacion_nuevo(
+    config: ConfigCustodia,
+    *,
+    destino: str | Path | None = None,
+    nombre_salida: str | None = None,
+    directorios_extra_protegidos: tuple[Path, ...] = (),
+) -> Path:
+    """Valida que el destino de exportación sea una carpeta nueva fuera de custodia/OAuth/lotes/copias."""
+    if destino is not None:
+        dir_destino = validar_ruta_externa_segura(destino, es_directorio=False)
+    else:
+        etiqueta = nombre_salida.strip() if nombre_salida else (
+            "export_TEST_"
+            + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+            + "_"
+            + secrets.token_hex(2)
+        )
+        _exigir(
+            bool(re.fullmatch(r"[A-Za-z0-9._-]{1,64}", etiqueta)),
+            "Nombre de exportación no válido (use letras, números, punto, guion o guion bajo)",
+        )
+        dir_destino = validar_ruta_externa_segura(config.dir_exportaciones / etiqueta, es_directorio=False)
+
+    _exigir(not dir_destino.exists(), "El directorio de destino ya existe; indique uno nuevo")
+    _exigir(
+        dir_destino not in config.archivos_protegidos(),
+        "El destino de exportación coincide con un archivo protegido",
+    )
+    prohibidos = [
+        (nombre, carpeta)
+        for nombre, carpeta in config.directorios_protegidos()
+        if nombre != "exportaciones"
+    ] + config.directorios_oauth()
+    for nombre, carpeta in prohibidos:
+        _exigir(
+            not dir_destino.is_relative_to(carpeta) and not carpeta.is_relative_to(dir_destino),
+            f"El destino de exportación no puede solaparse con el directorio protegido '{nombre}'",
+        )
+    for d_ext in directorios_extra_protegidos:
+        try:
+            d_res = Path(d_ext).resolve()
+        except OSError:
+            continue
+        _exigir(
+            not dir_destino.is_relative_to(d_res) and not d_res.is_relative_to(dir_destino),
+            "El destino de exportación no puede solaparse con un directorio OAuth protegido",
+        )
+    return dir_destino
+
+
 def exportar_desde_google_forms_test(
     sesion: Custodia,
     config: ConfigCustodia,
@@ -1402,6 +1476,18 @@ def exportar_desde_google_forms_test(
     http_fn: gfc.HttpTransport | None = None,
 ) -> dict[str, Any]:
     """Circuito completo sin intervención manual: Google Forms API TEST -> E1+E2 -> E3 (X/y/pliegues)."""
+    refs = _resolver_referencias_google(
+        config,
+        ruta_credenciales=ruta_credenciales,
+        ruta_token=ruta_token,
+        ruta_manifiesto=ruta_manifiesto,
+    )
+    archivos_extra = tuple(
+        p for p in (refs["credenciales"], refs["token"], refs["manifiesto"]) if p is not None
+    )
+    dirs_extra = tuple(
+        p.parent for p in (refs["credenciales"], refs["token"]) if p is not None
+    )
     etiqueta_tmp = (
         f"{PREFIJO_LOTE_TMP_GOOGLE}e3_"
         + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
@@ -1409,27 +1495,48 @@ def exportar_desde_google_forms_test(
         + secrets.token_hex(3)
         + ".json"
     )
-    ruta_tmp = config.dir_lotes / etiqueta_tmp
-    sync_res = sincronizar_google_forms_test(
-        sesion,
+    # Validar ambos destinos (lote temporal nuevo en dir_lotes y carpeta nueva de exportación) ANTES de descargar.
+    ruta_tmp = validar_destino_lote_nuevo(
         config,
-        ruta_credenciales=ruta_credenciales,
-        ruta_token=ruta_token,
-        ruta_manifiesto=ruta_manifiesto,
-        guardar_lote=ruta_tmp,
-        registry_path=registry_path,
-        http_fn=http_fn,
+        config.dir_lotes / etiqueta_tmp,
+        archivos_extra_protegidos=archivos_extra,
+        directorios_extra_protegidos=dirs_extra,
     )
+    dir_destino = _resolver_destino_exportacion_nuevo(
+        config,
+        destino=destino,
+        nombre_salida=nombre_salida,
+        directorios_extra_protegidos=dirs_extra,
+    )
+    lote_creado = False
     try:
+        sync_res = sincronizar_google_forms_test(
+            sesion,
+            config,
+            ruta_credenciales=ruta_credenciales,
+            ruta_token=ruta_token,
+            ruta_manifiesto=ruta_manifiesto,
+            guardar_lote=ruta_tmp,
+            registry_path=registry_path,
+            http_fn=http_fn,
+        )
+        lote_creado = bool(sync_res.get("lote_guardado"))
         exp_res = procesar_y_exportar_test(
             sesion,
             config,
             ruta_tmp,
-            destino=destino,
-            nombre_salida=nombre_salida,
+            destino=dir_destino,
         )
     finally:
-        if config.google_retencion_lote_horas == 0:
+        if (
+            lote_creado
+            and config.google_retencion_lote_horas == 0
+            and ruta_tmp.is_file()
+            and not ruta_tmp.is_symlink()
+            and not ruta_tmp.is_junction()
+            and ruta_tmp.resolve().parent == config.dir_lotes
+            and ruta_tmp.name.startswith(PREFIJO_LOTE_TMP_GOOGLE)
+        ):
             ruta_tmp.unlink(missing_ok=True)
     purga = purgar_lotes_temporales_google(config)
     return {
@@ -1805,22 +1912,11 @@ def procesar_y_exportar_test(
     crear_directorio_privado(config.informes.parent)
     crear_directorio_privado(config.dir_exportaciones)
 
-    if destino is not None:
-        dir_destino = validar_ruta_externa_segura(destino, es_directorio=False)
-    else:
-        etiqueta = nombre_salida.strip() if nombre_salida else (
-            "export_TEST_"
-            + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-            + "_"
-            + secrets.token_hex(2)
-        )
-        _exigir(
-            bool(re.fullmatch(r"[A-Za-z0-9._-]{1,64}", etiqueta)),
-            "Nombre de exportación no válido (use letras, números, punto, guion o guion bajo)",
-        )
-        dir_destino = config.dir_exportaciones / etiqueta
-
-    _exigir(not dir_destino.exists(), "El directorio de destino ya existe; indique uno nuevo")
+    dir_destino = _resolver_destino_exportacion_nuevo(
+        config,
+        destino=destino,
+        nombre_salida=nombre_salida,
+    )
     from . import flujo_test
 
     resultado = flujo_test.ejecutar_test(sesion, config.informes, Path(previa["lote"]), dir_destino)
@@ -1849,7 +1945,8 @@ def procesar_y_exportar_test(
         "resumen_control": resumen_archivo,
         "advertencias": advertencias,
         "nota_metodologica": (
-            "29 predictores relacionales T0 → 49 características en X.csv; "
+            "29 predictores relacionales T0 → 49 características provisionales hasta ratificación "
+            "(46 base canónicas + 3 indicadores P2.01 DISC-02/DISC-03) en X.csv; "
             "M05_025 principal provisional, M01 referencia, q_sem=None, ratified=False, "
             "sin entrenamiento de modelos ni uso de la reserva para selección."
         ),
@@ -2196,21 +2293,9 @@ def restaurar_copia_base(
 
     destino = validar_ruta_externa_segura(destino_nuevo, es_directorio=False)
     _exigir(not destino.exists(), "El destino de restauración debe ser un archivo nuevo inexistente")
-    # Validar que la nueva carpeta de base no coincida ni se anide con otros directorios protegidos.
-    nueva_config_previa = ConfigCustodia(
-        entorno=config.entorno,
-        version_contrato=config.version_contrato,
-        descripcion=config.descripcion,
-        base=destino,
-        diario=config.diario,
-        informes=config.informes,
-        archivo_clave=config.archivo_clave,
-        dir_copias=config.dir_copias,
-        dir_lotes=config.dir_lotes,
-        dir_exportaciones=config.dir_exportaciones,
-        zona_horaria=config.zona_horaria,
-        version_aviso_defecto=config.version_aviso_defecto,
-    )
+    # Validar que la nueva carpeta de base no coincida ni se anide con otros directorios protegidos ni OAuth,
+    # conservando íntegramente todos los campos Google de ConfigCustodia (solo cambia `base`).
+    nueva_config_previa = config.con_base(destino)
     ruta_cfg_validada: Path | None = None
     if ruta_config_actualizar is not None:
         # Validar anticipadamente contra la configuración anterior y la nueva antes del commit SQLite.
@@ -2318,20 +2403,7 @@ def recuperar_configuracion_restaurada(
     """Verifica la base ya restaurada contra el diario y escribe/reabre su archivo JSON."""
     _exigir(confirmada, "La recuperación de configuración requiere confirmación explícita")
     base_verif = _ruta(base_activa, existente=True)
-    nueva_config = ConfigCustodia(
-        entorno=config_referencia.entorno,
-        version_contrato=config_referencia.version_contrato,
-        descripcion=config_referencia.descripcion,
-        base=base_verif,
-        diario=config_referencia.diario,
-        informes=config_referencia.informes,
-        archivo_clave=config_referencia.archivo_clave,
-        dir_copias=config_referencia.dir_copias,
-        dir_lotes=config_referencia.dir_lotes,
-        dir_exportaciones=config_referencia.dir_exportaciones,
-        zona_horaria=config_referencia.zona_horaria,
-        version_aviso_defecto=config_referencia.version_aviso_defecto,
-    )
+    nueva_config = config_referencia.con_base(base_verif)
     # Comprobar antes de escribir que base_activa ES realmente la generación activa en diario.
     with abrir_custodia(nueva_config) as sesion_verif:
         estado = consultas.estado_sesion(sesion_verif)

@@ -1,4 +1,10 @@
-"""Vista T0 del ensayo H/M. El ajuste no recibe objetivos ni filas de la reserva."""
+"""Vista T0 del ensayo H/M. El ajuste no recibe objetivos ni filas de la reserva.
+
+Nota metodológica: la matriz X.csv contiene 49 características provisionales hasta ratificación
+del tutor (46 características base canónicas derivadas de las 29 variables T0 en índices 0..45,
+más 3 indicadores explícitos P2.01 DISC-02/DISC-03 en índices 46..48:
+`indecision_modelo_relacion`, `indecision_mascotas` y `ausente_apego_bloque`).
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass

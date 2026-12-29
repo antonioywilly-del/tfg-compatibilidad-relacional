@@ -232,7 +232,6 @@ def test_sincronizacion_completa_api_real_shaped_a_custodia_y_bloqueo_por_cambio
     creds = _escribir_creds(tmp_path / "oauth" / "client_secret.json")
     token = _escribir_token(tmp_path / "oauth" / "token.json")
     man_path = tmp_path / "manifiestos" / "manifiesto_test_v2.json"
-    lote_guardado = tmp_path / "lotes_descargados" / "lote_sync.json"
 
     conf = cfg_mod.construir_config_desde_raiz(
         raiz,
@@ -240,6 +239,7 @@ def test_sincronizacion_completa_api_real_shaped_a_custodia_y_bloqueo_por_cambio
         zona_horaria="Europe/Madrid",
         version_aviso_defecto="TEST-FORM-A-V1",
     )
+    lote_guardado = conf.dir_lotes / "lote_sync.json"
     servicios.inicializar_custodia(conf, generar_clave=True)
 
     form = _construir_forms_get_completo(form_id=FORM_ID_TEST_REAL, notice_version="TEST-FORM-A-V1")

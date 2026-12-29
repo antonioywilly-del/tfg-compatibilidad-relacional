@@ -412,7 +412,8 @@ class ConfigCustodia:
 
         _verificar_directorios_sin_solape_ni_anidamiento(directorios_criticos)
 
-        # Credenciales y token OAuth no pueden ubicarse dentro de carpetas operativas de custodia.
+        # Credenciales y token OAuth no pueden ubicarse dentro de carpetas operativas de custodia,
+        # ni las carpetas operativas de custodia (incl. una base restaurada) pueden invadir OAuth.
         for etiqueta, ruta_oauth in (("google_ruta_credenciales", google_cred), ("google_ruta_token", google_tok)):
             if ruta_oauth is not None:
                 for nombre_dir, carpeta_op in directorios_criticos:
@@ -420,6 +421,20 @@ class ConfigCustodia:
                         not ruta_oauth.is_relative_to(carpeta_op),
                         f"Separación requerida: '{etiqueta}' no puede residir dentro de '{nombre_dir}'",
                     )
+                    _exigir(
+                        not carpeta_op.is_relative_to(ruta_oauth.parent),
+                        f"Separación requerida: '{nombre_dir}' no puede invadir el directorio OAuth de '{etiqueta}'",
+                    )
+        if google_man is not None:
+            for nombre_dir, carpeta_op in directorios_criticos:
+                _exigir(
+                    not google_man.is_relative_to(carpeta_op),
+                    f"Separación requerida: 'google_ruta_manifiesto' no puede residir dentro de '{nombre_dir}'",
+                )
+            _exigir(
+                google_man not in {base, diario, informes, archivo_clave},
+                "Separación requerida: 'google_ruta_manifiesto' no puede coincidir con un archivo de custodia",
+            )
 
         # Mismo volumen local para transacciones adjuntas SQLite (base, diario, informes).
         dev_base = _primer_ancestro_existente(base.parent).stat().st_dev
@@ -457,6 +472,14 @@ class ConfigCustodia:
             dirs.append(("clave", self.archivo_clave.parent))
         return dirs
 
+    def directorios_oauth(self) -> list[tuple[str, Path]]:
+        dirs: list[tuple[str, Path]] = []
+        if self.google_ruta_credenciales is not None:
+            dirs.append(("google_credenciales", self.google_ruta_credenciales.parent))
+        if self.google_ruta_token is not None:
+            dirs.append(("google_token", self.google_ruta_token.parent))
+        return dirs
+
     def archivos_protegidos(self) -> set[Path]:
         protegidos = {self.base, self.diario, self.informes}
         if self.archivo_clave is not None:
@@ -465,7 +488,37 @@ class ConfigCustodia:
         for p in protegidos:
             for suf in ("-journal", "-wal", "-shm", ".mac"):
                 extras.add(Path(str(p) + suf))
+        for p_google in (
+            self.google_ruta_credenciales,
+            self.google_ruta_token,
+            self.google_ruta_manifiesto,
+        ):
+            if p_google is not None:
+                protegidos.add(p_google)
         return protegidos | extras
+
+    def con_base(self, nueva_base: str | Path) -> ConfigCustodia:
+        """Devuelve una nueva ConfigCustodia cambiando únicamente `base` y preservando todos los campos."""
+        return ConfigCustodia(
+            entorno=self.entorno,
+            version_contrato=self.version_contrato,
+            descripcion=self.descripcion,
+            base=Path(nueva_base),
+            diario=self.diario,
+            informes=self.informes,
+            archivo_clave=self.archivo_clave,
+            dir_copias=self.dir_copias,
+            dir_lotes=self.dir_lotes,
+            dir_exportaciones=self.dir_exportaciones,
+            zona_horaria=self.zona_horaria,
+            version_aviso_defecto=self.version_aviso_defecto,
+            google_form_id=self.google_form_id,
+            google_form_url=self.google_form_url,
+            google_ruta_credenciales=self.google_ruta_credenciales,
+            google_ruta_token=self.google_ruta_token,
+            google_ruta_manifiesto=self.google_ruta_manifiesto,
+            google_retencion_lote_horas=self.google_retencion_lote_horas,
+        )
 
     def preparar_directorios(self) -> None:
         """Crea las carpetas externas configuradas con permisos privados 0o700 en POSIX."""
@@ -564,24 +617,92 @@ class ConfigCustodia:
         )
 
 
+def validar_destino_lote_nuevo(
+    config: ConfigCustodia,
+    ruta_lote: str | Path,
+    *,
+    archivos_extra_protegidos: tuple[Path, ...] = (),
+    directorios_extra_protegidos: tuple[Path, ...] = (),
+) -> Path:
+    """Valida que un lote a guardar sea un .json NUEVO estrictamente dentro de config.dir_lotes."""
+    dir_lotes = validar_ruta_externa_segura(config.dir_lotes, es_directorio=True)
+    destino = validar_ruta_externa_segura(ruta_lote, es_directorio=False)
+    _exigir(
+        destino.suffix.casefold() == ".json",
+        "El destino de guardado del lote debe tener extensión .json",
+    )
+    _exigir(
+        destino != dir_lotes and destino.is_relative_to(dir_lotes),
+        "El lote solo puede guardarse en un archivo .json nuevo dentro de dir_lotes",
+    )
+    protegidos = set(config.archivos_protegidos())
+    for p_ext in archivos_extra_protegidos:
+        try:
+            protegidos.add(Path(p_ext).resolve())
+        except OSError:
+            pass
+    _exigir(
+        destino not in protegidos,
+        "El destino del lote coincide con un archivo protegido (base, clave, OAuth o manifiesto)",
+    )
+    otros_dirs = [
+        (nombre, carpeta)
+        for nombre, carpeta in config.directorios_protegidos()
+        if nombre != "lotes"
+    ] + config.directorios_oauth()
+    for nombre, carpeta in otros_dirs:
+        _exigir(
+            not destino.is_relative_to(carpeta),
+            f"El destino del lote no puede ubicarse dentro del directorio protegido '{nombre}'",
+        )
+    for d_ext in directorios_extra_protegidos:
+        try:
+            d_res = Path(d_ext).resolve()
+        except OSError:
+            continue
+        _exigir(
+            not destino.is_relative_to(d_res),
+            "El destino del lote no puede ubicarse dentro de un directorio OAuth protegido",
+        )
+    _exigir(
+        not destino.exists(),
+        "El archivo de lote ya existe; no se permite sobrescribir destinos existentes",
+    )
+    return destino
+
+
 def purgar_lotes_temporales_google(
     config: ConfigCustodia,
     *,
     forzar_todos: bool = False,
     ahora_epoch: float | None = None,
 ) -> dict[str, Any]:
-    """Elimina lotes temporales de sincronización Google vencidos según regla de retención."""
+    """Elimina lotes temporales de sincronización Google vencidos dentro de dir_lotes con protección."""
+    dir_lotes = validar_ruta_externa_segura(config.dir_lotes, es_directorio=True)
     ahora = time.time() if ahora_epoch is None else float(ahora_epoch)
     limite_seg = 0 if forzar_todos else int(config.google_retencion_lote_horas) * 3600
+    protegidos = config.archivos_protegidos()
+    otros_dirs = [
+        carpeta for nombre, carpeta in config.directorios_protegidos() if nombre != "lotes"
+    ] + [carpeta for _, carpeta in config.directorios_oauth()]
     eliminados: list[str] = []
     conservados: list[str] = []
-    if config.dir_lotes.is_dir():
-        for archivo in sorted(config.dir_lotes.iterdir()):
+    if dir_lotes.is_dir():
+        for archivo in sorted(dir_lotes.iterdir()):
             if (
                 not archivo.is_file()
                 or archivo.is_symlink()
+                or archivo.is_junction()
                 or not archivo.name.startswith(PREFIJO_LOTE_TMP_GOOGLE)
                 or archivo.suffix.casefold() != ".json"
+            ):
+                continue
+            res = archivo.resolve()
+            if (
+                res.parent != dir_lotes
+                or not res.is_relative_to(dir_lotes)
+                or res in protegidos
+                or any(res.is_relative_to(d) for d in otros_dirs)
             ):
                 continue
             antiguedad = max(0.0, ahora - archivo.stat().st_mtime)
@@ -659,7 +780,7 @@ def validar_destino_configuracion(
         destino not in config.archivos_protegidos(),
         "La ruta de configuración no puede coincidir con ningún archivo protegido de custodia",
     )
-    for nombre, carpeta in config.directorios_protegidos():
+    for nombre, carpeta in config.directorios_protegidos() + config.directorios_oauth():
         _exigir(
             not destino.is_relative_to(carpeta),
             f"El archivo de configuración no puede guardarse dentro del directorio protegido '{nombre}'",

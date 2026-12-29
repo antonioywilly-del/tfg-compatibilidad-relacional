@@ -526,3 +526,215 @@ def test_p2_08_exportar_desde_google_un_solo_paso(tmp_path: Path, monkeypatch):
         assert out["reserva"] >= 1
         assert (Path(out["directorio_salida"]) / "desarrollo" / "pliegue_4" / "X_validacion.csv").is_file()
 
+
+def test_p2_1_restaurar_y_recuperar_conservan_campos_google_y_protegen_oauth(tmp_path: Path):
+    """Regresión P2.1: restaurar y recuperar preservan todos los campos Google y bloquean invadir OAuth."""
+    conf, ruta_cfg, _, _ = _iniciar_sesion_con_google(tmp_path)
+    conf, _ = servicios.configurar_google_forms_test(
+        conf,
+        google_retencion_lote_horas=12,
+        ruta_config_json=ruta_cfg,
+    )
+    orig_dict = conf.to_dict()
+
+    with servicios.abrir_custodia(conf) as s:
+        p = servicios.alta_participante(s)
+        copia_info = servicios.crear_copia_base(s, conf, nombre="copia_p2_1.sqlite")
+    copia_path = Path(copia_info["archivo_copia"])
+
+    # 1) Bloquear restauración cuya nueva base invada el directorio o archivos OAuth (sin alterar generación)
+    assert conf.google_ruta_credenciales is not None
+    assert conf.google_ruta_token is not None
+    oauth_dir = conf.google_ruta_credenciales.parent
+    for destino_invalido in (
+        oauth_dir / "base_en_oauth.sqlite",
+        oauth_dir / "sub_oauth" / "base_anidada.sqlite",
+        conf.google_ruta_credenciales,
+        conf.google_ruta_token,
+    ):
+        with pytest.raises(store.ErrorCustodia):
+            servicios.restaurar_copia_base(
+                conf,
+                copia_path,
+                destino_invalido,
+                confirmada=True,
+                ruta_config_actualizar=ruta_cfg,
+            )
+    assert not (oauth_dir / "base_en_oauth.sqlite").exists()
+    assert not (oauth_dir / "sub_oauth" / "base_anidada.sqlite").exists()
+
+    # Bloquear actualizar config JSON dentro del directorio OAuth o sobre archivos OAuth
+    dest_ok_1 = tmp_path / "base_restaurada_1" / "custodia_rest_1.sqlite"
+    for cfg_bad in (
+        oauth_dir / "config_en_oauth.json",
+        conf.google_ruta_credenciales,
+        conf.google_ruta_token,
+    ):
+        with pytest.raises(store.ErrorCustodia):
+            servicios.restaurar_copia_base(
+                conf,
+                copia_path,
+                dest_ok_1,
+                confirmada=True,
+                ruta_config_actualizar=cfg_bad,
+            )
+    assert not dest_ok_1.exists()
+
+    # 2) Restauración válida: conserva íntegramente todos los campos Google y solo cambia `base`
+    res_rest = servicios.restaurar_copia_base(
+        conf,
+        copia_path,
+        dest_ok_1,
+        confirmada=True,
+        ruta_config_actualizar=ruta_cfg,
+    )
+    assert res_rest["estado_restauracion"] == "RESTAURADA_COMPLETA"
+    recargada = cfg_mod.cargar_configuracion(ruta_cfg)
+    assert recargada.base == dest_ok_1.resolve()
+    for campo, valor in orig_dict.items():
+        if campo == "base":
+            continue
+        assert recargada.to_dict()[campo] == valor, f"Campo perdido tras restaurar: {campo}"
+
+    # Verificar reapertura real de la custodia restaurada y continuidad de datos
+    with servicios.abrir_custodia(recargada) as s_reabierta:
+        est = consultas.estado_sesion(s_reabierta)
+        assert est["integridad_ok"] is True
+        assert servicios.reconocer_participante(s_reabierta, p["codigo_personal"])["person_id"] == p["person_id"]
+        copia_info_2 = servicios.crear_copia_base(s_reabierta, recargada, nombre="copia_p2_1_b.sqlite")
+
+    # 3) Recuperación del JSON de configuración tras restauración sin actualizar config
+    dest_ok_2 = tmp_path / "base_restaurada_2" / "custodia_rest_2.sqlite"
+    servicios.restaurar_copia_base(
+        recargada,
+        Path(copia_info_2["archivo_copia"]),
+        dest_ok_2,
+        confirmada=True,
+        ruta_config_actualizar=None,
+    )
+    ruta_cfg_rec = tmp_path / "config_recuperada_p2_1.json"
+    res_rec = servicios.recuperar_configuracion_restaurada(
+        recargada,
+        dest_ok_2,
+        ruta_cfg_rec,
+        confirmada=True,
+        sobrescribir=False,
+    )
+    assert res_rec["recuperada"] is True and res_rec["integridad_verificada"] is True
+    rec2 = cfg_mod.cargar_configuracion(ruta_cfg_rec)
+    assert rec2.base == dest_ok_2.resolve()
+    for campo, valor in orig_dict.items():
+        if campo == "base":
+            continue
+        assert rec2.to_dict()[campo] == valor, f"Campo perdido tras recuperar config: {campo}"
+    with servicios.abrir_custodia(rec2) as s_reabierta_2:
+        assert consultas.estado_sesion(s_reabierta_2)["integridad_ok"] is True
+        assert servicios.reconocer_participante(s_reabierta_2, p["codigo_personal"])["person_id"] == p["person_id"]
+
+
+def test_p2_1_guardar_lote_restringido_a_dir_lotes_nuevo_pre_descarga_y_reapertura(tmp_path: Path):
+    """Regresión P2.1: guardar_lote exige .json nuevo en dir_lotes validado antes de descargar."""
+    conf, ruta_cfg, form, _ = _iniciar_sesion_con_google(tmp_path)
+    llamadas_http = {"count": 0}
+    base_http = _http_mock(form, lambda: [{"formId": FORM_ID_TEST_REAL, "responses": []}])
+
+    def http_contado(method, url, headers, body, timeout):
+        llamadas_http["count"] += 1
+        return base_http(method, url, headers, body, timeout)
+
+    existente_en_lotes = conf.dir_lotes / "existente_protegido.json"
+    existente_en_lotes.write_text('{"intacto": true}', encoding="utf-8")
+    fuera_de_lotes = tmp_path / "fuera_lotes" / "nuevo.json"
+    en_copias = conf.dir_copias / "lote_en_copias.json"
+    en_exportaciones = conf.dir_exportaciones / "lote_en_exp.json"
+    ext_invalida = conf.dir_lotes / "lote_no_json.txt"
+
+    assert conf.archivo_clave is not None
+    assert conf.google_ruta_credenciales is not None
+    assert conf.google_ruta_token is not None
+    assert conf.google_ruta_manifiesto is not None
+
+    destinos_prohibidos = [
+        existente_en_lotes,              # sobrescritura prohibida
+        fuera_de_lotes,                  # fuera de dir_lotes
+        ext_invalida,                    # extensión no .json
+        conf.base,                       # base principal
+        conf.diario,                     # diario
+        conf.informes,                   # informes
+        conf.archivo_clave,              # clave HMAC
+        conf.google_ruta_credenciales,   # credenciales OAuth
+        conf.google_ruta_token,          # token OAuth
+        conf.google_ruta_manifiesto,     # manifiesto congelado
+        en_copias,                       # dentro de dir_copias
+        en_exportaciones,                # dentro de dir_exportaciones
+    ]
+
+    with servicios.abrir_custodia(conf) as s:
+        # 1) Todos los destinos prohibidos deben rechazarse ANTES de hacer ninguna petición HTTP
+        for dest in destinos_prohibidos:
+            with pytest.raises(store.ErrorCustodia):
+                servicios.sincronizar_google_forms_test(
+                    s,
+                    conf,
+                    guardar_lote=dest,
+                    http_fn=http_contado,
+                )
+        assert llamadas_http["count"] == 0, "No debía descargarse nada con guardar_lote inválido"
+        assert existente_en_lotes.read_text(encoding="utf-8") == '{"intacto": true}'
+        assert not fuera_de_lotes.exists() and not en_copias.exists() and not en_exportaciones.exists()
+
+        # 2) exportar_desde_google_forms_test también valida destino de exportación ANTES de descargar
+        exp_existente = conf.dir_exportaciones / "exp_ya_existe"
+        exp_existente.mkdir(parents=True)
+        for dest_exp_bad in (
+            exp_existente,
+            conf.google_ruta_credenciales.parent / "exp_en_oauth",
+            conf.dir_copias / "exp_en_copias",
+            conf.dir_lotes / "exp_en_lotes",
+        ):
+            with pytest.raises(store.ErrorCustodia):
+                servicios.exportar_desde_google_forms_test(
+                    s,
+                    conf,
+                    destino=dest_exp_bad,
+                    http_fn=http_contado,
+                )
+        assert llamadas_http["count"] == 0, "No debía descargarse nada con destino de exportación inválido"
+
+        # 3) Destino .json NUEVO dentro de dir_lotes -> descarga y escritura OK
+        destino_valido = conf.dir_lotes / "lote_valido_nuevo.json"
+        res_ok = servicios.sincronizar_google_forms_test(
+            s,
+            conf,
+            guardar_lote=destino_valido,
+            http_fn=http_contado,
+        )
+        assert res_ok["sincronizacion_ok"] is True
+        assert destino_valido.is_file()
+        n_calls_tras_ok = llamadas_http["count"]
+        assert n_calls_tras_ok >= 2
+
+        # Reintentar con el mismo destino -> rechazado ANTES de descargar (sin sobrescribir)
+        with pytest.raises(store.ErrorCustodia):
+            servicios.sincronizar_google_forms_test(
+                s,
+                conf,
+                guardar_lote=destino_valido,
+                http_fn=http_contado,
+            )
+        assert llamadas_http["count"] == n_calls_tras_ok
+
+        # Purga forzada borra solo lotes temporales con prefijo y conserva archivos no temporales y protegidos
+        purga = cfg_mod.purgar_lotes_temporales_google(conf, forzar_todos=True)
+        assert purga["eliminados_count"] == 0
+        assert destino_valido.is_file() and existente_en_lotes.is_file()
+        assert conf.google_ruta_credenciales.is_file() and conf.google_ruta_token.is_file()
+
+    # 4) Reapertura limpia de la custodia tras todas las validaciones y sincronización
+    recargada = cfg_mod.cargar_configuracion(ruta_cfg)
+    with servicios.abrir_custodia(recargada) as s_reabierta:
+        est = consultas.estado_sesion(s_reabierta)
+        assert est["integridad_ok"] is True
+        assert servicios.estado_sincronizacion_google_test(s_reabierta, recargada)["exitosas"] == 1
+
+
