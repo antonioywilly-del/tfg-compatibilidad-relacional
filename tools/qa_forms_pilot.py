@@ -95,10 +95,11 @@ def entry(row):
 
 
 def age(value):
-    if not value:
+    cleaned = value.strip()
+    if not cleaned:
         return None
-    check(re.fullmatch(r"[1-9][0-9]{1,2}", value) and int(value) >= 18, "Edad inválida")
-    return int(value)
+    check(re.fullmatch(r"[1-9][0-9]{1,2}", cleaned) and 18 <= int(cleaned) <= 120, "Edad inválida")
+    return int(cleaned)
 
 
 def profile(row):

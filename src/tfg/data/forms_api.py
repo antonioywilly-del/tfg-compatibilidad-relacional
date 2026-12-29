@@ -7,7 +7,7 @@ import re
 import time
 from zoneinfo import ZoneInfo
 
-from . import forms_consent, forms_hm
+from . import forms_consent, forms_hm, forms_manifest
 
 
 def _validar(ok):
@@ -49,8 +49,14 @@ def _preguntas(form):
 
 def _contrato(form, manifest, spec):
     _validar(manifest["entorno"] == "TEST" and manifest["perfil"] == "GIT")
-    _validar(re.fullmatch(r"TEST-[A-Za-z0-9_-]{1,80}", manifest["form_id"]))
     _validar(re.fullmatch(r"TEST-[A-Za-z0-9._-]{1,40}", manifest["notice_version"]))
+    _validar(manifest["timezone"] in ("Europe/Madrid", "Atlantic/Canary", "UTC"))
+    # P2.03: valida formId auténtico autorizado en registro TEST o prefijo simulado TEST- (bloquea candidato/original).
+    forms_manifest.validar_form_id_test(
+        manifest["form_id"],
+        notice_version=manifest["notice_version"],
+        timezone_str=manifest["timezone"],
+    )
     forms_consent.consent_controls(form, {"responses": []}, manifest)
     ids = manifest["question_ids"]
     _validar(len(spec.titles) == 81 and set(ids) == set(spec.titles) - {"fecha_respuesta"})
@@ -58,7 +64,9 @@ def _contrato(form, manifest, spec):
     _validar(ids["participacion"] == manifest["decision_question_id"])
     _validar(ids["consentimiento"] == manifest["consent_question_id"])
     _validar(_preguntas(form) == {qid: spec.titles[k] for k, qid in ids.items()})
-    _validar(manifest["timezone"] in ("Europe/Madrid", "Atlantic/Canary", "UTC"))
+    if forms_manifest.es_manifiesto_v2(manifest):
+        verif = forms_manifest.verificar_formulario_contra_manifiesto(form, manifest)
+        _validar(verif.valido)
     return timezone.utc if manifest["timezone"] == "UTC" else ZoneInfo(manifest["timezone"])
 
 
@@ -85,6 +93,16 @@ def _paginas(listar, form_id):
     raise ValueError("Paginación incompleta")
 
 
+CAMPOS_TEXTO_LIBRE = frozenset({
+    "codigo",
+    "inicio_declarado",
+    "fin_declarado",
+    "edad",
+    "preferencia_edad_min",
+    "preferencia_edad_max",
+})
+
+
 def _fila(answers, ids, multiples, fecha):
     _validar(isinstance(answers, dict) and set(answers) <= set(ids.values()))
     fila = {"fecha_respuesta": fecha.isoformat()}
@@ -97,6 +115,9 @@ def _fila(answers, ids, multiples, fecha):
         opciones = obj["textAnswers"]["answers"]
         _validar(isinstance(opciones, list) and opciones)
         valores = [o["value"] for o in opciones]
+        if campo in CAMPOS_TEXTO_LIBRE:
+            _validar(all(isinstance(v, str) for v in valores))
+            valores = [v.strip() for v in valores]
         _validar(all(_texto(v) and ";" not in v for v in valores))
         _validar(len(valores) == len(set(valores)) and (len(valores) == 1 or campo in multiples))
         fila[campo] = ";".join(sorted(valores))
@@ -113,6 +134,26 @@ class Revision:
     fila: dict | None
 
 
+_MS_STAMP_RE = re.compile(r"\.\d{3}(?:Z|[+-]\d\d:\d\d)$")
+
+
+def _es_edicion_por_sello(create_raw: str, creacion_ns: int, envio_ns: int) -> bool:
+    """Distingue una edición real del truncamiento a milisegundos de `createTime` en Google Forms API v1.
+
+    En envíos nuevos sin editar, Google Forms API devuelve `createTime` truncado a milisegundos
+    (p. ej. `...04.007Z`) y `lastSubmittedTime` en microsegundos (`...04.007519Z`) del mismo instante.
+    """
+    if creacion_ns == envio_ns:
+        return False
+    if (
+        _MS_STAMP_RE.search(create_raw) is not None
+        and creacion_ns % 1_000_000 == 0
+        and (creacion_ns // 1_000_000) == (envio_ns // 1_000_000)
+    ):
+        return False
+    return True
+
+
 def _leer_test(form, manifest, listar):
     """Uso interno. El llamador debe sanear excepciones y no registrar revisiones."""
     spec = forms_hm.load_forms_spec()
@@ -124,11 +165,12 @@ def _leer_test(form, manifest, listar):
         creacion, _ = _sello(resp["createTime"])
         envio, fecha = _sello(resp["lastSubmittedTime"])
         _validar(creacion <= envio)
-        # Dos representaciones RFC 3339 equivalentes no son una edición.
-        normal = resp if creacion != envio else {**resp, "lastSubmittedTime": resp["createTime"]}
+        es_edicion = _es_edicion_por_sello(resp["createTime"], creacion, envio)
+        # Dos representaciones RFC 3339 equivalentes (incl. truncamiento ms/us de Google) no son una edición.
+        normal = resp if es_edicion else {**resp, "lastSubmittedTime": resp["createTime"]}
         controles, cuenta = forms_consent.consent_controls(form, {"responses": [normal]}, manifest)
         fila = None
-        if creacion != envio:
+        if es_edicion:
             # El contrato de consentimiento no certifica ediciones. No reutilizar el sí anterior.
             control = "EDICION"
         elif not controles:

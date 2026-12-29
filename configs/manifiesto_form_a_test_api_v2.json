@@ -1,0 +1,3394 @@
+{
+  "manifest_version": "2.0",
+  "entorno": "TEST",
+  "perfil": "GIT",
+  "form_id": "1sFudAPov3XRIvk2jSuH2gbQFFmj1WY4NbZAUvaLYcDI",
+  "alias_instancia": "Formulario A · TEST API",
+  "modo_autorizacion": "INSTANCIA_REAL_TEST_AUTORIZADA",
+  "contract_version": "0.2.0-hm-draft",
+  "spec_version": "FORM-A-P2.01-v1.1",
+  "notice_version": "TEST-FORM-A-V1",
+  "timezone": "Europe/Madrid",
+  "decision_question_id": "2cfc7090",
+  "consent_question_id": "79eb6627",
+  "question_ids": {
+    "participacion": "2cfc7090",
+    "consentimiento": "79eb6627",
+    "mayor_ahora": "0711c304",
+    "mayor_inicio": "17df1a52",
+    "desde_espana": "06ab6eae",
+    "referencia_confirmada": "0ba09510",
+    "codigo": "5626dc06",
+    "inicio_declarado": "1a4ce0ed",
+    "minimo_3m": "01441b04",
+    "estado_declarado": "09bfde70",
+    "fin_declarado": "2277d4ee",
+    "maximo_12m": "48b6c70d",
+    "edad": "188a76bd",
+    "zona": "03e4f019",
+    "estudios": "6d9fa1df",
+    "distancia_declarada": "07d27cba",
+    "situacion_laboral": "30ce220b",
+    "sector_profesional": "60981cbc",
+    "tipi_01": "23f6e0f0",
+    "tipi_02": "46ba33df",
+    "tipi_03": "1702b5d1",
+    "tipi_04": "656d6653",
+    "tipi_05": "332ebc2c",
+    "tipi_06": "0361607f",
+    "tipi_07": "64c7ebf5",
+    "tipi_08": "7ce0b0a0",
+    "tipi_09": "00ce457b",
+    "tipi_10": "21267a6c",
+    "ecr12_01": "2f6ed1ec",
+    "ecr12_02": "5717d19b",
+    "ecr12_03": "75a83a05",
+    "ecr12_04": "31749985",
+    "ecr12_05": "57e71133",
+    "ecr12_06": "1cce88f2",
+    "ecr12_07": "0d76fb0d",
+    "ecr12_08": "11dc8ac5",
+    "ecr12_09": "6fc7fcf6",
+    "ecr12_10": "68f4c3f0",
+    "ecr12_11": "333d1627",
+    "ecr12_12": "61f75042",
+    "modelo_relacion": "71ce453d",
+    "deseo_hijos": "179b409e",
+    "actitud_matrimonio": "62a98e8b",
+    "ritmo_relacion": "6f8bbb22",
+    "contacto_deseado": "4abd8d53",
+    "encuentros_deseados": "2a73bfd5",
+    "independencia_deseada": "7ddd0750",
+    "contacto_habitual": "796c145a",
+    "encuentros_disponibles": "4be95ea1",
+    "valor_familia": "049ed898",
+    "valor_independencia": "095f8de9",
+    "valor_aventura": "43af9141",
+    "valor_crecimiento_personal": "53ca3f09",
+    "valor_estabilidad": "23c87849",
+    "valor_salud": "3885b685",
+    "valor_situacion_economica": "7138ebc1",
+    "valor_vida_social": "506e3c37",
+    "filtro_intereses": "7bdcef48",
+    "intereses": "7c809be6",
+    "horario_vital": "4d08897b",
+    "frecuencia_ocio_nocturno": "161df980",
+    "necesidad_autonomia": "52f61a24",
+    "estilo_conflicto": "34e00dfc",
+    "preferencia_edad_min": "07513c21",
+    "preferencia_edad_max": "549d6820",
+    "distancia_maxima_km": "4fe7133f",
+    "preferencia_hijos": "31ec4979",
+    "preferencia_ocio_nocturno_pareja": "28804cc8",
+    "preferencia_mascotas": "210f6041",
+    "preferencia_rutina_pareja": "47cab0f5",
+    "preferencia_valor_familia_pareja": "6b257697",
+    "valoracion_general": "03ef7596",
+    "ras7_01": "1afdc867",
+    "ras7_02": "625c02ca",
+    "ras7_03": "57df9c9e",
+    "ras7_04": "1fe52df3",
+    "ras7_05": "6e14283f",
+    "ras7_06": "54d43220",
+    "ras7_07": "0313479d",
+    "respuesta_propia": "478d5bc0"
+  },
+  "question_id_to_variable": {
+    "2cfc7090": "participacion",
+    "79eb6627": "consentimiento",
+    "0711c304": "mayor_ahora",
+    "17df1a52": "mayor_inicio",
+    "06ab6eae": "desde_espana",
+    "0ba09510": "referencia_confirmada",
+    "5626dc06": "codigo",
+    "1a4ce0ed": "inicio_declarado",
+    "01441b04": "minimo_3m",
+    "09bfde70": "estado_declarado",
+    "2277d4ee": "fin_declarado",
+    "48b6c70d": "maximo_12m",
+    "188a76bd": "edad",
+    "03e4f019": "zona",
+    "6d9fa1df": "estudios",
+    "07d27cba": "distancia_declarada",
+    "30ce220b": "situacion_laboral",
+    "60981cbc": "sector_profesional",
+    "23f6e0f0": "tipi_01",
+    "46ba33df": "tipi_02",
+    "1702b5d1": "tipi_03",
+    "656d6653": "tipi_04",
+    "332ebc2c": "tipi_05",
+    "0361607f": "tipi_06",
+    "64c7ebf5": "tipi_07",
+    "7ce0b0a0": "tipi_08",
+    "00ce457b": "tipi_09",
+    "21267a6c": "tipi_10",
+    "2f6ed1ec": "ecr12_01",
+    "5717d19b": "ecr12_02",
+    "75a83a05": "ecr12_03",
+    "31749985": "ecr12_04",
+    "57e71133": "ecr12_05",
+    "1cce88f2": "ecr12_06",
+    "0d76fb0d": "ecr12_07",
+    "11dc8ac5": "ecr12_08",
+    "6fc7fcf6": "ecr12_09",
+    "68f4c3f0": "ecr12_10",
+    "333d1627": "ecr12_11",
+    "61f75042": "ecr12_12",
+    "71ce453d": "modelo_relacion",
+    "179b409e": "deseo_hijos",
+    "62a98e8b": "actitud_matrimonio",
+    "6f8bbb22": "ritmo_relacion",
+    "4abd8d53": "contacto_deseado",
+    "2a73bfd5": "encuentros_deseados",
+    "7ddd0750": "independencia_deseada",
+    "796c145a": "contacto_habitual",
+    "4be95ea1": "encuentros_disponibles",
+    "049ed898": "valor_familia",
+    "095f8de9": "valor_independencia",
+    "43af9141": "valor_aventura",
+    "53ca3f09": "valor_crecimiento_personal",
+    "23c87849": "valor_estabilidad",
+    "3885b685": "valor_salud",
+    "7138ebc1": "valor_situacion_economica",
+    "506e3c37": "valor_vida_social",
+    "7bdcef48": "filtro_intereses",
+    "7c809be6": "intereses",
+    "4d08897b": "horario_vital",
+    "161df980": "frecuencia_ocio_nocturno",
+    "52f61a24": "necesidad_autonomia",
+    "34e00dfc": "estilo_conflicto",
+    "07513c21": "preferencia_edad_min",
+    "549d6820": "preferencia_edad_max",
+    "4fe7133f": "distancia_maxima_km",
+    "31ec4979": "preferencia_hijos",
+    "28804cc8": "preferencia_ocio_nocturno_pareja",
+    "210f6041": "preferencia_mascotas",
+    "47cab0f5": "preferencia_rutina_pareja",
+    "6b257697": "preferencia_valor_familia_pareja",
+    "03ef7596": "valoracion_general",
+    "1afdc867": "ras7_01",
+    "625c02ca": "ras7_02",
+    "57df9c9e": "ras7_03",
+    "1fe52df3": "ras7_04",
+    "6e14283f": "ras7_05",
+    "54d43220": "ras7_06",
+    "0313479d": "ras7_07",
+    "478d5bc0": "respuesta_propia"
+  },
+  "questions": {
+    "2cfc7090": {
+      "variable": "participacion",
+      "codigo": "A01",
+      "question_id": "2cfc7090",
+      "section_id": "__FIRST__",
+      "title": "¿Quieres participar voluntariamente en este estudio?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí, quiero participar",
+          "is_other": false
+        },
+        {
+          "value": "No, prefiero salir",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "79eb6627": {
+      "variable": "consentimiento",
+      "codigo": "A02",
+      "question_id": "79eb6627",
+      "section_id": "09ec08e5",
+      "title": "Consentimiento para el tratamiento de mis datos",
+      "description": "Versión de la información: TEST-FORM-A-V1",
+      "question_type": "CHECKBOX",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "He leído la información del estudio y consiento que la Universidad de Málaga trate mis datos para la investigación tabular descrita.",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "0711c304": {
+      "variable": "mayor_ahora",
+      "codigo": "A03",
+      "question_id": "0711c304",
+      "section_id": "76017a70",
+      "title": "¿Tienes 18 años o más en este momento?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí",
+          "is_other": false
+        },
+        {
+          "value": "No",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "17df1a52": {
+      "variable": "mayor_inicio",
+      "codigo": "A04",
+      "question_id": "17df1a52",
+      "section_id": "0d2b8aec",
+      "title": "¿Tenías 18 años o más cuando comenzó esta relación?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí",
+          "is_other": false
+        },
+        {
+          "value": "No",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "06ab6eae": {
+      "variable": "desde_espana",
+      "codigo": "A05",
+      "question_id": "06ab6eae",
+      "section_id": "4b2b0417",
+      "title": "¿Estás respondiendo desde España?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí",
+          "is_other": false
+        },
+        {
+          "value": "No",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "0ba09510": {
+      "variable": "referencia_confirmada",
+      "codigo": "A06",
+      "question_id": "0ba09510",
+      "section_id": "6db29a39",
+      "title": "¿Tienes tu propio código, sabes a qué etapa de la relación se refiere y es la primera vez que respondes sobre ella?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí, puedo identificarla y es mi primera respuesta",
+          "is_other": false
+        },
+        {
+          "value": "Ya respondí o quiero corregir mi envío",
+          "is_other": false
+        },
+        {
+          "value": "Me falta el código o tengo dudas sobre la relación o la etapa",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "5626dc06": {
+      "variable": "codigo",
+      "codigo": "A07",
+      "question_id": "5626dc06",
+      "section_id": "4825c39d",
+      "title": "Código individual para esta relación (tres grupos de cuatro caracteres, separados por guiones)",
+      "description": null,
+      "question_type": "TEXT",
+      "required": true,
+      "shuffle": false,
+      "options": [],
+      "scale": null
+    },
+    "1a4ce0ed": {
+      "variable": "inicio_declarado",
+      "codigo": "A08",
+      "question_id": "1a4ce0ed",
+      "section_id": "4825c39d",
+      "title": "¿Cuándo empezó esta relación? Escribe AAAA, AAAA-MM o AAAA-MM-DD. Si no recuerdas el año, escribe NR y elige la opción de duda.",
+      "description": null,
+      "question_type": "TEXT",
+      "required": true,
+      "shuffle": false,
+      "options": [],
+      "scale": null
+    },
+    "01441b04": {
+      "variable": "minimo_3m",
+      "codigo": "A09",
+      "question_id": "01441b04",
+      "section_id": "4825c39d",
+      "title": "¿La relación duró al menos tres meses o, si sigue vigente, lleváis ya tres meses o más?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí",
+          "is_other": false
+        },
+        {
+          "value": "No",
+          "is_other": false
+        },
+        {
+          "value": "Tengo dudas o he escrito NR",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "09bfde70": {
+      "variable": "estado_declarado",
+      "codigo": "A10",
+      "question_id": "09bfde70",
+      "section_id": "411fb007",
+      "title": "¿En qué situación está hoy esa relación?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Seguimos juntos",
+          "is_other": false
+        },
+        {
+          "value": "La relación ha terminado",
+          "is_other": false
+        },
+        {
+          "value": "Tengo dudas sobre la situación o la etapa",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "2277d4ee": {
+      "variable": "fin_declarado",
+      "codigo": "A11",
+      "question_id": "2277d4ee",
+      "section_id": "134ba1d0",
+      "title": "¿Cuándo terminó esta relación? Escribe AAAA, AAAA-MM o AAAA-MM-DD. Si no recuerdas el año, escribe NR y elige la opción de duda.",
+      "description": null,
+      "question_type": "TEXT",
+      "required": true,
+      "shuffle": false,
+      "options": [],
+      "scale": null
+    },
+    "48b6c70d": {
+      "variable": "maximo_12m",
+      "codigo": "A12",
+      "question_id": "48b6c70d",
+      "section_id": "134ba1d0",
+      "title": "¿Han pasado doce meses o menos desde la ruptura hasta hoy?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí",
+          "is_other": false
+        },
+        {
+          "value": "No",
+          "is_other": false
+        },
+        {
+          "value": "Tengo dudas o he escrito NR",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "188a76bd": {
+      "variable": "edad",
+      "codigo": "A13",
+      "question_id": "188a76bd",
+      "section_id": "5cd81b0b",
+      "title": "¿Cuántos años cumplidos tenías al empezar la relación? Escribe solo el número o NR si no lo recuerdas.",
+      "description": null,
+      "question_type": "TEXT",
+      "required": false,
+      "shuffle": false,
+      "options": [],
+      "scale": null
+    },
+    "03e4f019": {
+      "variable": "zona",
+      "codigo": "A14",
+      "question_id": "03e4f019",
+      "section_id": "5cd81b0b",
+      "title": "¿En qué tipo de zona vivías?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Rural (campo o pueblo pequeño)",
+          "is_other": false
+        },
+        {
+          "value": "Urbana (ciudad)",
+          "is_other": false
+        },
+        {
+          "value": "Periurbana (zona de transición entre la ciudad y el campo)",
+          "is_other": false
+        },
+        {
+          "value": "No lo recuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "6d9fa1df": {
+      "variable": "estudios",
+      "codigo": "A15",
+      "question_id": "6d9fa1df",
+      "section_id": "5cd81b0b",
+      "title": "¿Cuál era el nivel de estudios más alto que ya habías terminado?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sin estudios terminados o con primaria incompleta",
+          "is_other": false
+        },
+        {
+          "value": "Educación primaria o equivalente",
+          "is_other": false
+        },
+        {
+          "value": "Educación Secundaria Obligatoria (ESO) o equivalente",
+          "is_other": false
+        },
+        {
+          "value": "Bachillerato, FP de grado medio o superior u otros estudios no universitarios posteriores a la ESO",
+          "is_other": false
+        },
+        {
+          "value": "Grado universitario, diplomatura, licenciatura o equivalente",
+          "is_other": false
+        },
+        {
+          "value": "Posgrado (máster o doctorado)",
+          "is_other": false
+        },
+        {
+          "value": "No lo recuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "07d27cba": {
+      "variable": "distancia_declarada",
+      "codigo": "A16",
+      "question_id": "07d27cba",
+      "section_id": "5cd81b0b",
+      "title": "¿Qué distancia aproximada había entre tu vivienda habitual y la de la otra persona?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Menos de 5 km (incluye vivir en la misma vivienda)",
+          "is_other": false
+        },
+        {
+          "value": "Desde 5 km hasta menos de 20 km",
+          "is_other": false
+        },
+        {
+          "value": "Desde 20 km hasta menos de 50 km",
+          "is_other": false
+        },
+        {
+          "value": "Desde 50 km hasta menos de 150 km",
+          "is_other": false
+        },
+        {
+          "value": "150 km o más",
+          "is_other": false
+        },
+        {
+          "value": "No lo recuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "30ce220b": {
+      "variable": "situacion_laboral",
+      "codigo": "A17",
+      "question_id": "30ce220b",
+      "section_id": "5cd81b0b",
+      "title": "¿Cuál era tu situación laboral? Si estudiabas y trabajabas, elige «Estudiaba y trabajaba».",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Trabajaba por cuenta ajena",
+          "is_other": false
+        },
+        {
+          "value": "Trabajaba por cuenta propia",
+          "is_other": false
+        },
+        {
+          "value": "Estudiaba sin trabajar",
+          "is_other": false
+        },
+        {
+          "value": "Estudiaba y trabajaba",
+          "is_other": false
+        },
+        {
+          "value": "No trabajaba y buscaba empleo",
+          "is_other": false
+        },
+        {
+          "value": "No trabajaba ni buscaba empleo",
+          "is_other": false
+        },
+        {
+          "value": "Estaba en situación de jubilación",
+          "is_other": false
+        },
+        {
+          "value": "Otra situación",
+          "is_other": false
+        },
+        {
+          "value": "No lo recuerdo",
+          "is_other": false
+        },
+        {
+          "value": "Prefiero no responder",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "60981cbc": {
+      "variable": "sector_profesional",
+      "codigo": "A18",
+      "question_id": "60981cbc",
+      "section_id": "18b471c7",
+      "title": "¿En qué sector trabajabas?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Agricultura, ganadería, pesca o explotación forestal",
+          "is_other": false
+        },
+        {
+          "value": "Industria",
+          "is_other": false
+        },
+        {
+          "value": "Construcción",
+          "is_other": false
+        },
+        {
+          "value": "Comercio, hostelería o turismo",
+          "is_other": false
+        },
+        {
+          "value": "Transporte o logística",
+          "is_other": false
+        },
+        {
+          "value": "Tecnología o telecomunicaciones",
+          "is_other": false
+        },
+        {
+          "value": "Finanzas o servicios profesionales",
+          "is_other": false
+        },
+        {
+          "value": "Educación o investigación",
+          "is_other": false
+        },
+        {
+          "value": "Sanidad o servicios sociales",
+          "is_other": false
+        },
+        {
+          "value": "Administración pública",
+          "is_other": false
+        },
+        {
+          "value": "Arte, cultura u ocio",
+          "is_other": false
+        },
+        {
+          "value": "Otros servicios",
+          "is_other": false
+        },
+        {
+          "value": "Otro sector",
+          "is_other": false
+        },
+        {
+          "value": "No lo recuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "23f6e0f0": {
+      "variable": "tipi_01",
+      "codigo": "A19",
+      "question_id": "23f6e0f0",
+      "section_id": "3261bcf7",
+      "title": "1. Extravertido/a, entusiasta.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "46ba33df": {
+      "variable": "tipi_02",
+      "codigo": "A20",
+      "question_id": "46ba33df",
+      "section_id": "3261bcf7",
+      "title": "2. Crítico/a, discutidor/a.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "1702b5d1": {
+      "variable": "tipi_03",
+      "codigo": "A21",
+      "question_id": "1702b5d1",
+      "section_id": "3261bcf7",
+      "title": "3. Fiable, auto-disciplinado/a.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "656d6653": {
+      "variable": "tipi_04",
+      "codigo": "A22",
+      "question_id": "656d6653",
+      "section_id": "3261bcf7",
+      "title": "4. Ansioso/a, fácilmente alterable.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "332ebc2c": {
+      "variable": "tipi_05",
+      "codigo": "A23",
+      "question_id": "332ebc2c",
+      "section_id": "3261bcf7",
+      "title": "5. Abierta a nuevas experiencias, complejo/a.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "0361607f": {
+      "variable": "tipi_06",
+      "codigo": "A24",
+      "question_id": "0361607f",
+      "section_id": "3261bcf7",
+      "title": "6. Reservado/a, callado/a.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "64c7ebf5": {
+      "variable": "tipi_07",
+      "codigo": "A25",
+      "question_id": "64c7ebf5",
+      "section_id": "3261bcf7",
+      "title": "7. Comprensiva, calido/a.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "7ce0b0a0": {
+      "variable": "tipi_08",
+      "codigo": "A26",
+      "question_id": "7ce0b0a0",
+      "section_id": "3261bcf7",
+      "title": "8. Desorganizado/a, descuidado/a.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "00ce457b": {
+      "variable": "tipi_09",
+      "codigo": "A27",
+      "question_id": "00ce457b",
+      "section_id": "3261bcf7",
+      "title": "9. Sereno/a, emocionalmente estable.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "21267a6c": {
+      "variable": "tipi_10",
+      "codigo": "A28",
+      "question_id": "21267a6c",
+      "section_id": "3261bcf7",
+      "title": "10. Tradicional, poco creativo/a.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "2f6ed1ec": {
+      "variable": "ecr12_01",
+      "codigo": "A29",
+      "question_id": "2f6ed1ec",
+      "section_id": "5e75097e",
+      "title": "1. Cuando mi pareja comienza a establecer mayor intimidad, me doy cuenta que tiendo a cerrarme.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "5717d19b": {
+      "variable": "ecr12_02",
+      "codigo": "A30",
+      "question_id": "5717d19b",
+      "section_id": "5e75097e",
+      "title": "2. Me preocupa que mi pareja no se interese por mí tanto como yo me intereso por ella.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "75a83a05": {
+      "variable": "ecr12_03",
+      "codigo": "A31",
+      "question_id": "75a83a05",
+      "section_id": "5e75097e",
+      "title": "3. Me preocupa bastante la posibilidad de perder a mi pareja.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "31749985": {
+      "variable": "ecr12_04",
+      "codigo": "A32",
+      "question_id": "31749985",
+      "section_id": "5e75097e",
+      "title": "4. Me siento incómodo/a abriéndome a mi pareja.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "57e71133": {
+      "variable": "ecr12_05",
+      "codigo": "A33",
+      "question_id": "57e71133",
+      "section_id": "5e75097e",
+      "title": "5. Me pongo nervioso/a cuando mi pareja logra demasiada intimidad emocional conmigo.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "1cce88f2": {
+      "variable": "ecr12_06",
+      "codigo": "A34",
+      "question_id": "1cce88f2",
+      "section_id": "5e75097e",
+      "title": "6. Intento evitar establecer demasiada intimidad con mi pareja.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "0d76fb0d": {
+      "variable": "ecr12_07",
+      "codigo": "A35",
+      "question_id": "0d76fb0d",
+      "section_id": "5e75097e",
+      "title": "7. Necesito que mi pareja me reafirme constantemente que me ama.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "11dc8ac5": {
+      "variable": "ecr12_08",
+      "codigo": "A36",
+      "question_id": "11dc8ac5",
+      "section_id": "5e75097e",
+      "title": "8. A veces siento que presiono a mi pareja para que muestre más sentimientos, más compromiso hacia nuestra relación.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "6fc7fcf6": {
+      "variable": "ecr12_09",
+      "codigo": "A37",
+      "question_id": "6fc7fcf6",
+      "section_id": "5e75097e",
+      "title": "9. Prefiero no tener demasiada intimidad emocional con mi pareja.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "68f4c3f0": {
+      "variable": "ecr12_10",
+      "codigo": "A38",
+      "question_id": "68f4c3f0",
+      "section_id": "5e75097e",
+      "title": "10. Si no logro que mi pareja muestre interés por mí, me molesto o me enojo.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "333d1627": {
+      "variable": "ecr12_11",
+      "codigo": "A39",
+      "question_id": "333d1627",
+      "section_id": "5e75097e",
+      "title": "11. Frecuentemente converso sobre mis problemas y preocupaciones con mi pareja.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "61f75042": {
+      "variable": "ecr12_12",
+      "codigo": "A40",
+      "question_id": "61f75042",
+      "section_id": "5e75097e",
+      "title": "12. Me siento frustrado/a cuando mi pareja no me hace tanto caso como a mí me gustaría.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Totalmente en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "2 · En desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "3 · Algo en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "4 · Ni de acuerdo ni en desacuerdo",
+          "is_other": false
+        },
+        {
+          "value": "5 · Algo de acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "6 · De acuerdo",
+          "is_other": false
+        },
+        {
+          "value": "7 · Totalmente de acuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "71ce453d": {
+      "variable": "modelo_relacion",
+      "codigo": "A41",
+      "question_id": "71ce453d",
+      "section_id": "42da2ea8",
+      "title": "¿Qué tipo de relación de pareja querías tener?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Monogamia (exclusividad afectiva y sexual en la pareja)",
+          "is_other": false
+        },
+        {
+          "value": "Relación abierta (acuerdo para tener relaciones sexuales con otras personas)",
+          "is_other": false
+        },
+        {
+          "value": "Poliamor (posibilidad de tener varias relaciones amorosas con el conocimiento y el acuerdo de todas las personas implicadas)",
+          "is_other": false
+        },
+        {
+          "value": "Otro tipo de relación",
+          "is_other": false
+        },
+        {
+          "value": "Aún no lo había decidido",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "179b409e": {
+      "variable": "deseo_hijos",
+      "codigo": "A42",
+      "question_id": "179b409e",
+      "section_id": "42da2ea8",
+      "title": "¿Querías tener hijos en el futuro? Si ya tenías hijos, piensa en si querías tener más.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí",
+          "is_other": false
+        },
+        {
+          "value": "No",
+          "is_other": false
+        },
+        {
+          "value": "Aún no lo había decidido",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "62a98e8b": {
+      "variable": "actitud_matrimonio",
+      "codigo": "A43",
+      "question_id": "62a98e8b",
+      "section_id": "42da2ea8",
+      "title": "En aquel momento, ¿qué pensabas sobre casarte en el futuro?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Quería casarme",
+          "is_other": false
+        },
+        {
+          "value": "No quería casarme",
+          "is_other": false
+        },
+        {
+          "value": "Me daba igual casarme o no",
+          "is_other": false
+        },
+        {
+          "value": "Aún no lo había decidido",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "6f8bbb22": {
+      "variable": "ritmo_relacion",
+      "codigo": "A44",
+      "question_id": "6f8bbb22",
+      "section_id": "043dd45c",
+      "title": "¿A qué ritmo querías que aumentara el compromiso en una relación de pareja?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Despacio",
+          "is_other": false
+        },
+        {
+          "value": "A un ritmo moderado",
+          "is_other": false
+        },
+        {
+          "value": "Rápido",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "4abd8d53": {
+      "variable": "contacto_deseado",
+      "codigo": "A45",
+      "question_id": "4abd8d53",
+      "section_id": "043dd45c",
+      "title": "¿Con qué frecuencia te habría gustado comunicarte con tu pareja por mensajes o llamadas?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Menos de una vez por semana",
+          "is_other": false
+        },
+        {
+          "value": "Una vez por semana",
+          "is_other": false
+        },
+        {
+          "value": "Varias veces por semana, sin llegar a diario",
+          "is_other": false
+        },
+        {
+          "value": "Una vez al día",
+          "is_other": false
+        },
+        {
+          "value": "Varias veces al día",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "2a73bfd5": {
+      "variable": "encuentros_deseados",
+      "codigo": "A46",
+      "question_id": "2a73bfd5",
+      "section_id": "043dd45c",
+      "title": "En una semana normal, ¿cuántos días te habría gustado ver a tu pareja en persona?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "0 días",
+          "is_other": false
+        },
+        {
+          "value": "1 día",
+          "is_other": false
+        },
+        {
+          "value": "2 días",
+          "is_other": false
+        },
+        {
+          "value": "3 días",
+          "is_other": false
+        },
+        {
+          "value": "4 días",
+          "is_other": false
+        },
+        {
+          "value": "5 días",
+          "is_other": false
+        },
+        {
+          "value": "6 días",
+          "is_other": false
+        },
+        {
+          "value": "7 días",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "7ddd0750": {
+      "variable": "independencia_deseada",
+      "codigo": "A47",
+      "question_id": "7ddd0750",
+      "section_id": "043dd45c",
+      "title": "¿Cuánta independencia querías mantener dentro de la pareja para hacer planes por tu cuenta?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Muy poca",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Intermedia",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "796c145a": {
+      "variable": "contacto_habitual",
+      "codigo": "A48",
+      "question_id": "796c145a",
+      "section_id": "043dd45c",
+      "title": "Piensa en una persona cercana con la que tenías trato habitual, como una amistad o un familiar. ¿Con qué frecuencia os comunicabais por mensajes o llamadas?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Menos de una vez por semana",
+          "is_other": false
+        },
+        {
+          "value": "Una vez por semana",
+          "is_other": false
+        },
+        {
+          "value": "Varias veces por semana, sin llegar a diario",
+          "is_other": false
+        },
+        {
+          "value": "Una vez al día",
+          "is_other": false
+        },
+        {
+          "value": "Varias veces al día",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "4be95ea1": {
+      "variable": "encuentros_disponibles",
+      "codigo": "A49",
+      "question_id": "4be95ea1",
+      "section_id": "043dd45c",
+      "title": "Con los horarios y responsabilidades que tenías entonces, ¿cuántos días a la semana podías reservar para ver a tu pareja en persona?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "0 días",
+          "is_other": false
+        },
+        {
+          "value": "1 día",
+          "is_other": false
+        },
+        {
+          "value": "2 días",
+          "is_other": false
+        },
+        {
+          "value": "3 días",
+          "is_other": false
+        },
+        {
+          "value": "4 días",
+          "is_other": false
+        },
+        {
+          "value": "5 días",
+          "is_other": false
+        },
+        {
+          "value": "6 días",
+          "is_other": false
+        },
+        {
+          "value": "7 días",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "049ed898": {
+      "variable": "valor_familia",
+      "codigo": "A50",
+      "question_id": "049ed898",
+      "section_id": "3e6da6a6",
+      "title": "¿Qué importancia tenía para ti tu familia?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "095f8de9": {
+      "variable": "valor_independencia",
+      "codigo": "A51",
+      "question_id": "095f8de9",
+      "section_id": "3e6da6a6",
+      "title": "¿Qué importancia tenía para ti tomar tus propias decisiones de forma independiente?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "43af9141": {
+      "variable": "valor_aventura",
+      "codigo": "A52",
+      "question_id": "43af9141",
+      "section_id": "3e6da6a6",
+      "title": "¿Qué importancia tenía para ti vivir aventuras?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "53ca3f09": {
+      "variable": "valor_crecimiento_personal",
+      "codigo": "A53",
+      "question_id": "53ca3f09",
+      "section_id": "3e6da6a6",
+      "title": "¿Qué importancia tenía para ti crecer como persona?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "23c87849": {
+      "variable": "valor_estabilidad",
+      "codigo": "A54",
+      "question_id": "23c87849",
+      "section_id": "3e6da6a6",
+      "title": "¿Qué importancia tenía para ti llevar una vida estable?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "3885b685": {
+      "variable": "valor_salud",
+      "codigo": "A55",
+      "question_id": "3885b685",
+      "section_id": "3e6da6a6",
+      "title": "¿Qué importancia tenía para ti cuidar tu salud?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "7138ebc1": {
+      "variable": "valor_situacion_economica",
+      "codigo": "A56",
+      "question_id": "7138ebc1",
+      "section_id": "3e6da6a6",
+      "title": "¿Qué importancia tenía para ti tener una buena situación económica?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "506e3c37": {
+      "variable": "valor_vida_social",
+      "codigo": "A57",
+      "question_id": "506e3c37",
+      "section_id": "3e6da6a6",
+      "title": "¿Qué importancia tenía para ti mantener una vida social activa?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "7bdcef48": {
+      "variable": "filtro_intereses",
+      "codigo": "A58",
+      "question_id": "7bdcef48",
+      "section_id": "5d8d5f2f",
+      "title": "¿Te interesaba alguna de las actividades o temas de la lista?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí, quiero indicar cuáles",
+          "is_other": false
+        },
+        {
+          "value": "Ninguno de la lista",
+          "is_other": false
+        },
+        {
+          "value": "No lo recuerdo",
+          "is_other": false
+        },
+        {
+          "value": "Prefiero no responder",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "7c809be6": {
+      "variable": "intereses",
+      "codigo": "A59",
+      "question_id": "7c809be6",
+      "section_id": "5d0ea0a5",
+      "title": "¿Qué actividades o temas te interesaban entonces? Marca todos los que correspondan.",
+      "description": null,
+      "question_type": "CHECKBOX",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Actividades sociales",
+          "is_other": false
+        },
+        {
+          "value": "Cine",
+          "is_other": false
+        },
+        {
+          "value": "Cultura (teatro o museos)",
+          "is_other": false
+        },
+        {
+          "value": "Deporte",
+          "is_other": false
+        },
+        {
+          "value": "Gastronomía",
+          "is_other": false
+        },
+        {
+          "value": "Lectura",
+          "is_other": false
+        },
+        {
+          "value": "Música",
+          "is_other": false
+        },
+        {
+          "value": "Naturaleza",
+          "is_other": false
+        },
+        {
+          "value": "Ocio nocturno",
+          "is_other": false
+        },
+        {
+          "value": "Tecnología",
+          "is_other": false
+        },
+        {
+          "value": "Viajes",
+          "is_other": false
+        },
+        {
+          "value": "Videojuegos",
+          "is_other": false
+        },
+        {
+          "value": "Mascotas",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "4d08897b": {
+      "variable": "horario_vital",
+      "codigo": "A60",
+      "question_id": "4d08897b",
+      "section_id": "0fcf9fb0",
+      "title": "Si podías elegir cuándo despertarte y acostarte, ¿qué horario se acercaba más a tu ritmo natural? Las horas son orientativas.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Muy matutino · Despertar de 05:00 a 06:30 y acostarse de 21:00 a 22:30",
+          "is_other": false
+        },
+        {
+          "value": "Moderadamente matutino · Despertar de 06:30 a 07:30 y acostarse de 22:30 a 23:30",
+          "is_other": false
+        },
+        {
+          "value": "Intermedio · Despertar de 07:30 a 08:30 y acostarse de 23:00 a 00:30",
+          "is_other": false
+        },
+        {
+          "value": "Moderadamente vespertino · Despertar de 08:30 a 10:00 y acostarse de 00:30 a 02:00",
+          "is_other": false
+        },
+        {
+          "value": "Muy vespertino · Despertar de 10:00 a 12:00 o más tarde y acostarse de 02:00 a 04:00 o más tarde",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "161df980": {
+      "variable": "frecuencia_ocio_nocturno",
+      "codigo": "A61",
+      "question_id": "161df980",
+      "section_id": "0fcf9fb0",
+      "title": "¿Con qué frecuencia salías de noche por ocio, por ejemplo, a bares, discotecas o fiestas?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Nunca",
+          "is_other": false
+        },
+        {
+          "value": "Menos de una vez al mes",
+          "is_other": false
+        },
+        {
+          "value": "De una a tres veces al mes",
+          "is_other": false
+        },
+        {
+          "value": "Una vez por semana",
+          "is_other": false
+        },
+        {
+          "value": "Dos o más veces por semana",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "52f61a24": {
+      "variable": "necesidad_autonomia",
+      "codigo": "A62",
+      "question_id": "52f61a24",
+      "section_id": "0fcf9fb0",
+      "title": "En tu vida diaria, ¿cuánta necesidad sentías de tomar tus propias decisiones?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Muy poca",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "34e00dfc": {
+      "variable": "estilo_conflicto",
+      "codigo": "A63",
+      "question_id": "34e00dfc",
+      "section_id": "0fcf9fb0",
+      "title": "Cuando no estabas de acuerdo con alguien cercano, ¿qué solías hacer primero? Elige la opción más habitual.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Hablar para encontrar una solución que cubriera las necesidades de ambas personas",
+          "is_other": false
+        },
+        {
+          "value": "Buscar un punto medio en el que cada persona cediera en algo",
+          "is_other": false
+        },
+        {
+          "value": "Ceder para mantener la armonía, aunque mis preferencias quedaran en segundo plano",
+          "is_other": false
+        },
+        {
+          "value": "Defender mi postura hasta que se aceptara, sin ceder",
+          "is_other": false
+        },
+        {
+          "value": "Aplazar la conversación, cambiar de tema o retirarme para evitar el desacuerdo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "07513c21": {
+      "variable": "preferencia_edad_min",
+      "codigo": "A64",
+      "question_id": "07513c21",
+      "section_id": "235e7896",
+      "title": "¿Cuál era la edad mínima que habrías aceptado en una pareja? Escribe los años cumplidos, a partir de 18. Si no fijabas un mínimo, deja la casilla en blanco.",
+      "description": null,
+      "question_type": "TEXT",
+      "required": false,
+      "shuffle": false,
+      "options": [],
+      "scale": null
+    },
+    "549d6820": {
+      "variable": "preferencia_edad_max",
+      "codigo": "A65",
+      "question_id": "549d6820",
+      "section_id": "235e7896",
+      "title": "¿Cuál era la edad máxima que habrías aceptado en una pareja? Si indicaste un mínimo, escribe una edad igual o mayor. Si no fijabas un máximo, deja la casilla en blanco.",
+      "description": null,
+      "question_type": "TEXT",
+      "required": false,
+      "shuffle": false,
+      "options": [],
+      "scale": null
+    },
+    "4fe7133f": {
+      "variable": "distancia_maxima_km",
+      "codigo": "A66",
+      "question_id": "4fe7133f",
+      "section_id": "235e7896",
+      "title": "¿Cuál era la distancia máxima que habrías aceptado entre tu vivienda y la de tu pareja al iniciar una relación? Elige el tramo en el que estaba tu límite.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Menos de 5 km",
+          "is_other": false
+        },
+        {
+          "value": "Desde 5 km hasta menos de 20 km",
+          "is_other": false
+        },
+        {
+          "value": "Desde 20 km hasta menos de 50 km",
+          "is_other": false
+        },
+        {
+          "value": "Desde 50 km hasta menos de 150 km",
+          "is_other": false
+        },
+        {
+          "value": "150 km o más",
+          "is_other": false
+        },
+        {
+          "value": "No tenía un límite de distancia",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "31ec4979": {
+      "variable": "preferencia_hijos",
+      "codigo": "A67",
+      "question_id": "31ec4979",
+      "section_id": "235e7896",
+      "title": "¿Qué posturas sobre tener hijos en el futuro habrías aceptado en una pareja? Si esa persona ya tenía hijos, piensa en si quería tener más. Marca todas las que hubieras aceptado.",
+      "description": null,
+      "question_type": "CHECKBOX",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Quería tener hijos",
+          "is_other": false
+        },
+        {
+          "value": "No quería tener hijos",
+          "is_other": false
+        },
+        {
+          "value": "Aún no lo había decidido",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "28804cc8": {
+      "variable": "preferencia_ocio_nocturno_pareja",
+      "codigo": "A68",
+      "question_id": "28804cc8",
+      "section_id": "235e7896",
+      "title": "¿Con qué frecuencia preferías que tu pareja saliera de noche por ocio, por ejemplo, a bares, discotecas o fiestas?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Nunca",
+          "is_other": false
+        },
+        {
+          "value": "Menos de una vez al mes",
+          "is_other": false
+        },
+        {
+          "value": "De una a tres veces al mes",
+          "is_other": false
+        },
+        {
+          "value": "Una vez por semana",
+          "is_other": false
+        },
+        {
+          "value": "Dos o más veces por semana",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "210f6041": {
+      "variable": "preferencia_mascotas",
+      "codigo": "A69",
+      "question_id": "210f6041",
+      "section_id": "235e7896",
+      "title": "Al imaginar una vida en pareja, ¿querías convivir con mascotas?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Quería convivir con mascotas",
+          "is_other": false
+        },
+        {
+          "value": "No quería convivir con mascotas",
+          "is_other": false
+        },
+        {
+          "value": "Me daba igual convivir con mascotas o no",
+          "is_other": false
+        },
+        {
+          "value": "Aún no lo había decidido",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "47cab0f5": {
+      "variable": "preferencia_rutina_pareja",
+      "codigo": "A70",
+      "question_id": "47cab0f5",
+      "section_id": "235e7896",
+      "title": "¿Qué horario natural preferías que tuviera tu pareja? Elige el que más se acerque a tu preferencia de entonces. Las horas son orientativas.",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Muy matutino · Despertar de 05:00 a 06:30 y acostarse de 21:00 a 22:30",
+          "is_other": false
+        },
+        {
+          "value": "Moderadamente matutino · Despertar de 06:30 a 07:30 y acostarse de 22:30 a 23:30",
+          "is_other": false
+        },
+        {
+          "value": "Intermedio · Despertar de 07:30 a 08:30 y acostarse de 23:00 a 00:30",
+          "is_other": false
+        },
+        {
+          "value": "Moderadamente vespertino · Despertar de 08:30 a 10:00 y acostarse de 00:30 a 02:00",
+          "is_other": false
+        },
+        {
+          "value": "Muy vespertino · Despertar de 10:00 a 12:00 o más tarde y acostarse de 02:00 a 04:00 o más tarde",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "6b257697": {
+      "variable": "preferencia_valor_familia_pareja",
+      "codigo": "A71",
+      "question_id": "6b257697",
+      "section_id": "235e7896",
+      "title": "¿Cuánta importancia te parecía aceptable que tu pareja diera a su propia familia? Marca todos los niveles que hubieras aceptado.",
+      "description": null,
+      "question_type": "CHECKBOX",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Ninguna",
+          "is_other": false
+        },
+        {
+          "value": "2 · Poca",
+          "is_other": false
+        },
+        {
+          "value": "3 · Moderada",
+          "is_other": false
+        },
+        {
+          "value": "4 · Bastante",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucha",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "03ef7596": {
+      "variable": "valoracion_general",
+      "codigo": "A72",
+      "question_id": "03ef7596",
+      "section_id": "7cc96aad",
+      "title": "¿Puedes valorar esta relación en su conjunto?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí, puedo valorarla en su conjunto",
+          "is_other": false
+        },
+        {
+          "value": "Tengo dudas sobre qué relación debo valorar",
+          "is_other": false
+        },
+        {
+          "value": "No la recuerdo lo suficiente para valorarla",
+          "is_other": false
+        },
+        {
+          "value": "Prefiero no valorar la relación",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "1afdc867": {
+      "variable": "ras7_01",
+      "codigo": "A73",
+      "question_id": "1afdc867",
+      "section_id": "1c19aa2e",
+      "title": "¿Qué tanto atiende/atendía tu pareja tus necesidades?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Mal",
+          "is_other": false
+        },
+        {
+          "value": "2",
+          "is_other": false
+        },
+        {
+          "value": "3 · Término medio",
+          "is_other": false
+        },
+        {
+          "value": "4",
+          "is_other": false
+        },
+        {
+          "value": "5 · Extremadamente bien",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "625c02ca": {
+      "variable": "ras7_02",
+      "codigo": "A74",
+      "question_id": "625c02ca",
+      "section_id": "1c19aa2e",
+      "title": "En general, ¿cómo de satisfecho/a te sientes/sentías con vuestra relación?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Insatisfecho/a",
+          "is_other": false
+        },
+        {
+          "value": "2",
+          "is_other": false
+        },
+        {
+          "value": "3 · Término medio",
+          "is_other": false
+        },
+        {
+          "value": "4",
+          "is_other": false
+        },
+        {
+          "value": "5 · Muy satisfecho/a",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "57df9c9e": {
+      "variable": "ras7_03",
+      "codigo": "A75",
+      "question_id": "57df9c9e",
+      "section_id": "1c19aa2e",
+      "title": "¿Qué tan buena es/era vuestra relación comparada con las demás?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Mal",
+          "is_other": false
+        },
+        {
+          "value": "2",
+          "is_other": false
+        },
+        {
+          "value": "3 · Término medio",
+          "is_other": false
+        },
+        {
+          "value": "4",
+          "is_other": false
+        },
+        {
+          "value": "5 · Excelente",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "1fe52df3": {
+      "variable": "ras7_04",
+      "codigo": "A76",
+      "question_id": "1fe52df3",
+      "section_id": "1c19aa2e",
+      "title": "¿Con qué frecuencia deseas/deseabas no haber empezado vuestra relación?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Nunca",
+          "is_other": false
+        },
+        {
+          "value": "2",
+          "is_other": false
+        },
+        {
+          "value": "3 · Con frecuencia",
+          "is_other": false
+        },
+        {
+          "value": "4",
+          "is_other": false
+        },
+        {
+          "value": "5 · Muy frecuentemente",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "6e14283f": {
+      "variable": "ras7_05",
+      "codigo": "A77",
+      "question_id": "6e14283f",
+      "section_id": "1c19aa2e",
+      "title": "¿Hasta qué punto vuestra relación cumple/cumplía tus expectativas?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · En absoluto",
+          "is_other": false
+        },
+        {
+          "value": "2",
+          "is_other": false
+        },
+        {
+          "value": "3 · Término medio",
+          "is_other": false
+        },
+        {
+          "value": "4",
+          "is_other": false
+        },
+        {
+          "value": "5 · Totalmente",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "54d43220": {
+      "variable": "ras7_06",
+      "codigo": "A78",
+      "question_id": "54d43220",
+      "section_id": "1c19aa2e",
+      "title": "¿Cuánto amas/amabas a tu pareja?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Muy poco",
+          "is_other": false
+        },
+        {
+          "value": "2",
+          "is_other": false
+        },
+        {
+          "value": "3 · Término medio",
+          "is_other": false
+        },
+        {
+          "value": "4",
+          "is_other": false
+        },
+        {
+          "value": "5 · Mucho",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "0313479d": {
+      "variable": "ras7_07",
+      "codigo": "A79",
+      "question_id": "0313479d",
+      "section_id": "1c19aa2e",
+      "title": "¿Cuántos problemas hay/había en vuestra relación?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": false,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "1 · Muy pocos",
+          "is_other": false
+        },
+        {
+          "value": "2",
+          "is_other": false
+        },
+        {
+          "value": "3 · Lo normal",
+          "is_other": false
+        },
+        {
+          "value": "4",
+          "is_other": false
+        },
+        {
+          "value": "5 · Muchos",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    },
+    "478d5bc0": {
+      "variable": "respuesta_propia",
+      "codigo": "A80",
+      "question_id": "478d5bc0",
+      "section_id": "180ef625",
+      "title": "¿Has respondido personalmente y por separado, sin acordar tus respuestas con tu pareja o expareja?",
+      "description": null,
+      "question_type": "RADIO",
+      "required": true,
+      "shuffle": false,
+      "options": [
+        {
+          "value": "Sí, he respondido de forma individual",
+          "is_other": false
+        },
+        {
+          "value": "No, no he respondido de forma individual",
+          "is_other": false
+        },
+        {
+          "value": "Tengo dudas o necesito corregir algo",
+          "is_other": false
+        }
+      ],
+      "scale": null
+    }
+  },
+  "sections": [
+    {
+      "index": 1,
+      "section_id": "__FIRST__",
+      "title": "Estudio sobre relaciones de pareja",
+      "question_ids": [
+        "2cfc7090"
+      ]
+    },
+    {
+      "index": 2,
+      "section_id": "09ec08e5",
+      "title": "Tu consentimiento",
+      "question_ids": [
+        "79eb6627"
+      ]
+    },
+    {
+      "index": 3,
+      "section_id": "76017a70",
+      "title": "Tu edad actual",
+      "question_ids": [
+        "0711c304"
+      ]
+    },
+    {
+      "index": 4,
+      "section_id": "0d2b8aec",
+      "title": "Tu edad al inicio",
+      "question_ids": [
+        "17df1a52"
+      ]
+    },
+    {
+      "index": 5,
+      "section_id": "4b2b0417",
+      "title": "Lugar de participación",
+      "question_ids": [
+        "06ab6eae"
+      ]
+    },
+    {
+      "index": 6,
+      "section_id": "6db29a39",
+      "title": "Tu participación",
+      "question_ids": [
+        "0ba09510"
+      ]
+    },
+    {
+      "index": 7,
+      "section_id": "4825c39d",
+      "title": "Tu código y el inicio de la relación",
+      "question_ids": [
+        "5626dc06",
+        "1a4ce0ed",
+        "01441b04"
+      ]
+    },
+    {
+      "index": 8,
+      "section_id": "411fb007",
+      "title": "Situación de la relación",
+      "question_ids": [
+        "09bfde70"
+      ]
+    },
+    {
+      "index": 9,
+      "section_id": "134ba1d0",
+      "title": "Cuándo terminó la relación",
+      "question_ids": [
+        "2277d4ee",
+        "48b6c70d"
+      ]
+    },
+    {
+      "index": 10,
+      "section_id": "4056d5ea",
+      "title": "Justo antes de empezar la relación",
+      "question_ids": []
+    },
+    {
+      "index": 11,
+      "section_id": "5cd81b0b",
+      "title": "Tu situación antes de empezar la relación",
+      "question_ids": [
+        "188a76bd",
+        "03e4f019",
+        "6d9fa1df",
+        "07d27cba",
+        "30ce220b"
+      ]
+    },
+    {
+      "index": 12,
+      "section_id": "18b471c7",
+      "title": "Tu trabajo en aquel momento",
+      "question_ids": [
+        "60981cbc"
+      ]
+    },
+    {
+      "index": 13,
+      "section_id": "3261bcf7",
+      "title": "¿Cómo eras antes de empezar esta relación?",
+      "question_ids": [
+        "23f6e0f0",
+        "46ba33df",
+        "1702b5d1",
+        "656d6653",
+        "332ebc2c",
+        "0361607f",
+        "64c7ebf5",
+        "7ce0b0a0",
+        "00ce457b",
+        "21267a6c"
+      ]
+    },
+    {
+      "index": 14,
+      "section_id": "5e75097e",
+      "title": "¿Cómo te sentías en tus relaciones de pareja anteriores?",
+      "question_ids": [
+        "2f6ed1ec",
+        "5717d19b",
+        "75a83a05",
+        "31749985",
+        "57e71133",
+        "1cce88f2",
+        "0d76fb0d",
+        "11dc8ac5",
+        "6fc7fcf6",
+        "68f4c3f0",
+        "333d1627",
+        "61f75042"
+      ]
+    },
+    {
+      "index": 15,
+      "section_id": "42da2ea8",
+      "title": "¿Qué querías para tu futuro?",
+      "question_ids": [
+        "71ce453d",
+        "179b409e",
+        "62a98e8b"
+      ]
+    },
+    {
+      "index": 16,
+      "section_id": "043dd45c",
+      "title": "Tiempo en pareja y espacio personal",
+      "question_ids": [
+        "6f8bbb22",
+        "4abd8d53",
+        "2a73bfd5",
+        "7ddd0750",
+        "796c145a",
+        "4be95ea1"
+      ]
+    },
+    {
+      "index": 17,
+      "section_id": "3e6da6a6",
+      "title": "¿Qué era importante para ti?",
+      "question_ids": [
+        "049ed898",
+        "095f8de9",
+        "43af9141",
+        "53ca3f09",
+        "23c87849",
+        "3885b685",
+        "7138ebc1",
+        "506e3c37"
+      ]
+    },
+    {
+      "index": 18,
+      "section_id": "5d8d5f2f",
+      "title": "Tus intereses antes de la relación",
+      "question_ids": [
+        "7bdcef48"
+      ]
+    },
+    {
+      "index": 19,
+      "section_id": "5d0ea0a5",
+      "title": "Tus intereses antes de la relación",
+      "question_ids": [
+        "7c809be6"
+      ]
+    },
+    {
+      "index": 20,
+      "section_id": "0fcf9fb0",
+      "title": "Hábitos y desacuerdos",
+      "question_ids": [
+        "4d08897b",
+        "161df980",
+        "52f61a24",
+        "34e00dfc"
+      ]
+    },
+    {
+      "index": 21,
+      "section_id": "235e7896",
+      "title": "Qué buscabas en una pareja",
+      "question_ids": [
+        "07513c21",
+        "549d6820",
+        "4fe7133f",
+        "31ec4979",
+        "28804cc8",
+        "210f6041",
+        "47cab0f5",
+        "6b257697"
+      ]
+    },
+    {
+      "index": 22,
+      "section_id": "7cc96aad",
+      "title": "La relación en su conjunto",
+      "question_ids": [
+        "03ef7596"
+      ]
+    },
+    {
+      "index": 23,
+      "section_id": "1c19aa2e",
+      "title": "Tu satisfacción general con la relación",
+      "question_ids": [
+        "1afdc867",
+        "625c02ca",
+        "57df9c9e",
+        "1fe52df3",
+        "6e14283f",
+        "54d43220",
+        "0313479d"
+      ]
+    },
+    {
+      "index": 24,
+      "section_id": "180ef625",
+      "title": "Revisión de tu participación",
+      "question_ids": [
+        "478d5bc0"
+      ]
+    },
+    {
+      "index": 25,
+      "section_id": "2ecb6cac",
+      "title": "Gracias por participar",
+      "question_ids": []
+    },
+    {
+      "index": 26,
+      "section_id": "0e657165",
+      "title": "Consulta con el equipo",
+      "question_ids": []
+    },
+    {
+      "index": 27,
+      "section_id": "5633c129",
+      "title": "Salida",
+      "question_ids": []
+    }
+  ],
+  "conditional_jumps": {
+    "2cfc7090": {
+      "Sí, quiero participar": {
+        "go_to_section_id": "09ec08e5",
+        "go_to_action": null
+      },
+      "No, prefiero salir": {
+        "go_to_section_id": "5633c129",
+        "go_to_action": null
+      }
+    },
+    "0711c304": {
+      "Sí": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "No": {
+        "go_to_section_id": "5633c129",
+        "go_to_action": null
+      }
+    },
+    "17df1a52": {
+      "Sí": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "No": {
+        "go_to_section_id": "5633c129",
+        "go_to_action": null
+      }
+    },
+    "06ab6eae": {
+      "Sí": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "No": {
+        "go_to_section_id": "5633c129",
+        "go_to_action": null
+      }
+    },
+    "0ba09510": {
+      "Sí, puedo identificarla y es mi primera respuesta": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "Ya respondí o quiero corregir mi envío": {
+        "go_to_section_id": "0e657165",
+        "go_to_action": null
+      },
+      "Me falta el código o tengo dudas sobre la relación o la etapa": {
+        "go_to_section_id": "0e657165",
+        "go_to_action": null
+      }
+    },
+    "01441b04": {
+      "Sí": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "No": {
+        "go_to_section_id": "5633c129",
+        "go_to_action": null
+      },
+      "Tengo dudas o he escrito NR": {
+        "go_to_section_id": "0e657165",
+        "go_to_action": null
+      }
+    },
+    "09bfde70": {
+      "Seguimos juntos": {
+        "go_to_section_id": "4056d5ea",
+        "go_to_action": null
+      },
+      "La relación ha terminado": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "Tengo dudas sobre la situación o la etapa": {
+        "go_to_section_id": "0e657165",
+        "go_to_action": null
+      }
+    },
+    "48b6c70d": {
+      "Sí": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "No": {
+        "go_to_section_id": "5633c129",
+        "go_to_action": null
+      },
+      "Tengo dudas o he escrito NR": {
+        "go_to_section_id": "0e657165",
+        "go_to_action": null
+      }
+    },
+    "30ce220b": {
+      "Trabajaba por cuenta ajena": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "Trabajaba por cuenta propia": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "Estudiaba sin trabajar": {
+        "go_to_section_id": "3261bcf7",
+        "go_to_action": null
+      },
+      "Estudiaba y trabajaba": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "No trabajaba y buscaba empleo": {
+        "go_to_section_id": "3261bcf7",
+        "go_to_action": null
+      },
+      "No trabajaba ni buscaba empleo": {
+        "go_to_section_id": "3261bcf7",
+        "go_to_action": null
+      },
+      "Estaba en situación de jubilación": {
+        "go_to_section_id": "3261bcf7",
+        "go_to_action": null
+      },
+      "Otra situación": {
+        "go_to_section_id": "3261bcf7",
+        "go_to_action": null
+      },
+      "No lo recuerdo": {
+        "go_to_section_id": "3261bcf7",
+        "go_to_action": null
+      },
+      "Prefiero no responder": {
+        "go_to_section_id": "3261bcf7",
+        "go_to_action": null
+      }
+    },
+    "7bdcef48": {
+      "Sí, quiero indicar cuáles": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "Ninguno de la lista": {
+        "go_to_section_id": "0fcf9fb0",
+        "go_to_action": null
+      },
+      "No lo recuerdo": {
+        "go_to_section_id": "0fcf9fb0",
+        "go_to_action": null
+      },
+      "Prefiero no responder": {
+        "go_to_section_id": "0fcf9fb0",
+        "go_to_action": null
+      }
+    },
+    "03ef7596": {
+      "Sí, puedo valorarla en su conjunto": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "Tengo dudas sobre qué relación debo valorar": {
+        "go_to_section_id": "0e657165",
+        "go_to_action": null
+      },
+      "No la recuerdo lo suficiente para valorarla": {
+        "go_to_section_id": "180ef625",
+        "go_to_action": null
+      },
+      "Prefiero no valorar la relación": {
+        "go_to_section_id": "180ef625",
+        "go_to_action": null
+      }
+    },
+    "478d5bc0": {
+      "Sí, he respondido de forma individual": {
+        "go_to_section_id": null,
+        "go_to_action": "NEXT_SECTION"
+      },
+      "No, no he respondido de forma individual": {
+        "go_to_section_id": "0e657165",
+        "go_to_action": null
+      },
+      "Tengo dudas o necesito corregir algo": {
+        "go_to_section_id": "0e657165",
+        "go_to_action": null
+      }
+    }
+  },
+  "normalized_spec_sha256": "d65f70fc812a9e992b88055e417e3d86a125098fa97c3c4385f3290dfdccf31b",
+  "revision": {
+    "fecha_congelacion": "2026-12-28T23:32:14Z",
+    "estado": "CONGELADO_TEST",
+    "revisado_por": "Equipo TFG",
+    "evidencia_revision": "Captura autenticada P2.04 sobre Formulario A TEST API tras corregir A44"
+  }
+}

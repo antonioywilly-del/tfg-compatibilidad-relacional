@@ -2,7 +2,7 @@
 
 **Corte vigente: 28-12-2026 (`DEC-054`–`DEC-073`).** **Recepción pausada (`0` participantes reales).** El formulario está construido y verificado técnicamente con pareja ficticia en [PILOT_QA_20261219.md](PILOT_QA_20261219.md), y su **redacción variada vigente es la principal (`DEC-071`)**, pero **no está autorizado para abrir recogida** hasta cerrar los hallazgos de apertura y el trámite ético UMA ([ETHICS.md](../05_etica_y_privacidad/ETHICS.md)).
 
-- [Original UMA (pausado)](https://docs.google.com/forms/d/1AycldWc0ZhjHdbUWk-BX1_EWFPtH16c3S-lfAryEfQ0/edit) · [Mapa detallado de secciones](GOOGLE_FORM_PILOT_STRUCTURE.md) · [Esquema CSV de 81 columnas](esquemas_piloto/PILOT_CSV_20261219.json)
+- [Original UMA (pausado)](https://docs.google.com/forms/d/1AycldWc0ZhjHdbUWk-BX1_EWFPtH16c3S-lfAryEfQ0/edit) · **[Especificación versionada P2.01 (`FORM-A-P2.01-v1.1`)](FORMULARIO_A_ESPECIFICACION_V1.md)** · **[Checklist dos formularios P2.02](P2_02_FORMULARIOS_SEPARADOS_CHECKLIST.md)** · **[Manifiesto congelado P2.03](P2_03_MANIFIESTO_CONGELADO.md)** · **[Acceso OAuth y cliente API P2.04/P2.05](P2_04_P2_05_GOOGLE_FORMS_API_TEST.md)** · [Especificación estructurada JSON](esquemas_piloto/FORMULARIO_A_SPEC_V1.json) · [Mapa detallado de secciones](GOOGLE_FORM_PILOT_STRUCTURE.md) · [Esquema CSV de 81 columnas](esquemas_piloto/PILOT_CSV_20261219.json)
 
 ---
 

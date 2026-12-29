@@ -152,11 +152,12 @@ def _multiple(value: str, mapping: Mapping[str, object], field_name: str) -> lis
 
 
 def _parse_age(value: str, field_name: str) -> int | None:
-    if not value:
+    cleaned = value.strip()
+    if not cleaned:
         return None
-    if not re.fullmatch(r"[1-9][0-9]{1,2}", value) or int(value) < 18:
+    if not re.fullmatch(r"[1-9][0-9]{1,2}", cleaned) or not (18 <= int(cleaned) <= 120):
         raise ValueError(f"Edad inválida en {field_name}: {value!r}")
-    return int(value)
+    return int(cleaned)
 
 
 def _parse_timestamp(raw: str) -> datetime:
@@ -194,8 +195,9 @@ def parse_t0_row(
     compute_scores: bool = True,
 ) -> tuple[dict[str, object], str]:
     """Transforma los campos T0 de una fila CSV en el diccionario de t0_persona."""
+    edad_raw = row["edad"].strip()
     out: dict[str, object] = {
-        "edad": None if row["edad"] == "NR" else _parse_age(row["edad"], "edad")
+        "edad": None if edad_raw == "NR" else _parse_age(edad_raw, "edad")
     }
     if not row["situacion_laboral"]:
         raise ValueError("Falta filtro situacion_laboral.")
@@ -310,7 +312,7 @@ def ingest_forms_rows(
         if row["referencia_confirmada"] != "Sí, puedo identificarla y es mi primera respuesta":
             raise ValueError(f"Fila {idx}: referencia S03 no confirmada.")
 
-        code = row["codigo"]
+        code = row["codigo"].strip()
         if code in used_codes:
             raise ValueError(f"Fila {idx}: código de invitación repetido en el lote.")
         person_id, rel_id, role_hm = resolve_invitation(code, registry)
@@ -318,6 +320,8 @@ def ingest_forms_rows(
 
         dt = _parse_timestamp(row["fecha_respuesta"])
         dia_local = dt.date().isoformat()
+        inicio_decl = row["inicio_declarado"].strip()
+        fin_decl = row["fin_declarado"].strip()
         state = _opt(
             row["estado_declarado"],
             {"Seguimos juntos": "vigente", "La relación ha terminado": "finalizada"},
@@ -334,7 +338,7 @@ def ingest_forms_rows(
         required_flags = ["mayor_ahora", "mayor_inicio", "desde_espana", "minimo_3m"]
         if state == "finalizada":
             required_flags.append("maximo_12m")
-        elif row["fin_declarado"] or controls["maximo_12m"] is not None:
+        elif fin_decl or controls["maximo_12m"] is not None:
             raise ValueError(f"Fila {idx}: relación vigente con fecha de ruptura o filtro maximo_12m.")
         if any(controls[f] is not True for f in required_flags):
             raise ValueError(f"Fila {idx}: criterio de inclusión/cribado incumplido.")
@@ -342,8 +346,8 @@ def ingest_forms_rows(
         temp_check = evaluate_individual_temporal(
             {
                 "state": state,
-                "start": row["inicio_declarado"],
-                "end": row["fin_declarado"] or None,
+                "start": inicio_decl,
+                "end": fin_decl or None,
                 "response": dia_local,
             }
         )
@@ -365,8 +369,8 @@ def ingest_forms_rows(
                 "fecha_respuesta": dt.isoformat(),
                 "dia_local": dia_local,
                 "estado_declarado": state,
-                "inicio_declarado": row["inicio_declarado"],
-                "fin_declarado": row["fin_declarado"] or None,
+                "inicio_declarado": inicio_decl,
+                "fin_declarado": fin_decl or None,
                 "inicio_precision": temp_check["start"]["precision"],
                 "fin_precision": temp_check["endpoint"]["precision"] if state == "finalizada" else None,
                 "distancia_declarada": dist_tramo,

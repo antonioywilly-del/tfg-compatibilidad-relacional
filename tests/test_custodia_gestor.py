@@ -326,7 +326,7 @@ def test_referencia_externa_e3_a_traves_de_servicios_y_bloqueo_copia_sin_informe
         with (dir_exp1 / "matriz" / "X.csv").open(encoding="utf-8", newline="") as f:
             filas_x = list(csv.DictReader(f))
         assert len(filas_x) == 11
-        assert tuple(filas_x[0].keys()) == mx.X_COLUMNAS and len(filas_x[0]) == 46
+        assert tuple(filas_x[0].keys()) == mx.X_COLUMNAS and len(filas_x[0]) == 49
         assert exp1["resumen_control"]["objetivo"] == "M05_025"
         assert exp1["resumen_control"]["referencia"] == "M01"
         assert exp1["resumen_control"]["q_sem"] is None
@@ -732,7 +732,7 @@ def test_menu_subproceso_real_y_cli_demo(tmp_path):
     export_dir = Path(datos["exportacion"])
     with (export_dir / "matriz" / "X.csv").open(encoding="utf-8", newline="") as f:
         filas_x = list(csv.DictReader(f))
-    assert tuple(filas_x[0].keys()) == mx.X_COLUMNAS and len(filas_x[0]) == 46
+    assert tuple(filas_x[0].keys()) == mx.X_COLUMNAS and len(filas_x[0]) == 49
     mx.auditar_columnas(tuple(filas_x[0].keys()))
     linaje = json.loads((export_dir / "control" / "linaje.json").read_text(encoding="utf-8"))
     assert set(linaje.keys()) == set(mx.X_COLUMNAS)

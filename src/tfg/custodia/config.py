@@ -7,8 +7,11 @@ import os
 from pathlib import Path
 import re
 import secrets
+import time
 from typing import Any
+from urllib.parse import urlparse
 
+from tfg.data import forms_hm, forms_manifest
 from .store import ErrorCustodia, _ROOT, _exigir, _ruta
 
 ENTORNO_TEST = "TEST"
@@ -16,10 +19,13 @@ CONTRATO_VERSION = "0.2.0-hm-draft / custodia-v1-TEST"
 ZONAS_HORARIAS_VALIDAS = ("UTC", "Europe/Madrid", "Atlantic/Canary")
 _AVISO_TEST_RE = re.compile(r"TEST-[A-Za-z0-9._-]{1,40}")
 _HEX64_RE = re.compile(r"[a-fA-F0-9]{64}")
+PREFIJO_LOTE_TMP_GOOGLE = "google_sync_tmp_"
+MAX_RETENCION_LOTE_HORAS = 168
 _CLAVES_PROHIBIDAS = frozenset({
     "clave", "clave_hex", "hmac", "hmac_hex", "secret", "secreto",
     "token", "oauth", "credentials", "credenciales", "password", "contrasena",
     "api_key", "private_key", "refresh_token", "access_token",
+    "client_secret", "oauth_token",
 })
 _CAMPOS_CONFIG = frozenset({
     "entorno",
@@ -34,6 +40,12 @@ _CAMPOS_CONFIG = frozenset({
     "zona_horaria",
     "version_aviso_defecto",
     "descripcion",
+    "google_form_id",
+    "google_form_url",
+    "google_ruta_credenciales",
+    "google_ruta_token",
+    "google_ruta_manifiesto",
+    "google_retencion_lote_horas",
 })
 
 
@@ -207,6 +219,75 @@ def validar_version_aviso_test(version: Any) -> str:
     return version
 
 
+def validar_ruta_manifiesto_segura(valor: str | Path) -> Path:
+    """Valida la ruta absoluta de un manifiesto JSON congelado (en configs/ o externa, nunca OneDrive)."""
+    try:
+        p = Path(valor)
+    except (TypeError, ValueError):
+        raise ErrorCustodia("Ruta de manifiesto no válida") from None
+    _exigir(p.is_absolute(), "La ruta del manifiesto debe ser absoluta")
+    _exigir(not str(p).startswith(("//", "\\\\")), "No se permiten rutas de red UNC para el manifiesto")
+    _exigir(not p.is_symlink() and not p.is_junction(), "No se permiten enlaces simbólicos ni uniones")
+    for ancestro in (p, *p.parents):
+        if ancestro.exists():
+            _exigir(
+                not ancestro.is_symlink() and not ancestro.is_junction(),
+                "No se permiten rutas de manifiesto a través de enlaces simbólicos o uniones",
+            )
+    try:
+        resuelta = p.resolve()
+    except OSError:
+        raise ErrorCustodia("No se pudo resolver la ruta del manifiesto") from None
+    for q in (p, resuelta):
+        _exigir(
+            not any(s.casefold().startswith("onedrive") for s in q.parts),
+            "No se permiten rutas de manifiesto bajo OneDrive",
+        )
+        for env in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial"):
+            base = os.environ.get(env)
+            if base:
+                _exigir(
+                    not q.is_relative_to(Path(base).resolve()),
+                    "No se permiten rutas de manifiesto dentro de OneDrive",
+                )
+    _exigir(resuelta.suffix.casefold() == ".json", "El manifiesto debe tener extensión .json")
+    if resuelta.exists():
+        _exigir(not resuelta.is_dir(), "La ruta del manifiesto apunta a un directorio")
+    return resuelta
+
+
+def validar_url_google_forms_sin_codigo(url: Any) -> str:
+    """Valida una URL de respuesta de Google Forms sin parámetros prefill ni códigos incrustados."""
+    _exigir(isinstance(url, str) and bool(url.strip()), "URL de Google Forms vacía o inválida")
+    limpia = url.strip()
+    parsed = urlparse(limpia)
+    _exigir(
+        parsed.scheme == "https"
+        and parsed.netloc == "docs.google.com"
+        and parsed.path.startswith("/forms/"),
+        "La URL del formulario debe pertenecer a https://docs.google.com/forms/...",
+    )
+    query_cf = (parsed.query or "").casefold()
+    frag_cf = (parsed.fragment or "").casefold()
+    _exigir(
+        "entry." not in query_cf and "entry." not in frag_cf,
+        "No se permite incrustar parámetros de prerrelleno (entry.*) en la URL del formulario",
+    )
+    _exigir(
+        forms_hm.INVITATION_CODE_RE.search(limpia) is None,
+        "No se permite incrustar códigos de invitación en la URL del formulario",
+    )
+    return limpia
+
+
+def validar_retencion_lote_horas(horas: Any) -> int:
+    _exigir(
+        isinstance(horas, int) and not isinstance(horas, bool) and 0 <= horas <= MAX_RETENCION_LOTE_HORAS,
+        f"google_retencion_lote_horas debe ser un entero entre 0 y {MAX_RETENCION_LOTE_HORAS}",
+    )
+    return int(horas)
+
+
 def _verificar_sin_secretos_en_dict(datos: dict[str, Any]) -> None:
     for k, v in datos.items():
         if not isinstance(k, str):
@@ -214,6 +295,15 @@ def _verificar_sin_secretos_en_dict(datos: dict[str, Any]) -> None:
         if k.startswith("_"):
             continue
         k_norm = k.strip().casefold()
+        if k_norm == "google_ruta_token":
+            if v is not None:
+                _exigir(
+                    isinstance(v, str)
+                    and Path(v).is_absolute()
+                    and Path(v).suffix.casefold() == ".json",
+                    "google_ruta_token debe ser únicamente la ruta externa a un archivo .json, nunca un token incrustado",
+                )
+            continue
         if k_norm in _CLAVES_PROHIBIDAS or any(
             palabra in k_norm for palabra in ("secret", "password", "token", "oauth", "hmac")
         ):
@@ -244,6 +334,12 @@ class ConfigCustodia:
     zona_horaria: str = "UTC"
     version_aviso_defecto: str = "TEST-1"
     descripcion: str = "Custodia operativa local TEST (datos ficticios)"
+    google_form_id: str | None = None
+    google_form_url: str | None = None
+    google_ruta_credenciales: Path | None = None
+    google_ruta_token: Path | None = None
+    google_ruta_manifiesto: Path | None = None
+    google_retencion_lote_horas: int = 24
 
     def __post_init__(self) -> None:
         validar_entorno_test(self.entorno)
@@ -254,6 +350,22 @@ class ConfigCustodia:
             "Zona horaria no admitida (use UTC, Europe/Madrid o Atlantic/Canary)",
         )
         validar_version_aviso_test(self.version_aviso_defecto)
+        retencion = validar_retencion_lote_horas(self.google_retencion_lote_horas)
+
+        google_form_id = None
+        if self.google_form_id is not None and str(self.google_form_id).strip():
+            fid = str(self.google_form_id).strip()
+            try:
+                forms_manifest.validar_form_id_test(fid)
+            except ValueError as err:
+                raise ErrorCustodia(str(err)) from None
+            google_form_id = fid
+
+        google_form_url = (
+            validar_url_google_forms_sin_codigo(self.google_form_url)
+            if self.google_form_url is not None and str(self.google_form_url).strip()
+            else None
+        )
 
         base = validar_ruta_externa_segura(self.base, es_directorio=False)
         diario = validar_ruta_externa_segura(self.diario, es_directorio=False)
@@ -264,6 +376,25 @@ class ConfigCustodia:
         archivo_clave = (
             validar_ruta_externa_segura(self.archivo_clave, es_directorio=False)
             if self.archivo_clave is not None
+            else None
+        )
+        google_cred = (
+            validar_ruta_externa_segura(self.google_ruta_credenciales, es_directorio=False)
+            if self.google_ruta_credenciales is not None
+            else None
+        )
+        if google_cred is not None:
+            _exigir(google_cred.suffix.casefold() == ".json", "google_ruta_credenciales debe ser un archivo .json")
+        google_tok = (
+            validar_ruta_externa_segura(self.google_ruta_token, es_directorio=False)
+            if self.google_ruta_token is not None
+            else None
+        )
+        if google_tok is not None:
+            _exigir(google_tok.suffix.casefold() == ".json", "google_ruta_token debe ser un archivo .json")
+        google_man = (
+            validar_ruta_manifiesto_segura(self.google_ruta_manifiesto)
+            if self.google_ruta_manifiesto is not None
             else None
         )
 
@@ -281,6 +412,15 @@ class ConfigCustodia:
 
         _verificar_directorios_sin_solape_ni_anidamiento(directorios_criticos)
 
+        # Credenciales y token OAuth no pueden ubicarse dentro de carpetas operativas de custodia.
+        for etiqueta, ruta_oauth in (("google_ruta_credenciales", google_cred), ("google_ruta_token", google_tok)):
+            if ruta_oauth is not None:
+                for nombre_dir, carpeta_op in directorios_criticos:
+                    _exigir(
+                        not ruta_oauth.is_relative_to(carpeta_op),
+                        f"Separación requerida: '{etiqueta}' no puede residir dentro de '{nombre_dir}'",
+                    )
+
         # Mismo volumen local para transacciones adjuntas SQLite (base, diario, informes).
         dev_base = _primer_ancestro_existente(base.parent).stat().st_dev
         dev_diario = _primer_ancestro_existente(diario.parent).stat().st_dev
@@ -297,6 +437,12 @@ class ConfigCustodia:
         object.__setattr__(self, "dir_lotes", dir_lotes)
         object.__setattr__(self, "dir_exportaciones", dir_exportaciones)
         object.__setattr__(self, "archivo_clave", archivo_clave)
+        object.__setattr__(self, "google_form_id", google_form_id)
+        object.__setattr__(self, "google_form_url", google_form_url)
+        object.__setattr__(self, "google_ruta_credenciales", google_cred)
+        object.__setattr__(self, "google_ruta_token", google_tok)
+        object.__setattr__(self, "google_ruta_manifiesto", google_man)
+        object.__setattr__(self, "google_retencion_lote_horas", retencion)
 
     def directorios_protegidos(self) -> list[tuple[str, Path]]:
         dirs: list[tuple[str, Path]] = [
@@ -334,7 +480,7 @@ class ConfigCustodia:
 
     def to_dict(self) -> dict[str, Any]:
         """Serializa la configuración sin incluir claves, códigos ni secretos."""
-        return {
+        salida: dict[str, Any] = {
             "entorno": self.entorno,
             "version_contrato": self.version_contrato,
             "descripcion": self.descripcion,
@@ -348,6 +494,29 @@ class ConfigCustodia:
             "zona_horaria": self.zona_horaria,
             "version_aviso_defecto": self.version_aviso_defecto,
         }
+        if any(
+            v is not None
+            for v in (
+                self.google_form_id,
+                self.google_form_url,
+                self.google_ruta_credenciales,
+                self.google_ruta_token,
+                self.google_ruta_manifiesto,
+            )
+        ) or self.google_retencion_lote_horas != 24:
+            salida["google_form_id"] = self.google_form_id
+            salida["google_form_url"] = self.google_form_url
+            salida["google_ruta_credenciales"] = (
+                str(self.google_ruta_credenciales) if self.google_ruta_credenciales is not None else None
+            )
+            salida["google_ruta_token"] = (
+                str(self.google_ruta_token) if self.google_ruta_token is not None else None
+            )
+            salida["google_ruta_manifiesto"] = (
+                str(self.google_ruta_manifiesto) if self.google_ruta_manifiesto is not None else None
+            )
+            salida["google_retencion_lote_horas"] = self.google_retencion_lote_horas
+        return salida
 
     @classmethod
     def from_dict(cls, datos: dict[str, Any]) -> ConfigCustodia:
@@ -365,6 +534,14 @@ class ConfigCustodia:
         if clave is not None:
             _exigir(isinstance(clave, str) and bool(clave.strip()), "Ruta de archivo_clave inválida")
             clave = Path(clave)
+
+        def _ruta_opt(nombre: str) -> Path | None:
+            val = datos.get(nombre)
+            if val is None:
+                return None
+            _exigir(isinstance(val, str) and bool(val.strip()), f"Ruta de {nombre} inválida")
+            return Path(val)
+
         return cls(
             entorno=ENTORNO_TEST,
             version_contrato=version_contrato,
@@ -378,7 +555,49 @@ class ConfigCustodia:
             dir_exportaciones=Path(datos["dir_exportaciones"]),
             zona_horaria=str(datos.get("zona_horaria") or "UTC"),
             version_aviso_defecto=str(datos.get("version_aviso_defecto") or "TEST-1"),
+            google_form_id=datos.get("google_form_id"),
+            google_form_url=datos.get("google_form_url"),
+            google_ruta_credenciales=_ruta_opt("google_ruta_credenciales"),
+            google_ruta_token=_ruta_opt("google_ruta_token"),
+            google_ruta_manifiesto=_ruta_opt("google_ruta_manifiesto"),
+            google_retencion_lote_horas=datos.get("google_retencion_lote_horas", 24),
         )
+
+
+def purgar_lotes_temporales_google(
+    config: ConfigCustodia,
+    *,
+    forzar_todos: bool = False,
+    ahora_epoch: float | None = None,
+) -> dict[str, Any]:
+    """Elimina lotes temporales de sincronización Google vencidos según regla de retención."""
+    ahora = time.time() if ahora_epoch is None else float(ahora_epoch)
+    limite_seg = 0 if forzar_todos else int(config.google_retencion_lote_horas) * 3600
+    eliminados: list[str] = []
+    conservados: list[str] = []
+    if config.dir_lotes.is_dir():
+        for archivo in sorted(config.dir_lotes.iterdir()):
+            if (
+                not archivo.is_file()
+                or archivo.is_symlink()
+                or not archivo.name.startswith(PREFIJO_LOTE_TMP_GOOGLE)
+                or archivo.suffix.casefold() != ".json"
+            ):
+                continue
+            antiguedad = max(0.0, ahora - archivo.stat().st_mtime)
+            if forzar_todos or limite_seg == 0 or antiguedad >= limite_seg:
+                archivo.unlink(missing_ok=True)
+                eliminados.append(archivo.name)
+            else:
+                conservados.append(archivo.name)
+    return {
+        "retencion_horas": config.google_retencion_lote_horas,
+        "forzado": forzar_todos,
+        "eliminados_count": len(eliminados),
+        "eliminados": eliminados,
+        "conservados_count": len(conservados),
+        "conservados": conservados,
+    }
 
 
 def construir_config_desde_raiz(
@@ -500,6 +719,12 @@ def plantilla_configuracion() -> dict[str, Any]:
         "dir_copias": "C:\\CustodiaTFG_TEST\\sesion_01\\copias",
         "dir_lotes": "C:\\CustodiaTFG_TEST\\sesion_01\\lotes",
         "dir_exportaciones": "C:\\CustodiaTFG_TEST\\sesion_01\\exportaciones",
-        "zona_horaria": "UTC",
-        "version_aviso_defecto": "TEST-1",
+        "zona_horaria": "Europe/Madrid",
+        "version_aviso_defecto": "TEST-FORM-A-V1",
+        "google_form_id": "1sFudAPov3XRIvk2jSuH2gbQFFmj1WY4NbZAUvaLYcDI",
+        "google_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfKGAkOnVXsyvoUdFND6XfhOAPLDDZKYcs0ZtsdvgMKiFP3AA/viewform",
+        "google_ruta_credenciales": "C:\\CustodiaTFG_TEST\\google_oauth\\client_secret_test.json",
+        "google_ruta_token": "C:\\CustodiaTFG_TEST\\google_oauth\\token_forms_test.json",
+        "google_ruta_manifiesto": "C:\\CustodiaTFG_TEST\\google_oauth\\manifiesto_form_a_test_api_v2.json",
+        "google_retencion_lote_horas": 24,
     }

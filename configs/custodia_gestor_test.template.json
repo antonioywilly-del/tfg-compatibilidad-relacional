@@ -10,6 +10,12 @@
   "dir_copias": "C:\\CustodiaTFG_TEST\\sesion_01\\copias",
   "dir_lotes": "C:\\CustodiaTFG_TEST\\sesion_01\\lotes",
   "dir_exportaciones": "C:\\CustodiaTFG_TEST\\sesion_01\\exportaciones",
-  "zona_horaria": "UTC",
-  "version_aviso_defecto": "TEST-1"
+  "zona_horaria": "Europe/Madrid",
+  "version_aviso_defecto": "TEST-FORM-A-V1",
+  "google_form_id": "1sFudAPov3XRIvk2jSuH2gbQFFmj1WY4NbZAUvaLYcDI",
+  "google_form_url": "https://docs.google.com/forms/d/e/1FAIpQLSfKGAkOnVXsyvoUdFND6XfhOAPLDDZKYcs0ZtsdvgMKiFP3AA/viewform",
+  "google_ruta_credenciales": "C:\\CustodiaTFG_TEST\\google_oauth\\client_secret_test.json",
+  "google_ruta_token": "C:\\CustodiaTFG_TEST\\google_oauth\\token_forms_test.json",
+  "google_ruta_manifiesto": "C:\\CustodiaTFG_TEST\\google_oauth\\manifiesto_form_a_test_api_v2.json",
+  "google_retencion_lote_horas": 24
 }

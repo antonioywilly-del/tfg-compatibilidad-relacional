@@ -280,6 +280,8 @@ def test_forms_hm_single_member_and_distance_disagreement():
         {"inicio_declarado": "2024-02-31"},
         {"preferencia_edad_min": "36", "preferencia_edad_max": "21"},
         {"edad": "17"},
+        {"edad": "121"},
+        {"preferencia_edad_max": "150"},
         {"sector_profesional": "Industria"},
         {"participacion": "No, prefiero salir"},
         {"respuesta_propia": "No, no he respondido de forma individual"},
@@ -345,6 +347,12 @@ def test_hm_derived_edge_cases_and_lineage():
     assert compute_jaccard_13([0] * 13, [0] * 13) == (None, 0, 0)
     assert compute_jaccard_13([1, 1, 1, 1, 0] + [0] * 8, [1, 1, 1, 1, 1] + [0] * 8)[0] == pytest.approx(0.8)
     assert compute_jaccard_13([None] + [0] * 12, [1] * 13)[0] is None
+
+    # DISC-01: edad sin límites declarados (ambos vacíos) -> desviación 0 y ajuste_edad 1.0 si edades existen
+    from tfg.features.hm_derived import evaluate_age_deviation, evaluate_age_fit
+    assert evaluate_age_deviation(26, None, None)[0] == 0
+    assert evaluate_age_deviation(None, None, None)[0] is None
+    assert evaluate_age_fit(26, None, None, 31, None, None) == (pytest.approx(1.0), 0, 0)
 
     # Distancia: código 5 = sin límite -> exceso 0; discordante -> None
     fit, eh, em, _ = evaluate_distance_fit(3, 3, 3, 5, 2, alpha=0.7)

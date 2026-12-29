@@ -1,0 +1,28 @@
+{
+  "registry_version": "1.0",
+  "entorno": "TEST",
+  "descripcion": "Registro explícito de instancias de Google Forms autorizadas para ensayos TEST (P2.03). El formId auténtico asignado por Google nunca se altera ni se inventa.",
+  "permitir_prefijo_simulado_test": true,
+  "instancias_test_autorizadas": {
+    "1sFudAPov3XRIvk2jSuH2gbQFFmj1WY4NbZAUvaLYcDI": {
+      "alias": "Formulario A · TEST API",
+      "estado": "TEST_AUTORIZADO",
+      "contract_version": "0.2.0-hm-draft",
+      "spec_version": "FORM-A-P2.01-v1.1",
+      "notice_version_esperada": "TEST-FORM-A-V1",
+      "timezone_esperada": "Europe/Madrid",
+      "fecha_autorizacion": "2026-12-28",
+      "evidencia": "docs/04_formulario_y_custodia/P2_02_FORMULARIOS_SEPARADOS_CHECKLIST.md"
+    }
+  },
+  "instancias_bloqueadas_en_test": {
+    "1v352Gh8nf5pp1Mhs_bMdyADWpLqESexR8CORICyXp8Q": {
+      "alias": "Formulario A · candidato definitivo",
+      "motivo_bloqueo": "Reservado para el estudio real tras aprobación CEUMA/DPD/tutor; prohibido en entorno TEST."
+    },
+    "1AycldWc0ZhjHdbUWk-BX1_EWFPtH16c3S-lfAryEfQ0": {
+      "alias": "Piloto TFG · Compatibilidad relacional (original UMA pausado)",
+      "motivo_bloqueo": "Respaldo histórico pausado del 19-12; prohibido en entorno TEST."
+    }
+  }
+}

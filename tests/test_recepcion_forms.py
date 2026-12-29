@@ -485,3 +485,36 @@ def test_cambio_de_dia_civil_en_la_zona_del_estudio(lote, monkeypatch):
     _, cs = l.crear(l.persona(), l.persona())
     assert l.recibir([l.respuesta(codigos=cs)]).altas == 1
     assert json.loads(l.informes()[0][0])["dia_local"] == (fija.date() + timedelta(days=1)).isoformat()
+
+
+def test_espacios_en_texto_libre_movil_disc05(lote):
+    l = lote
+    r_h = l.respuesta(opciones={
+        "codigo": f"  {l.cs['H']} ",
+        "inicio_declarado": f" {(l.t.date() - timedelta(days=500)).isoformat()} ",
+        "edad": " 28 ",
+    })
+    assert l.recibir([r_h]).altas == 1
+    assert json.loads(l.informes()[0][2])["edad"] == 28
+    # Espacios en etiqueta cerrada siguen rechazándose (FORMATO -> revision)
+    r_m = l.respuesta("M", opciones={"estado_declarado": " Seguimos juntos "})
+    assert l.recibir([r_m]).revision == 1
+
+
+def test_truncamiento_milisegundos_google_forms_api_no_es_edicion(lote):
+    """Google Forms API v1 serializa createTime en ms (.007Z) y lastSubmittedTime en µs (.007519Z)."""
+    l = lote
+    r_h = l.respuesta("H")
+    base = r_h["createTime"].replace("Z", "")
+    r_h["createTime"] = base + ".007Z"
+    r_h["lastSubmittedTime"] = base + ".007519Z"
+    res = l.recibir([r_h])
+    assert res.altas == 1 and res.ediciones == 0
+
+    # Si lastSubmittedTime supera el milisegundo (.008Z), SÍ debe aislarse como EDICION
+    r_m = l.respuesta("M")
+    r_m["createTime"] = base + ".007Z"
+    r_m["lastSubmittedTime"] = base + ".008001Z"
+    res2 = l.recibir([r_m])
+    assert res2.altas == 0 and res2.ediciones == 1
+

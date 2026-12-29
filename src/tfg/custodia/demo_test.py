@@ -39,12 +39,23 @@ def _construir_formulario_y_manifiesto(
         "decision_question_id": qids["participacion"],
         "consent_question_id": qids["consentimiento"],
     }
+    obligatorias_forms = frozenset({
+        "participacion", "consentimiento", "mayor_ahora", "mayor_inicio", "desde_espana",
+        "referencia_confirmada", "codigo", "inicio_declarado", "minimo_3m", "estado_declarado",
+        "fin_declarado", "maximo_12m", "situacion_laboral", "filtro_intereses", "intereses",
+        "valoracion_general", "respuesta_propia",
+    })
     items = []
     for campo, qid in qids.items():
         titulo = spec.titles[campo]
         item: dict[str, Any] = {
             "title": titulo,
-            "questionItem": {"question": {"questionId": qid, "required": True}},
+            "questionItem": {
+                "question": {
+                    "questionId": qid,
+                    "required": campo in obligatorias_forms,
+                }
+            },
         }
         if campo == "participacion":
             item["questionItem"]["question"]["choiceQuestion"] = {

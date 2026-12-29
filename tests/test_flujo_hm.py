@@ -93,10 +93,54 @@ def test_lote_externo(e):
     assert r.recepcion.pares_concordantes == 12
     assert (r.elegibles, r.componentes, r.reserva, r.estado) == (11, 8, 2, "PREPARADA_TEST")
     assert flujo.vigente_test(e.s, e.a)
+
+
+def test_resoluciones_disc01_disc02_disc03_en_matriz_hm(e):
+    """Verifica DISC-01 (edad sin límites), DISC-02 (S08 ECR-12 vacío) y DISC-03 (indecisión modelo/mascotas)."""
+    e.ejecutar()
+    h, m = [a[2] for a in _informes(e)]
+
+    # DISC-01: ambos límites de edad en blanco -> desviación 0 -> ajuste_edad = 1.0
+    h1, m1 = dict(h, preferencia_edad_min=None, preferencia_edad_max=None), dict(m)
+    x1 = mx.codificar_t0(h1, m1, 2, 2)
+    assert x1 is not None and x1[mx.X_COLUMNAS.index("ajuste_edad")] == pytest.approx(1.0)
+
+    # DISC-03: no_decidido en modelo_relacion y preferencia_mascotas activa indicadores explícitos sin REVISION_T0
+    h3 = dict(h, modelo_relacion="no_decidido", preferencia_mascotas="no_decidido")
+    x3 = mx.codificar_t0(h3, m, 2, 2)
+    assert x3 is not None
+    assert x3[mx.X_COLUMNAS.index("coincide_modelo_relacion")] == 0
+    assert x3[mx.X_COLUMNAS.index("indecision_modelo_relacion")] == 1
+    assert x3[mx.X_COLUMNAS.index("ajuste_mascotas")] == 0
+    assert x3[mx.X_COLUMNAS.index("indecision_mascotas")] == 1
+    # Omisión (None) sigue yendo a REVISION_T0 (nunca se equipara con indecisión)
+    assert mx.codificar_t0(dict(h, modelo_relacion=None), m, 2, 2) is None
+    assert mx.codificar_t0(dict(h, preferencia_mascotas=None), m, 2, 2) is None
+
+    # DISC-02: bloque ECR-12 completo en blanco (primera relación) -> ausente_apego_bloque=1 + imputación solo en train
+    h_sin_ecr = dict(h)
+    for k in scoring.ECR12_ITEMS:
+        h_sin_ecr[k] = None
+    h_sin_ecr["apego_ansiedad"] = None
+    h_sin_ecr["apego_evitacion"] = None
+    x2 = mx.codificar_t0(h_sin_ecr, m, 2, 2)
+    assert x2 is not None
+    assert x2[mx.APEGO_ANX] is None and x2[mx.APEGO_EVI] is None and x2[mx.IND_APEGO] == 1
+    # ECR-12 parcialmente incompleto (p. ej. 11/12) sigue yendo a REVISION_T0
+    h_parcial = dict(h, ecr12_05=None, apego_evitacion=None)
+    assert mx.codificar_t0(h_parcial, m, 2, 2) is None
+    # Ajuste/transformación imputa apego ausente con mediana de entrenamiento y deja finitos los 49 valores
+    x_obs = mx.codificar_t0(h, m, 2, 2)
+    aj = mx.ajustar([x_obs, x2])
+    assert aj is not None and aj.mediana_apego_ansiedad == x_obs[mx.APEGO_ANX]
+    z2 = mx.transformar(x2, aj)
+    assert all(math.isfinite(v) for v in z2) and z2[mx.IND_APEGO] == 1
+    # Si todo el entrenamiento carece de apego -> ajustar() devuelve None (fail-closed)
+    assert mx.ajustar([x2]) is None
     m, c = e.a / "matriz", e.a / "control"
     x, y, b = (filas(m / fichero) for fichero in ("X.csv", "y.csv", "M01.csv"))
     assert len(x) == len(y) == len(b) == 11
-    assert tuple(x[0]) == mx.X_COLUMNAS and len(x[0]) == 46
+    assert tuple(x[0]) == mx.X_COLUMNAS and len(x[0]) == 49
     pos = int(e.registro(0)["posicion"])
     assert y[pos] == {"M05_025": "53.125"} and b[pos] == {"M01": "62.5"}
     assert float(x[pos]["jaccard_intereses"]) == pytest.approx(1 / 4)
@@ -285,7 +329,7 @@ def test_aislar_preprocesamiento_de_reserva_y_validacion(e):
         for i in valid:
             z = mx.transformar(alterado[i], ajuste)
             assert all(math.isfinite(v) for v in z)
-            assert all(z[j] == alterado[i][j] for j in range(46) if j not in mx.CONTINUAS)
+            assert all(z[j] == alterado[i][j] for j in range(49) if j not in mx.CONTINUAS)
     # No aprender la mediana de otra partición si todo el entrenamiento carece de Jaccard.
     ausentes = list(x)
     for i in planes[1][0]:
@@ -437,3 +481,47 @@ def test_comando_con_almacen_persistente(e):
     assert resumen["elegibles"] == 11 and resumen["estado"] == "PREPARADA_TEST"
     assert not any(v in resultado.stdout for v in (*e.h, *e.m, *e.episodios, "TEST-"))
     assert flujo.vigente_test(e.s, e.a)
+
+
+def test_resoluciones_disc01_disc02_disc03_en_matriz_hm(e):
+    """Verifica DISC-01 (edad sin límites), DISC-02 (S08 ECR-12 vacío) y DISC-03 (indecisión modelo/mascotas)."""
+    e.ejecutar()
+    h, m = [a[2] for a in _informes(e)]
+
+    # DISC-01: ambos límites de edad en blanco -> desviación 0 -> ajuste_edad = 1.0
+    h1, m1 = dict(h, preferencia_edad_min=None, preferencia_edad_max=None), dict(m)
+    x1 = mx.codificar_t0(h1, m1, 2, 2)
+    assert x1 is not None and x1[mx.X_COLUMNAS.index("ajuste_edad")] == pytest.approx(1.0)
+
+    # DISC-03: no_decidido en modelo_relacion y preferencia_mascotas activa indicadores explícitos sin REVISION_T0
+    h3 = dict(h, modelo_relacion="no_decidido", preferencia_mascotas="no_decidido")
+    x3 = mx.codificar_t0(h3, m, 2, 2)
+    assert x3 is not None
+    assert x3[mx.X_COLUMNAS.index("coincide_modelo_relacion")] == 0
+    assert x3[mx.X_COLUMNAS.index("indecision_modelo_relacion")] == 1
+    assert x3[mx.X_COLUMNAS.index("ajuste_mascotas")] == 0
+    assert x3[mx.X_COLUMNAS.index("indecision_mascotas")] == 1
+    # Omisión (None) sigue yendo a REVISION_T0 (nunca se equipara con indecisión)
+    assert mx.codificar_t0(dict(h, modelo_relacion=None), m, 2, 2) is None
+    assert mx.codificar_t0(dict(h, preferencia_mascotas=None), m, 2, 2) is None
+
+    # DISC-02: bloque ECR-12 completo en blanco (primera relación) -> ausente_apego_bloque=1 + imputación solo en train
+    h_sin_ecr = dict(h)
+    for k in scoring.ECR12_ITEMS:
+        h_sin_ecr[k] = None
+    h_sin_ecr["apego_ansiedad"] = None
+    h_sin_ecr["apego_evitacion"] = None
+    x2 = mx.codificar_t0(h_sin_ecr, m, 2, 2)
+    assert x2 is not None
+    assert x2[mx.APEGO_ANX] is None and x2[mx.APEGO_EVI] is None and x2[mx.IND_APEGO] == 1
+    # ECR-12 parcialmente incompleto (p. ej. 11/12) sigue yendo a REVISION_T0
+    h_parcial = dict(h, ecr12_05=None, apego_evitacion=None)
+    assert mx.codificar_t0(h_parcial, m, 2, 2) is None
+    # Ajuste/transformación imputa apego ausente con mediana de entrenamiento y deja finitos los 49 valores
+    x_obs = mx.codificar_t0(h, m, 2, 2)
+    aj = mx.ajustar([x_obs, x2])
+    assert aj is not None and aj.mediana_apego_ansiedad == x_obs[mx.APEGO_ANX]
+    z2 = mx.transformar(x2, aj)
+    assert all(math.isfinite(v) for v in z2) and z2[mx.IND_APEGO] == 1
+    # Si todo el entrenamiento carece de apego -> ajustar() devuelve None (fail-closed)
+    assert mx.ajustar([x2]) is None

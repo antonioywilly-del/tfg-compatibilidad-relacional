@@ -18,16 +18,20 @@ import sys
 import time
 from typing import Any
 
-from tfg.data import forms_api, forms_hm
+from tfg.data import forms_api, forms_hm, forms_manifest, google_forms_client as gfc
 from .config import (
     CONTRATO_VERSION,
     ENTORNO_TEST,
+    PREFIJO_LOTE_TMP_GOOGLE,
     ConfigCustodia,
     cargar_configuracion,
     crear_directorio_privado,
+    escribir_archivo_privado,
     generar_clave_archivo,
     guardar_configuracion,
+    purgar_lotes_temporales_google,
     validar_destino_configuracion,
+    validar_entorno_test,
     validar_ruta_externa_segura,
     validar_version_aviso_test,
 )
@@ -81,11 +85,36 @@ _DDL_NOTAS = (
        BEGIN SELECT RAISE(ABORT,'Anotación administrativa inmutable'); END""",
 )
 
+_DDL_SYNC_GOOGLE = (
+    """CREATE TABLE IF NOT EXISTS gestor_sync_google (
+        sync_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        fecha_utc INTEGER NOT NULL CHECK(fecha_utc > 0),
+        form_id TEXT NOT NULL CHECK(length(form_id) BETWEEN 1 AND 128),
+        estado TEXT NOT NULL CHECK(estado IN (
+            'OK', 'ERROR_AUTH', 'ERROR_VERIFICACION', 'ERROR_RED', 'ERROR_RECEPCION'
+        )),
+        huella_verificada TEXT,
+        paginas INTEGER NOT NULL CHECK(paginas >= 0),
+        descargadas INTEGER NOT NULL CHECK(descargadas >= 0),
+        aceptadas INTEGER NOT NULL CHECK(aceptadas >= 0),
+        repetidas INTEGER NOT NULL CHECK(repetidas >= 0),
+        rechazadas INTEGER NOT NULL CHECK(rechazadas >= 0),
+        en_cuarentena INTEGER NOT NULL CHECK(en_cuarentena >= 0),
+        ausentes_inesperadas INTEGER NOT NULL CHECK(ausentes_inesperadas >= 0),
+        ausentes_retiradas INTEGER NOT NULL CHECK(ausentes_retiradas >= 0),
+        detalle_sanitizado TEXT NOT NULL CHECK(length(detalle_sanitizado) <= 160)
+    ) STRICT""",
+    """CREATE TRIGGER IF NOT EXISTS gestor_sync_no_editar BEFORE UPDATE ON gestor_sync_google
+       BEGIN SELECT RAISE(ABORT,'Registro de sincronización inmutable'); END""",
+    """CREATE TRIGGER IF NOT EXISTS gestor_sync_no_borrar BEFORE DELETE ON gestor_sync_google
+       BEGIN SELECT RAISE(ABORT,'Registro de sincronización inmutable'); END""",
+)
+
 INSTRUCCIONES_ENTREGA_PRIVADA = (
-    "ENTORNO TEST: entregue cada código de invitación de forma privada y separada "
-    "únicamente a la persona correspondiente en este ensayo. No envíe correos ni "
-    "notificaciones automáticas y no guarde el código en logs, hojas ni archivos compartidos. "
-    "La entrega a participantes reales está deshabilitada en este bloque."
+    "ENTORNO TEST: entregue cada código de invitación de forma privada y separada del enlace "
+    "del formulario únicamente a la persona correspondiente en este ensayo. Nunca incruste el "
+    "código en la URL ni utilice el correo electrónico como identificador, y no guarde el código "
+    "en logs, hojas ni archivos compartidos. La entrega a participantes reales está deshabilitada."
 )
 
 AVISO_IDENTIDAD_CODIGO = (
@@ -118,6 +147,66 @@ def sanitizar_nota_administrativa(texto: str) -> str:
 def _asegurar_tabla_notas(db) -> None:
     for ddl in _DDL_NOTAS:
         db.execute(ddl)
+
+
+def _asegurar_tabla_sync_google(db) -> None:
+    for ddl in _DDL_SYNC_GOOGLE:
+        db.execute(ddl)
+
+
+def _sanitizar_detalle_sync(texto: str) -> str:
+    limpio = " ".join(str(texto or "").strip().split())
+    for patron in (_PERSONAL, forms_hm.INVITATION_CODE_RE, _EMAIL_RE, _DNI_RE, _TEL_RE, _HEX64_RE):
+        limpio = patron.sub("[OMITIDO]", limpio)
+    if _RUTA_WIN_RE.search(limpio):
+        limpio = "Error operativo en rutas o acceso local TEST."
+    return limpio[:160]
+
+
+def _registrar_sync_google(
+    s: Custodia,
+    *,
+    form_id: str,
+    estado: str,
+    huella_verificada: str | None = None,
+    paginas: int = 0,
+    descargadas: int = 0,
+    aceptadas: int = 0,
+    repetidas: int = 0,
+    rechazadas: int = 0,
+    en_cuarentena: int = 0,
+    ausentes_inesperadas: int = 0,
+    ausentes_retiradas: int = 0,
+    detalle: str = "",
+) -> int:
+    fid = (str(form_id or "DESCONOCIDO").strip() or "DESCONOCIDO")[:128]
+    det = _sanitizar_detalle_sync(detalle)
+    with s._transaccion(escritura=True) as db:
+        _asegurar_tabla_sync_google(db)
+        cur = db.execute(
+            """INSERT INTO gestor_sync_google (
+                   fecha_utc, form_id, estado, huella_verificada,
+                   paginas, descargadas, aceptadas, repetidas, rechazadas,
+                   en_cuarentena, ausentes_inesperadas, ausentes_retiradas,
+                   detalle_sanitizado
+               ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            (
+                int(time.time()),
+                fid,
+                estado,
+                huella_verificada,
+                max(0, int(paginas)),
+                max(0, int(descargadas)),
+                max(0, int(aceptadas)),
+                max(0, int(repetidas)),
+                max(0, int(rechazadas)),
+                max(0, int(en_cuarentena)),
+                max(0, int(ausentes_inesperadas)),
+                max(0, int(ausentes_retiradas)),
+                det,
+            ),
+        )
+        return int(cur.lastrowid)
 
 
 def _registrar_nota_incidencia(
@@ -503,11 +592,858 @@ def inspeccionar_lote_test(lote_path: str | Path) -> dict[str, Any]:
         "form_id": manifiesto["form_id"],
         "notice_version": manifiesto["notice_version"],
         "timezone": manifiesto["timezone"],
+        "manifest_version": manifiesto.get("manifest_version", "1.0-simulado"),
+        "normalized_spec_sha256": manifiesto.get("normalized_spec_sha256"),
         "num_paginas": paginas,
         "num_respuestas": respuestas,
         "ids_unicos": len(ids),
         "respuestas_con_misma_marca_temporal": respuestas > len(marcas),
         "valido": True,
+    }
+
+
+def consultar_registro_formularios_test(
+    registry_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Devuelve el registro explícito de instancias Google Forms autorizadas y bloqueadas en TEST."""
+    try:
+        return forms_manifest.cargar_registro_test(registry_path)
+    except (OSError, ValueError, json.JSONDecodeError) as err:
+        raise ErrorCustodia(f"No se pudo cargar el registro de formularios TEST: {err}") from None
+
+
+def congelar_manifiesto_formulario_test(
+    ruta_form_json: str | Path,
+    ruta_salida: str | Path,
+    *,
+    notice_version: str,
+    timezone_str: str = "Europe/Madrid",
+    revisado_por: str = "Equipo TFG",
+    evidencia_revision: str = "Congelación P2.03 desde forms.get",
+    registry_path: str | Path | None = None,
+    sobrescribir: bool = False,
+) -> dict[str, Any]:
+    """Congela un manifiesto v2.0 desde un JSON `forms.get` verificando el registro TEST."""
+    origen = Path(ruta_form_json)
+    destino = Path(ruta_salida)
+    _exigir(origen.is_file(), "El archivo JSON del formulario no existe")
+    _exigir(destino.suffix.casefold() == ".json", "El manifiesto de salida debe tener extensión .json")
+    try:
+        form = json.loads(origen.read_text(encoding="utf-8-sig"))
+        manifiesto = forms_manifest.construir_manifiesto_desde_forms_get(
+            form,
+            notice_version=notice_version,
+            timezone_str=timezone_str,
+            revisado_por=revisado_por,
+            evidencia_revision=evidencia_revision,
+            registry_path=registry_path,
+        )
+        modo = "w" if sobrescribir else "x"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        with destino.open(modo, encoding="utf-8") as fh:
+            fh.write(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n")
+    except FileExistsError:
+        raise ErrorCustodia("El manifiesto de destino ya existe; use --sobrescribir si procede") from None
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as err:
+        raise ErrorCustodia(f"No se pudo congelar el manifiesto del formulario: {err}") from None
+    return {
+        "estado": "CONGELADO_TEST",
+        "output": str(destino.resolve()),
+        "form_id": manifiesto["form_id"],
+        "alias_instancia": manifiesto["alias_instancia"],
+        "notice_version": manifiesto["notice_version"],
+        "timezone": manifiesto["timezone"],
+        "preguntas": len(manifiesto["question_ids"]),
+        "secciones": len(manifiesto["sections"]),
+        "saltos_condicionales": len(manifiesto["conditional_jumps"]),
+        "normalized_spec_sha256": manifiesto["normalized_spec_sha256"],
+    }
+
+
+def verificar_formulario_manifiesto_test(
+    ruta_form_json: str | Path,
+    ruta_manifiesto: str | Path,
+    *,
+    registry_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Contrasta un JSON `forms.get` contra un manifiesto congelado v2.0."""
+    origen = Path(ruta_form_json)
+    man_path = Path(ruta_manifiesto)
+    _exigir(origen.is_file(), "El archivo JSON del formulario no existe")
+    _exigir(man_path.is_file(), "El archivo de manifiesto congelado no existe")
+    try:
+        form = json.loads(origen.read_text(encoding="utf-8-sig"))
+        manifiesto = json.loads(man_path.read_text(encoding="utf-8-sig"))
+        resultado = forms_manifest.verificar_formulario_contra_manifiesto(
+            form,
+            manifiesto,
+            registry_path=registry_path,
+        )
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as err:
+        raise ErrorCustodia(f"No se pudo verificar el formulario contra el manifiesto: {err}") from None
+    return resultado.to_dict()
+
+
+# ---------------------------------------------------------------------------
+# 3.6b. Integración autenticada con Google Forms API en modo TEST (P2.04 / P2.05)
+# ---------------------------------------------------------------------------
+
+
+def autorizar_google_forms_test(
+    ruta_credenciales: str | Path,
+    ruta_token: str | Path,
+    *,
+    abrir_navegador: bool = True,
+    http_fn: gfc.HttpTransport | None = None,
+    callback_url_fn: Any = None,
+) -> dict[str, Any]:
+    """Ejecuta autorización OAuth 2.0 de escritorio (solo lectura Forms) y guarda el token fuera de Git."""
+    try:
+        kwargs: dict[str, Any] = {"abrir_navegador": abrir_navegador}
+        if http_fn is not None:
+            kwargs["http_fn"] = http_fn
+        if callback_url_fn is not None:
+            kwargs["callback_url_fn"] = callback_url_fn
+        return gfc.autorizar_escritorio(ruta_credenciales, ruta_token, **kwargs)
+    except (ErrorCustodia, gfc.ErrorGoogleForms) as err:
+        raise ErrorCustodia(str(err)) from None
+
+
+def diagnosticar_google_forms_test(
+    ruta_credenciales: str | Path,
+    ruta_token: str | Path,
+    *,
+    form_id: str | None = None,
+    probar_lectura: bool = False,
+    registry_path: str | Path | None = None,
+    http_fn: gfc.HttpTransport | None = None,
+) -> dict[str, Any]:
+    """Diagnostica credenciales/token y, opcionalmente, verifica lectura real sobre un formId TEST."""
+    diag = gfc.diagnostico_credenciales(ruta_credenciales, ruta_token)
+    if probar_lectura:
+        _exigir(bool(form_id and form_id.strip()), "Indique --form-id para probar la lectura en Google Forms API")
+        try:
+            kwargs: dict[str, Any] = {"registry_path": registry_path}
+            if http_fn is not None:
+                kwargs["http_fn"] = http_fn
+            cliente = gfc.GoogleFormsClient(ruta_credenciales, ruta_token, **kwargs)
+            diag["prueba_lectura"] = cliente.probar_lectura(form_id.strip())
+        except gfc.ErrorAutenticacionGoogle as err:
+            diag["requiere_reautorizacion"] = err.requiere_reautorizacion
+            diag["prueba_lectura"] = {"conexion_ok": False, "motivo": str(err)}
+        except (ErrorCustodia, gfc.ErrorGoogleForms) as err:
+            diag["prueba_lectura"] = {"conexion_ok": False, "motivo": str(err)}
+    return diag
+
+
+def congelar_manifiesto_desde_google_test(
+    ruta_credenciales: str | Path,
+    ruta_token: str | Path,
+    form_id: str,
+    notice_version: str,
+    ruta_salida: str | Path,
+    *,
+    timezone_str: str = "Europe/Madrid",
+    revisado_por: str = "Equipo TFG",
+    evidencia_revision: str = "Captura autenticada forms.get en P2",
+    registry_path: str | Path | None = None,
+    sobrescribir: bool = False,
+    guardar_form_json: str | Path | None = None,
+    http_fn: gfc.HttpTransport | None = None,
+) -> dict[str, Any]:
+    """Consulta `forms.get(formId)` autenticado y congela el manifiesto v2.0 sin inventar IDs."""
+    destino = Path(ruta_salida)
+    _exigir(destino.suffix.casefold() == ".json", "El manifiesto de salida debe tener extensión .json")
+    try:
+        kwargs: dict[str, Any] = {"registry_path": registry_path}
+        if http_fn is not None:
+            kwargs["http_fn"] = http_fn
+        cliente = gfc.GoogleFormsClient(ruta_credenciales, ruta_token, **kwargs)
+        formulario = cliente.obtener_formulario(form_id.strip())
+        if guardar_form_json is not None:
+            escribir_archivo_privado(
+                guardar_form_json,
+                json.dumps(formulario, ensure_ascii=False, indent=2) + "\n",
+                sobrescribir=sobrescribir,
+            )
+        manifiesto = forms_manifest.construir_manifiesto_desde_forms_get(
+            formulario,
+            notice_version=notice_version,
+            timezone_str=timezone_str,
+            revisado_por=revisado_por,
+            evidencia_revision=evidencia_revision,
+            registry_path=registry_path,
+        )
+        modo = "w" if sobrescribir else "x"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        with destino.open(modo, encoding="utf-8") as fh:
+            fh.write(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n")
+    except FileExistsError:
+        raise ErrorCustodia("El manifiesto de destino ya existe; use --sobrescribir si procede") from None
+    except (ErrorCustodia, gfc.ErrorGoogleForms, ValueError, OSError) as err:
+        raise ErrorCustodia(f"No se pudo congelar el manifiesto desde Google Forms API: {err}") from None
+    return {
+        "estado": "CONGELADO_DESDE_GOOGLE_API_TEST",
+        "output": str(destino.resolve()),
+        "form_id": manifiesto["form_id"],
+        "alias_instancia": manifiesto["alias_instancia"],
+        "notice_version": manifiesto["notice_version"],
+        "timezone": manifiesto["timezone"],
+        "preguntas": len(manifiesto["question_ids"]),
+        "secciones": len(manifiesto["sections"]),
+        "saltos_condicionales": len(manifiesto["conditional_jumps"]),
+        "normalized_spec_sha256": manifiesto["normalized_spec_sha256"],
+    }
+
+
+def verificar_formulario_google_test(
+    ruta_credenciales: str | Path,
+    ruta_token: str | Path,
+    ruta_manifiesto: str | Path,
+    *,
+    registry_path: str | Path | None = None,
+    http_fn: gfc.HttpTransport | None = None,
+) -> dict[str, Any]:
+    """Descarga `forms.get` vivo y lo contrasta contra el manifiesto congelado v2.0."""
+    man_path = Path(ruta_manifiesto)
+    _exigir(man_path.is_file(), "El archivo de manifiesto congelado no existe")
+    try:
+        manifiesto = json.loads(man_path.read_text(encoding="utf-8-sig"))
+        kwargs: dict[str, Any] = {"registry_path": registry_path}
+        if http_fn is not None:
+            kwargs["http_fn"] = http_fn
+        cliente = gfc.GoogleFormsClient(ruta_credenciales, ruta_token, **kwargs)
+        formulario = cliente.obtener_formulario(str(manifiesto["form_id"]))
+        res = forms_manifest.verificar_formulario_contra_manifiesto(
+            formulario,
+            manifiesto,
+            registry_path=registry_path,
+        )
+    except (ErrorCustodia, gfc.ErrorGoogleForms, ValueError, KeyError, OSError, json.JSONDecodeError) as err:
+        raise ErrorCustodia(f"No se pudo verificar el formulario en Google Forms API: {err}") from None
+    return res.to_dict()
+
+
+def _resolver_referencias_google(
+    config: ConfigCustodia | None,
+    *,
+    ruta_credenciales: str | Path | None = None,
+    ruta_token: str | Path | None = None,
+    ruta_manifiesto: str | Path | None = None,
+    form_id: str | None = None,
+) -> dict[str, Any]:
+    if config is not None:
+        validar_entorno_test(config.entorno)
+    cred = ruta_credenciales if ruta_credenciales is not None else (
+        config.google_ruta_credenciales if config is not None else None
+    )
+    tok = ruta_token if ruta_token is not None else (
+        config.google_ruta_token if config is not None else None
+    )
+    man = ruta_manifiesto if ruta_manifiesto is not None else (
+        config.google_ruta_manifiesto if config is not None else None
+    )
+    fid = form_id if form_id is not None else (
+        config.google_form_id if config is not None else None
+    )
+    return {
+        "credenciales": Path(cred) if cred is not None else None,
+        "token": Path(tok) if tok is not None else None,
+        "manifiesto": Path(man) if man is not None else None,
+        "form_id": str(fid).strip() if fid is not None and str(fid).strip() else None,
+    }
+
+
+def _reconciliar_respuestas_ausentes(
+    sesion: Custodia,
+    form_id: str,
+    paginas: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Comprueba tras una descarga COMPLETA si desapareció alguna respuesta previamente aceptada.
+
+    Nunca debe llamarse tras una descarga fallida o parcial: una descarga incompleta no demuestra borrado.
+    """
+    presentes_nativas = {
+        _mac(sesion._key, "nativa", form_id, str(resp["responseId"]))
+        for pag in paginas
+        for resp in pag.get("responses", [])
+        if isinstance(resp, dict) and resp.get("responseId")
+    }
+    form_mac = _mac(sesion._key, "formulario", form_id)
+    with sesion._transaccion() as db:
+        if not consultas._tiene_tabla(db, "forms_historial"):
+            return {
+                "verificada_descarga_completa": True,
+                "aceptadas_revisadas": 0,
+                "ausentes_inesperadas_count": 0,
+                "ausentes_retiradas_count": 0,
+                "episodios_ausentes_inesperados": [],
+                "episodios_ausentes_retirados": [],
+                "incidencias_creadas": [],
+            }
+        filas = db.execute(
+            """SELECT h.nativa, h.revision, i.relationship_id, m.role_hm,
+                      EXISTS (SELECT 1 FROM bloqueos b WHERE b.relationship_id = i.relationship_id) AS retirado
+               FROM forms_historial h
+               JOIN envios e USING(envio_id)
+               JOIN invitaciones i USING(invitation_id)
+               JOIN miembros m USING(relationship_id, person_id)
+               WHERE h.formulario = ? AND h.estado = 'ACEPTADA'
+               ORDER BY i.relationship_id ASC, m.role_hm ASC""",
+            (form_mac,),
+        ).fetchall()
+
+    inesperadas: list[dict[str, Any]] = []
+    retiradas: list[dict[str, Any]] = []
+    incidencias_creadas: list[str] = []
+    for nativa, rev, rid, rol, retirado in filas:
+        if nativa in presentes_nativas:
+            continue
+        ref_evento = f"ausente-forms-{rev.hex()[:16]}"
+        if retirado:
+            retiradas.append({"relationship_id": rid, "role_hm": rol, "referencia": ref_evento})
+            continue
+        inesperadas.append({"relationship_id": rid, "role_hm": rol, "referencia": ref_evento})
+        antes = {i["incident_id"] for i in consultas.listar_incidencias(sesion, episodio=rid)}
+        inc_id = sesion.incidencia("VINCULACION", ref_evento, episodio=rid)
+        if inc_id not in antes:
+            _registrar_nota_incidencia(
+                sesion,
+                inc_id,
+                "REGISTRO",
+                "VERIFICACION_ADMINISTRATIVA",
+                "Respuesta aceptada ausente en barrido completo de Google Forms sin retirada previa",
+            )
+            incidencias_creadas.append(inc_id)
+
+    return {
+        "verificada_descarga_completa": True,
+        "aceptadas_revisadas": len(filas),
+        "ausentes_inesperadas_count": len(inesperadas),
+        "ausentes_retiradas_count": len(retiradas),
+        "episodios_ausentes_inesperados": inesperadas,
+        "episodios_ausentes_retirados": retiradas,
+        "incidencias_creadas": incidencias_creadas,
+    }
+
+
+def sincronizar_google_forms_test(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    ruta_credenciales: str | Path | None = None,
+    ruta_token: str | Path | None = None,
+    ruta_manifiesto: str | Path | None = None,
+    *,
+    guardar_lote: str | Path | None = None,
+    conservar_lote_temporal: bool = False,
+    registry_path: str | Path | None = None,
+    http_fn: gfc.HttpTransport | None = None,
+) -> dict[str, Any]:
+    """Sincronización manual completa desde Google Forms API TEST hacia custodia E1 + E2."""
+    validar_entorno_test(config.entorno)
+    refs = _resolver_referencias_google(
+        config,
+        ruta_credenciales=ruta_credenciales,
+        ruta_token=ruta_token,
+        ruta_manifiesto=ruta_manifiesto,
+    )
+    _exigir(refs["credenciales"] is not None, "Falta la ruta externa de credenciales OAuth de Google")
+    _exigir(refs["token"] is not None, "Falta la ruta externa del token OAuth de Google")
+    _exigir(refs["manifiesto"] is not None, "Falta la ruta del manifiesto congelado del formulario TEST")
+
+    man_path = refs["manifiesto"]
+    _exigir(man_path.is_file(), "El archivo de manifiesto congelado no existe")
+    try:
+        manifiesto = json.loads(man_path.read_text(encoding="utf-8-sig"))
+    except (OSError, json.JSONDecodeError) as err:
+        raise ErrorCustodia(f"No se pudo leer el manifiesto congelado: {err}") from None
+
+    form_id_man = str(manifiesto.get("form_id") or "").strip()
+    _exigir(bool(form_id_man), "El manifiesto congelado no indica un form_id válido")
+    if refs["form_id"] is not None:
+        _exigir(
+            refs["form_id"] == form_id_man,
+            "El form_id configurado en la sesión TEST no coincide con el manifiesto congelado",
+        )
+
+    try:
+        forms_manifest.validar_form_id_test(
+            form_id_man,
+            notice_version=manifiesto.get("notice_version"),
+            timezone_str=manifiesto.get("timezone"),
+            registry_path=registry_path,
+        )
+    except ValueError as err:
+        _registrar_sync_google(
+            sesion,
+            form_id=form_id_man,
+            estado="ERROR_VERIFICACION",
+            detalle=str(err),
+        )
+        raise ErrorCustodia(f"Sincronización Google Forms TEST bloqueada: {err}") from None
+
+    try:
+        kwargs: dict[str, Any] = {"registry_path": registry_path}
+        if http_fn is not None:
+            kwargs["http_fn"] = http_fn
+        cliente = gfc.GoogleFormsClient(refs["credenciales"], refs["token"], **kwargs)
+        formulario, paginas, verif = cliente.descargar_lote_validable_e2(manifiesto)
+    except gfc.ErrorAutenticacionGoogle as err:
+        _registrar_sync_google(
+            sesion,
+            form_id=form_id_man,
+            estado="ERROR_AUTH",
+            detalle=str(err),
+        )
+        raise ErrorCustodia(f"Sincronización Google Forms TEST bloqueada: {err}") from None
+    except gfc.ErrorRedGoogle as err:
+        _registrar_sync_google(
+            sesion,
+            form_id=form_id_man,
+            estado="ERROR_RED",
+            detalle="Descarga incompleta o error de red; no se infiere borrado de respuestas",
+        )
+        raise ErrorCustodia(
+            f"Sincronización Google Forms TEST interrumpida por error de red (sin inferir borrados): {err}"
+        ) from None
+    except (ErrorCustodia, gfc.ErrorGoogleForms, ValueError, KeyError, OSError, json.JSONDecodeError) as err:
+        _registrar_sync_google(
+            sesion,
+            form_id=form_id_man,
+            estado="ERROR_VERIFICACION",
+            detalle=str(err),
+        )
+        raise ErrorCustodia(f"Sincronización Google Forms TEST bloqueada: {err}") from None
+
+    # Purgar lotes temporales vencidos antes de guardar uno nuevo si procede.
+    purga = purgar_lotes_temporales_google(config)
+    ruta_lote_guardado: str | None = None
+    destino_lote: Path | None = None
+    if guardar_lote is not None:
+        destino_lote = Path(guardar_lote)
+    elif conservar_lote_temporal and config.google_retencion_lote_horas > 0:
+        etiqueta = (
+            f"{PREFIJO_LOTE_TMP_GOOGLE}"
+            + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+            + "_"
+            + secrets.token_hex(3)
+            + ".json"
+        )
+        destino_lote = config.dir_lotes / etiqueta
+
+    if destino_lote is not None:
+        lote_json = {"manifiesto": manifiesto, "formulario": formulario, "paginas": paginas}
+        guardado = escribir_archivo_privado(
+            destino_lote,
+            json.dumps(lote_json, ensure_ascii=False),
+            sobrescribir=True,
+        )
+        ruta_lote_guardado = str(guardado)
+
+    crear_directorio_privado(config.informes.parent)
+    listar = gfc.crear_listador_desde_paginas(form_id_man, paginas)
+
+    antes_ep = {e["relationship_id"]: e["estado"] for e in consultas.listar_episodios(sesion)}
+    antes_hist = _conteos_historial_e2(sesion)
+    antes_inc = {i["incident_id"] for i in consultas.listar_incidencias(sesion)}
+    try:
+        resumen = recepcion.recibir_test(sesion, config.informes, formulario, manifiesto, listar)
+    except ErrorCustodia as err:
+        _registrar_sync_google(
+            sesion,
+            form_id=form_id_man,
+            estado="ERROR_RECEPCION",
+            huella_verificada=verif.huella_observada,
+            paginas=len(paginas),
+            detalle=str(err),
+        )
+        raise
+
+    reconciliacion = _reconciliar_respuestas_ausentes(sesion, form_id_man, paginas)
+    despues_ep_lista = consultas.listar_episodios(sesion)
+    despues_hist = _conteos_historial_e2(sesion)
+    despues_inc = consultas.listar_incidencias(sesion)
+    incidencias_nuevas = [i for i in despues_inc if i["incident_id"] not in antes_inc]
+
+    codigos_inv_nuevos = max(0, despues_hist.get("CODIGO_INVALIDO", 0) - antes_hist.get("CODIGO_INVALIDO", 0))
+    rechazadas_sync = (
+        resumen.negativas
+        + resumen.sin_evidencia
+        + resumen.reenvios
+        + resumen.revision
+    )
+    sync_id = _registrar_sync_google(
+        sesion,
+        form_id=form_id_man,
+        estado="OK",
+        huella_verificada=verif.huella_observada,
+        paginas=len(paginas),
+        descargadas=resumen.leidas,
+        aceptadas=resumen.altas,
+        repetidas=resumen.repetidas,
+        rechazadas=rechazadas_sync,
+        en_cuarentena=resumen.ediciones,
+        ausentes_inesperadas=reconciliacion["ausentes_inesperadas_count"],
+        ausentes_retiradas=reconciliacion["ausentes_retiradas_count"],
+        detalle=(
+            f"Sync completa OK: {resumen.leidas} leidas, {resumen.altas} altas, "
+            f"{resumen.repetidas} repetidas, {resumen.ediciones} cuarentena"
+        ),
+    )
+
+    episodios_afectados = [
+        {
+            "relationship_id": e["relationship_id"],
+            "estado_anterior": antes_ep.get(e["relationship_id"]),
+            "estado_actual": e["estado"],
+            "total_envios": e["total_envios"],
+            "en_cuarentena": e["en_cuarentena"],
+            "en_q14": e["en_q14"],
+        }
+        for e in despues_ep_lista
+        if antes_ep.get(e["relationship_id"]) != e["estado"]
+        or any(i["relationship_id"] == e["relationship_id"] for i in incidencias_nuevas)
+    ]
+
+    return {
+        "sincronizacion_ok": True,
+        "sync_id": sync_id,
+        "entorno": "TEST",
+        "form_id": form_id_man,
+        "notice_version": manifiesto["notice_version"],
+        "huella_verificada": verif.huella_observada,
+        "num_paginas_descargadas": len(paginas),
+        "lote_guardado": ruta_lote_guardado,
+        "purga_lotes_temporales": purga,
+        "resumen": asdict(resumen),
+        "codigos_invalidos_nuevos": codigos_inv_nuevos,
+        "rechazadas_en_esta_sync": rechazadas_sync,
+        "incidencias_nuevas_count": len(incidencias_nuevas),
+        "incidencias_nuevas": [
+            {
+                "incident_id": i["incident_id"],
+                "tipo": i["tipo"],
+                "relationship_id": i["relationship_id"],
+                "estado": i["estado"],
+                "motivo_sanitizado": i["motivo_sanitizado"],
+            }
+            for i in incidencias_nuevas
+        ],
+        "reconciliacion_ausencias": reconciliacion,
+        "episodios_afectados": episodios_afectados,
+        "historial_acumulado": despues_hist,
+    }
+
+
+def estado_sincronizacion_google_test(
+    sesion: Custodia,
+    config: ConfigCustodia | None = None,
+    *,
+    limite: int = 10,
+) -> dict[str, Any]:
+    """Devuelve el estado de sincronización Google Forms TEST y configuración externa asociada."""
+    estado = consultas.estado_sincronizacion_google(sesion, limite=limite)
+    if config is not None:
+        lotes_tmp = []
+        if config.dir_lotes.is_dir():
+            lotes_tmp = sorted(
+                p.name
+                for p in config.dir_lotes.iterdir()
+                if p.is_file() and p.name.startswith(PREFIJO_LOTE_TMP_GOOGLE)
+            )
+        estado["configuracion_google"] = {
+            "form_id": config.google_form_id,
+            "form_url_configurada": config.google_form_url is not None,
+            "ruta_credenciales": str(config.google_ruta_credenciales) if config.google_ruta_credenciales else None,
+            "credenciales_presentes": bool(
+                config.google_ruta_credenciales and config.google_ruta_credenciales.is_file()
+            ),
+            "ruta_token": str(config.google_ruta_token) if config.google_ruta_token else None,
+            "token_presente": bool(config.google_ruta_token and config.google_ruta_token.is_file()),
+            "ruta_manifiesto": str(config.google_ruta_manifiesto) if config.google_ruta_manifiesto else None,
+            "manifiesto_presente": bool(
+                config.google_ruta_manifiesto and config.google_ruta_manifiesto.is_file()
+            ),
+            "retencion_lote_horas": config.google_retencion_lote_horas,
+            "lotes_temporales_actuales": len(lotes_tmp),
+        }
+    return estado
+
+
+def resultados_agregados_google_test(
+    sesion: Custodia,
+    config: ConfigCustodia | None = None,
+) -> dict[str, Any]:
+    """Devuelve contadores agregados de importación P2.06 sin contenido íntimo ni códigos."""
+    datos = consultas.resultados_agregados_importacion(sesion)
+    if config is not None:
+        datos["form_id_configurado"] = config.google_form_id
+        datos["retencion_lote_horas"] = config.google_retencion_lote_horas
+    return datos
+
+
+def reconciliar_google_forms_test(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    *,
+    ejecutar_sincronizacion: bool = False,
+    ruta_credenciales: str | Path | None = None,
+    ruta_token: str | Path | None = None,
+    ruta_manifiesto: str | Path | None = None,
+    registry_path: str | Path | None = None,
+    http_fn: gfc.HttpTransport | None = None,
+) -> dict[str, Any]:
+    """Revisa incidencias, cuarentenas, retiradas pendientes y opcionalmente reconcilia con Google Forms."""
+    sync_res = None
+    if ejecutar_sincronizacion:
+        sync_res = sincronizar_google_forms_test(
+            sesion,
+            config,
+            ruta_credenciales=ruta_credenciales,
+            ruta_token=ruta_token,
+            ruta_manifiesto=ruta_manifiesto,
+            registry_path=registry_path,
+            http_fn=http_fn,
+        )
+    incidencias = consultas.listar_incidencias(sesion)
+    abiertas = [i for i in incidencias if i["estado"] != "RESUELTA"]
+    por_tipo: dict[str, int] = {}
+    for inc in abiertas:
+        por_tipo[inc["tipo"]] = por_tipo.get(inc["tipo"], 0) + 1
+    episodios = consultas.listar_episodios(sesion)
+    cuarentena = [e for e in episodios if e["en_cuarentena"]]
+    q14 = [e for e in episodios if e["en_q14"]]
+    retiradas = consultas.listar_retiradas(sesion)
+    retiradas_pendientes = [r for r in retiradas if r["propagaciones_pendientes"]]
+    return {
+        "entorno": "TEST",
+        "sincronizacion_ejecutada": sync_res is not None,
+        "resultado_sincronizacion": sync_res,
+        "incidencias_abiertas_total": len(abiertas),
+        "incidencias_abiertas_por_tipo": por_tipo,
+        "incidencias_abiertas": abiertas,
+        "episodios_en_cuarentena": [e["relationship_id"] for e in cuarentena],
+        "episodios_en_q14": [e["relationship_id"] for e in q14],
+        "retiradas_con_propagacion_pendiente": [
+            {
+                "withdrawal_id": r["withdrawal_id"],
+                "alcance": r["alcance"],
+                "propagaciones_pendientes": r["propagaciones_pendientes"],
+            }
+            for r in retiradas_pendientes
+        ],
+        "reglas_reconciliacion": [
+            "Las ediciones posteriores nunca sobrescriben el informe aceptado: permanecen en cuarentena.",
+            "Una respuesta ausente en una descarga fallida o parcial nunca demuestra borrado.",
+            "Las parejas repetidas (Q14) y ediciones quedan bloqueadas hasta regla metodológica aprobada.",
+            "Los códigos incorrectos, revocados o ya usados no se incorporan al estudio.",
+        ],
+    }
+
+
+def configurar_google_forms_test(
+    config: ConfigCustodia,
+    *,
+    google_form_id: str | None = None,
+    google_form_url: str | None = None,
+    google_ruta_credenciales: str | Path | None = None,
+    google_ruta_token: str | Path | None = None,
+    google_ruta_manifiesto: str | Path | None = None,
+    google_retencion_lote_horas: int | None = None,
+    ruta_config_json: str | Path | None = None,
+) -> tuple[ConfigCustodia, Path | None]:
+    """Actualiza las referencias externas de Google Forms TEST en ConfigCustodia sin guardar secretos."""
+    nueva = ConfigCustodia(
+        entorno=config.entorno,
+        version_contrato=config.version_contrato,
+        descripcion=config.descripcion,
+        base=config.base,
+        diario=config.diario,
+        informes=config.informes,
+        archivo_clave=config.archivo_clave,
+        dir_copias=config.dir_copias,
+        dir_lotes=config.dir_lotes,
+        dir_exportaciones=config.dir_exportaciones,
+        zona_horaria=config.zona_horaria,
+        version_aviso_defecto=config.version_aviso_defecto,
+        google_form_id=google_form_id if google_form_id is not None else config.google_form_id,
+        google_form_url=google_form_url if google_form_url is not None else config.google_form_url,
+        google_ruta_credenciales=(
+            Path(google_ruta_credenciales)
+            if google_ruta_credenciales is not None
+            else config.google_ruta_credenciales
+        ),
+        google_ruta_token=(
+            Path(google_ruta_token)
+            if google_ruta_token is not None
+            else config.google_ruta_token
+        ),
+        google_ruta_manifiesto=(
+            Path(google_ruta_manifiesto)
+            if google_ruta_manifiesto is not None
+            else config.google_ruta_manifiesto
+        ),
+        google_retencion_lote_horas=(
+            google_retencion_lote_horas
+            if google_retencion_lote_horas is not None
+            else config.google_retencion_lote_horas
+        ),
+    )
+    guardada = None
+    if ruta_config_json is not None:
+        guardada = guardar_configuracion(nueva, ruta_config_json, sobrescribir=True)
+    return nueva, guardada
+
+
+def preparar_entrega_invitacion_test(
+    config: ConfigCustodia | None,
+    *,
+    relationship_id: str,
+    role_hm: str,
+    codigo_invitacion: str,
+) -> dict[str, Any]:
+    """Prepara entrega separada de enlace limpio + código individual sin URL prefill ni correo."""
+    url = config.google_form_url if config is not None else None
+    return {
+        "relationship_id": relationship_id,
+        "role_hm": role_hm,
+        "enlace_formulario_limpio": url,
+        "codigo_invitacion_separado": codigo_invitacion,
+        "codigo_en_url": False,
+        "usa_correo_como_identificador": False,
+        "instrucciones": INSTRUCCIONES_ENTREGA_PRIVADA,
+    }
+
+
+def plan_propagacion_retirada_google_test(
+    sesion: Custodia,
+    config: ConfigCustodia | None,
+    withdrawal_id: str,
+) -> dict[str, Any]:
+    """Devuelve el procedimiento operativo P2.07 de retirada en custodia, Google Forms, copias y datasets."""
+    wid = withdrawal_id.strip()
+    todas = consultas.listar_retiradas(sesion)
+    ret = next((r for r in todas if r["withdrawal_id"] == wid), None)
+    _exigir(ret is not None, "Retirada no encontrada")
+
+    lotes_tmp = 0
+    if config is not None and config.dir_lotes.is_dir():
+        lotes_tmp = sum(
+            1
+            for p in config.dir_lotes.iterdir()
+            if p.is_file() and p.name.startswith(PREFIJO_LOTE_TMP_GOOGLE)
+        )
+
+    return {
+        "entorno": "TEST",
+        "withdrawal_id": ret["withdrawal_id"],
+        "person_id": ret["person_id"],
+        "alcance": ret["alcance"],
+        "episodios_bloqueados": ret["episodios_bloqueados"],
+        "propagaciones_confirmadas": ret["propagaciones_confirmadas"],
+        "propagaciones_pendientes": ret["propagaciones_pendientes"],
+        "lotes_temporales_google_detectados": lotes_tmp,
+        "limitacion_api_rest": (
+            "La Google Forms REST API usada por el gestor es estrictamente de solo lectura "
+            "(forms.body.readonly y forms.responses.readonly) y no elimina respuestas en Google."
+        ),
+        "procedimiento_ensayo_p2": [
+            {
+                "destino": "CUSTODIA",
+                "estado": "CONFIRMADA" if "CUSTODIA" in ret["propagaciones_confirmadas"] else "PENDIENTE",
+                "accion": "Bloqueo lógico irreversible ya aplicado en E1 y sellado en el diario inmutable.",
+            },
+            {
+                "destino": "RECEPCION",
+                "estado": "CONFIRMADA" if "RECEPCION" in ret["propagaciones_confirmadas"] else "PENDIENTE",
+                "accion": (
+                    "Eliminar manualmente la respuesta ficticia en Formulario A · TEST API "
+                    "(interfaz de Google Forms o Apps Script controlado Form.deleteResponse(responseId)), "
+                    "purgar lotes temporales locales en dir_lotes y ejecutar una sincronización completa "
+                    "para verificar su ausencia. Advertencia: eliminar en Forms NO borra filas de ninguna "
+                    "hoja vinculada (por eso el formulario no tiene hoja vinculada)."
+                ),
+            },
+            {
+                "destino": "ANALISIS",
+                "estado": "CONFIRMADA" if "ANALISIS" in ret["propagaciones_confirmadas"] else "PENDIENTE",
+                "accion": (
+                    "Verificar que ningún conjunto en memoria o cuaderno de análisis retiene el episodio "
+                    "bloqueado y regenerar cualquier matriz derivada desde una exportación limpia."
+                ),
+            },
+            {
+                "destino": "EXPORTACIONES",
+                "estado": "CONFIRMADA" if "EXPORTACIONES" in ret["propagaciones_confirmadas"] else "PENDIENTE",
+                "accion": (
+                    "Comprobar con vigente_test que los paquetes previos quedan invalidados, retirar los "
+                    "paquetes afectados de dir_exportaciones y regenerar una exportación vigente sin el episodio."
+                ),
+            },
+        ],
+        "nota_copias_y_p3": (
+            "Las copias firmadas de E1 quedan protegidas por el diario inmutable (al restaurar se "
+            "reaplica la retirada). El borrado físico irreversible en producción pertenece a P3 "
+            "y exige política formal aprobada por tutor y DPD."
+        ),
+    }
+
+
+def exportar_desde_google_forms_test(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    ruta_credenciales: str | Path | None = None,
+    ruta_token: str | Path | None = None,
+    ruta_manifiesto: str | Path | None = None,
+    *,
+    destino: str | Path | None = None,
+    nombre_salida: str | None = None,
+    registry_path: str | Path | None = None,
+    http_fn: gfc.HttpTransport | None = None,
+) -> dict[str, Any]:
+    """Circuito completo sin intervención manual: Google Forms API TEST -> E1+E2 -> E3 (X/y/pliegues)."""
+    etiqueta_tmp = (
+        f"{PREFIJO_LOTE_TMP_GOOGLE}e3_"
+        + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+        + "_"
+        + secrets.token_hex(3)
+        + ".json"
+    )
+    ruta_tmp = config.dir_lotes / etiqueta_tmp
+    sync_res = sincronizar_google_forms_test(
+        sesion,
+        config,
+        ruta_credenciales=ruta_credenciales,
+        ruta_token=ruta_token,
+        ruta_manifiesto=ruta_manifiesto,
+        guardar_lote=ruta_tmp,
+        registry_path=registry_path,
+        http_fn=http_fn,
+    )
+    try:
+        exp_res = procesar_y_exportar_test(
+            sesion,
+            config,
+            ruta_tmp,
+            destino=destino,
+            nombre_salida=nombre_salida,
+        )
+    finally:
+        if config.google_retencion_lote_horas == 0:
+            ruta_tmp.unlink(missing_ok=True)
+    purga = purgar_lotes_temporales_google(config)
+    return {
+        "sin_intervencion_manual_en_datos": True,
+        "entorno": "TEST",
+        "sincronizacion": sync_res,
+        "exportacion": exp_res,
+        "vigente": exp_res["vigente"],
+        "directorio_salida": exp_res["directorio_salida"],
+        "estado_publicacion": exp_res["resultado"]["estado"],
+        "elegibles": exp_res["resultado"]["elegibles"],
+        "componentes": exp_res["resultado"]["componentes"],
+        "reserva": exp_res["resultado"]["reserva"],
+        "purga_lotes_temporales": purga,
     }
 
 
@@ -913,7 +1849,7 @@ def procesar_y_exportar_test(
         "resumen_control": resumen_archivo,
         "advertencias": advertencias,
         "nota_metodologica": (
-            "29 predictores relacionales T0 → 46 características en X.csv; "
+            "29 predictores relacionales T0 → 49 características en X.csv; "
             "M05_025 principal provisional, M01 referencia, q_sem=None, ratified=False, "
             "sin entrenamiento de modelos ni uso de la reserva para selección."
         ),

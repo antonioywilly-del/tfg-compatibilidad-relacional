@@ -136,16 +136,16 @@ def evaluate_age_deviation(
     pref_min: int | None,
     pref_max: int | None,
 ) -> tuple[int | None, str]:
-    """Desviación en años respecto al intervalo preferido (T12.6.7)."""
+    """Desviación en años respecto al intervalo preferido (T12.6.7 / DISC-01)."""
     for val in (partner_age, pref_min, pref_max):
         if val is not None and (isinstance(val, bool) or not isinstance(val, int) or val < 18):
             raise ValueError(f"Dato de edad fuera de dominio (>=18 entero): {val!r}")
-    if pref_min is None and pref_max is None:
-        return None, "Ambos límites vacíos."
     if pref_min is not None and pref_max is not None and pref_min > pref_max:
         raise ValueError(f"Intervalo de edad invertido: {pref_min} > {pref_max}")
     if partner_age is None:
         return None, "Falta la edad de la otra persona."
+    if pref_min is None and pref_max is None:
+        return 0, "Sin límite de edad declarado (ambos límites en blanco según instrucción de Forms)."
     if pref_min is None:
         return int(max(0, partner_age - pref_max)), "Solo se aplica el máximo."  # type: ignore[operator]
     if pref_max is None:

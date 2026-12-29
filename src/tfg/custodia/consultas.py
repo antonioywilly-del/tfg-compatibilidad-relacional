@@ -797,6 +797,59 @@ def panel_seguimiento(s: Custodia) -> dict[str, Any]:
             )
             respuestas_recibidas = sum(historial_e2.values())
 
+        episodios_con_ambos = db.execute(
+            """SELECT count(*) FROM (
+                   SELECT i.relationship_id
+                   FROM envios e
+                   JOIN invitaciones i USING(invitation_id)
+                   GROUP BY i.relationship_id
+                   HAVING count(*) >= 2
+               )"""
+        ).fetchone()[0]
+
+        respuestas_aceptadas = historial_e2.get("ACEPTADA", n_envios)
+        respuestas_en_cuarentena = historial_e2.get("EDICION", 0)
+        respuestas_rechazadas_total = sum(
+            historial_e2.get(k, 0)
+            for k in (
+                "CODIGO_INVALIDO",
+                "NEGATIVA",
+                "SIN_EVIDENCIA",
+                "CONSENTIMIENTO",
+                "FORMATO",
+                "REENVIO",
+                "REVISION",
+            )
+        )
+
+        ultima_sync = None
+        if _tiene_tabla(db, "gestor_sync_google"):
+            row = db.execute(
+                """SELECT sync_id, fecha_utc, form_id, estado, huella_verificada,
+                          paginas, descargadas, aceptadas, repetidas, rechazadas,
+                          en_cuarentena, ausentes_inesperadas, ausentes_retiradas,
+                          detalle_sanitizado
+                   FROM gestor_sync_google
+                   ORDER BY sync_id DESC LIMIT 1"""
+            ).fetchone()
+            if row is not None:
+                ultima_sync = {
+                    "sync_id": row[0],
+                    "fecha_utc": _iso_utc(row[1]),
+                    "form_id": row[2],
+                    "estado": row[3],
+                    "huella_verificada": row[4],
+                    "paginas": row[5],
+                    "descargadas": row[6],
+                    "aceptadas": row[7],
+                    "repetidas": row[8],
+                    "rechazadas": row[9],
+                    "en_cuarentena": row[10],
+                    "ausentes_inesperadas": row[11],
+                    "ausentes_retiradas": row[12],
+                    "detalle_sanitizado": row[13],
+                }
+
         pendientes_respuesta = estados_ep["SIN_ENVIOS"] * 2 + estados_ep["FALTA_INFORME"]
 
         return {
@@ -806,6 +859,7 @@ def panel_seguimiento(s: Custodia) -> dict[str, Any]:
             "pares_repetidos_q14": n_pares_q14,
             "episodios_total": len(episodio_ids),
             "episodios_por_estado": estados_ep,
+            "episodios_con_ambos_informes": episodios_con_ambos,
             "episodios_candidatos_condicionales": estados_ep["CANDIDATA_CONDICIONAL"],
             "episodios_en_revision_total": estados_ep["REVISION"] + estados_ep["REVISION_Q14"],
             "episodios_en_revision": estados_ep["REVISION"],
@@ -813,6 +867,7 @@ def panel_seguimiento(s: Custodia) -> dict[str, Any]:
             "episodios_retirados": estados_ep["RETIRADA"],
             "episodios_pendientes_sin_envios": estados_ep["SIN_ENVIOS"],
             "episodios_pendientes_falta_informe": estados_ep["FALTA_INFORME"],
+            "episodios_pendientes_total": estados_ep["SIN_ENVIOS"] + estados_ep["FALTA_INFORME"],
             "invitaciones_total": n_inv_total,
             "invitaciones_validas": n_inv_validas,
             "invitaciones_abiertas_sin_filtro_cuarentena": n_inv_abiertas,
@@ -820,8 +875,12 @@ def panel_seguimiento(s: Custodia) -> dict[str, Any]:
             "invitaciones_en_cuarentena": len(inv_cuar),
             "envios_vinculados": n_envios,
             "respuestas_recibidas_total": respuestas_recibidas,
+            "respuestas_aceptadas": respuestas_aceptadas,
+            "respuestas_rechazadas_total": respuestas_rechazadas_total,
+            "respuestas_en_cuarentena": respuestas_en_cuarentena,
             "respuestas_pendientes_estimadas": pendientes_respuesta,
             "historial_recepcion_e2": historial_e2,
+            "ultima_sincronizacion_google": ultima_sync,
             "incidencias_activas": inc_por_estado.get("ACTIVA", 0),
             "incidencias_en_revision": inc_por_estado.get("EN_REVISION", 0),
             "incidencias_resueltas": inc_por_estado.get("RESUELTA", 0),
@@ -834,3 +893,111 @@ def panel_seguimiento(s: Custodia) -> dict[str, Any]:
                 "comprobar con vigente_test."
             ),
         }
+
+
+def estado_sincronizacion_google(s: Custodia, *, limite: int = 10) -> dict[str, Any]:
+    """Devuelve el historial reciente de sincronizaciones Google Forms TEST sin datos íntimos."""
+    with s._transaccion() as db:
+        hay_sync = _tiene_tabla(db, "gestor_sync_google")
+        hay_ctrl = _tiene_tabla(db, "forms_control")
+        formularios_control = (
+            db.execute("SELECT count(*), coalesce(sum(revisiones), 0) FROM forms_control").fetchone()
+            if hay_ctrl
+            else (0, 0)
+        )
+        if not hay_sync:
+            return {
+                "sincronizaciones_registradas": 0,
+                "exitosas": 0,
+                "fallidas": 0,
+                "formularios_en_forms_control": formularios_control[0],
+                "revisiones_en_forms_control": formularios_control[1],
+                "ultima_sincronizacion": None,
+                "recientes": [],
+            }
+        totales = dict(
+            db.execute("SELECT estado, count(*) FROM gestor_sync_google GROUP BY estado").fetchall()
+        )
+        filas = db.execute(
+            """SELECT sync_id, fecha_utc, form_id, estado, huella_verificada,
+                      paginas, descargadas, aceptadas, repetidas, rechazadas,
+                      en_cuarentena, ausentes_inesperadas, ausentes_retiradas,
+                      detalle_sanitizado
+               FROM gestor_sync_google
+               ORDER BY sync_id DESC LIMIT ?""",
+            (max(1, int(limite)),),
+        ).fetchall()
+        recientes = [
+            {
+                "sync_id": r[0],
+                "fecha_utc": _iso_utc(r[1]),
+                "form_id": r[2],
+                "estado": r[3],
+                "huella_verificada": r[4],
+                "paginas": r[5],
+                "descargadas": r[6],
+                "aceptadas": r[7],
+                "repetidas": r[8],
+                "rechazadas": r[9],
+                "en_cuarentena": r[10],
+                "ausentes_inesperadas": r[11],
+                "ausentes_retiradas": r[12],
+                "detalle_sanitizado": r[13],
+            }
+            for r in filas
+        ]
+        n_total = sum(totales.values())
+        n_ok = totales.get("OK", 0)
+        return {
+            "sincronizaciones_registradas": n_total,
+            "exitosas": n_ok,
+            "fallidas": n_total - n_ok,
+            "conteo_por_estado": totales,
+            "formularios_en_forms_control": formularios_control[0],
+            "revisiones_en_forms_control": formularios_control[1],
+            "ultima_sincronizacion": recientes[0] if recientes else None,
+            "recientes": recientes,
+        }
+
+
+def resultados_agregados_importacion(s: Custodia) -> dict[str, Any]:
+    """Resumen agregado P2.06 de importación sin contenido íntimo ni códigos completos."""
+    panel = panel_seguimiento(s)
+    sync = estado_sincronizacion_google(s, limite=5)
+    hist = panel["historial_recepcion_e2"]
+    ult = sync["ultima_sincronizacion"]
+    return {
+        "entorno": "TEST",
+        "ultima_sincronizacion": ult,
+        "descargadas_ultima_sync": ult["descargadas"] if ult else 0,
+        "repetidas_ultima_sync": ult["repetidas"] if ult else 0,
+        "ausentes_inesperadas_ultima_sync": ult["ausentes_inesperadas"] if ult else 0,
+        "ausentes_retiradas_ultima_sync": ult["ausentes_retiradas"] if ult else 0,
+        "respuestas_en_historial_total": panel["respuestas_recibidas_total"],
+        "respuestas_aceptadas": panel["respuestas_aceptadas"],
+        "respuestas_rechazadas_total": panel["respuestas_rechazadas_total"],
+        "respuestas_rechazadas_desglose": {
+            "codigos_invalidos": hist.get("CODIGO_INVALIDO", 0),
+            "negativas_no_vinculadas": hist.get("NEGATIVA", 0),
+            "sin_evidencia": hist.get("SIN_EVIDENCIA", 0),
+            "consentimiento_incompatible": hist.get("CONSENTIMIENTO", 0),
+            "formato_invalido": hist.get("FORMATO", 0),
+            "reenvios_invitacion_usada": hist.get("REENVIO", 0),
+            "revision_datos": hist.get("REVISION", 0),
+        },
+        "respuestas_en_cuarentena_ediciones": panel["respuestas_en_cuarentena"],
+        "invitaciones_en_cuarentena": panel["invitaciones_en_cuarentena"],
+        "episodios_total": panel["episodios_total"],
+        "episodios_con_ambos_informes": panel["episodios_con_ambos_informes"],
+        "episodios_candidatos_condicionales": panel["episodios_candidatos_condicionales"],
+        "episodios_pendientes_total": panel["episodios_pendientes_total"],
+        "episodios_pendientes_sin_envios": panel["episodios_pendientes_sin_envios"],
+        "episodios_pendientes_falta_informe": panel["episodios_pendientes_falta_informe"],
+        "episodios_en_revision": panel["episodios_en_revision"],
+        "episodios_revision_q14": panel["episodios_revision_q14"],
+        "episodios_retirados": panel["episodios_retirados"],
+        "incidencias_activas": panel["incidencias_activas"],
+        "incidencias_en_revision": panel["incidencias_en_revision"],
+        "sincronizaciones_exitosas": sync["exitosas"],
+        "sincronizaciones_fallidas": sync["fallidas"],
+    }

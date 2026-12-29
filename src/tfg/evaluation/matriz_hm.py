@@ -23,9 +23,15 @@ X_COLUMNAS = (
     *BASE[:16], "acuerdo_confirmado_hijos", "acuerdo_confirmado_matrimonio",
     *BASE[18:26], *BASE[27:], *("bl_" + v for v in hm.CONFLICT_CATALOG),
     "indecision_hijos", "indecision_matrimonio", "ausente_jaccard",
+    "indecision_modelo_relacion", "indecision_mascotas", "ausente_apego_bloque",
 )
 CONTINUAS = (*range(15), *range(18, 28))
+APEGO_ANX = X_COLUMNAS.index("dif_abs_apego_ansiedad")
+APEGO_EVI = X_COLUMNAS.index("dif_abs_apego_evitacion")
 J = X_COLUMNAS.index("jaccard_intereses")
+IND_MODELO = X_COLUMNAS.index("indecision_modelo_relacion")
+IND_MASCOTAS = X_COLUMNAS.index("indecision_mascotas")
+IND_APEGO = X_COLUMNAS.index("ausente_apego_bloque")
 
 
 def exigir(ok):
@@ -36,9 +42,13 @@ def exigir(ok):
 def linaje():
     """Proyección explícita. Ni siquiera una nueva columna de Git se incorpora sola."""
     hm.assert_hm_t0_contract(BASE)
-    exigir(len(BASE) == 29 and len(set(X_COLUMNAS)) == len(X_COLUMNAS) == 46)
-    fuentes = (*BASE[:26], *BASE[27:], *((BASE[26],) * 15), BASE[16], BASE[17], BASE[J])
-    origen = {k: hm.HM_DERIVED_LINEAGE[b] for k, b in zip(X_COLUMNAS, fuentes, strict=True)}
+    exigir(len(BASE) == 29 and len(set(X_COLUMNAS)) == len(X_COLUMNAS) == 49)
+    fuentes = (*BASE[:26], *BASE[27:], *((BASE[26],) * 15), BASE[16], BASE[17], BASE[J], BASE[15], BASE[22])
+    origen = {k: hm.HM_DERIVED_LINEAGE[b] for k, b in zip(X_COLUMNAS[:-1], fuentes, strict=True)}
+    origen["ausente_apego_bloque"] = (
+        *hm.HM_DERIVED_LINEAGE["dif_abs_apego_ansiedad"],
+        *hm.HM_DERIVED_LINEAGE["dif_abs_apego_evitacion"],
+    )
     hm.assert_hm_t0_contract(X_COLUMNAS, origen)
     return origen
 
@@ -49,9 +59,9 @@ def auditar_columnas(columnas):
 
 
 def _validar_fila(fila):
-    exigir(len(fila) == 46)
+    exigir(len(fila) == 49)
     for i, valor in enumerate(fila):
-        if i == J and valor is None:
+        if i in (J, APEGO_ANX, APEGO_EVI) and valor is None:
             continue
         exigir(type(valor) in (int, float) and isfinite(valor))
         if i in CONTINUAS:
@@ -59,8 +69,19 @@ def _validar_fila(fila):
         else:
             exigir(valor in (0, 1))
     exigir(sum(fila[28:43]) == 1 and fila[25] in (0, 0.5, 1))
-    exigir((fila[J] is None) == bool(fila[-1]))
+    exigir((fila[J] is None) == bool(fila[45]))
+    exigir((fila[APEGO_ANX] is None) == (fila[APEGO_EVI] is None) == bool(fila[IND_APEGO]))
+    exigir(not (fila[15] and fila[IND_MODELO]))
     exigir(not (fila[16] and fila[43]) and not (fila[17] and fila[44]))
+    exigir(not (fila[22] and fila[IND_MASCOTAS]))
+
+
+def _bloque_ecr_vacio(perfil):
+    return all(perfil[k] is None for k in scoring.ECR12_ITEMS)
+
+
+def _bloque_ecr_completo(perfil):
+    return all(perfil[k] is not None for k in scoring.ECR12_ITEMS)
 
 
 def codificar_t0(h, m, distancia_h, distancia_m):
@@ -78,6 +99,18 @@ def codificar_t0(h, m, distancia_h, distancia_m):
     if bl is None:
         return None
     exigir(bl in hm.CONFLICT_CATALOG)
+
+    # DISC-02: distinguir omisión legítima del bloque completo S08 (primera relación) de parciales ECR-12.
+    ecr_vacio_h, ecr_vacio_m = _bloque_ecr_vacio(h), _bloque_ecr_vacio(m)
+    ecr_ok_h, ecr_ok_m = _bloque_ecr_completo(h), _bloque_ecr_completo(m)
+    if (ecr_vacio_h or ecr_vacio_m) and (ecr_vacio_h or ecr_ok_h) and (ecr_vacio_m or ecr_ok_m):
+        ausente_apego = 1
+    elif ecr_ok_h and ecr_ok_m:
+        ausente_apego = 0
+    else:
+        return None
+
+    # DISC-03: indecisión explícita en hijos, matrimonio, modelo_relacion y preferencia_mascotas (nunca por None).
     indicadores = []
     for campo in ("deseo_hijos", "actitud_matrimonio"):
         if h[campo] is None or m[campo] is None:
@@ -86,11 +119,25 @@ def codificar_t0(h, m, distancia_h, distancia_m):
         indicadores.append(int(indecision))
         if indecision:
             valores["coincide_" + campo] = 0
+
+    if h["modelo_relacion"] is None or m["modelo_relacion"] is None:
+        return None
+    ind_modelo = int("no_decidido" in (h["modelo_relacion"], m["modelo_relacion"]))
+    if ind_modelo:
+        valores["coincide_modelo_relacion"] = 0
+
+    if h["preferencia_mascotas"] is None or m["preferencia_mascotas"] is None:
+        return None
+    ind_mascotas = int("no_decidido" in (h["preferencia_mascotas"], m["preferencia_mascotas"]))
+    if ind_mascotas:
+        valores["ajuste_mascotas"] = 0
+
     fila = [valores[k] for k in BASE[:26] + BASE[27:]]
-    if any(x is None for i, x in enumerate(fila) if i != J):
+    permitidos_none = {J} | ({APEGO_ANX, APEGO_EVI} if ausente_apego else set())
+    if any(x is None for i, x in enumerate(fila) if i not in permitidos_none):
         return None
     fila.extend(int(bl == categoria) for categoria in hm.CONFLICT_CATALOG)
-    fila.extend([*indicadores, int(fila[J] is None)])
+    fila.extend([*indicadores, int(fila[J] is None), ind_modelo, ind_mascotas, ausente_apego])
     _validar_fila(fila)
     return tuple(fila)
 
@@ -155,19 +202,32 @@ class Ajuste:
     medias: tuple[float, ...]
     escalas: tuple[float, ...]
     n_ajuste: int
+    mediana_apego_ansiedad: float = 0.0
+    mediana_apego_evitacion: float = 0.0
 
 
 def ajustar(entrenamiento):
     exigir(entrenamiento)
     for fila in entrenamiento:
         _validar_fila(fila)
-    presentes = [f[J] for f in entrenamiento if f[J] is not None]
-    if not presentes:
+    presentes_j = [f[J] for f in entrenamiento if f[J] is not None]
+    presentes_anx = [f[APEGO_ANX] for f in entrenamiento if f[APEGO_ANX] is not None]
+    presentes_evi = [f[APEGO_EVI] for f in entrenamiento if f[APEGO_EVI] is not None]
+    if not presentes_j or not presentes_anx or not presentes_evi:
         return None
-    med = float(median(presentes))
-    columnas = [[med if f[j] is None else f[j] for f in entrenamiento] for j in CONTINUAS]
-    return Ajuste(med, tuple(map(fmean, columnas)), tuple(pstdev(c) or 1.0 for c in columnas),
-                  len(entrenamiento))
+    med_j = float(median(presentes_j))
+    med_anx = float(median(presentes_anx))
+    med_evi = float(median(presentes_evi))
+    relleno = {J: med_j, APEGO_ANX: med_anx, APEGO_EVI: med_evi}
+    columnas = [[relleno[j] if f[j] is None else f[j] for f in entrenamiento] for j in CONTINUAS]
+    return Ajuste(
+        med_j,
+        tuple(map(fmean, columnas)),
+        tuple(pstdev(c) or 1.0 for c in columnas),
+        len(entrenamiento),
+        med_anx,
+        med_evi,
+    )
 
 
 def transformar(fila, ajuste):
@@ -175,6 +235,10 @@ def transformar(fila, ajuste):
     x = list(fila)
     if x[J] is None:
         x[J] = ajuste.mediana_jaccard
+    if x[APEGO_ANX] is None:
+        x[APEGO_ANX] = ajuste.mediana_apego_ansiedad
+    if x[APEGO_EVI] is None:
+        x[APEGO_EVI] = ajuste.mediana_apego_evitacion
     for j, media, escala in zip(CONTINUAS, ajuste.medias, ajuste.escalas, strict=True):
         x[j] = (x[j] - media) / escala
     exigir(all(isfinite(v) for v in x))
