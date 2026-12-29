@@ -472,7 +472,7 @@ def diagnostico_sesion(sesion: Custodia | None, config: ConfigCustodia | None) -
             f"Entorno configurado: {entorno_act} (datos ficticios). Producción/REAL permanece bloqueada.",
             "HMAC-SHA-256 protege huellas e integridad con clave, pero NO cifra las bases SQLite.",
             "Ejecute 'entorno diagnosticar' (opción 14 -> a) para verificar propietario NTFS, ACL y BitLocker en Windows.",
-            "Faltan P3-B (copias completas), P3-C (retiradas en producción), P3-D (apertura controlada) y autorizaciones institucionales.",
+            "P3-D permite ensayos ficticios. Faltan autorizaciones y recuperación total con autoridad independiente.",
         ],
     }
     if config is not None:

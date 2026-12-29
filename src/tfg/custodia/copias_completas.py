@@ -1368,6 +1368,8 @@ def exportar_estado_proteccion_cifrado(
                 "SELECT firma FROM diario.hechos ORDER BY seq DESC LIMIT 1"
             ).fetchone()
             ultimo_hecho_hex = ult_row[0].hex() if ult_row is not None else ""
+            # Reservar la instantánea interna con acceso privado incluso con umask 022.
+            tmp_diario.touch(mode=0o600, exist_ok=False)
             with closing(sqlite3.connect(str(tmp_diario))) as dst_d:
                 db_tx.backup(dst_d, name="diario")
                 _exigir(dst_d.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Instantánea de diario corrupta")

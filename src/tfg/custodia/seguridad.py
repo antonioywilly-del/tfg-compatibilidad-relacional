@@ -1202,7 +1202,7 @@ def evaluar_requisitos_institucionales(
     """Evalúa el estado documental de requisitos institucionales sin inventar ni conceder autorizaciones.
 
     En P3-A, producción permanece SIEMPRE bloqueada independientemente de cualquier archivo local,
-    ya que los bloques P3-B, P3-C y P3-D no están implementados ni aprobados.
+    los ensayos P3-B, P3-C y P3-D no acreditan aprobación ni aptitud para personas reales.
     """
     registrados: dict[str, dict[str, Any]] = {}
     aviso_archivo: str | None = None
@@ -1443,7 +1443,7 @@ def diagnosticar_seguridad_windows(
         )
     motivos_bloqueo_produccion.extend(
         [
-            "Faltan los bloques operativos pendientes: P3-B (copias completas), P3-C (retiradas en producción) y P3-D (apertura controlada).",
+            "P3-B, P3-C y P3-D son de ensayo. Falta autoridad de recuperación total y validación institucional.",
             "Faltan autorizaciones institucionales formales pendientes: "
             + ", ".join(institucional["pendientes"])
             + ".",

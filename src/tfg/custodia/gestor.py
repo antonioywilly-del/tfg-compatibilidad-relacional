@@ -157,7 +157,7 @@ class MenuCustodia:
         estado = "ABIERTA" if self.sesion is not None else "SIN ABRIR"
         entorno_lbl = self.config.entorno if self.config is not None else cfg_mod.ENTORNO_TEST
         contrato_lbl = self.config.version_contrato if self.config is not None else cfg_mod.CONTRATO_VERSION
-        ubicacion = str(self.config.base) if self.config is not None else "ninguna"
+        ubicacion = "configurada" if self.config is not None else "ninguna"
         self._linea("")
         self._linea("=" * 72)
         self._linea(f"GESTOR DE CUSTODIA TFG — {entorno_lbl}")
@@ -171,7 +171,7 @@ class MenuCustodia:
         self._linea(" 3. Gestión de parejas y episodios")
         self._linea(" 4. Invitaciones y consentimientos")
         self._linea(" 5. Recibir lote ficticio")
-        self._linea(" 6. Panel de seguimiento")
+        self._linea(" 6. Panel de seguimiento y preparación P3-D")
         self._linea(" 7. Incidencias y revisiones")
         self._linea(" 8. Retiradas y propagaciones")
         self._linea(" 9. Procesar y exportar datasets")
@@ -720,54 +720,10 @@ class MenuCustodia:
 
     def _menu_panel(self) -> None:
         sesion, config = self._exigir_sesion()
-        p = servicios.panel_seguimiento(sesion, config)
-        self._linea("\n--- 6. Panel de seguimiento (estados reales del backend) ---")
-        self._linea(
-            f"  Participantes: {p['participantes']} (retirada global: {p['participantes_retirados_globales']}) | "
-            f"Pares: {p['pares']} (repetidos Q14: {p['pares_repetidos_q14']})"
-        )
-        self._linea(
-            f"  Episodios totales: {p['episodios_total']} | "
-            f"Con ambos informes: {p['episodios_con_ambos_informes']} | "
-            f"Sin envíos: {p['episodios_pendientes_sin_envios']} | "
-            f"Falta informe: {p['episodios_pendientes_falta_informe']}"
-        )
-        self._linea(
-            f"  Candidatos condicionales: {p['episodios_candidatos_condicionales']} | "
-            f"En revisión: {p['episodios_en_revision']} | "
-            f"Revisión Q14: {p['episodios_revision_q14']} | Retirados: {p['episodios_retirados']}"
-        )
-        self._linea(
-            f"  Invitaciones: total={p['invitaciones_total']} | válidas={p['invitaciones_validas']} | "
-            f"revocadas={p['invitaciones_revocadas']} | cuarentena={p['invitaciones_en_cuarentena']}"
-        )
-        self._linea(
-            f"  Respuestas historial: total={p['respuestas_recibidas_total']} | "
-            f"aceptadas={p['respuestas_aceptadas']} | rechazadas={p['respuestas_rechazadas_total']} | "
-            f"cuarentena(ediciones)={p['respuestas_en_cuarentena']} | pendientes est.={p['respuestas_pendientes_estimadas']}"
-        )
-        ult_sync = p.get("ultima_sincronizacion_google")
-        if ult_sync is not None:
-            self._linea(
-                f"  Última sincronización Google TEST: #{ult_sync['sync_id']} [{ult_sync['estado']}] "
-                f"({ult_sync['fecha_utc']}) | descargadas={ult_sync['descargadas']} | "
-                f"aceptadas={ult_sync['aceptadas']} | repetidas={ult_sync['repetidas']} | "
-                f"rechazadas={ult_sync['rechazadas']} | cuarentena={ult_sync['en_cuarentena']}"
-            )
-        self._linea(
-            f"  Incidencias: activas={p['incidencias_activas']} | en revisión={p['incidencias_en_revision']} | "
-            f"resueltas={p['incidencias_resueltas']} | Retiradas={p['retiradas_total']} "
-            f"(propagaciones pendientes: {p['propagaciones_pendientes']})"
-        )
-        if p["exportaciones_conocidas"]:
-            self._linea("  Exportaciones en carpeta configurada:")
-            for exp in p["exportaciones_conocidas"]:
-                marca = "VIGENTE" if exp["vigente"] else "INVALIDADA/NO VIGENTE"
-                self._linea(
-                    f"    - {exp['nombre']}: {marca} | estado={exp['estado_exportacion']} | "
-                    f"elegibles={exp['elegibles_exportados']}"
-                )
-        self._linea(f"  Nota: {p['nota_diferencia_estados']}")
+        from . import preflight
+
+        for linea in preflight.lineas(preflight.diagnosticar(config, sesion=sesion)):
+            self._linea(linea)
         if self._confirmar("¿Consultar detalle seguro de un episodio concreto?"):
             self._consultar_episodio_interactivo(sesion)
 
@@ -2282,6 +2238,16 @@ def _construir_parser() -> argparse.ArgumentParser:
     # panel
     p_panel = sub.add_parser("panel", help="Panel de seguimiento agregado")
     _add_common(p_panel)
+    p_pre = sub.add_parser("preflight", help="Preparación P3-D para TEST y PREPRODUCCION")
+    _add_common(p_pre)
+    p_pre.add_argument("--comparar-con", action="append", type=Path, default=[])
+    p_pre.add_argument("--politica", type=Path)
+    p_pre.add_argument("--requisitos", type=Path)
+    p_pre.add_argument("--estado-proteccion", type=Path)
+    p_pre.add_argument("--testigo", type=Path)
+    p_pre.add_argument("--probar-lectura-autorizada", action="store_true",
+                       help="Solo con autorización expresa. Consulta la estructura mediante OAuth.")
+    p_pre.allow_abbrev = False
 
     # incidencia
     p_inc = sub.add_parser("incidencia", help="Gestión controlada de incidencias")
@@ -2743,6 +2709,28 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
 
     como_json = bool(getattr(args, "como_json", False))
 
+    if cmd in ("panel", "preflight"):
+        from . import preflight
+
+        try:
+            conf = cfg_mod.cargar_configuracion(args.config)
+            otras = tuple(cfg_mod.cargar_configuracion(p) for p in getattr(args, "comparar_con", ()))
+            res = preflight.diagnosticar(
+                conf, otras=otras, politica=getattr(args, "politica", None),
+                requisitos=getattr(args, "requisitos", None),
+                proteccion=getattr(args, "estado_proteccion", None), testigo=getattr(args, "testigo", None),
+                probar_lectura_autorizada=getattr(args, "probar_lectura_autorizada", False))
+        except Exception:
+            res = preflight.bloqueado()
+        if como_json:
+            _emitir_resultado(res, como_json=True)
+        else:
+            for linea in preflight.lineas(res):
+                print(linea)
+        if cmd == "panel":
+            return 0 if res["evidencia"].get("custodia", {}).get("estado") == preflight.A else 1
+        return {preflight.A: 0, preflight.B: 1, preflight.P: 3, preflight.N: 3}[res["estado_ensayo"]]
+
     if cmd == "plantilla":
         ent_p = getattr(args, "entorno", "TEST")
         if ent_p == "PREPRODUCCION":
@@ -3192,8 +3180,6 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
                 )
             else:
                 res = cfg_mod.purgar_lotes_temporales_google(conf, forzar_todos=args.todos)
-        elif cmd == "panel":
-            res = servicios.panel_seguimiento(sesion, conf)
         elif cmd == "incidencia":
             if args.accion == "listar":
                 res = servicios.listar_incidencias(
