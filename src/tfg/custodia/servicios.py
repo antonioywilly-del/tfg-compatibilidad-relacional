@@ -21,23 +21,35 @@ from typing import Any
 from tfg.data import forms_api, forms_hm, forms_manifest, google_forms_client as gfc
 from .config import (
     CONTRATO_VERSION,
+    ENTORNO_PREPRODUCCION,
+    ENTORNO_PRODUCCION,
     ENTORNO_TEST,
     PREFIJO_LOTE_TMP_GOOGLE,
     ConfigCustodia,
     cargar_configuracion,
+    construir_config_desde_raiz,
     crear_directorio_privado,
     escribir_archivo_privado,
     generar_clave_archivo,
     guardar_configuracion,
     purgar_lotes_temporales_google,
+    validar_aislamiento_entre_configs,
     validar_destino_configuracion,
+    validar_destino_copia_nuevo,
+    validar_destino_exportacion_nuevo,
     validar_destino_lote_nuevo,
+    validar_destino_restauracion_nuevo,
+    validar_entorno_operativo,
     validar_entorno_test,
     validar_ruta_externa_segura,
+    validar_version_aviso,
     validar_version_aviso_test,
 )
+from . import ciclo_vida
 from . import consultas
+from . import copias_completas
 from . import recepcion
+from . import seguridad
 from .store import (
     Custodia,
     ErrorCustodia,
@@ -210,6 +222,141 @@ def _registrar_sync_google(
         return int(cur.lastrowid)
 
 
+_DDL_VINCULO_ENTORNO = (
+    """CREATE TABLE IF NOT EXISTS gestor_vinculo_entorno (
+        id INTEGER PRIMARY KEY CHECK(id = 1),
+        entorno TEXT NOT NULL CHECK(entorno IN ('TEST', 'PREPRODUCCION')),
+        instancia_id TEXT NOT NULL CHECK(length(instancia_id) BETWEEN 1 AND 64),
+        version_contrato TEXT NOT NULL CHECK(length(version_contrato) BETWEEN 1 AND 128),
+        sello BLOB NOT NULL CHECK(length(sello) = 32)
+    ) STRICT""",
+    """CREATE TRIGGER IF NOT EXISTS gestor_vinculo_no_editar BEFORE UPDATE ON gestor_vinculo_entorno
+       BEGIN SELECT RAISE(ABORT,'Vínculo de entorno inmutable'); END""",
+    """CREATE TRIGGER IF NOT EXISTS gestor_vinculo_no_borrar BEFORE DELETE ON gestor_vinculo_entorno
+       BEGIN SELECT RAISE(ABORT,'Vínculo de entorno inmutable'); END""",
+)
+
+
+def _registrar_vinculo_entorno(sesion: Custodia, config: ConfigCustodia) -> None:
+    """Sella con HMAC el entorno, instancia_id y contrato dentro de la nueva base vacía."""
+    inst_id = config.instancia_id or ("test-local-default" if config.entorno == ENTORNO_TEST else "preprod-default")
+    with sesion._transaccion(escritura=True) as db:
+        for ddl in _DDL_VINCULO_ENTORNO:
+            db.execute(ddl)
+        uuid = sesion._estado("main.instancia")[0]
+        sello = _mac(sesion._key, "vinculo-entorno", uuid, config.entorno, inst_id, config.version_contrato)
+        db.execute(
+            "INSERT INTO gestor_vinculo_entorno (id, entorno, instancia_id, version_contrato, sello) VALUES (1,?,?,?,?)",
+            (config.entorno, inst_id, config.version_contrato, sello),
+        )
+
+
+def _instancia_esperada_para_config(config: ConfigCustodia) -> str | None:
+    if config.instancia_id is not None:
+        return config.instancia_id
+    return "test-local-default" if config.entorno == ENTORNO_TEST else None
+
+
+def _verificar_vinculo_entorno_al_abrir(sesion: Custodia, config: ConfigCustodia) -> None:
+    """Impide abrir una base TEST en PREPRODUCCION (o viceversa) o una base de otra instancia/contrato."""
+    with sesion._transaccion() as db:
+        tiene = consultas._tiene_tabla(db, "gestor_vinculo_entorno")
+        if not tiene:
+            # Compatibilidad con bases TEST legadas creadas antes de P3-A; prohibido reutilizarlas
+            # en PREPRODUCCION, PRODUCCION o configuraciones con instancia_id explícito.
+            _exigir(
+                config.entorno == ENTORNO_TEST
+                and config.instancia_id is None
+                and config.version_contrato == CONTRATO_VERSION,
+                f"La base indicada no tiene vínculo de entorno sellado y solo es compatible con TEST legado (no con {config.entorno}).",
+            )
+            return
+        fila = db.execute(
+            "SELECT entorno, instancia_id, version_contrato, sello FROM gestor_vinculo_entorno WHERE id=1"
+        ).fetchone()
+        _exigir(fila is not None, "Vínculo de entorno ausente o dañado en la base")
+        ent_db, inst_db, contrato_db, sello_db = fila
+        uuid = sesion._estado("main.instancia")[0]
+        esperado = _mac(sesion._key, "vinculo-entorno", uuid, ent_db, inst_db, contrato_db)
+        _exigir(
+            isinstance(sello_db, bytes) and len(sello_db) == 32 and hmac.compare_digest(esperado, sello_db),
+            "El sello HMAC del vínculo de entorno no es válido para esta clave o base",
+        )
+        _exigir(
+            ent_db == config.entorno,
+            f"Mezcla de entornos rechazada: la base pertenece a '{ent_db}' y no puede abrirse en '{config.entorno}'",
+        )
+        _exigir(
+            contrato_db == config.version_contrato,
+            "Versión de contrato incompatible entre la base abierta y la configuración",
+        )
+        inst_esp = _instancia_esperada_para_config(config)
+        _exigir(
+            inst_db == inst_esp,
+            "La base pertenece a una instancia distinta a la declarada en la configuración",
+        )
+
+
+def validar_correspondencia_sesion_config(sesion: Custodia, config: ConfigCustodia) -> None:
+    """Comprueba que la sesión abierta corresponde exactamente a la instancia de ConfigCustodia.
+
+    Impide que una sesión abierta opere sobre destinos (copias, lotes, informes, exportaciones)
+    pertenecientes a otra instancia u otro entorno.
+    """
+    validar_entorno_operativo(config.entorno)
+    _exigir(isinstance(sesion, Custodia), "Sesión de custodia no válida")
+    _exigir(
+        isinstance(getattr(sesion, "_key", None), bytes) and len(sesion._key) == 32,
+        "La sesión de custodia no está abierta o carece de clave activa",
+    )
+    archivos_ses = getattr(sesion, "_archivos", None)
+    identidad_ses = getattr(sesion, "_identidad", None)
+    _exigir(
+        isinstance(archivos_ses, tuple) and len(archivos_ses) == 2 and identidad_ses is not None,
+        "Sesión de custodia sin identidad de archivos verificable",
+    )
+    _exigir(
+        config.base.resolve() == archivos_ses[0] and config.diario.resolve() == archivos_ses[1],
+        "Correspondencia rechazada: la sesión abierta pertenece a una base o diario distinto al de la configuración",
+    )
+    try:
+        identidad_cfg = (
+            (config.base.stat().st_dev, config.base.stat().st_ino),
+            (config.diario.stat().st_dev, config.diario.stat().st_ino),
+        )
+    except OSError:
+        raise ErrorCustodia("No se pudo verificar la identidad de archivos de la configuración") from None
+    _exigir(
+        identidad_cfg == identidad_ses,
+        "Correspondencia rechazada: la identidad física de base/diario no coincide con la sesión abierta",
+    )
+    dir_clave_cfg = config.archivo_clave.parent if config.archivo_clave is not None else None
+    _exigir(
+        getattr(sesion, "_dir_clave", None) == dir_clave_cfg,
+        "Correspondencia rechazada: el origen de la clave HMAC no coincide con la sesión abierta",
+    )
+    clave_cfg = _clave(config.archivo_clave, (config.base, config.diario))
+    _exigir(
+        hmac.compare_digest(sesion._key, clave_cfg),
+        "Correspondencia rechazada: la clave HMAC de la configuración no coincide con la sesión abierta",
+    )
+    _verificar_vinculo_entorno_al_abrir(sesion, config)
+
+
+def _verificar_instancia_vacia(sesion: Custodia) -> dict[str, int]:
+    """Verifica que una instancia recién inicializada esté completamente vacía (sin migración ficticia)."""
+    with sesion._transaccion() as db:
+        conteos = {
+            tabla: int(db.execute(f"SELECT count(*) FROM {tabla}").fetchone()[0])
+            for tabla in ("personas", "pares", "episodios", "invitaciones", "consentimientos", "envios", "incidencias", "retiradas")
+        }
+    _exigir(
+        all(v == 0 for v in conteos.values()),
+        "La instancia inicializada debe estar completamente vacía (sin datos migrados)",
+    )
+    return conteos
+
+
 def _registrar_nota_incidencia(
     s: Custodia,
     incident_id: str,
@@ -241,10 +388,11 @@ def inicializar_custodia(
     ruta_config_json: Path | None = None,
     sobrescribir_config: bool = False,
 ) -> dict[str, Any]:
-    """Inicializa una custodia TEST nueva sin sobrescribir bases ni claves existentes."""
-    _exigir(config.entorno == ENTORNO_TEST, "Solo se permite entorno TEST")
+    """Inicializa una custodia vacía nueva (TEST o PREPRODUCCION) sin sobrescribir ni migrar datos."""
+    validar_entorno_operativo(config.entorno)
     _exigir(not config.base.exists(), "La base principal ya existe; utilice apertura en lugar de inicialización")
     _exigir(not config.diario.exists(), "El diario de protección ya existe; no se sobrescribirá")
+    _exigir(not config.informes.exists(), "La base de informes ya existe; inicialice una instancia limpia y vacía")
 
     config.preparar_directorios()
 
@@ -258,6 +406,8 @@ def inicializar_custodia(
         clave_generada = True
 
     with Custodia.crear(config.base, config.diario, archivo_clave=config.archivo_clave) as sesion:
+        _registrar_vinculo_entorno(sesion, config)
+        conteos_iniciales = _verificar_instancia_vacia(sesion)
         estado = consultas.estado_sesion(sesion)
 
     ruta_guardada = None
@@ -268,41 +418,61 @@ def inicializar_custodia(
 
     return {
         "entorno": config.entorno,
+        "instancia_id": config.instancia_id,
         "version_contrato": config.version_contrato,
         "clave_generada": clave_generada,
+        "instancia_vacia_verificada": True,
+        "conteos_iniciales": conteos_iniciales,
         "config_guardada_en": ruta_guardada,
         "integridad": estado,
         "rutas": config.to_dict(),
         "aviso_seguridad": (
-            "Custodia TEST inicializada. HMAC-SHA-256 no cifra el archivo SQLite y los filtros "
-            "de rutas no certifican permisos NTFS ni cifrado de disco en Windows."
+            f"Custodia {config.entorno} inicializada vacía (0 participantes). HMAC-SHA-256 no cifra el "
+            "archivo SQLite; ejecute el diagnóstico de seguridad Windows (entorno diagnosticar) para "
+            "verificar propietario, ACL NTFS y BitLocker. Producción permanece bloqueada."
         ),
     }
 
 
 def abrir_custodia(config: ConfigCustodia) -> Custodia:
-    """Abre una custodia TEST existente usando Custodia.abrir. Nunca crea una base vacía."""
-    _exigir(config.entorno == ENTORNO_TEST, "Solo se permite entorno TEST")
+    """Abre una custodia operativa existente (TEST o PREPRODUCCION). Bloquea PRODUCCION y cruces de entorno."""
+    validar_entorno_operativo(config.entorno)
     _exigir(config.base.is_file(), "No existe la base principal indicada")
     _exigir(config.diario.is_file(), "No existe el diario de protección indicado")
-    return Custodia.abrir(config.base, config.diario, archivo_clave=config.archivo_clave)
+    sesion = Custodia.abrir(config.base, config.diario, archivo_clave=config.archivo_clave)
+    try:
+        _verificar_vinculo_entorno_al_abrir(sesion, config)
+    except BaseException:
+        sesion.cerrar()
+        raise
+    return sesion
 
 
 def diagnostico_sesion(sesion: Custodia | None, config: ConfigCustodia | None) -> dict[str, Any]:
-    """Devuelve diagnóstico seguro del entorno TEST sin revelar claves ni secretos."""
+    """Devuelve diagnóstico seguro del entorno activo sin revelar claves ni secretos."""
+    if sesion is not None and config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+    entorno_act = config.entorno if config is not None else ENTORNO_TEST
+    contrato_act = config.version_contrato if config is not None else CONTRATO_VERSION
     info: dict[str, Any] = {
-        "entorno": ENTORNO_TEST,
+        "entorno": entorno_act,
+        "instancia_id": config.instancia_id if config is not None else None,
         "produccion_habilitada": False,
-        "conexion_google_habilitada": False,
-        "version_contrato": CONTRATO_VERSION,
+        "conexion_google_habilitada": bool(
+            config is not None
+            and config.es_operativo()
+            and config.google_ruta_credenciales is not None
+            and config.google_ruta_token is not None
+        ),
+        "version_contrato": contrato_act,
         "python_version": f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",
         "sqlite_version": sqlite3.sqlite_version,
         "sesion_abierta": sesion is not None,
         "advertencias_seguridad": [
-            "Entorno estrictamente TEST con datos ficticios; producción/REAL bloqueado.",
+            f"Entorno configurado: {entorno_act} (datos ficticios). Producción/REAL permanece bloqueada.",
             "HMAC-SHA-256 protege huellas e integridad con clave, pero NO cifra las bases SQLite.",
-            "Los filtros de ruta evitan Git/OneDrive/UNC, pero NO certifican permisos NTFS ni BitLocker.",
-            "La conexión autenticada a Google Forms API y el entorno UMA (F2.07) corresponden a bloques posteriores.",
+            "Ejecute 'entorno diagnosticar' (opción 14 -> a) para verificar propietario NTFS, ACL y BitLocker en Windows.",
+            "Faltan P3-B (copias completas), P3-C (retiradas en producción), P3-D (apertura controlada) y autorizaciones institucionales.",
         ],
     }
     if config is not None:
@@ -318,12 +488,159 @@ def diagnostico_sesion(sesion: Custodia | None, config: ConfigCustodia | None) -
             "dir_copias": str(config.dir_copias),
             "dir_lotes": str(config.dir_lotes),
             "dir_exportaciones": str(config.dir_exportaciones),
+            "dir_temporales": str(config.dir_temporales) if config.dir_temporales else None,
             "zona_horaria": config.zona_horaria,
             "version_aviso_defecto": config.version_aviso_defecto,
         }
     if sesion is not None:
         info["integridad_custodia"] = consultas.estado_sesion(sesion)
     return info
+
+
+def diagnosticar_entorno_y_seguridad(
+    config: ConfigCustodia,
+    *,
+    sesion: Custodia | None = None,
+    otras_configs: tuple[ConfigCustodia, ...] | list[ConfigCustodia] = (),
+    ruta_requisitos_institucionales: str | Path | None = None,
+    sonda_acl: Any = None,
+    sonda_volumen: Any = None,
+    sonda_cifrado: Any = None,
+) -> dict[str, Any]:
+    """Diagnóstico integral P3-A de entorno, seguridad Windows, secretos y bloqueo de producción."""
+    diag = seguridad.diagnosticar_seguridad_windows(
+        config,
+        otras_configs=otras_configs,
+        ruta_requisitos_institucionales=ruta_requisitos_institucionales,
+        sonda_acl=sonda_acl,
+        sonda_volumen=sonda_volumen,
+        sonda_cifrado=sonda_cifrado,
+    )
+    # Comprobar coherencia del manifiesto si está configurado y presente
+    man_info: dict[str, Any] = {
+        "configurado": config.google_ruta_manifiesto is not None,
+        "presente": bool(config.google_ruta_manifiesto and config.google_ruta_manifiesto.is_file()),
+        "entorno_manifiesto": None,
+        "form_id_manifiesto": None,
+        "coherente_con_entorno": None,
+        "detalle": None,
+    }
+    if config.google_ruta_manifiesto is not None and config.google_ruta_manifiesto.is_file():
+        try:
+            man_data = json.loads(config.google_ruta_manifiesto.read_text(encoding="utf-8-sig"))
+            man_ent = str(man_data.get("entorno") or "").strip().upper()
+            man_fid = str(man_data.get("form_id") or "").strip()
+            man_info["entorno_manifiesto"] = man_ent
+            man_info["form_id_manifiesto"] = man_fid
+            coherente = man_ent == config.entorno and (
+                config.google_form_id is None or man_fid == config.google_form_id
+            )
+            man_info["coherente_con_entorno"] = coherente
+            if not coherente:
+                man_info["detalle"] = (
+                    f"Conflicto de manifiesto: pertenece a '{man_ent}' / '{man_fid}', "
+                    f"incompatible con entorno '{config.entorno}'."
+                )
+                diag["veredicto_tecnico_global"] = seguridad.ESTADO_BLOQUEADO
+                diag["motivos_bloqueo_produccion"].insert(0, man_info["detalle"])
+        except (OSError, json.JSONDecodeError):
+            man_info["coherente_con_entorno"] = False
+            man_info["detalle"] = "No se pudo leer o parsear el manifiesto congelado configurado."
+            diag["veredicto_tecnico_global"] = seguridad.ESTADO_BLOQUEADO
+    diag["manifiesto"] = man_info
+
+    if sesion is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+        diag["integridad_custodia"] = consultas.estado_sesion(sesion)
+    return diag
+
+
+def preparar_preproduccion(
+    raiz: str | Path,
+    *,
+    instancia_id: str = "preprod-ensayo-01",
+    zona_horaria: str = "Europe/Madrid",
+    version_aviso_defecto: str = "PREPROD-FORM-A-V1",
+    descripcion: str | None = None,
+    google_form_id: str | None = None,
+    google_form_url: str | None = None,
+    google_ruta_credenciales: str | Path | None = None,
+    google_ruta_token: str | Path | None = None,
+    google_ruta_manifiesto: str | Path | None = None,
+    google_retencion_lote_horas: int = 0,
+    google_project_id: str | None = None,
+    google_cuenta_autorizada_esperada: str | None = None,
+    ruta_config_json: str | Path | None = None,
+    configs_referencia_aislamiento: tuple[ConfigCustodia, ...] | list[ConfigCustodia] = (),
+    ruta_requisitos_institucionales: str | Path | None = None,
+    sonda_acl: Any = None,
+    sonda_volumen: Any = None,
+    sonda_cifrado: Any = None,
+) -> dict[str, Any]:
+    """Inicializa una instancia PREPRODUCCION vacía, aislada y comprobable con clave exclusiva."""
+    raiz_seg = validar_ruta_externa_segura(raiz, es_directorio=True)
+    conf = construir_config_desde_raiz(
+        raiz_seg,
+        entorno=ENTORNO_PREPRODUCCION,
+        instancia_id=instancia_id,
+        usar_archivo_clave=True,
+        incluir_temporales=True,
+        zona_horaria=zona_horaria,
+        version_aviso_defecto=version_aviso_defecto,
+        descripcion=descripcion,
+        google_form_id=google_form_id,
+        google_form_url=google_form_url,
+        google_ruta_credenciales=google_ruta_credenciales,
+        google_ruta_token=google_ruta_token,
+        google_ruta_manifiesto=google_ruta_manifiesto,
+        google_retencion_lote_horas=google_retencion_lote_horas,
+        google_project_id=google_project_id,
+        google_cuenta_autorizada_esperada=google_cuenta_autorizada_esperada,
+    )
+
+    # Validar aislamiento estricto frente a cualquier instancia TEST/PRODUCCION antes de crear nada.
+    for ref_cfg in configs_referencia_aislamiento:
+        res_ais = validar_aislamiento_entre_configs(conf, ref_cfg)
+        _exigir(
+            res_ais["aisladas"],
+            "Aislamiento insuficiente frente a instancia existente: " + "; ".join(res_ais["conflictos"]),
+        )
+
+    ruta_cfg = Path(ruta_config_json) if ruta_config_json is not None else (raiz_seg / "config_custodia_preproduccion.json")
+    init_res = inicializar_custodia(
+        conf,
+        generar_clave=True,
+        ruta_config_json=ruta_cfg,
+        sobrescribir_config=False,
+    )
+    diag = diagnosticar_entorno_y_seguridad(
+        conf,
+        otras_configs=configs_referencia_aislamiento,
+        ruta_requisitos_institucionales=ruta_requisitos_institucionales,
+        sonda_acl=sonda_acl,
+        sonda_volumen=sonda_volumen,
+        sonda_cifrado=sonda_cifrado,
+    )
+    return {
+        "entorno": ENTORNO_PREPRODUCCION,
+        "instancia_id": conf.instancia_id,
+        "preparada_vacia": True,
+        "datos_migrados_desde_test": False,
+        "produccion_habilitada": False,
+        "config_guardada_en": init_res["config_guardada_en"],
+        "conteos_iniciales": init_res["conteos_iniciales"],
+        "integridad": init_res["integridad"],
+        "rutas": init_res["rutas"],
+        "diagnostico_seguridad": diag,
+    }
+
+
+def comprobar_aislamiento_configuraciones(
+    config_a: ConfigCustodia,
+    config_b: ConfigCustodia,
+) -> dict[str, Any]:
+    """Comprueba que dos configuraciones de custodia no comparten archivos, directorios, formularios ni claves."""
+    return validar_aislamiento_entre_configs(config_a, config_b)
 
 
 # ---------------------------------------------------------------------------
@@ -507,13 +824,15 @@ def simular_consentimiento_test(
     desde: datetime | None = None,
     hasta: datetime | None = None,
     confirmada_simulacion_test: bool = False,
+    entorno: str = ENTORNO_TEST,
 ) -> dict[str, Any]:
-    """Registra una evidencia de consentimiento explícitamente marcada como simulación TEST."""
+    """Registra una evidencia de consentimiento explícitamente marcada como simulación ficticia."""
     _exigir(
         confirmada_simulacion_test,
-        "Debe confirmar explícitamente que se trata de una simulación TEST (no consentimiento real)",
+        "Debe confirmar explícitamente que se trata de una simulación ficticia (no consentimiento real)",
     )
-    validar_version_aviso_test(version)
+    ent = validar_entorno_operativo(entorno)
+    validar_version_aviso(version, entorno=ent)
     evidence_id = sesion.registrar_consentimiento(
         codigo_invitacion.strip(),
         decision=decision,
@@ -526,6 +845,7 @@ def simular_consentimiento_test(
         "decision": decision,
         "version": version,
         "ambito": "ESTUDIO_A",
+        "entorno": ent,
         "simulacion_test": True,
         "aviso": (
             "SOLO_SIMULACION_TEST: esta acción sirve únicamente para demostraciones en ensayo. "
@@ -539,8 +859,14 @@ def simular_consentimiento_test(
 # ---------------------------------------------------------------------------
 
 
-def inspeccionar_lote_test(lote_path: str | Path) -> dict[str, Any]:
-    """Valida el manifiesto y la estructura de un lote JSON externo TEST antes de recibirlo."""
+def inspeccionar_lote_test(
+    lote_path: str | Path,
+    *,
+    entorno_esperado: str | None = None,
+) -> dict[str, Any]:
+    """Valida el manifiesto y la estructura de un lote JSON externo ficticio antes de recibirlo."""
+    if entorno_esperado is not None:
+        validar_entorno_operativo(entorno_esperado)
     ruta = Path(lote_path)
     fixture = Path(__file__).resolve().parents[3] / "tests" / "fixtures" / "forms_a_e3_test.json"
     es_fixture = False
@@ -548,13 +874,17 @@ def inspeccionar_lote_test(lote_path: str | Path) -> dict[str, Any]:
         es_fixture = (not ruta.is_symlink()) and ruta.resolve() == fixture.resolve()
     except OSError:
         es_fixture = False
+    if es_fixture and entorno_esperado == ENTORNO_PREPRODUCCION:
+        raise ErrorCustodia(
+            "Aislamiento de entornos: la fixture TEST no puede reutilizarse directamente en PREPRODUCCION"
+        )
 
     try:
         from . import flujo_test
 
         formulario, manifiesto, listar, ids = flujo_test._leer(fixture if es_fixture else ruta)
         spec = forms_hm.load_forms_spec()
-        forms_api._contrato(formulario, manifiesto, spec)
+        forms_api._contrato(formulario, manifiesto, spec, entorno_esperado=entorno_esperado)
         # Recorrer páginas en memoria para validar paginación y contar sin escribir nada.
         paginas = 0
         respuestas = 0
@@ -834,7 +1164,7 @@ def _resolver_referencias_google(
     form_id: str | None = None,
 ) -> dict[str, Any]:
     if config is not None:
-        validar_entorno_test(config.entorno)
+        validar_entorno_operativo(config.entorno)
     cred = ruta_credenciales if ruta_credenciales is not None else (
         config.google_ruta_credenciales if config is not None else None
     )
@@ -940,8 +1270,9 @@ def sincronizar_google_forms_test(
     registry_path: str | Path | None = None,
     http_fn: gfc.HttpTransport | None = None,
 ) -> dict[str, Any]:
-    """Sincronización manual completa desde Google Forms API TEST hacia custodia E1 + E2."""
-    validar_entorno_test(config.entorno)
+    """Sincronización manual completa desde Google Forms API (TEST o PREPRODUCCION) hacia custodia E1 + E2."""
+    validar_correspondencia_sesion_config(sesion, config)
+    entorno_act = validar_entorno_operativo(config.entorno)
     refs = _resolver_referencias_google(
         config,
         ruta_credenciales=ruta_credenciales,
@@ -950,7 +1281,7 @@ def sincronizar_google_forms_test(
     )
     _exigir(refs["credenciales"] is not None, "Falta la ruta externa de credenciales OAuth de Google")
     _exigir(refs["token"] is not None, "Falta la ruta externa del token OAuth de Google")
-    _exigir(refs["manifiesto"] is not None, "Falta la ruta del manifiesto congelado del formulario TEST")
+    _exigir(refs["manifiesto"] is not None, "Falta la ruta del manifiesto congelado del formulario")
 
     man_path = refs["manifiesto"]
     _exigir(man_path.is_file(), "El archivo de manifiesto congelado no existe")
@@ -959,17 +1290,25 @@ def sincronizar_google_forms_test(
     except (OSError, json.JSONDecodeError) as err:
         raise ErrorCustodia(f"No se pudo leer el manifiesto congelado: {err}") from None
 
+    entorno_man = str(manifiesto.get("entorno") or "").strip().upper()
+    _exigir(
+        entorno_man == entorno_act,
+        f"Aislamiento de entornos: el manifiesto pertenece a '{entorno_man or 'DESCONOCIDO'}' "
+        f"y la instancia activa es '{entorno_act}'",
+    )
+
     form_id_man = str(manifiesto.get("form_id") or "").strip()
     _exigir(bool(form_id_man), "El manifiesto congelado no indica un form_id válido")
     if refs["form_id"] is not None:
         _exigir(
             refs["form_id"] == form_id_man,
-            "El form_id configurado en la sesión TEST no coincide con el manifiesto congelado",
+            f"El form_id configurado en la sesión {entorno_act} no coincide con el manifiesto congelado",
         )
 
     try:
-        forms_manifest.validar_form_id_test(
+        forms_manifest.validar_form_id_entorno(
             form_id_man,
+            entorno=entorno_act,
             notice_version=manifiesto.get("notice_version"),
             timezone_str=manifiesto.get("timezone"),
             registry_path=registry_path,
@@ -981,7 +1320,7 @@ def sincronizar_google_forms_test(
             estado="ERROR_VERIFICACION",
             detalle=str(err),
         )
-        raise ErrorCustodia(f"Sincronización Google Forms TEST bloqueada: {err}") from None
+        raise ErrorCustodia(f"Sincronización Google Forms {entorno_act} bloqueada: {err}") from None
 
     # Validar destino de guardado de lote ANTES de descargar o escribir nada.
     archivos_extra = tuple(
@@ -1014,7 +1353,7 @@ def sincronizar_google_forms_test(
         )
 
     try:
-        kwargs: dict[str, Any] = {"registry_path": registry_path}
+        kwargs: dict[str, Any] = {"entorno": entorno_act, "registry_path": registry_path}
         if http_fn is not None:
             kwargs["http_fn"] = http_fn
         cliente = gfc.GoogleFormsClient(refs["credenciales"], refs["token"], **kwargs)
@@ -1071,7 +1410,14 @@ def sincronizar_google_forms_test(
     antes_hist = _conteos_historial_e2(sesion)
     antes_inc = {i["incident_id"] for i in consultas.listar_incidencias(sesion)}
     try:
-        resumen = recepcion.recibir_test(sesion, config.informes, formulario, manifiesto, listar)
+        resumen = recepcion.recibir_test(
+            sesion,
+            config.informes,
+            formulario,
+            manifiesto,
+            listar,
+            entorno_esperado=entorno_act,
+        )
     except ErrorCustodia as err:
         _registrar_sync_google(
             sesion,
@@ -1082,6 +1428,16 @@ def sincronizar_google_forms_test(
             detalle=str(err),
         )
         raise
+
+    if resumen.altas > 0:
+        rids_pag = [
+            str(r["responseId"])
+            for pag in paginas
+            for r in pag.get("responses", [])
+            if isinstance(r, dict) and r.get("responseId")
+        ]
+        if rids_pag:
+            ciclo_vida.registrar_correspondencia_remota_lote(sesion, form_id_man, rids_pag)
 
     reconciliacion = _reconciliar_respuestas_ausentes(sesion, form_id_man, paginas)
     despues_ep_lista = consultas.listar_episodios(sesion)
@@ -1132,7 +1488,7 @@ def sincronizar_google_forms_test(
     return {
         "sincronizacion_ok": True,
         "sync_id": sync_id,
-        "entorno": "TEST",
+        "entorno": entorno_act,
         "form_id": form_id_man,
         "notice_version": manifiesto["notice_version"],
         "huella_verificada": verif.huella_observada,
@@ -1166,6 +1522,8 @@ def estado_sincronizacion_google_test(
     limite: int = 10,
 ) -> dict[str, Any]:
     """Devuelve el estado de sincronización Google Forms TEST y configuración externa asociada."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
     estado = consultas.estado_sincronizacion_google(sesion, limite=limite)
     if config is not None:
         lotes_tmp = []
@@ -1199,6 +1557,8 @@ def resultados_agregados_google_test(
     config: ConfigCustodia | None = None,
 ) -> dict[str, Any]:
     """Devuelve contadores agregados de importación P2.06 sin contenido íntimo ni códigos."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
     datos = consultas.resultados_agregados_importacion(sesion)
     if config is not None:
         datos["form_id_configurado"] = config.google_form_id
@@ -1218,6 +1578,7 @@ def reconciliar_google_forms_test(
     http_fn: gfc.HttpTransport | None = None,
 ) -> dict[str, Any]:
     """Revisa incidencias, cuarentenas, retiradas pendientes y opcionalmente reconcilia con Google Forms."""
+    validar_correspondencia_sesion_config(sesion, config)
     sync_res = None
     if ejecutar_sincronizacion:
         sync_res = sincronizar_google_forms_test(
@@ -1279,6 +1640,7 @@ def configurar_google_forms_test(
     """Actualiza las referencias externas de Google Forms TEST en ConfigCustodia sin guardar secretos."""
     nueva = ConfigCustodia(
         entorno=config.entorno,
+        instancia_id=config.instancia_id,
         version_contrato=config.version_contrato,
         descripcion=config.descripcion,
         base=config.base,
@@ -1288,6 +1650,7 @@ def configurar_google_forms_test(
         dir_copias=config.dir_copias,
         dir_lotes=config.dir_lotes,
         dir_exportaciones=config.dir_exportaciones,
+        dir_temporales=config.dir_temporales,
         zona_horaria=config.zona_horaria,
         version_aviso_defecto=config.version_aviso_defecto,
         google_form_id=google_form_id if google_form_id is not None else config.google_form_id,
@@ -1312,6 +1675,8 @@ def configurar_google_forms_test(
             if google_retencion_lote_horas is not None
             else config.google_retencion_lote_horas
         ),
+        google_project_id=config.google_project_id,
+        google_cuenta_autorizada_esperada=config.google_cuenta_autorizada_esperada,
     )
     guardada = None
     if ruta_config_json is not None:
@@ -1345,6 +1710,8 @@ def plan_propagacion_retirada_google_test(
     withdrawal_id: str,
 ) -> dict[str, Any]:
     """Devuelve el procedimiento operativo P2.07 de retirada en custodia, Google Forms, copias y datasets."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
     wid = withdrawal_id.strip()
     todas = consultas.listar_retiradas(sesion)
     ret = next((r for r in todas if r["withdrawal_id"] == wid), None)
@@ -1420,47 +1787,13 @@ def _resolver_destino_exportacion_nuevo(
     nombre_salida: str | None = None,
     directorios_extra_protegidos: tuple[Path, ...] = (),
 ) -> Path:
-    """Valida que el destino de exportación sea una carpeta nueva fuera de custodia/OAuth/lotes/copias."""
-    if destino is not None:
-        dir_destino = validar_ruta_externa_segura(destino, es_directorio=False)
-    else:
-        etiqueta = nombre_salida.strip() if nombre_salida else (
-            "export_TEST_"
-            + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-            + "_"
-            + secrets.token_hex(2)
-        )
-        _exigir(
-            bool(re.fullmatch(r"[A-Za-z0-9._-]{1,64}", etiqueta)),
-            "Nombre de exportación no válido (use letras, números, punto, guion o guion bajo)",
-        )
-        dir_destino = validar_ruta_externa_segura(config.dir_exportaciones / etiqueta, es_directorio=False)
-
-    _exigir(not dir_destino.exists(), "El directorio de destino ya existe; indique uno nuevo")
-    _exigir(
-        dir_destino not in config.archivos_protegidos(),
-        "El destino de exportación coincide con un archivo protegido",
+    """Delega en la validación centralizada de config.py (restringida a dir_exportaciones)."""
+    return validar_destino_exportacion_nuevo(
+        config,
+        destino=destino,
+        nombre_salida=nombre_salida,
+        directorios_extra_protegidos=directorios_extra_protegidos,
     )
-    prohibidos = [
-        (nombre, carpeta)
-        for nombre, carpeta in config.directorios_protegidos()
-        if nombre != "exportaciones"
-    ] + config.directorios_oauth()
-    for nombre, carpeta in prohibidos:
-        _exigir(
-            not dir_destino.is_relative_to(carpeta) and not carpeta.is_relative_to(dir_destino),
-            f"El destino de exportación no puede solaparse con el directorio protegido '{nombre}'",
-        )
-    for d_ext in directorios_extra_protegidos:
-        try:
-            d_res = Path(d_ext).resolve()
-        except OSError:
-            continue
-        _exigir(
-            not dir_destino.is_relative_to(d_res) and not d_res.is_relative_to(dir_destino),
-            "El destino de exportación no puede solaparse con un directorio OAuth protegido",
-        )
-    return dir_destino
 
 
 def exportar_desde_google_forms_test(
@@ -1476,6 +1809,7 @@ def exportar_desde_google_forms_test(
     http_fn: gfc.HttpTransport | None = None,
 ) -> dict[str, Any]:
     """Circuito completo sin intervención manual: Google Forms API TEST -> E1+E2 -> E3 (X/y/pliegues)."""
+    validar_correspondencia_sesion_config(sesion, config)
     refs = _resolver_referencias_google(
         config,
         ruta_credenciales=ruta_credenciales,
@@ -1541,7 +1875,7 @@ def exportar_desde_google_forms_test(
     purga = purgar_lotes_temporales_google(config)
     return {
         "sin_intervencion_manual_en_datos": True,
-        "entorno": "TEST",
+        "entorno": config.entorno,
         "sincronizacion": sync_res,
         "exportacion": exp_res,
         "vigente": exp_res["vigente"],
@@ -1569,18 +1903,33 @@ def recibir_lote_test(
     lote_path: str | Path,
 ) -> dict[str, Any]:
     """Ejecuta recibir_test sobre un lote JSON ficticio externo y devuelve resumen detallado."""
-    previa = inspeccionar_lote_test(lote_path)
+    validar_correspondencia_sesion_config(sesion, config)
+    entorno_act = validar_entorno_operativo(config.entorno)
+    previa = inspeccionar_lote_test(lote_path, entorno_esperado=entorno_act)
     from . import flujo_test
 
     crear_directorio_privado(config.informes.parent)
     ruta_lote = Path(previa["lote"])
-    formulario, manifiesto, listar, _ = flujo_test._leer(ruta_lote)
+    formulario, manifiesto, listar, ids_lote = flujo_test._leer(ruta_lote)
 
     antes_ep = {e["relationship_id"]: e["estado"] for e in consultas.listar_episodios(sesion)}
     antes_inc = {i["incident_id"] for i in consultas.listar_incidencias(sesion)}
     antes_hist = _conteos_historial_e2(sesion)
 
-    resumen = recepcion.recibir_test(sesion, config.informes, formulario, manifiesto, listar)
+    resumen = recepcion.recibir_test(
+        sesion,
+        config.informes,
+        formulario,
+        manifiesto,
+        listar,
+        entorno_esperado=entorno_act,
+    )
+    if resumen.altas > 0 and ids_lote:
+        ciclo_vida.registrar_correspondencia_remota_lote(
+            sesion,
+            str(manifiesto["form_id"]),
+            ids_lote,
+        )
 
     despues_ep_lista = consultas.listar_episodios(sesion)
     despues_inc = consultas.listar_incidencias(sesion)
@@ -1635,6 +1984,8 @@ def recibir_lote_test(
 
 def panel_seguimiento(sesion: Custodia, config: ConfigCustodia | None = None) -> dict[str, Any]:
     """Devuelve cifras agregadas del panel y vigencia de exportaciones presentes si hay config."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
     datos = consultas.panel_seguimiento(sesion)
     exportaciones: list[dict[str, Any]] = []
     if config is not None and config.dir_exportaciones.is_dir():
@@ -1816,6 +2167,8 @@ def registrar_retirada(
 ) -> dict[str, Any]:
     """Registra una retirada de episodio o global previa confirmación explícita."""
     _exigir(confirmada, "La retirada requiere confirmación explícita tras revisar los episodios afectados")
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
     pid = person_id.strip()
     rid = episodio.strip() if episodio else None
     previa = previsualizar_retirada(sesion, pid, episodio=rid)
@@ -1906,7 +2259,9 @@ def procesar_y_exportar_test(
     nombre_salida: str | None = None,
 ) -> dict[str, Any]:
     """Ejecuta el flujo E3 completo (ejecutar_test) y comprueba vigencia antes de entregarlo."""
-    previa = inspeccionar_lote_test(lote_path)
+    validar_correspondencia_sesion_config(sesion, config)
+    entorno_act = validar_entorno_operativo(config.entorno)
+    previa = inspeccionar_lote_test(lote_path, entorno_esperado=entorno_act)
     from . import flujo_test
 
     crear_directorio_privado(config.informes.parent)
@@ -1917,10 +2272,15 @@ def procesar_y_exportar_test(
         destino=destino,
         nombre_salida=nombre_salida,
     )
-    from . import flujo_test
 
-    resultado = flujo_test.ejecutar_test(sesion, config.informes, Path(previa["lote"]), dir_destino)
-    vigente = flujo_test.vigente_test(sesion, dir_destino)
+    resultado = flujo_test.ejecutar_test(
+        sesion,
+        config.informes,
+        Path(previa["lote"]),
+        dir_destino,
+        entorno_esperado=entorno_act,
+    )
+    vigente = flujo_test.vigente_test(sesion, dir_destino, entorno_esperado=entorno_act)
 
     resumen_archivo = json.loads((dir_destino / "control" / "resumen.json").read_text(encoding="utf-8"))
     advertencias: list[str] = []
@@ -1953,13 +2313,22 @@ def procesar_y_exportar_test(
     }
 
 
-def consultar_vigencia_exportacion(sesion: Custodia, directorio: str | Path) -> dict[str, Any]:
-    """Comprueba si una exportación TEST sigue vigente mediante vigente_test."""
+def consultar_vigencia_exportacion(
+    sesion: Custodia,
+    directorio: str | Path,
+    *,
+    entorno_esperado: str | None = None,
+    config: ConfigCustodia | None = None,
+) -> dict[str, Any]:
+    """Comprueba si una exportación sigue vigente mediante vigente_test (y coincide con la instancia)."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+        entorno_esperado = config.entorno if entorno_esperado is None else entorno_esperado
     ruta = validar_ruta_externa_segura(directorio, es_directorio=True)
     _exigir(ruta.is_dir(), "El directorio de exportación indicado no existe")
     from . import flujo_test
 
-    vigente = flujo_test.vigente_test(sesion, ruta)
+    vigente = flujo_test.vigente_test(sesion, ruta, entorno_esperado=entorno_esperado)
 
     resumen = None
     resumen_path = ruta / "control" / "resumen.json"
@@ -2012,13 +2381,16 @@ def crear_copia_base(
     destino: str | Path | None = None,
     nombre: str | None = None,
 ) -> dict[str, Any]:
-    """Crea una copia firmada (.sqlite + .mac) de la base principal mediante Custodia.copia."""
+    """Crea una copia firmada (.sqlite + .mac) de la base principal dentro de dir_copias."""
+    validar_correspondencia_sesion_config(sesion, config)
+    validar_entorno_operativo(config.entorno)
     crear_directorio_privado(config.dir_copias)
     if destino is not None:
-        ruta_copia = validar_ruta_externa_segura(destino, es_directorio=False)
+        ruta_copia = validar_destino_copia_nuevo(config, destino)
     else:
+        prefijo = "copia_base_PREPROD_" if config.entorno == ENTORNO_PREPRODUCCION else "copia_base_TEST_"
         etiqueta = nombre.strip() if nombre else (
-            "copia_base_TEST_"
+            prefijo
             + datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
             + "_"
             + secrets.token_hex(2)
@@ -2030,7 +2402,7 @@ def crear_copia_base(
             bool(re.fullmatch(r"[A-Za-z0-9._-]{1,80}", etiqueta)),
             "Nombre de copia no válido",
         )
-        ruta_copia = config.dir_copias / etiqueta
+        ruta_copia = validar_destino_copia_nuevo(config, config.dir_copias / etiqueta)
 
     sesion.copia(ruta_copia)
     estado = consultas.estado_sesion(sesion)
@@ -2076,6 +2448,19 @@ def _inspeccionar_copia_interna(config: ConfigCustodia, copia_path: Path) -> dic
             "SELECT uuid, generacion, revision, secuencia, sello FROM instancia WHERE id=1"
         ).fetchone()
         _exigir(inst_copia is not None, "La copia no contiene tabla instancia válida")
+        tiene_vinculo = (
+            db_copia.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='gestor_vinculo_entorno'"
+            ).fetchone()
+            is not None
+        )
+        fila_vinculo = (
+            db_copia.execute(
+                "SELECT entorno, instancia_id, version_contrato, sello FROM gestor_vinculo_entorno WHERE id=1"
+            ).fetchone()
+            if tiene_vinculo
+            else None
+        )
         tiene_e2 = (
             db_copia.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='forms_control'"
@@ -2153,6 +2538,66 @@ def _inspeccionar_copia_interna(config: ConfigCustodia, copia_path: Path) -> dic
     compatible_secuencia = inst_copia[3] <= inst_diario[3]
     eventos_a_reaplicar = max(0, inst_diario[3] - inst_copia[3]) if compatible_secuencia else None
 
+    # Validar el vínculo HMAC de entorno, instancia y contrato de la copia frente a config.
+    vinculo_compatible = True
+    motivo_bloqueo_vinculo = None
+    entorno_copia: str | None = None
+    instancia_copia: str | None = None
+    contrato_copia: str | None = None
+    if not tiene_vinculo:
+        if not (
+            config.entorno == ENTORNO_TEST
+            and config.instancia_id is None
+            and config.version_contrato == CONTRATO_VERSION
+        ):
+            vinculo_compatible = False
+            motivo_bloqueo_vinculo = (
+                "La copia legada sin vínculo de entorno solo es compatible con una configuración "
+                f"TEST legada (rechazada para entorno '{config.entorno}' / instancia '{config.instancia_id or '-'}')."
+            )
+    else:
+        if fila_vinculo is None:
+            vinculo_compatible = False
+            motivo_bloqueo_vinculo = "La copia contiene tabla de vínculo de entorno vacía o incompleta."
+        else:
+            entorno_copia, instancia_copia, contrato_copia, sello_vinc = fila_vinculo
+            sello_vinc_esperado = _mac(
+                key,
+                "vinculo-entorno",
+                inst_copia[0],
+                entorno_copia,
+                instancia_copia,
+                contrato_copia,
+            )
+            inst_esp = _instancia_esperada_para_config(config)
+            if not (
+                isinstance(sello_vinc, bytes)
+                and len(sello_vinc) == 32
+                and hmac.compare_digest(sello_vinc_esperado, sello_vinc)
+            ):
+                vinculo_compatible = False
+                motivo_bloqueo_vinculo = (
+                    "El sello HMAC del vínculo de entorno/instancia de la copia no es válido para la clave."
+                )
+            elif entorno_copia != config.entorno:
+                vinculo_compatible = False
+                motivo_bloqueo_vinculo = (
+                    f"Mezcla de entornos bloqueada: la copia pertenece a '{entorno_copia}' "
+                    f"y no puede restaurarse con una configuración '{config.entorno}'."
+                )
+            elif contrato_copia != config.version_contrato:
+                vinculo_compatible = False
+                motivo_bloqueo_vinculo = (
+                    f"Versión de contrato incompatible: la copia es '{contrato_copia}' "
+                    f"y la configuración exige '{config.version_contrato}'."
+                )
+            elif instancia_copia != inst_esp:
+                vinculo_compatible = False
+                motivo_bloqueo_vinculo = (
+                    f"Instancia incompatible dentro del mismo entorno: la copia pertenece a "
+                    f"'{instancia_copia}' y la configuración declara '{inst_esp}'."
+                )
+
     informes_requerido = tiene_e2
     informes_compatible = True
     motivo_bloqueo_informes = None
@@ -2224,7 +2669,11 @@ def _inspeccionar_copia_interna(config: ConfigCustodia, copia_path: Path) -> dic
                 )
 
     compatible_restauracion = (
-        compatible_uuid and compatible_revision and compatible_secuencia and informes_compatible
+        compatible_uuid
+        and compatible_revision
+        and compatible_secuencia
+        and informes_compatible
+        and vinculo_compatible
     )
     motivos_incompatibilidad: list[str] = []
     if not compatible_uuid:
@@ -2235,6 +2684,8 @@ def _inspeccionar_copia_interna(config: ConfigCustodia, copia_path: Path) -> dic
         )
     if not compatible_secuencia:
         motivos_incompatibilidad.append("La copia tiene una secuencia superior a la del diario actual.")
+    if motivo_bloqueo_vinculo:
+        motivos_incompatibilidad.append(motivo_bloqueo_vinculo)
     if motivo_bloqueo_informes:
         motivos_incompatibilidad.append(motivo_bloqueo_informes)
 
@@ -2251,6 +2702,11 @@ def _inspeccionar_copia_interna(config: ConfigCustodia, copia_path: Path) -> dic
         "incluye_recepcion_e2": tiene_e2,
         "informes_aceptados_en_copia": envios_e2,
         "informes_compatible": informes_compatible,
+        "vinculo_entorno_presente": tiene_vinculo,
+        "vinculo_entorno_compatible": vinculo_compatible,
+        "entorno_copia": entorno_copia,
+        "instancia_id_copia": instancia_copia,
+        "version_contrato_copia": contrato_copia,
         "compatible_restauracion": compatible_restauracion,
         "motivos_bloqueo": motivos_incompatibilidad,
         "aviso_alcance": (
@@ -2286,16 +2742,15 @@ def restaurar_copia_base(
     que la nueva base ya quedó activa y ofreciendo el mecanismo verificable de recuperación.
     """
     _exigir(confirmada, "La restauración requiere confirmación explícita")
+    validar_entorno_operativo(config.entorno)
     verificacion = verificar_copia_base(config, copia_path)
     if not verificacion["compatible_restauracion"]:
         detalle = " ".join(verificacion["motivos_bloqueo"])
         raise ErrorCustodia(f"Restauración bloqueada: {detalle}")
 
-    destino = validar_ruta_externa_segura(destino_nuevo, es_directorio=False)
-    _exigir(not destino.exists(), "El destino de restauración debe ser un archivo nuevo inexistente")
-    # Validar que la nueva carpeta de base no coincida ni se anide con otros directorios protegidos ni OAuth,
-    # conservando íntegramente todos los campos Google de ConfigCustodia (solo cambia `base`).
-    nueva_config_previa = config.con_base(destino)
+    # Validación centralizada del destino nuevo: .sqlite inexistente, mismo volumen y preservando
+    # íntegramente todos los campos Google y P3-A de ConfigCustodia (solo cambia `base`).
+    destino, nueva_config_previa = validar_destino_restauracion_nuevo(config, destino_nuevo)
     ruta_cfg_validada: Path | None = None
     if ruta_config_actualizar is not None:
         # Validar anticipadamente contra la configuración anterior y la nueva antes del commit SQLite.
@@ -2308,14 +2763,16 @@ def restaurar_copia_base(
 
     crear_directorio_privado(destino.parent)
 
-    # La verificación criptográfica de informes se ejecuta también dentro de la propia
-    # transacción de Custodia.restaurar ANTES de confirmar la nueva generación en diario.
+    # La verificación criptográfica de informes y del vínculo de entorno/instancia/contrato se
+    # ejecuta también dentro de la propia transacción de Custodia.restaurar ANTES de confirmar
+    # la nueva generación en diario.
     with Custodia.restaurar(
         Path(copia_path),
         destino,
         config.diario,
         archivo_clave=config.archivo_clave,
         archivo_informes=config.informes if verificacion["incluye_recepcion_e2"] else None,
+        vinculo_entorno=(config.entorno, config.instancia_id, config.version_contrato),
     ) as sesion_restaurada:
         estado = consultas.estado_sesion(sesion_restaurada)
         panel = consultas.panel_seguimiento(sesion_restaurada)
@@ -2351,6 +2808,14 @@ def restaurar_copia_base(
                     f'--config-salida "{ruta_config_pendiente}" --confirmar'
                 ),
             }
+            copias_completas.registrar_error_recuperacion_pendiente(
+                config,
+                base_activa=str(destino),
+                diario_activo=str(config.diario),
+                ruta_config_pendiente=ruta_config_pendiente,
+                motivo=motivo_config_pendiente,
+                comando_recuperacion=recuperacion_configuracion["comando_cli"],
+            )
 
     estado_restauracion = (
         "RESTAURADA_CONFIG_PENDIENTE" if config_pendiente else "RESTAURADA_COMPLETA"
@@ -2399,11 +2864,78 @@ def recuperar_configuracion_restaurada(
     *,
     confirmada: bool = False,
     sobrescribir: bool = True,
+    diario_activo: str | Path | None = None,
+    informes_activos: str | Path | None = None,
+    raiz_restaurada: str | Path | None = None,
+    config_completa_restaurada: ConfigCustodia | dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Verifica la base ya restaurada contra el diario y escribe/reabre su archivo JSON."""
+    """Verifica la base ya restaurada contra el diario y escribe/reabre su archivo JSON.
+
+    Soporta tanto restauraciones E1 (solo cambia `base`) como restauraciones completas P3-B
+    (donde además pueden cambiar `raiz_restaurada`, `diario_activo` e `informes_activos`).
+    """
     _exigir(confirmada, "La recuperación de configuración requiere confirmación explícita")
+    validar_entorno_operativo(config_referencia.entorno)
     base_verif = _ruta(base_activa, existente=True)
-    nueva_config = config_referencia.con_base(base_verif)
+
+    if config_completa_restaurada is not None:
+        nueva_config = (
+            config_completa_restaurada
+            if isinstance(config_completa_restaurada, ConfigCustodia)
+            else ConfigCustodia.from_dict(config_completa_restaurada)
+        )
+        _exigir(
+            nueva_config.base == base_verif,
+            "La base activa indicada no coincide con la configuración restaurada suministrada",
+        )
+    elif raiz_restaurada is not None:
+        raiz_p = validar_ruta_externa_segura(raiz_restaurada, es_directorio=True)
+        suf = "test" if config_referencia.entorno == ENTORNO_TEST else "preprod"
+        diario_p = _ruta(diario_activo, existente=True) if diario_activo is not None else config_referencia.diario
+        inf_p = (
+            Path(informes_activos).resolve()
+            if informes_activos is not None
+            else (raiz_p / "informes" / f"informes_{suf}.sqlite")
+        )
+        man_cand = raiz_p / "manifiestos" / "manifiesto_restaurado.json"
+        man_final = man_cand if man_cand.is_file() else config_referencia.google_ruta_manifiesto
+        nueva_config = ConfigCustodia(
+            entorno=config_referencia.entorno,
+            instancia_id=config_referencia.instancia_id,
+            version_contrato=config_referencia.version_contrato,
+            descripcion=config_referencia.descripcion,
+            base=base_verif,
+            diario=diario_p,
+            informes=inf_p,
+            archivo_clave=config_referencia.archivo_clave,
+            dir_copias=raiz_p / "copias",
+            dir_lotes=raiz_p / "lotes",
+            dir_exportaciones=raiz_p / "exportaciones",
+            dir_temporales=(raiz_p / "temporales")
+            if (config_referencia.dir_temporales is not None or config_referencia.entorno == ENTORNO_PREPRODUCCION)
+            else None,
+            zona_horaria=config_referencia.zona_horaria,
+            version_aviso_defecto=config_referencia.version_aviso_defecto,
+            google_form_id=config_referencia.google_form_id,
+            google_form_url=config_referencia.google_form_url,
+            google_ruta_credenciales=config_referencia.google_ruta_credenciales,
+            google_ruta_token=config_referencia.google_ruta_token,
+            google_ruta_manifiesto=man_final,
+            google_retencion_lote_horas=config_referencia.google_retencion_lote_horas,
+            google_project_id=config_referencia.google_project_id,
+            google_cuenta_autorizada_esperada=config_referencia.google_cuenta_autorizada_esperada,
+        )
+    elif diario_activo is not None or informes_activos is not None:
+        datos = config_referencia.to_dict()
+        datos["base"] = str(base_verif)
+        if diario_activo is not None:
+            datos["diario"] = str(_ruta(diario_activo, existente=True))
+        if informes_activos is not None:
+            datos["informes"] = str(Path(informes_activos).resolve())
+        nueva_config = ConfigCustodia.from_dict(datos)
+    else:
+        nueva_config = config_referencia.con_base(base_verif)
+
     # Comprobar antes de escribir que base_activa ES realmente la generación activa en diario.
     with abrir_custodia(nueva_config) as sesion_verif:
         estado = consultas.estado_sesion(sesion_verif)
@@ -2418,11 +2950,26 @@ def recuperar_configuracion_restaurada(
     with abrir_custodia(recargada) as sesion_reabierta:
         estado_reabierta = consultas.estado_sesion(sesion_reabierta)
 
+    # Marcar resueltos los errores de recuperación pendientes en el registro de copias (si existen).
+    errores_resueltos = copias_completas.marcar_errores_recuperacion_resueltos(
+        config_referencia,
+        base_activa=str(recargada.base),
+        ruta_config_guardada=str(ruta_guardada),
+    )
+    if recargada.dir_copias != config_referencia.dir_copias:
+        errores_resueltos += copias_completas.marcar_errores_recuperacion_resueltos(
+            recargada,
+            base_activa=str(recargada.base),
+            ruta_config_guardada=str(ruta_guardada),
+        )
+
     return {
         "recuperada": True,
         "base_activa": str(recargada.base),
+        "diario_activo": str(recargada.diario),
         "config_guardada": str(ruta_guardada),
         "integridad_verificada": estado["integridad_ok"] and estado_reabierta["integridad_ok"],
+        "errores_recuperacion_resueltos": errores_resueltos,
         "estado_sesion": estado_reabierta,
         "nueva_config": recargada.to_dict(),
         "aviso": (
@@ -2430,3 +2977,527 @@ def recuperar_configuracion_restaurada(
             f"Reapertura comprobada sobre la base activa '{recargada.base}'."
         ),
     }
+
+
+# ---------------------------------------------------------------------------
+# P3-B: Copias completas cifradas (AES-256-GCM), verificación y restauración integral
+# ---------------------------------------------------------------------------
+
+
+def generar_clave_copia_completa(
+    ruta: str | Path,
+    *,
+    config: ConfigCustodia | None = None,
+) -> dict[str, Any]:
+    """Genera una clave de cifrado de copias completas (256 bits) separada del paquete y la custodia."""
+    return copias_completas.generar_clave_copia(ruta, config=config)
+
+
+def crear_copia_completa(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    ruta_clave_copia: str | Path,
+    *,
+    destino: str | Path | None = None,
+    nombre: str | None = None,
+    hook_post_instantanea: Any = None,
+) -> dict[str, Any]:
+    """Crea una copia completa cifrada coordinada validando antes sesión <-> configuración."""
+    validar_correspondencia_sesion_config(sesion, config)
+    return copias_completas.crear_copia_completa(
+        sesion,
+        config,
+        ruta_clave_copia,
+        destino=destino,
+        nombre=nombre,
+        hook_post_instantanea=hook_post_instantanea,
+    )
+
+
+def consultar_inventario_copias(
+    config: ConfigCustodia,
+    *,
+    ruta_paquete: str | Path | None = None,
+    ruta_clave_copia: str | Path | None = None,
+) -> dict[str, Any]:
+    """Consulta el inventario de copias completas y E1, última verificada y errores pendientes."""
+    return copias_completas.consultar_inventario_copias(
+        config,
+        ruta_paquete=ruta_paquete,
+        ruta_clave_copia=ruta_clave_copia,
+    )
+
+
+def exportar_estado_proteccion_cifrado(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    ruta_clave_copia: str | Path,
+    ruta_paquete_salida: str | Path,
+    *,
+    ruta_testigo_salida: str | Path | None = None,
+    ruta_testigo_anterior: str | Path | None = None,
+) -> dict[str, Any]:
+    """Exporta el último estado de protección cifrado (.tfgprot) y emite un testigo verificable."""
+    validar_correspondencia_sesion_config(sesion, config)
+    return copias_completas.exportar_estado_proteccion_cifrado(
+        sesion,
+        config,
+        ruta_clave_copia,
+        ruta_paquete_salida,
+        ruta_testigo_salida=ruta_testigo_salida,
+        ruta_testigo_anterior=ruta_testigo_anterior,
+    )
+
+
+def inspeccionar_copia_aislada(
+    ruta_paquete: str | Path,
+    ruta_clave_copia: str | Path,
+    *,
+    archivo_clave_hmac: str | Path | None = None,
+    config: ConfigCustodia | None = None,
+) -> dict[str, Any]:
+    """Inspección aislada de solo lectura sin activar generación ni habilitar exportación."""
+    return copias_completas.inspeccionar_copia_aislada(
+        ruta_paquete,
+        ruta_clave_copia,
+        archivo_clave_hmac=archivo_clave_hmac,
+        config=config,
+    )
+
+
+def verificar_copia_completa(
+    config: ConfigCustodia | None,
+    ruta_paquete: str | Path,
+    ruta_clave_copia: str | Path,
+    *,
+    archivo_clave_hmac: str | Path | None = None,
+    diario_referencia: str | Path | None = None,
+    estado_proteccion_cifrado: str | Path | None = None,
+    testigo_proteccion: str | Path | None = None,
+) -> dict[str, Any]:
+    """Verifica autenticidad AEAD, integridad de componentes, 3 bases SQLite, firmas E2 y diario acreditado."""
+    return copias_completas.verificar_copia_completa(
+        config,
+        ruta_paquete,
+        ruta_clave_copia,
+        archivo_clave_hmac=archivo_clave_hmac,
+        diario_referencia=diario_referencia,
+        estado_proteccion_cifrado=estado_proteccion_cifrado,
+        testigo_proteccion=testigo_proteccion,
+    )
+
+
+def simular_restauracion_completa(
+    config: ConfigCustodia | None,
+    ruta_paquete: str | Path,
+    ruta_clave_copia: str | Path,
+    raiz_destino: str | Path,
+    *,
+    archivo_clave_hmac: str | Path | None = None,
+    diario_referencia: str | Path | None = None,
+    estado_proteccion_cifrado: str | Path | None = None,
+    testigo_proteccion: str | Path | None = None,
+    reconstruir_alojamiento_nuevo: bool = False,
+    transferir_desde_original: bool = False,
+    ruta_config_salida: str | Path | None = None,
+    sobrescribir_config: bool = False,
+) -> dict[str, Any]:
+    """Simula la restauración completa sin modificar destinos ni activar generaciones."""
+    return copias_completas.simular_restauracion_completa(
+        config,
+        ruta_paquete,
+        ruta_clave_copia,
+        raiz_destino,
+        archivo_clave_hmac=archivo_clave_hmac,
+        diario_referencia=diario_referencia,
+        estado_proteccion_cifrado=estado_proteccion_cifrado,
+        testigo_proteccion=testigo_proteccion,
+        reconstruir_alojamiento_nuevo=reconstruir_alojamiento_nuevo,
+        transferir_desde_original=transferir_desde_original,
+        ruta_config_salida=ruta_config_salida,
+        sobrescribir_config=sobrescribir_config,
+    )
+
+
+def restaurar_copia_completa(
+    config: ConfigCustodia | None,
+    ruta_paquete: str | Path,
+    ruta_clave_copia: str | Path,
+    raiz_destino: str | Path,
+    *,
+    confirmada: bool = False,
+    archivo_clave_hmac: str | Path | None = None,
+    diario_referencia: str | Path | None = None,
+    estado_proteccion_cifrado: str | Path | None = None,
+    testigo_proteccion: str | Path | None = None,
+    reconstruir_alojamiento_nuevo: bool = False,
+    transferir_desde_original: bool = False,
+    ruta_config_salida: str | Path | None = None,
+    sobrescribir_config: bool = False,
+    hook_pre_activacion: Any = None,
+    hook_guardar_config: Any = None,
+) -> dict[str, Any]:
+    """Ejecuta la restauración completa cifrada P3-B/P3-B.1 con confirmación explícita."""
+    return copias_completas.restaurar_copia_completa(
+        config,
+        ruta_paquete,
+        ruta_clave_copia,
+        raiz_destino,
+        confirmada=confirmada,
+        archivo_clave_hmac=archivo_clave_hmac,
+        diario_referencia=diario_referencia,
+        estado_proteccion_cifrado=estado_proteccion_cifrado,
+        testigo_proteccion=testigo_proteccion,
+        reconstruir_alojamiento_nuevo=reconstruir_alojamiento_nuevo,
+        transferir_desde_original=transferir_desde_original,
+        ruta_config_salida=ruta_config_salida,
+        sobrescribir_config=sobrescribir_config,
+        hook_pre_activacion=hook_pre_activacion,
+        hook_guardar_config=hook_guardar_config,
+    )
+
+
+def envolver_clave_hmac_para_custodia(
+    config: ConfigCustodia,
+    ruta_sobre_salida: str | Path,
+    frase_custodia: str,
+    *,
+    confirmada: bool = False,
+) -> dict[str, Any]:
+    """Crea un sobre cifrado (.tfgkey, Scrypt + AES-256-GCM) para custodia offline de la clave HMAC."""
+    return copias_completas.envolver_clave_hmac_para_custodia(
+        config,
+        ruta_sobre_salida,
+        frase_custodia,
+        confirmada=confirmada,
+    )
+
+
+def recuperar_clave_hmac_desde_sobre(
+    ruta_sobre: str | Path,
+    ruta_clave_salida: str | Path,
+    frase_custodia: str,
+    *,
+    huella_esperada: str | None = None,
+    entorno_esperado: str | None = None,
+    confirmada: bool = False,
+) -> dict[str, Any]:
+    """Recupera la clave HMAC original desde un sobre cifrado (.tfgkey) hacia un archivo privado."""
+    return copias_completas.recuperar_clave_hmac_desde_sobre(
+        ruta_sobre,
+        ruta_clave_salida,
+        frase_custodia,
+        huella_esperada=huella_esperada,
+        entorno_esperado=entorno_esperado,
+        confirmada=confirmada,
+    )
+
+
+# ---------------------------------------------------------------------------
+# P3-C: Retiradas trazables, propagación por destinos, Google remoto y ciclo de vida
+# ---------------------------------------------------------------------------
+
+
+def verificar_identidad_retirada_por_codigo(
+    sesion: Custodia,
+    codigo: str,
+) -> dict[str, Any]:
+    """Verifica la solicitud mediante código personal o código de invitación sin pedir PII."""
+    return ciclo_vida.verificar_identidad_retirada_por_codigo(sesion, codigo)
+
+
+def previsualizar_retirada_p3c(
+    sesion: Custodia,
+    person_id: str,
+    *,
+    episodio: str | None = None,
+    config: ConfigCustodia | None = None,
+    form_id: str | None = None,
+) -> dict[str, Any]:
+    """Previsualiza el impacto integral de la retirada sin exponer información íntima de terceros."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.previsualizar_retirada_p3c(
+        sesion,
+        person_id,
+        episodio=episodio,
+        config=config,
+        form_id=form_id,
+    )
+
+
+def registrar_solicitud_retirada_p3c(
+    sesion: Custodia,
+    person_id: str,
+    *,
+    episodio: str | None = None,
+    config: ConfigCustodia | None = None,
+    responsable: str = "CUSTODIO_TFG",
+    confirmada: bool = False,
+    revocar_invitaciones_abiertas: bool = True,
+    form_id: str | None = None,
+) -> dict[str, Any]:
+    """Registra una retirada trazable unificada con E1+diario e inicializa los 6 destinos P3-C."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.registrar_solicitud_retirada_p3c(
+        sesion,
+        person_id,
+        episodio=episodio,
+        config=config,
+        responsable=responsable,
+        confirmada=confirmada,
+        revocar_invitaciones_abiertas=revocar_invitaciones_abiertas,
+        form_id=form_id,
+    )
+
+
+def registrar_propagacion_p3c(
+    sesion: Custodia,
+    withdrawal_id: str,
+    destino: str,
+    estado: str,
+    *,
+    responsable: str,
+    evidencia: str,
+    tipo_tratamiento: str | None = None,
+    verificada_explicitamente: bool = False,
+) -> dict[str, Any]:
+    """Registra una transición auditable de propagación y sincroniza con diario E1 al verificarse."""
+    return ciclo_vida.registrar_propagacion_p3c(
+        sesion,
+        withdrawal_id,
+        destino,
+        estado,
+        responsable=responsable,
+        evidencia=evidencia,
+        tipo_tratamiento=tipo_tratamiento,
+        verificada_explicitamente=verificada_explicitamente,
+    )
+
+
+def consultar_estado_retirada_p3c(
+    sesion: Custodia,
+    withdrawal_id: str,
+    *,
+    config: ConfigCustodia | None = None,
+    form_id: str | None = None,
+) -> dict[str, Any]:
+    """Consulta el estado unificado ABIERTA/COMPLETA y la matriz de los 6 destinos P3-C."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.consultar_estado_retirada_p3c(
+        sesion,
+        withdrawal_id,
+        config=config,
+        form_id=form_id,
+    )
+
+
+def panel_retiradas_p3c(
+    sesion: Custodia,
+    *,
+    config: ConfigCustodia | None = None,
+    form_id: str | None = None,
+) -> dict[str, Any]:
+    """Devuelve el panel agregado de todas las solicitudes de retirada y destinos pendientes."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.panel_retiradas_p3c(sesion, config=config, form_id=form_id)
+
+
+def localizar_respuestas_remotas_retirada(
+    sesion: Custodia,
+    withdrawal_id: str,
+    *,
+    config: ConfigCustodia | None = None,
+    form_id: str | None = None,
+    respuestas_barrido_lectura: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Localiza responseId asociados a una retirada desde custodia cifrada o contraste HMAC de solo lectura."""
+    if config is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+    fid = form_id or (config.google_form_id if config is not None else None)
+    return ciclo_vida.localizar_respuestas_remotas_retirada(
+        sesion,
+        withdrawal_id,
+        form_id=fid,
+        respuestas_barrido_lectura=respuestas_barrido_lectura,
+    )
+
+
+def ejecutar_y_verificar_eliminacion_remota_google(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    withdrawal_id: str,
+    *,
+    responsable: str,
+    confirmada: bool = False,
+    actuador_remoto_autorizado: Any = None,
+    verificador_lectura_completa: Any = None,
+    copias_remotas_verificadas: Any = None,
+    evidencia_manual: str | None = None,
+) -> dict[str, Any]:
+    """Ejecuta (vía mecanismo separado autorizado) y verifica la eliminación remota en Google."""
+    validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.ejecutar_y_verificar_eliminacion_remota_google(
+        sesion,
+        config,
+        withdrawal_id,
+        responsable=responsable,
+        confirmada=confirmada,
+        actuador_remoto_autorizado=actuador_remoto_autorizado,
+        verificador_lectura_completa=verificador_lectura_completa,
+        copias_remotas_verificadas=copias_remotas_verificadas,
+        evidencia_manual=evidencia_manual,
+    )
+
+
+def verificar_retirada_google_p3c1(
+    sesion: Custodia, config: ConfigCustodia, withdrawal_id: str, *,
+    responsable: str, evidencia_manual: str, copias_remotas_verificadas: dict[str, bool],
+    confirmada: bool = False, registry_path: str | Path | None = None,
+    http_fn: gfc.HttpTransport | None = None,
+) -> dict[str, Any]:
+    """Verifica una actuación remota manual sin modificar Google; no acepta un lote local como prueba."""
+    validar_correspondencia_sesion_config(sesion, config)
+    entorno = validar_entorno_operativo(config.entorno)
+    refs = _resolver_referencias_google(config)
+    _exigir(confirmada and all(refs.get(k) is not None for k in ("credenciales", "token", "manifiesto", "form_id")),
+            "Se requiere confirmación, formulario, manifiesto y OAuth configurados")
+    def barrer(fid):
+        manifiesto = json.loads(refs["manifiesto"].read_text(encoding="utf-8-sig"))
+        _exigir(manifiesto.get("form_id") == fid and manifiesto.get("entorno") == entorno,
+                "Manifiesto no corresponde al formulario y entorno activo")
+        kwargs = {"entorno": entorno, "registry_path": registry_path}
+        if http_fn is not None:
+            kwargs["http_fn"] = http_fn
+        cliente = gfc.GoogleFormsClient(refs["credenciales"], refs["token"], **kwargs)
+        _, paginas, _ = cliente.descargar_lote_validable_e2(manifiesto)
+        _exigir(bool(paginas) and not paginas[-1].get("nextPageToken")
+                and all(p.get("formId") == fid and isinstance(p.get("responses"), list) for p in paginas),
+                "Barrido remoto incompleto o formulario divergente")
+        return {"descarga_completa": True, "form_id": fid,
+                "responses": [r for p in paginas for r in p["responses"]]}
+    return ejecutar_y_verificar_eliminacion_remota_google(
+        sesion, config, withdrawal_id, responsable=responsable, confirmada=True,
+        verificador_lectura_completa=barrer, copias_remotas_verificadas=copias_remotas_verificadas,
+        evidencia_manual=evidencia_manual,
+    )
+
+
+def detectar_exportaciones_afectadas(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    withdrawal_id: str,
+    *,
+    form_id: str | None = None,
+) -> dict[str, Any]:
+    """Detecta por linaje qué exportaciones contienen o auditan episodios de una retirada."""
+    validar_correspondencia_sesion_config(sesion, config)
+    estado = ciclo_vida.consultar_estado_retirada_p3c(sesion, withdrawal_id, config=config, form_id=form_id)
+    return {
+        "withdrawal_id": withdrawal_id.strip(),
+        "episodios_bloqueados": estado["episodios_bloqueados"],
+        "exportaciones_afectadas": estado["exportaciones_afectadas"],
+        "exportaciones_afectadas_count": len(estado["exportaciones_afectadas"]),
+        "reemplazos_registrados": estado["reemplazos_exportacion"],
+    }
+
+
+def regenerar_exportacion_sin_retirados(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    withdrawal_id: str,
+    lote_path: str | Path,
+    *,
+    responsable: str = "CUSTODIO_TFG",
+    destino: str | Path | None = None,
+    nombre_salida: str | None = None,
+    confirmada: bool = False,
+) -> dict[str, Any]:
+    """Regenera un dataset limpio sin los datos retirados y registra trazabilidad de reemplazos."""
+    validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.regenerar_exportacion_sin_retirados(
+        sesion,
+        config,
+        withdrawal_id,
+        lote_path,
+        responsable=responsable,
+        destino=destino,
+        nombre_salida=nombre_salida,
+        confirmada=confirmada,
+    )
+
+
+def evaluar_artefactos_modelos_afectados(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    dir_artefactos_modelos: str | Path,
+) -> dict[str, Any]:
+    """Evalúa trazabilidad de futuros artefactos de entrenamiento frente a exportaciones invalidadas."""
+    validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.evaluar_artefactos_modelos_afectados(sesion, config, dir_artefactos_modelos)
+
+
+def cargar_politica_conservacion(ruta_politica: str | Path | None = None) -> dict[str, Any]:
+    """Carga la política parametrizable de conservación P3-C."""
+    return ciclo_vida.cargar_politica_conservacion(ruta_politica)
+
+
+def inventario_ciclo_vida(
+    sesion: Custodia | None,
+    config: ConfigCustodia,
+    *,
+    ruta_politica: str | Path | None = None,
+    dir_artefactos_modelos: str | Path | None = None,
+) -> dict[str, Any]:
+    """Genera el inventario completo de lotes, informes, exportaciones, copias y futuros modelos."""
+    if sesion is not None:
+        validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.inventario_ciclo_vida(
+        sesion,
+        config,
+        ruta_politica=ruta_politica,
+        dir_artefactos_modelos=dir_artefactos_modelos,
+    )
+
+
+def previsualizar_limpieza_local(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    *,
+    incluir_lotes_temporales: bool = True,
+    incluir_exportaciones_invalidadas: bool = True,
+    ruta_politica: str | Path | None = None,
+) -> dict[str, Any]:
+    """Previsualiza los candidatos locales a eliminación física controlada."""
+    validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.previsualizar_limpieza_local(
+        sesion,
+        config,
+        incluir_lotes_temporales=incluir_lotes_temporales,
+        incluir_exportaciones_invalidadas=incluir_exportaciones_invalidadas,
+        ruta_politica=ruta_politica,
+    )
+
+
+def ejecutar_limpieza_local(
+    sesion: Custodia,
+    config: ConfigCustodia,
+    *,
+    incluir_lotes_temporales: bool = True,
+    incluir_exportaciones_invalidadas: bool = True,
+    confirmada: bool = False,
+    ruta_politica: str | Path | None = None,
+) -> dict[str, Any]:
+    """Ejecuta con confirmación la limpieza local autorizada (bloqueada en PRODUCCION)."""
+    validar_correspondencia_sesion_config(sesion, config)
+    return ciclo_vida.ejecutar_limpieza_local(
+        sesion,
+        config,
+        incluir_lotes_temporales=incluir_lotes_temporales,
+        incluir_exportaciones_invalidadas=incluir_exportaciones_invalidadas,
+        confirmada=confirmada,
+        ruta_politica=ruta_politica,
+    )

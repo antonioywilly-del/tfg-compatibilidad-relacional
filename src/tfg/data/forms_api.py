@@ -47,13 +47,18 @@ def _preguntas(form):
     return titulos
 
 
-def _contrato(form, manifest, spec):
-    _validar(manifest["entorno"] == "TEST" and manifest["perfil"] == "GIT")
-    _validar(re.fullmatch(r"TEST-[A-Za-z0-9._-]{1,40}", manifest["notice_version"]))
+def _contrato(form, manifest, spec, *, entorno_esperado: str | None = None):
+    entorno_man = manifest.get("entorno")
+    _validar(entorno_man in ("TEST", "PREPRODUCCION") and manifest.get("perfil") == "GIT")
+    if entorno_esperado is not None:
+        _validar(entorno_man == entorno_esperado)
+    patron_aviso = r"TEST-[A-Za-z0-9._-]{1,40}" if entorno_man == "TEST" else r"PREPROD-[A-Za-z0-9._-]{1,40}"
+    _validar(re.fullmatch(patron_aviso, manifest["notice_version"]))
     _validar(manifest["timezone"] in ("Europe/Madrid", "Atlantic/Canary", "UTC"))
-    # P2.03: valida formId auténtico autorizado en registro TEST o prefijo simulado TEST- (bloquea candidato/original).
-    forms_manifest.validar_form_id_test(
+    # P2.03 / P3-A: valida formId autorizado exclusivamente para el entorno del manifiesto.
+    forms_manifest.validar_form_id_entorno(
         manifest["form_id"],
+        entorno=entorno_man,
         notice_version=manifest["notice_version"],
         timezone_str=manifest["timezone"],
     )
@@ -65,7 +70,11 @@ def _contrato(form, manifest, spec):
     _validar(ids["consentimiento"] == manifest["consent_question_id"])
     _validar(_preguntas(form) == {qid: spec.titles[k] for k, qid in ids.items()})
     if forms_manifest.es_manifiesto_v2(manifest):
-        verif = forms_manifest.verificar_formulario_contra_manifiesto(form, manifest)
+        verif = forms_manifest.verificar_formulario_contra_manifiesto(
+            form,
+            manifest,
+            entorno_esperado=entorno_man,
+        )
         _validar(verif.valido)
     return timezone.utc if manifest["timezone"] == "UTC" else ZoneInfo(manifest["timezone"])
 
@@ -154,10 +163,10 @@ def _es_edicion_por_sello(create_raw: str, creacion_ns: int, envio_ns: int) -> b
     return True
 
 
-def _leer_test(form, manifest, listar):
+def _leer_test(form, manifest, listar, *, entorno_esperado: str | None = None):
     """Uso interno. El llamador debe sanear excepciones y no registrar revisiones."""
     spec = forms_hm.load_forms_spec()
-    zona = _contrato(form, manifest, spec)
+    zona = _contrato(form, manifest, spec, entorno_esperado=entorno_esperado)
     multiples = {"intereses"} | {q["campo"] for q in spec.custom_questions if q.get("tipo") == "casillas"}
     for resp in _paginas(listar, manifest["form_id"]):
         rid = resp["responseId"]

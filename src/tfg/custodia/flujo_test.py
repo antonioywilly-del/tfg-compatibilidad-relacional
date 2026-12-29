@@ -183,25 +183,48 @@ def _firmar(s, raiz):
     return _mac(s._key, "paquete-e3", *estado[:4], estado[4].hex(), archivos)
 
 
-def _comprobar_paquete(s, directorio):
+def _comprobar_paquete(s, directorio, *, entorno_esperado: str | None = None):
     calculada = _firmar(s, directorio)
     firma = (directorio / "control" / "sello").read_bytes()
     if not hmac.compare_digest(firma, calculada):
         return False
     m = json.loads((directorio / "control" / "resumen.json").read_text(encoding="utf-8"))
+    ent_paquete = m.get("entorno")
+    if ent_paquete not in ("TEST", "PREPRODUCCION"):
+        return False
+    if entorno_esperado is not None and ent_paquete != entorno_esperado:
+        return False
+    # Si la sesión tiene vínculo de entorno sellado, exigir coincidencia exacta.
+    tiene_vinc = s._db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='gestor_vinculo_entorno'"
+    ).fetchone()
+    if tiene_vinc is not None:
+        fila_v = s._db.execute(
+            "SELECT entorno, instancia_id, version_contrato, sello FROM gestor_vinculo_entorno WHERE id=1"
+        ).fetchone()
+        if fila_v is None:
+            return False
+        uuid = s._estado("main.instancia")[0]
+        esperado = _mac(s._key, "vinculo-entorno", uuid, fila_v[0], fila_v[1], fila_v[2])
+        if not (isinstance(fila_v[3], bytes) and len(fila_v[3]) == 32 and hmac.compare_digest(esperado, fila_v[3])):
+            return False
+        if fila_v[0] != ent_paquete:
+            return False
+    elif ent_paquete != "TEST":
+        return False
     return m["limite_utc"] is None or int(time.time()) < m["limite_utc"]
 
 
-def vigente_test(s: Custodia, directorio: Path) -> bool:
-    """Verificar antes de usar un paquete. Una retirada posterior invalida el anterior."""
+def vigente_test(s: Custodia, directorio: Path, *, entorno_esperado: str | None = None) -> bool:
+    """Verificar antes de usar un paquete. Una retirada posterior o cambio de entorno invalida el anterior."""
     try:
         with s._transaccion():
-            return _comprobar_paquete(s, directorio)
+            return _comprobar_paquete(s, directorio, entorno_esperado=entorno_esperado)
     except Exception:
         return False
 
 
-def _publicar(s, raiz, seleccion, resumen):
+def _publicar(s, raiz, seleccion, resumen, *, entorno: str = "TEST"):
     casos, auditoria, historial, limite = seleccion
     matriz, control = raiz / "matriz", raiz / "control"
     for carpeta in (matriz, control):
@@ -239,30 +262,47 @@ def _publicar(s, raiz, seleccion, resumen):
         "estado": estado, "n": len(x), "componentes": resultado.componentes,
         "bloques": dict(Counter(bloques or ())), "limite_utc": limite, "recepcion_acumulada": historial,
         "elegibilidad": dict(Counter(fila[1] for fila in auditoria)),
-        "perfil": "GIT", "entorno": "TEST", "objetivo": "M05_025", "referencia": "M01",
+        "perfil": "GIT", "entorno": entorno, "objetivo": "M05_025", "referencia": "M01",
         "q_sem": None, "ratified": False, "entrenamiento_modelos": False})
     (control / "sello").write_bytes(_firmar(s, raiz))
     (control / "sello").chmod(0o600)
     return resultado
 
 
-def ejecutar_test(s: Custodia, informes: Path, lote: Path, destino: Path) -> Resultado:
+def ejecutar_test(
+    s: Custodia,
+    informes: Path,
+    lote: Path,
+    destino: Path,
+    *,
+    entorno_esperado: str | None = None,
+) -> Resultado:
     """Recibir un lote externo completo y materializar una instantánea de ese formulario."""
     try:
         destino = _ruta(destino, existente=False)
         _exigir(destino.parent not in (s._dir_clave, Path(informes).resolve().parent,
                                        *(p.parent for p in s._archivos)))
         formulario, manifest, listar, ids = _leer(Path(lote))
-        recibida = recibir_test(s, informes, formulario, manifest, listar)
+        entorno_man = str(manifest.get("entorno") or "")
+        if entorno_esperado is not None:
+            _exigir(entorno_man == entorno_esperado)
+        recibida = recibir_test(
+            s,
+            informes,
+            formulario,
+            manifest,
+            listar,
+            entorno_esperado=entorno_esperado,
+        )
         # La recepción ya es durable. Ante fallo de exportación se puede repetir el lote.
         with tempfile.TemporaryDirectory(dir=destino.parent, prefix=".E3-") as temp:
             raiz = Path(temp)
             with _almacen(s, informes) as db:
                 presentes = {_mac(s._key, "nativa", manifest["form_id"], rid) for rid in ids}
                 datos = _seleccionar(s, db, manifest, presentes)
-                resultado = _publicar(s, raiz, datos, recibida)
+                resultado = _publicar(s, raiz, datos, recibida, entorno=entorno_man)
             with s._transaccion(escritura=True):
-                _exigir(_comprobar_paquete(s, raiz))
+                _exigir(_comprobar_paquete(s, raiz, entorno_esperado=entorno_man))
                 _exigir(not destino.exists())
                 raiz.rename(destino)
         return resultado

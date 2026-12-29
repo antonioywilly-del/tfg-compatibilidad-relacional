@@ -19,6 +19,7 @@ from typing import Any, Callable
 from . import config as cfg_mod
 from . import consultas
 from . import demo_test
+from . import seguridad
 from . import servicios
 from .store import Custodia, ErrorCustodia
 
@@ -82,7 +83,12 @@ class MenuCustodia:
         self.config: cfg_mod.ConfigCustodia | None = config_inicial
         self.ruta_config: Path | None = ruta_config_inicial
         self.sesion: Custodia | None = None
-        if config_inicial is not None and config_inicial.base.is_file() and config_inicial.diario.is_file():
+        if (
+            config_inicial is not None
+            and config_inicial.es_operativo()
+            and config_inicial.base.is_file()
+            and config_inicial.diario.is_file()
+        ):
             self.sesion = servicios.abrir_custodia(config_inicial)
 
     def cerrar(self) -> None:
@@ -149,13 +155,15 @@ class MenuCustodia:
 
     def _mostrar_cabecera(self) -> None:
         estado = "ABIERTA" if self.sesion is not None else "SIN ABRIR"
+        entorno_lbl = self.config.entorno if self.config is not None else cfg_mod.ENTORNO_TEST
+        contrato_lbl = self.config.version_contrato if self.config is not None else cfg_mod.CONTRATO_VERSION
         ubicacion = str(self.config.base) if self.config is not None else "ninguna"
         self._linea("")
         self._linea("=" * 72)
-        self._linea("GESTOR DE CUSTODIA TFG — TEST")
-        self._linea("Modo exclusivo TEST con datos ficticios | Sin producción")
+        self._linea(f"GESTOR DE CUSTODIA TFG — {entorno_lbl}")
+        self._linea("Entornos ficticios TEST / PREPRODUCCION | PRODUCCION bloqueada")
         self._linea("=" * 72)
-        self._linea(f"Sesión: {estado} | Contrato: {cfg_mod.CONTRATO_VERSION}")
+        self._linea(f"Sesión: {estado} | Contrato: {contrato_lbl}")
         self._linea(f"Base activa: {ubicacion}")
         self._linea("-" * 72)
         self._linea(" 1. Abrir o inicializar custodia")
@@ -170,7 +178,8 @@ class MenuCustodia:
         self._linea("10. Copias y restauración")
         self._linea("11. Consultar vigencia de una exportación")
         self._linea("12. Ayuda / diagnóstico")
-        self._linea("13. Google Forms · TEST")
+        self._linea("13. Google Forms · TEST / PREPRODUCCION")
+        self._linea("14. Entornos, preproducción y seguridad (P3-A)")
         self._linea(" 0. Salir")
         self._linea("-" * 72)
 
@@ -200,10 +209,11 @@ class MenuCustodia:
                     "11": self._menu_vigencia,
                     "12": self._menu_diagnostico,
                     "13": self._menu_google_forms_test,
+                    "14": self._menu_entornos_seguridad,
                 }
                 handler = acciones.get(opcion)
                 if handler is None:
-                    self._linea("Opción no reconocida. Introduzca un número del 0 al 13.")
+                    self._linea("Opción no reconocida. Introduzca un número del 0 al 14.")
                     continue
                 try:
                     handler()
@@ -852,12 +862,18 @@ class MenuCustodia:
 
     def _menu_retiradas(self) -> None:
         sesion, config = self._exigir_sesion()
-        self._linea("\n--- 8. Retiradas y propagaciones (bloqueo lógico, sin borrado automático) ---")
-        self._linea(" a. Registrar retirada de un episodio concreto")
-        self._linea(" b. Registrar retirada global de una persona")
+        self._linea("\n--- 8. Retiradas, propagación trazable y ciclo de vida (P3-C) ---")
+        self._linea(" a. Registrar retirada de un episodio concreto (flujo clásico E1)")
+        self._linea(" b. Registrar retirada global de una persona (flujo clásico E1)")
         self._linea(" c. Listar retiradas y destinos pendientes")
-        self._linea(" d. Confirmar propagación ya comprobada en un destino")
+        self._linea(" d. Confirmar propagación ya comprobada en un destino (E1)")
         self._linea(" e. Ver procedimiento de propagación con Google Forms y copias")
+        self._linea(" f. Verificar solicitante por código y previsualizar impacto completo (P3-C)")
+        self._linea(" g. Registrar solicitud de retirada completa P3-C (6 destinos trazables)")
+        self._linea(" h. Panel de solicitudes P3-C (ABIERTA/COMPLETA y matriz de destinos)")
+        self._linea(" i. Registrar estado/evidencia de propagación P3-C (PENDIENTE/BLOQUEADO/EJECUTADO/VERIFICADO)")
+        self._linea(" j. Localizar respuestas remotas Google Forms de una retirada (custodia restringida)")
+        self._linea(" k. Exportaciones afectadas por linaje, regeneración limpia e inventario de ciclo de vida")
         self._linea(" 0. Volver")
         sub = self._pedir("Elija una acción").casefold()
         if sub in ("", "0"):
@@ -963,6 +979,144 @@ class MenuCustodia:
             for paso in plan["procedimiento_ensayo_p2"]:
                 self._linea(f"  - [{paso['destino']} | {paso['estado']}] {paso['accion']}")
             self._linea(f"  Nota copias/P3: {plan['nota_copias_y_p3']}")
+        elif sub == "f":
+            codigo = self._pedir_secreto("Código personal (P-...) o código de invitación del solicitante")
+            if not codigo:
+                return
+            ver = servicios.verificar_identidad_retirada_por_codigo(sesion, codigo)
+            self._linea(
+                f"\nSolicitante verificado ({ver['metodo_verificacion']}): person_id={ver['person_id']} | "
+                f"episodios={ver['num_episodios']}"
+            )
+            ep_opt = self._pedir(
+                "ID de episodio concreto (vacío=retirada GLOBAL)",
+                defecto=ver.get("relationship_id_sugerido") or "",
+            ) or None
+            prev = servicios.previsualizar_retirada_p3c(sesion, ver["person_id"], episodio=ep_opt, config=config)
+            self._linea(
+                f"  Alcance: {prev['alcance']} | Episodios afectados: {prev['episodios_afectados_count']} | "
+                f"Invitaciones abiertas a invalidar: {prev['invitaciones_abiertas_a_invalidar']} | "
+                f"Informes afectados: {prev['informes_vinculados_afectados_count']}"
+            )
+            self._linea(
+                f"  Exportaciones afectadas: {prev['exportaciones_afectadas_count']} | "
+                f"Temporales a revisar: {len(prev['temporales_pendientes_revision'])} | "
+                f"Copias existentes: {prev['copias_existentes_count']}"
+            )
+            self._linea(f"  Aviso: {prev['aviso']}")
+        elif sub == "g":
+            codigo = self._pedir_secreto("Código personal o de invitación del solicitante")
+            if not codigo:
+                return
+            ver = servicios.verificar_identidad_retirada_por_codigo(sesion, codigo)
+            ep_opt = self._pedir(
+                "ID de episodio concreto (vacío=retirada GLOBAL)",
+                defecto=ver.get("relationship_id_sugerido") or "",
+            ) or None
+            responsable = self._pedir("Responsable (rol/etiqueta sin PII)", defecto="CUSTODIO_TFG")
+            prev = servicios.previsualizar_retirada_p3c(sesion, ver["person_id"], episodio=ep_opt, config=config)
+            self._linea(
+                f"\nImpacto P3-C ({prev['alcance']}): {prev['episodios_afectados_count']} episodio(s), "
+                f"{prev['informes_vinculados_afectados_count']} informe(s), "
+                f"{prev['exportaciones_afectadas_count']} exportación(es)."
+            )
+            if not self._confirmar("¿Confirmar registro de solicitud de retirada P3-C?"):
+                self._linea("Operación cancelada.")
+                return
+            res = servicios.registrar_solicitud_retirada_p3c(
+                sesion,
+                ver["person_id"],
+                episodio=ep_opt,
+                config=config,
+                responsable=responsable,
+                confirmada=True,
+            )
+            self._linea(
+                f"\nSolicitud {res['withdrawal_id']} | Estado: {res['estado_solicitud']} | "
+                f"Destinos pendientes: {', '.join(res['destinos_pendientes']) or 'ninguno'}"
+            )
+            self._linea(f"  Aviso: {res['aviso']}")
+        elif sub == "h":
+            panel = servicios.panel_retiradas_p3c(sesion, config=config)
+            self._linea(
+                f"\nPanel P3-C de retiradas: total={panel['total_solicitudes']} | "
+                f"ABIERTAS={panel['abiertas_count']} | COMPLETAS={panel['completas_count']}"
+            )
+            for sol in panel["solicitudes"]:
+                self._linea(
+                    f"  - {sol['withdrawal_id']} | {sol['estado_solicitud']} | {sol['alcance']} | "
+                    f"pendientes={','.join(sol['destinos_pendientes']) or 'ninguno'}"
+                )
+                for dest, d_info in sol["destinos"].items():
+                    self._linea(
+                        f"      [{dest:<16}] {d_info['estado']:<10} | {d_info['tipo_tratamiento']} | "
+                        f"{d_info['evidencia_sanitizada']}"
+                    )
+        elif sub == "i":
+            panel = servicios.panel_retiradas_p3c(sesion, config=config)
+            wid = self._seleccionar_de_lista(
+                panel["solicitudes"],
+                "withdrawal_id",
+                lambda s: f"{s['withdrawal_id']} | {s['estado_solicitud']} | pend={','.join(s['destinos_pendientes']) or 'ninguno'}",
+                "solicitudes de retirada",
+            )
+            if not wid:
+                return
+            dest = self._pedir("Destino (CUSTODIA/RECEPCION_GOOGLE/TEMPORALES/ANALISIS/EXPORTACIONES/COPIAS)").upper()
+            est = self._pedir("Estado (PENDIENTE/BLOQUEADO/EJECUTADO/VERIFICADO)").upper()
+            resp = self._pedir("Responsable (rol/etiqueta sin PII)", defecto="CUSTODIO_TFG")
+            evid = self._pedir("Evidencia mínima sanitizada (sin PII ni códigos)")
+            ver_ok = False
+            if est == "VERIFICADO":
+                ver_ok = self._confirmar("¿Declara haber verificado expresamente el resultado en ese destino?")
+            res = servicios.registrar_propagacion_p3c(
+                sesion,
+                wid,
+                dest,
+                est,
+                responsable=resp,
+                evidencia=evid,
+                verificada_explicitamente=ver_ok,
+            )
+            self._linea(
+                f"\nActualizado {wid}: estado solicitud={res['estado_solicitud']} | "
+                f"pendientes={', '.join(res['destinos_pendientes']) or 'ninguno'}"
+            )
+        elif sub == "j":
+            panel = servicios.panel_retiradas_p3c(sesion, config=config)
+            wid = self._seleccionar_de_lista(
+                panel["solicitudes"],
+                "withdrawal_id",
+                lambda s: f"{s['withdrawal_id']} | {s['estado_solicitud']}",
+                "solicitudes de retirada",
+            )
+            if not wid:
+                return
+            loc = servicios.localizar_respuestas_remotas_retirada(sesion, wid, config=config)
+            self._linea(
+                f"\nRespuestas remotas localizadas (custodia restringida): {len(loc['respuestas_localizadas'])} | "
+                f"Sin correspondencia local: {loc['sin_correspondencia_local_count']}"
+            )
+            for item in loc["respuestas_localizadas"]:
+                self._linea(
+                    f"  - form={item['form_id']} | responseId={item['response_id']} | "
+                    f"estado={item['estado_remoto']} | origen={item['origen_localizacion']}"
+                )
+            self._linea(f"  Copias remotas a revisar: {', '.join(loc['copias_remotas_a_revisar'])}")
+        elif sub == "k":
+            inv = servicios.inventario_ciclo_vida(sesion, config)
+            self._linea(
+                f"\nInventario de ciclo de vida ({inv['entorno']}): "
+                f"lotes_tmp={len(inv['lotes_temporales_google'])} | "
+                f"exportaciones={len(inv['exportaciones_e3'])} | copias={len(inv['copias'])}"
+            )
+            for e in inv["exportaciones_e3"]:
+                self._linea(f"  - Exportación {e['nombre']}: vigente={e['vigente']}")
+            prev_limp = servicios.previsualizar_limpieza_local(sesion, config)
+            self._linea(f"  Candidatos locales a limpieza física controlada: {prev_limp['candidatos_count']}")
+            if prev_limp["candidatos_count"] > 0 and self._confirmar("¿Ejecutar la limpieza local previsualizada?"):
+                res_l = servicios.ejecutar_limpieza_local(sesion, config, confirmada=True)
+                self._linea(f"  {res_l['aviso']}")
         else:
             self._linea("Subopción no válida.")
 
@@ -1006,11 +1160,19 @@ class MenuCustodia:
     # --- Opción 10: Copias y restauración ---
 
     def _menu_copias(self) -> None:
-        self._linea("\n--- 10. Copias de seguridad firmadas y restauración ---")
-        self._linea(" a. Crear copia firmada de la base principal (Custodia.copia · solo E1)")
-        self._linea(" b. Comprobar una copia firmada existente")
-        self._linea(" c. Restaurar copia firmada hacia un destino nuevo")
+        self._linea("\n--- 10. Copias de seguridad (E1 y completas cifradas P3-B) y restauración ---")
+        self._linea(" a. Crear copia firmada de la base principal (Custodia.copia · alcance limitado solo E1)")
+        self._linea(" b. Comprobar una copia firmada E1 existente")
+        self._linea(" c. Restaurar copia firmada E1 hacia un destino nuevo")
         self._linea(" d. Recuperar archivo JSON de configuración para una base ya restaurada")
+        self._linea(" e. Crear copia completa cifrada P3-B (base + diario + informes + config + manifiesto + sync)")
+        self._linea(" f. Consultar inventario de copias, vigencia, última verificada y errores pendientes")
+        self._linea(" g. Verificar una copia completa cifrada P3-B sin activarla")
+        self._linea(" h. Simular restauración completa P3-B (sin cambios ni activación)")
+        self._linea(" i. Restaurar copia completa cifrada P3-B hacia un destino nuevo y protegido")
+        self._linea(" j. Custodia de clave HMAC: crear sobre cifrado (.tfgkey) o recuperar clave")
+        self._linea(" k. Exportar estado de protección cifrado (.tfgprot) y testigo verificable (P3-B.1)")
+        self._linea(" l. Inspección aislada de solo lectura de una copia .tfgbkp (sin activar ni exportar)")
         self._linea(" 0. Volver")
         sub = self._pedir("Elija una acción").casefold()
         if sub in ("", "0"):
@@ -1165,6 +1327,293 @@ class MenuCustodia:
             nueva_conf = cfg_mod.ConfigCustodia.from_dict(rec_res["nueva_config"])
             self._abrir_y_activar(nueva_conf, Path(rec_res["config_guardada"]))
             self._linea(f"\n{rec_res['aviso']}")
+        elif sub == "e":
+            sesion, config = self._exigir_sesion()
+            ruta_clave_copia = self._pedir(
+                "Ruta externa de la clave de cifrado de copias (.key, separada del paquete)"
+            )
+            if not ruta_clave_copia:
+                return
+            clave_p = Path(ruta_clave_copia)
+            if not clave_p.exists():
+                if self._confirmar("La clave de copias no existe todavía. ¿Generar nueva clave de 256 bits en esa ruta?"):
+                    gen = servicios.generar_clave_copia_completa(clave_p, config=config)
+                    self._linea(
+                        f"Clave de copias creada: {gen['ruta_clave_copia']} "
+                        f"(huella {gen['huella_clave_copia_sha256'][:16]}…)"
+                    )
+                else:
+                    return
+            nombre = self._pedir("Nombre del paquete .tfgbkp (vacío=automático sin datos personales)") or None
+            if not self._confirmar("¿Crear copia completa cifrada coordinada (AES-256-GCM)?"):
+                return
+            res = servicios.crear_copia_completa(sesion, config, clave_p, nombre=nombre)
+            self._linea(f"\nCopia completa creada: {res['archivo_copia']}")
+            self._linea(
+                f"  Algoritmo: {res['algoritmo_cifrado']} ({res['backend_cifrado']}) | "
+                f"Rev: {res['revision']} | Seq diario: {res['secuencia_diario']} | "
+                f"Incluye E2: {'SÍ' if res['incluye_informes'] else 'NO'} ({res['informes_aceptados']} informes)"
+            )
+            self._linea(
+                f"  Incluye manifiesto: {'SÍ' if res['incluye_manifiesto'] else 'NO'} | "
+                f"Excluye HMAC en claro: SÍ | Excluye OAuth: SÍ"
+            )
+            self._linea(f"  SHA-256 paquete: {res['sha256_paquete']}")
+            self._linea(f"  Aviso: {res['aviso_alcance']}")
+        elif sub == "f":
+            if self.config is None:
+                raise ErrorCustodia("Cargue o abra primero la configuración de custodia (opción 1).")
+            inv = servicios.consultar_inventario_copias(self.config)
+            self._linea(f"\nInventario de copias en {inv['dir_copias']} ({inv['entorno']} · {inv['instancia_id'] or 'legado'}):")
+            self._linea(
+                f"  Copias completas cifradas P3-B: {inv['copias_completas_count']} | "
+                f"Copias E1 limitadas: {inv['copias_e1_limitadas_count']}"
+            )
+            for idx, c in enumerate(inv["copias_completas"], start=1):
+                estado_c = c.get("fecha_utc", "cabecera inválida") if c.get("cabecera_valida") else "CABECERA_INVALIDA"
+                self._linea(f"  [P3-B #{idx}] {c['nombre']} | {estado_c} | {c['tamano_bytes']} B")
+            for idx, c in enumerate(inv["copias_e1_limitadas"], start=1):
+                self._linea(
+                    f"  [E1   #{idx}] {c['nombre']} | solo base principal | "
+                    f".mac={'SÍ' if c['tiene_firma_mac'] else 'NO'}"
+                )
+            ult_ver = inv.get("ultima_copia_verificada")
+            if ult_ver:
+                self._linea(
+                    f"  Última copia verificada: {ult_ver.get('nombre')} "
+                    f"({ult_ver.get('estado_verificacion')} · {ult_ver.get('verificada_utc')})"
+                )
+            else:
+                self._linea("  Última copia verificada: ninguna registrada aún.")
+            pend = inv.get("errores_recuperacion_pendientes", [])
+            if pend:
+                self._linea(f"  [ATENCIÓN] Errores de recuperación pendientes: {len(pend)}")
+                for err_p in pend:
+                    self._linea(f"    - Base activa: {err_p.get('base_activa')} | Config pendiente: {err_p.get('ruta_config_pendiente')}")
+                    self._linea(f"      Motivo: {err_p.get('motivo')}")
+            else:
+                self._linea("  Errores de recuperación pendientes: 0")
+        elif sub in ("g", "h", "i"):
+            paqs = (
+                sorted(self.config.dir_copias.glob("*.tfgbkp"))
+                if (self.config is not None and self.config.dir_copias.is_dir())
+                else []
+            )
+            if paqs:
+                self._linea(f"\nCopias completas en {self.config.dir_copias}:")
+                for idx, p in enumerate(paqs, start=1):
+                    self._linea(f"  [{idx}] {p.name}")
+            eleccion = self._pedir("Número de la lista o ruta absoluta del paquete .tfgbkp")
+            if not eleccion:
+                return
+            if eleccion.isdigit() and paqs:
+                num = int(eleccion)
+                if 1 <= num <= len(paqs):
+                    ruta_paq = paqs[num - 1]
+                else:
+                    raise ErrorCustodia("Número de copia completa fuera de rango.")
+            else:
+                ruta_paq = Path(eleccion)
+            ruta_clave_copia = self._pedir("Ruta externa de la clave de cifrado de copias (.key)")
+            if not ruta_clave_copia:
+                return
+            ruta_hmac_opt = None
+            if self.config is None:
+                ruta_hmac_opt = self._pedir("Ruta externa de la clave HMAC recuperada (vacío si usa TFG_CUSTODIA_CLAVE)") or None
+            ext_prot_str = self._pedir(
+                "Ruta de estado de protección cifrado (.tfgprot) o diario externo (vacío=diario vigente de config)"
+            ) or None
+            estado_prot_opt = None
+            diario_ref_opt = None
+            if ext_prot_str:
+                if ext_prot_str.casefold().endswith(".tfgprot"):
+                    estado_prot_opt = ext_prot_str
+                else:
+                    diario_ref_opt = ext_prot_str
+            testigo_opt = None
+            if (self.config is None or not self.config.diario.is_file()) or ext_prot_str:
+                testigo_opt = self._pedir("Ruta del testigo de integridad (.json; no acredita actualidad sin diario vigente)") or None
+
+            if sub == "g":
+                ver = servicios.verificar_copia_completa(
+                    self.config,
+                    ruta_paq,
+                    ruta_clave_copia,
+                    archivo_clave_hmac=ruta_hmac_opt,
+                    diario_referencia=diario_ref_opt,
+                    estado_proteccion_cifrado=estado_prot_opt,
+                    testigo_proteccion=testigo_opt,
+                )
+                self._linea("\nVerificación de copia completa cifrada P3-B:")
+                self._linea(
+                    f"  AEAD: OK | Componentes: OK | 3 bases: OK | Firmas E2: OK ({ver['informes_validados']} informes)"
+                )
+                self._linea(
+                    f"  Entorno: {ver['entorno']} ({ver['instancia_id'] or 'legado'}) | "
+                    f"Rev copia/diario: {ver['revision_copia']}/{ver['revision_diario_vigente']} | "
+                    f"Seq copia/diario: {ver['secuencia_copia']}/{ver['secuencia_diario_vigente']}"
+                )
+                self._linea(
+                    f"  Diario vigente acreditado: {'SÍ' if ver['diario_vigente_acreditado'] else 'NO'} "
+                    f"({ver['origen_diario_acreditado']}) | "
+                    f"Eventos posteriores a reaplicar: {ver['eventos_proteccion_posteriores_count']}"
+                )
+                self._linea(f"  Compatible para restaurar: {'SÍ' if ver['compatible_restauracion'] else 'NO'}")
+                for m in ver["motivos_bloqueo"]:
+                    self._linea(f"  [BLOQUEO] {m}")
+            else:
+                raiz_dest = self._pedir("Carpeta raíz NUEVA y vacía para la custodia restaurada")
+                if not raiz_dest:
+                    return
+                reconstruir = self._confirmar("¿Reconstruir en alojamiento nuevo (diario independiente en el nuevo destino)?")
+                transferir = False
+                if reconstruir and self.config is not None and (self.config.diario.is_file() or self.config.base.is_file()):
+                    transferir = self._confirmar(
+                        "El alojamiento original sigue disponible. ¿Realizar transferencia controlada de generación (desactivando la base original)?"
+                    )
+                sim = servicios.simular_restauracion_completa(
+                    self.config,
+                    ruta_paq,
+                    ruta_clave_copia,
+                    raiz_dest,
+                    archivo_clave_hmac=ruta_hmac_opt,
+                    diario_referencia=diario_ref_opt,
+                    estado_proteccion_cifrado=estado_prot_opt,
+                    testigo_proteccion=testigo_opt,
+                    reconstruir_alojamiento_nuevo=reconstruir,
+                    transferir_desde_original=transferir,
+                )
+                self._linea(f"\nSimulación de restauración completa ({sim['modo_restauracion']}):")
+                self._linea(
+                    f"  Estado: {sim['estado_simulacion']} | "
+                    f"Eventos de protección a reaplicar: {sim['eventos_proteccion_a_reaplicar']}"
+                )
+                self._linea(f"  Configuración propuesta: {sim['ruta_config_propuesta']}")
+                self._linea(f"  Nota OAuth: {sim['nota_oauth']}")
+                for m in sim["motivos_bloqueo"]:
+                    self._linea(f"  [BLOQUEO] {m}")
+                if sub == "i":
+                    if not sim["compatible_restauracion"]:
+                        self._linea("Restauración bloqueada. Revise los motivos anteriores.")
+                        return
+                    if not self._confirmar("¿Confirmar la restauración completa cifrada y activar la nueva generación?"):
+                        self._linea("Restauración cancelada antes de activar ninguna generación.")
+                        return
+                    conf_anterior = self.config
+                    ruta_cfg_anterior = self.ruta_config
+                    self.cerrar()
+                    try:
+                        res = servicios.restaurar_copia_completa(
+                            conf_anterior,
+                            ruta_paq,
+                            ruta_clave_copia,
+                            raiz_dest,
+                            confirmada=True,
+                            archivo_clave_hmac=ruta_hmac_opt,
+                            diario_referencia=diario_ref_opt,
+                            estado_proteccion_cifrado=estado_prot_opt,
+                            testigo_proteccion=testigo_opt,
+                            reconstruir_alojamiento_nuevo=reconstruir,
+                            transferir_desde_original=transferir,
+                        )
+                    except BaseException:
+                        if conf_anterior is not None:
+                            try:
+                                self._abrir_y_activar(conf_anterior, ruta_cfg_anterior)
+                                self._linea("La restauración falló antes de activar; se reabrió la custodia anterior.")
+                            except ErrorCustodia:
+                                self._linea("Revise el estado de custodia en la opción 12.")
+                        raise
+                    nueva_conf = cfg_mod.ConfigCustodia.from_dict(res["nueva_config"])
+                    ruta_activa = Path(res["config_actualizada"]) if res["config_actualizada"] else None
+                    self._abrir_y_activar(nueva_conf, ruta_activa)
+                    self._linea(f"\n{res['aviso']}")
+                    self._linea(
+                        f"  Base activa: {res['base_activa']} | Estado gen. anterior: {res['estado_generacion_anterior']} | "
+                        f"Retiradas vigentes: {res['retiradas_vigentes']} | Invitaciones revocadas: {res['invitaciones_revocadas']}"
+                    )
+        elif sub == "j":
+            self._linea("\nCustodia cifrada de clave HMAC (.tfgkey · Scrypt + AES-256-GCM):")
+            self._linea(" 1. Envolver clave HMAC actual en un sobre cifrado de recuperación offline")
+            self._linea(" 2. Recuperar clave HMAC desde un sobre cifrado (.tfgkey)")
+            sub_k = self._pedir("Elija 1 o 2 (vacío para cancelar)")
+            if sub_k == "1":
+                if self.config is None:
+                    raise ErrorCustodia("Cargue o abra primero la configuración de custodia (opción 1).")
+                ruta_sobre = self._pedir("Ruta externa de salida para el sobre .tfgkey (separada de copias y custodia)")
+                if not ruta_sobre:
+                    return
+                f1 = self._pedir_secreto("Frase de custodia fuerte (mínimo 16 caracteres)")
+                f2 = self._pedir_secreto("Confirme la frase de custodia")
+                if f1 != f2:
+                    raise ErrorCustodia("Las frases de custodia no coinciden.")
+                if not self._confirmar("¿Crear el sobre cifrado de recuperación HMAC?"):
+                    return
+                res_k = servicios.envolver_clave_hmac_para_custodia(self.config, ruta_sobre, f1, confirmada=True)
+                self._linea(f"\nSobre cifrado creado: {res_k['archivo_sobre']}")
+                self._linea(f"  Huella pública HMAC (SHA-256): {res_k['huella_clave_hmac_sha256']}")
+                self._linea(f"  Aviso: {res_k['aviso']}")
+            elif sub_k == "2":
+                ruta_sobre = self._pedir("Ruta del sobre cifrado .tfgkey")
+                ruta_clave_out = self._pedir("Ruta privada de salida para la clave HMAC recuperada")
+                if not ruta_sobre or not ruta_clave_out:
+                    return
+                frase = self._pedir_secreto("Frase de custodia del sobre")
+                if not self._confirmar("¿Recuperar la clave HMAC en el archivo privado indicado?"):
+                    return
+                res_r = servicios.recuperar_clave_hmac_desde_sobre(
+                    ruta_sobre,
+                    ruta_clave_out,
+                    frase,
+                    confirmada=True,
+                )
+                self._linea(f"\nClave HMAC recuperada en: {res_r['ruta_clave_hmac']}")
+                self._linea(f"  Entorno: {res_r['entorno']} ({res_r['instancia_id'] or 'legado'})")
+                self._linea(f"  Huella pública HMAC: {res_r['huella_clave_hmac_sha256']}")
+        elif sub == "k":
+            sesion, config = self._exigir_sesion()
+            ruta_clave_copia = self._pedir("Ruta externa de la clave de cifrado de copias (.key)")
+            ruta_prot = self._pedir("Ruta externa de salida para el estado de protección cifrado (.tfgprot)")
+            ruta_test = self._pedir("Ruta en canal independiente para el testigo verificable (.json)") or None
+            if not ruta_clave_copia or not ruta_prot:
+                return
+            res_p = servicios.exportar_estado_proteccion_cifrado(
+                sesion,
+                config,
+                ruta_clave_copia,
+                ruta_prot,
+                ruta_testigo_salida=ruta_test,
+            )
+            self._linea(f"\nEstado de protección cifrado exportado: {res_p['ruta_estado_proteccion']}")
+            self._linea(
+                f"  Rev: {res_p['revision']} | Seq diario: {res_p['secuencia_diario']} | "
+                f"SHA-256: {res_p['sha256_paquete_proteccion']}"
+            )
+            if res_p["ruta_testigo"]:
+                self._linea(f"  Testigo independiente: {res_p['ruta_testigo']}")
+            self._linea(f"  Aviso: {res_p['aviso']}")
+        elif sub == "l":
+            ruta_paq = self._pedir("Ruta del paquete .tfgbkp a inspeccionar de forma aislada")
+            ruta_clave_copia = self._pedir("Ruta externa de la clave de cifrado de copias (.key)")
+            if not ruta_paq or not ruta_clave_copia:
+                return
+            ruta_hmac_opt = None
+            if self.config is None:
+                ruta_hmac_opt = self._pedir("Ruta externa de la clave HMAC (vacío si usa TFG_CUSTODIA_CLAVE)") or None
+            ins = servicios.inspeccionar_copia_aislada(
+                ruta_paq,
+                ruta_clave_copia,
+                archivo_clave_hmac=ruta_hmac_opt,
+                config=self.config,
+            )
+            self._linea(f"\nInspección aislada de solo lectura ({ins['modo_operacion']}):")
+            self._linea(
+                f"  Entorno: {ins['entorno']} ({ins['instancia_id'] or 'legado'}) | "
+                f"Fecha copia: {ins['fecha_copia_utc']} | Rev: {ins['revision_copia']} | Seq: {ins['secuencia_copia']}"
+            )
+            self._linea(f"  Conteos en fecha de copia: {ins['conteos_en_fecha_copia']}")
+            self._linea("  Activación permitida: NO | Exportación permitida: NO")
+            self._linea(f"  Aviso: {ins['aviso']}")
         else:
             self._linea("Subopción no válida.")
 
@@ -1193,7 +1642,12 @@ class MenuCustodia:
                 raise ErrorCustodia("Número fuera de rango.")
         else:
             ruta = Path(eleccion)
-        res = servicios.consultar_vigencia_exportacion(sesion, ruta)
+        res = servicios.consultar_vigencia_exportacion(
+            sesion,
+            ruta,
+            entorno_esperado=config.entorno,
+            config=config,
+        )
         self._linea(f"\nEstado de vigencia: {res['estado_vigencia']}")
         self._linea(f"  Directorio: {res['directorio']}")
         self._linea(f"  Motivo:     {res['motivo']}")
@@ -1520,6 +1974,141 @@ class MenuCustodia:
         else:
             self._linea("Subopción no válida.")
 
+    # --- Opción 14: Entornos, preproducción y diagnóstico de seguridad Windows (P3-A) ---
+
+    def _mostrar_resumen_diagnostico_p3a(self, diag: dict[str, Any]) -> None:
+        self._linea(
+            "\nDiagnóstico de entorno y seguridad Windows (solo lectura, sin cambios en el equipo):"
+        )
+        self._linea(
+            f"  Entorno: {diag['entorno']} | Instancia: {diag.get('instancia_id') or '-'} | "
+            f"Producción habilitada: {'SÍ' if diag['produccion_habilitada'] else 'NO (BLOQUEADA)'}"
+        )
+        self._linea(
+            f"  Veredictos -> Seguridad Windows: {diag['veredicto_seguridad_windows']} | "
+            f"Carpetas NTFS: {diag['veredicto_carpetas_ntfs']} | "
+            f"Volúmenes/Cifrado: {diag['veredicto_volumenes_y_cifrado']} | "
+            f"Secretos: {diag['veredicto_secretos']} | "
+            f"Producción: {diag['veredicto_produccion']}"
+        )
+        cnt = diag["resumen_conteos"]
+        self._linea(
+            f"  Carpetas sensibles ({cnt['carpetas_total']}): APTO={cnt['carpetas_apto']}, "
+            f"BLOQUEADO={cnt['carpetas_bloqueado']}, NO_VERIFICABLE={cnt['carpetas_no_verificable']}"
+        )
+        for c in diag["carpetas_sensibles"]:
+            self._linea(
+                f"    - {c['nombre']}: [{c['veredicto']}] propietario={c['propietario_estado']} | "
+                f"terceros={'SÍ' if c['acceso_no_autorizado'] else 'NO'}"
+            )
+        self._linea(
+            f"  Volúmenes ({cnt['volumenes_total']}): APTO={cnt['volumenes_apto']}, "
+            f"BLOQUEADO={cnt['volumenes_bloqueado']}, NO_VERIFICABLE={cnt['volumenes_no_verificable']}"
+        )
+        for v in diag["volumenes"]:
+            self._linea(
+                f"    - {v['volumen']} ({v['tipo_unidad']}/{v['sistema_archivos']}): "
+                f"cifrado={v['estado_cifrado']} -> [{v['veredicto']}]"
+            )
+        sec = diag["secretos"]
+        self._linea(
+            f"  Secretos -> HMAC [{sec['clave_hmac']['veredicto']}] "
+            f"(huella={sec['clave_hmac'].get('huella_publica_sha256') or '-'}) | "
+            f"OAuth [{sec['oauth']['veredicto']}] | rotación automática: DESHABILITADA"
+        )
+        self._linea("  Motivos por los que PRODUCCION permanece bloqueada:")
+        for motivo in diag["motivos_bloqueo_produccion"]:
+            self._linea(f"    * {motivo}")
+
+    def _menu_entornos_seguridad(self) -> None:
+        self._linea("\n--- 14. Entornos, preproducción y seguridad Windows (P3-A) ---")
+        self._linea(" a. Diagnóstico de entorno, seguridad Windows y bloqueo de producción")
+        self._linea(" b. Preparar instancia vacía de PREPRODUCCION (datos ficticios)")
+        self._linea(" c. Comprobar aislamiento entre dos configuraciones (p. ej. TEST vs PREPRODUCCION)")
+        self._linea(" d. Ver plantillas sin secretos (TEST / PREPRODUCCION / PRODUCCION bloqueada)")
+        self._linea(" e. Ver política de custodia, recuperación y sustitución de claves HMAC")
+        self._linea(" 0. Volver")
+        sub = self._pedir("Elija una acción").casefold()
+        if sub in ("", "0"):
+            return
+        if sub == "a":
+            conf_obj = self.config
+            ses_obj = self.sesion
+            if conf_obj is None:
+                ruta_cfg = self._pedir("Ruta absoluta del archivo JSON de configuración (TEST/PREPRODUCCION/PRODUCCION)")
+                if not ruta_cfg:
+                    return
+                conf_obj = cfg_mod.cargar_configuracion(ruta_cfg)
+                ses_obj = None
+            ruta_comp = self._pedir("Ruta JSON opcional de otro entorno para verificar aislamiento (vacío=omitir)")
+            otras = (cfg_mod.cargar_configuracion(ruta_comp),) if ruta_comp else ()
+            ruta_req = self._pedir("Ruta JSON opcional de requisitos institucionales (vacío=todos pendientes)") or None
+            diag = servicios.diagnosticar_entorno_y_seguridad(
+                conf_obj,
+                sesion=ses_obj,
+                otras_configs=otras,
+                ruta_requisitos_institucionales=ruta_req,
+            )
+            self._mostrar_resumen_diagnostico_p3a(diag)
+        elif sub == "b":
+            self._linea(
+                "\nPreparación de instancia vacía PREPRODUCCION (reproduce condiciones de producción "
+                "con datos 100 % ficticios; nunca migra datos desde TEST)."
+            )
+            raiz = self._pedir("Carpeta raíz externa nueva para PREPRODUCCION")
+            if not raiz:
+                return
+            inst_id = self._pedir("Identificador de instancia PREPRODUCCION", defecto="preprod-ensayo-01")
+            zona = self._pedir("Zona horaria (UTC / Europe/Madrid / Atlantic/Canary)", defecto="Europe/Madrid")
+            aviso = self._pedir("Versión de aviso PREPROD-*", defecto="PREPROD-FORM-A-V1")
+            ref_txt = self._pedir("Ruta JSON de instancia TEST existente para verificar aislamiento (vacío=omitir)")
+            refs = (cfg_mod.cargar_configuracion(ref_txt),) if ref_txt else ()
+            if not self._confirmar("¿Crear esta instancia PREPRODUCCION vacía con clave HMAC exclusiva?"):
+                self._linea("Preparación cancelada.")
+                return
+            res = servicios.preparar_preproduccion(
+                raiz,
+                instancia_id=inst_id,
+                zona_horaria=zona,
+                version_aviso_defecto=aviso,
+                configs_referencia_aislamiento=refs,
+            )
+            self._linea(f"\nInstancia PREPRODUCCION preparada vacía: {res['instancia_id']}")
+            self._linea(f"  Configuración guardada en: {res['config_guardada_en']}")
+            self._mostrar_resumen_diagnostico_p3a(res["diagnostico_seguridad"])
+            if self._confirmar("¿Abrir ahora esta instancia PREPRODUCCION en la sesión actual?"):
+                conf_pre = cfg_mod.cargar_configuracion(res["config_guardada_en"])
+                self._abrir_y_activar(conf_pre, Path(res["config_guardada_en"]))
+        elif sub == "c":
+            ruta_a = self._pedir("Ruta absoluta de la primera configuración JSON (p. ej. TEST)")
+            ruta_b = self._pedir("Ruta absoluta de la segunda configuración JSON (p. ej. PREPRODUCCION o PRODUCCION)")
+            if not ruta_a or not ruta_b:
+                return
+            res = servicios.comprobar_aislamiento_configuraciones(
+                cfg_mod.cargar_configuracion(ruta_a),
+                cfg_mod.cargar_configuracion(ruta_b),
+            )
+            self._linea(
+                f"\nAislamiento {res['entorno_a']} vs {res['entorno_b']}: "
+                f"{'AISLADAS (OK)' if res['aisladas'] else 'CONFLICTOS DETECTADOS'}"
+            )
+            for c in res["conflictos"]:
+                self._linea(f"  [CONFLICTO] {c}")
+        elif sub == "d":
+            tipo = self._pedir("Plantilla a mostrar (TEST / PREPRODUCCION / PRODUCCION)", defecto="PREPRODUCCION").upper()
+            if tipo == "TEST":
+                self._linea(_json_limpio(cfg_mod.plantilla_configuracion()))
+            elif tipo == "PREPRODUCCION":
+                self._linea(_json_limpio(cfg_mod.plantilla_configuracion_preproduccion()))
+            elif tipo == "PRODUCCION":
+                self._linea(_json_limpio(cfg_mod.plantilla_configuracion_produccion()))
+            else:
+                self._linea("Entorno no reconocido (use TEST, PREPRODUCCION o PRODUCCION).")
+        elif sub == "e":
+            self._linea(_json_limpio(seguridad.politica_recuperacion_y_sustitucion_claves()))
+        else:
+            self._linea("Subopción no válida.")
+
 
 # ---------------------------------------------------------------------------
 # Subcomandos CLI equivalentes (reutilizan exactamente servicios.py)
@@ -1579,23 +2168,31 @@ def _construir_parser() -> argparse.ArgumentParser:
     p_menu.add_argument("--config", type=Path, help="Archivo JSON externo de configuración TEST")
 
     # plantilla
-    p_plant = sub.add_parser("plantilla", help="Mostrar la plantilla JSON de configuración TEST")
+    p_plant = sub.add_parser("plantilla", help="Mostrar la plantilla JSON de configuración sin secretos")
+    p_plant.add_argument(
+        "--entorno",
+        default="TEST",
+        choices=("TEST", "PREPRODUCCION", "PRODUCCION"),
+        help="Entorno de la plantilla (por defecto TEST)",
+    )
     p_plant.add_argument("--json", action="store_true", dest="como_json")
 
     # init
-    p_init = sub.add_parser("init", help="Inicializar una custodia TEST nueva en rutas externas")
-    p_init.add_argument("--entorno", default="TEST", help="Debe ser TEST (producción se rechaza)")
+    p_init = sub.add_parser("init", help="Inicializar una custodia vacía nueva (TEST o PREPRODUCCION)")
+    p_init.add_argument("--entorno", default="TEST", help="TEST o PREPRODUCCION (PRODUCCION se rechaza)")
+    p_init.add_argument("--instancia-id", help="Identificador único de instancia (obligatorio en PREPRODUCCION)")
     p_init.add_argument("--raiz", type=Path, help="Carpeta raíz externa para crear subcarpetas separadas")
     p_init.add_argument("--base", type=Path)
     p_init.add_argument("--diario", type=Path)
     p_init.add_argument("--informes", type=Path)
     p_init.add_argument("--archivo-clave", type=Path)
-    p_init.add_argument("--sin-archivo-clave", action="store_true", help="Usar variable TFG_CUSTODIA_HMAC_HEX")
+    p_init.add_argument("--sin-archivo-clave", action="store_true", help="Usar variable TFG_CUSTODIA_HMAC_HEX (solo TEST)")
     p_init.add_argument("--copias", type=Path)
     p_init.add_argument("--lotes", type=Path)
     p_init.add_argument("--exportaciones", type=Path)
+    p_init.add_argument("--temporales", type=Path, help="Carpeta dedicada para archivos temporales protegidos")
     p_init.add_argument("--zona-horaria", default="UTC")
-    p_init.add_argument("--version-aviso", default="TEST-1")
+    p_init.add_argument("--version-aviso", help="Versión de aviso (TEST-* o PREPROD-*)")
     p_init.add_argument("--generar-clave", action="store_true", help="Crear clave aleatoria nueva de 32 bytes")
     p_init.add_argument("--config-salida", type=Path, help="Guardar configuración JSON externa en esta ruta")
     p_init.add_argument("--json", action="store_true", dest="como_json")
@@ -1731,6 +2328,67 @@ def _construir_parser() -> argparse.ArgumentParser:
     p_ret_pg = sp_ret.add_parser("plan-google", help="Consultar procedimiento P2.07 de retirada con Google Forms")
     _add_common(p_ret_pg)
     p_ret_pg.add_argument("--retirada", required=True)
+    # P3-C: flujo ampliado de retirada trazable, propagación 6 destinos, Google remoto y regeneración
+    p_ret_vc = sp_ret.add_parser("verificar-codigo", help="Verificar solicitante por código personal o de invitación (sin PII)")
+    _add_common(p_ret_vc)
+    p_ret_vc.add_argument("--codigo-stdin", action="store_true")
+    p_ret_ep3 = sp_ret.add_parser("registrar-p3c", help="Registrar solicitud trazable P3-C (invalida invitaciones y abre 6 destinos)")
+    _add_common(p_ret_ep3)
+    p_ret_ep3.add_argument("--persona", required=True)
+    p_ret_ep3.add_argument("--episodio")
+    p_ret_ep3.add_argument("--responsable", default="CUSTODIO_TFG")
+    p_ret_ep3.add_argument("--confirmar", action="store_true")
+    p_ret_est = sp_ret.add_parser("estado", help="Consultar panel o estado detallado ABIERTA/COMPLETA de retiradas P3-C")
+    _add_common(p_ret_est)
+    p_ret_est.add_argument("--retirada")
+    p_ret_prop = sp_ret.add_parser("propagar", help="Registrar estado y evidencia de propagación P3-C por destino")
+    _add_common(p_ret_prop)
+    p_ret_prop.add_argument("--retirada", required=True)
+    p_ret_prop.add_argument("--destino", required=True)
+    p_ret_prop.add_argument("--estado", required=True)
+    p_ret_prop.add_argument("--responsable", required=True)
+    p_ret_prop.add_argument("--evidencia", required=True)
+    p_ret_prop.add_argument("--tipo-tratamiento")
+    p_ret_prop.add_argument("--verificada", action="store_true")
+    p_ret_gl = sp_ret.add_parser("google-localizar", help="Localizar responseId remotos de una retirada (uso restringido custodia)")
+    _add_common(p_ret_gl)
+    p_ret_gl.add_argument("--retirada", required=True)
+    p_ret_gv = sp_ret.add_parser("google-verificar", help="Verificar retirada con barrido OAuth real de solo lectura y checklist de copias")
+    _add_common(p_ret_gv)
+    p_ret_gv.add_argument("--retirada", required=True)
+    p_ret_gv.add_argument("--responsable", required=True)
+    p_ret_gv.add_argument("--evidencia", required=True, help="Evidencia sanitizada de actuación manual previamente autorizada")
+    p_ret_gv.add_argument("--forms-revisado", action="store_true")
+    p_ret_gv.add_argument("--sheets-revisado", action="store_true")
+    p_ret_gv.add_argument("--drive-revisado", action="store_true")
+    p_ret_gv.add_argument("--papelera-revisada", action="store_true")
+    p_ret_gv.add_argument("--confirmar", action="store_true")
+    p_ret_ea = sp_ret.add_parser("exportaciones-afectadas", help="Detectar por linaje exportaciones afectadas por una retirada")
+    _add_common(p_ret_ea)
+    p_ret_ea.add_argument("--retirada", required=True)
+    p_ret_ea.add_argument("--form-id")
+    p_ret_reg = sp_ret.add_parser("regenerar-exportacion", help="Regenerar dataset limpio excluyendo datos retirados y registrar reemplazo")
+    _add_common(p_ret_reg)
+    p_ret_reg.add_argument("--retirada", required=True)
+    p_ret_reg.add_argument("--lote", type=Path, required=True)
+    p_ret_reg.add_argument("--nombre")
+    p_ret_reg.add_argument("--responsable", default="CUSTODIO_TFG")
+    p_ret_reg.add_argument("--confirmar", action="store_true")
+
+    # ciclo-vida (P3-C: política de conservación, inventario y limpieza local confirmada)
+    p_cv = sub.add_parser("ciclo-vida", help="Conservación parametrizable, inventario y tratamiento local (P3-C)")
+    sp_cv = p_cv.add_subparsers(dest="accion", required=True)
+    p_cv_inv = sp_cv.add_parser("inventario", help="Inventario de lotes, informes, exportaciones, copias y futuros modelos")
+    _add_common(p_cv_inv)
+    p_cv_inv.add_argument("--politica", type=Path)
+    p_cv_inv.add_argument("--dir-modelos", type=Path)
+    p_cv_prev = sp_cv.add_parser("previsualizar-limpieza", help="Previsualizar eliminación física local controlada")
+    _add_common(p_cv_prev)
+    p_cv_prev.add_argument("--politica", type=Path)
+    p_cv_exec = sp_cv.add_parser("ejecutar-limpieza", help="Ejecutar limpieza local con confirmación explícita")
+    _add_common(p_cv_exec)
+    p_cv_exec.add_argument("--politica", type=Path)
+    p_cv_exec.add_argument("--confirmar", action="store_true")
 
     # exportar
     p_exp = sub.add_parser("exportar", help="Procesar lote completo TEST y exportar datasets X/y")
@@ -1745,16 +2403,19 @@ def _construir_parser() -> argparse.ArgumentParser:
     p_vig.add_argument("--directorio", type=Path, required=True)
 
     # copia
-    p_cop = sub.add_parser("copia", help="Copias firmadas (solo base principal E1) y restauración")
+    p_cop = sub.add_parser(
+        "copia",
+        help="Copias de seguridad (E1 base principal y P3-B copias completas cifradas) y restauración",
+    )
     sp_cop = p_cop.add_subparsers(dest="accion", required=True)
-    p_cop_c = sp_cop.add_parser("crear", help="Crear copia firmada de la base principal")
+    p_cop_c = sp_cop.add_parser("crear", help="Crear copia firmada de la base principal (alcance limitado solo E1)")
     _add_common(p_cop_c)
     p_cop_c.add_argument("--destino", type=Path)
     p_cop_c.add_argument("--nombre")
-    p_cop_v = sp_cop.add_parser("verificar", help="Verificar copia firmada y compatibilidad")
+    p_cop_v = sp_cop.add_parser("verificar", help="Verificar copia firmada E1 y compatibilidad")
     _add_common(p_cop_v)
     p_cop_v.add_argument("--copia", type=Path, required=True)
-    p_cop_r = sp_cop.add_parser("restaurar", help="Restaurar copia hacia destino nuevo")
+    p_cop_r = sp_cop.add_parser("restaurar", help="Restaurar copia E1 hacia destino nuevo")
     _add_common(p_cop_r)
     p_cop_r.add_argument("--copia", type=Path, required=True)
     p_cop_r.add_argument("--destino-nuevo", type=Path, required=True)
@@ -1771,8 +2432,137 @@ def _construir_parser() -> argparse.ArgumentParser:
     )
     _add_common(p_cop_rec)
     p_cop_rec.add_argument("--base-activa", type=Path, required=True)
+    p_cop_rec.add_argument("--diario-activo", type=Path)
+    p_cop_rec.add_argument("--informes-activos", type=Path)
+    p_cop_rec.add_argument("--raiz-restaurada", type=Path)
     p_cop_rec.add_argument("--config-salida", type=Path, help="Ruta destino .json (por defecto --config)")
     p_cop_rec.add_argument("--confirmar", action="store_true")
+
+    # P3-B: Copias completas cifradas, inventario, verificación, simulación, restauración y sobres HMAC
+    p_cop_gk = sp_cop.add_parser(
+        "generar-clave-copia",
+        help="Generar clave independiente de 256 bits para cifrado de copias completas P3-B",
+    )
+    p_cop_gk.add_argument("--salida", type=Path, required=True)
+    p_cop_gk.add_argument("--config", type=Path)
+    p_cop_gk.add_argument("--json", action="store_true", dest="como_json")
+
+    p_cop_cc = sp_cop.add_parser(
+        "completa-crear",
+        help="Crear copia completa cifrada coordinada P3-B (AES-256-GCM)",
+    )
+    _add_common(p_cop_cc)
+    p_cop_cc.add_argument("--clave-copia", type=Path, required=True)
+    p_cop_cc.add_argument("--destino", type=Path)
+    p_cop_cc.add_argument("--nombre")
+
+    p_cop_ci = sp_cop.add_parser(
+        "completa-inventario",
+        help="Consultar inventario de copias, vigencia, última verificada y errores de recuperación pendientes",
+    )
+    _add_common(p_cop_ci)
+    p_cop_ci.add_argument("--paquete", type=Path)
+    p_cop_ci.add_argument("--clave-copia", type=Path)
+
+    p_cop_cv = sp_cop.add_parser(
+        "completa-verificar",
+        help="Verificar copia completa cifrada P3-B (AEAD, componentes, 3 bases, firmas E2 y diario acreditado) sin activar",
+    )
+    p_cop_cv.add_argument("--config", type=Path)
+    p_cop_cv.add_argument("--paquete", type=Path, required=True)
+    p_cop_cv.add_argument("--clave-copia", type=Path, required=True)
+    p_cop_cv.add_argument("--clave-hmac", type=Path)
+    p_cop_cv.add_argument("--diario-referencia", type=Path)
+    p_cop_cv.add_argument("--estado-proteccion", type=Path, help="Paquete cifrado .tfgprot del estado de protección")
+    p_cop_cv.add_argument("--testigo-proteccion", type=Path, help="Testigo independiente verificable (.json)")
+    p_cop_cv.add_argument("--json", action="store_true", dest="como_json")
+
+    p_cop_ci_ais = sp_cop.add_parser(
+        "completa-inspeccionar",
+        help="Inspección aislada de solo lectura de una copia .tfgbkp sin activar generación ni exportar datos",
+    )
+    p_cop_ci_ais.add_argument("--config", type=Path)
+    p_cop_ci_ais.add_argument("--paquete", type=Path, required=True)
+    p_cop_ci_ais.add_argument("--clave-copia", type=Path, required=True)
+    p_cop_ci_ais.add_argument("--clave-hmac", type=Path)
+    p_cop_ci_ais.add_argument("--json", action="store_true", dest="como_json")
+
+    p_cop_ep = sp_cop.add_parser(
+        "estado-proteccion-exportar",
+        help="Exportar estado de protección cifrado independiente (.tfgprot) y testigo verificable (.json)",
+    )
+    _add_common(p_cop_ep)
+    p_cop_ep.add_argument("--clave-copia", type=Path, required=True)
+    p_cop_ep.add_argument("--salida", type=Path, required=True)
+    p_cop_ep.add_argument("--testigo-salida", type=Path)
+    p_cop_ep.add_argument("--testigo-anterior", type=Path)
+
+    p_cop_cs = sp_cop.add_parser(
+        "completa-simular",
+        help="Simular restauración completa P3-B en un destino nuevo sin aplicar cambios",
+    )
+    p_cop_cs.add_argument("--config", type=Path)
+    p_cop_cs.add_argument("--paquete", type=Path, required=True)
+    p_cop_cs.add_argument("--clave-copia", type=Path, required=True)
+    p_cop_cs.add_argument("--raiz-destino", type=Path, required=True)
+    p_cop_cs.add_argument("--clave-hmac", type=Path)
+    p_cop_cs.add_argument("--diario-referencia", type=Path)
+    p_cop_cs.add_argument("--estado-proteccion", type=Path)
+    p_cop_cs.add_argument("--testigo-proteccion", type=Path)
+    p_cop_cs.add_argument("--reconstruir-alojamiento", action="store_true")
+    p_cop_cs.add_argument(
+        "--transferir-generacion",
+        action="store_true",
+        help="Transferencia controlada cuando el alojamiento original sigue activo (desactiva la instancia original)",
+    )
+    p_cop_cs.add_argument("--config-salida", type=Path)
+    p_cop_cs.add_argument("--sobrescribir-config", action="store_true")
+    p_cop_cs.add_argument("--json", action="store_true", dest="como_json")
+
+    p_cop_cr = sp_cop.add_parser(
+        "completa-restaurar",
+        help="Restaurar copia completa cifrada P3-B hacia un destino nuevo y protegido con confirmación",
+    )
+    p_cop_cr.add_argument("--config", type=Path)
+    p_cop_cr.add_argument("--paquete", type=Path, required=True)
+    p_cop_cr.add_argument("--clave-copia", type=Path, required=True)
+    p_cop_cr.add_argument("--raiz-destino", type=Path, required=True)
+    p_cop_cr.add_argument("--clave-hmac", type=Path)
+    p_cop_cr.add_argument("--diario-referencia", type=Path)
+    p_cop_cr.add_argument("--estado-proteccion", type=Path)
+    p_cop_cr.add_argument("--testigo-proteccion", type=Path)
+    p_cop_cr.add_argument("--reconstruir-alojamiento", action="store_true")
+    p_cop_cr.add_argument(
+        "--transferir-generacion",
+        action="store_true",
+        help="Transferencia controlada cuando el alojamiento original sigue activo (desactiva la instancia original)",
+    )
+    p_cop_cr.add_argument("--config-salida", type=Path)
+    p_cop_cr.add_argument("--sobrescribir-config", action="store_true")
+    p_cop_cr.add_argument("--confirmar", action="store_true")
+    p_cop_cr.add_argument("--json", action="store_true", dest="como_json")
+
+    p_cop_ke = sp_cop.add_parser(
+        "clave-hmac-envolver",
+        help="Crear sobre cifrado (.tfgkey, Scrypt+AES-256-GCM) para custodia offline de la clave HMAC",
+    )
+    p_cop_ke.add_argument("--config", type=Path, required=True)
+    p_cop_ke.add_argument("--sobre-salida", type=Path, required=True)
+    p_cop_ke.add_argument("--frase-stdin", action="store_true")
+    p_cop_ke.add_argument("--confirmar", action="store_true")
+    p_cop_ke.add_argument("--json", action="store_true", dest="como_json")
+
+    p_cop_kr = sp_cop.add_parser(
+        "clave-hmac-recuperar",
+        help="Recuperar la clave HMAC original desde un sobre cifrado (.tfgkey)",
+    )
+    p_cop_kr.add_argument("--sobre", type=Path, required=True)
+    p_cop_kr.add_argument("--clave-salida", type=Path, required=True)
+    p_cop_kr.add_argument("--frase-stdin", action="store_true")
+    p_cop_kr.add_argument("--huella-esperada")
+    p_cop_kr.add_argument("--entorno-esperado")
+    p_cop_kr.add_argument("--confirmar", action="store_true")
+    p_cop_kr.add_argument("--json", action="store_true", dest="como_json")
 
     # formulario (P2.03: manifiesto congelado y verificación estructural)
     p_form = sub.add_parser("formulario", help="Manifiesto congelado y verificación de Google Forms A (TEST)")
@@ -1872,6 +2662,66 @@ def _construir_parser() -> argparse.ArgumentParser:
     p_goo_exp.add_argument("--nombre")
     p_goo_exp.add_argument("--registry", type=Path)
 
+    # entorno (P3-A: separación de entornos, preparación de preproducción y diagnóstico de seguridad Windows)
+    p_ent = sub.add_parser(
+        "entorno",
+        help="Diagnóstico de entorno/seguridad Windows, preparación de PREPRODUCCION y comprobación de aislamiento (P3-A)",
+    )
+    sp_ent = p_ent.add_subparsers(dest="accion", required=True)
+
+    p_ent_diag = sp_ent.add_parser(
+        "diagnosticar",
+        help="Ejecutar diagnóstico de seguridad Windows, secretos y bloqueo de producción (solo lectura)",
+    )
+    p_ent_diag.add_argument("--config", type=Path, required=True, help="Archivo JSON de configuración (TEST, PREPRODUCCION o PRODUCCION)")
+    p_ent_diag.add_argument(
+        "--comparar-con",
+        type=Path,
+        action="append",
+        default=[],
+        help="Otra configuración JSON contra la que verificar aislamiento estricto",
+    )
+    p_ent_diag.add_argument(
+        "--requisitos",
+        type=Path,
+        help="Archivo JSON opcional de trazabilidad de requisitos institucionales",
+    )
+    p_ent_diag.add_argument("--json", action="store_true", dest="como_json")
+
+    p_ent_pre = sp_ent.add_parser(
+        "preparar-preproduccion",
+        help="Inicializar una instancia PREPRODUCCION vacía y aislada con clave exclusiva y diagnóstico de seguridad",
+    )
+    p_ent_pre.add_argument("--raiz", type=Path, required=True, help="Carpeta raíz externa nueva para PREPRODUCCION")
+    p_ent_pre.add_argument("--instancia-id", default="preprod-ensayo-01")
+    p_ent_pre.add_argument("--zona-horaria", default="Europe/Madrid")
+    p_ent_pre.add_argument("--version-aviso", default="PREPROD-FORM-A-V1")
+    p_ent_pre.add_argument("--google-form-id")
+    p_ent_pre.add_argument("--google-form-url")
+    p_ent_pre.add_argument("--google-credenciales", type=Path)
+    p_ent_pre.add_argument("--google-token", type=Path)
+    p_ent_pre.add_argument("--google-manifiesto", type=Path)
+    p_ent_pre.add_argument("--google-project-id")
+    p_ent_pre.add_argument("--retencion-lote-horas", type=int, default=0)
+    p_ent_pre.add_argument("--config-salida", type=Path)
+    p_ent_pre.add_argument("--comparar-con", type=Path, action="append", default=[])
+    p_ent_pre.add_argument("--requisitos", type=Path)
+    p_ent_pre.add_argument("--json", action="store_true", dest="como_json")
+
+    p_ent_ais = sp_ent.add_parser(
+        "comprobar-aislamiento",
+        help="Verificar aislamiento estricto entre dos configuraciones de custodia",
+    )
+    p_ent_ais.add_argument("--config-a", type=Path, required=True)
+    p_ent_ais.add_argument("--config-b", type=Path, required=True)
+    p_ent_ais.add_argument("--json", action="store_true", dest="como_json")
+
+    p_ent_pol = sp_ent.add_parser(
+        "politica-claves",
+        help="Mostrar la política documentada de custodia, recuperación y sustitución de claves HMAC",
+    )
+    p_ent_pol.add_argument("--json", action="store_true", dest="como_json")
+
     # demo
     p_demo = sub.add_parser("demo", help="Ejecutar demostración integral ficticia en carpeta externa")
     p_demo.add_argument("--raiz", type=Path, required=True, help="Carpeta externa nueva para la demo")
@@ -1894,7 +2744,73 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
     como_json = bool(getattr(args, "como_json", False))
 
     if cmd == "plantilla":
-        _emitir_resultado(cfg_mod.plantilla_configuracion(), como_json=como_json)
+        ent_p = getattr(args, "entorno", "TEST")
+        if ent_p == "PREPRODUCCION":
+            datos_p = cfg_mod.plantilla_configuracion_preproduccion()
+        elif ent_p == "PRODUCCION":
+            datos_p = cfg_mod.plantilla_configuracion_produccion()
+        else:
+            datos_p = cfg_mod.plantilla_configuracion()
+        _emitir_resultado(datos_p, como_json=como_json)
+        return 0
+
+    if cmd == "entorno":
+        if args.accion == "politica-claves":
+            _emitir_resultado(seguridad.politica_recuperacion_y_sustitucion_claves(), como_json=como_json)
+            return 0
+        if args.accion == "comprobar-aislamiento":
+            ca = cfg_mod.cargar_configuracion(args.config_a)
+            cb = cfg_mod.cargar_configuracion(args.config_b)
+            res = servicios.comprobar_aislamiento_configuraciones(ca, cb)
+            _emitir_resultado(res, como_json=como_json)
+            return 0 if res["aisladas"] else 1
+        if args.accion == "preparar-preproduccion":
+            refs = [cfg_mod.cargar_configuracion(p) for p in args.comparar_con]
+            res = servicios.preparar_preproduccion(
+                args.raiz,
+                instancia_id=args.instancia_id,
+                zona_horaria=args.zona_horaria,
+                version_aviso_defecto=args.version_aviso,
+                google_form_id=args.google_form_id,
+                google_form_url=args.google_form_url,
+                google_ruta_credenciales=args.google_credenciales,
+                google_ruta_token=args.google_token,
+                google_ruta_manifiesto=args.google_manifiesto,
+                google_retencion_lote_horas=args.retencion_lote_horas,
+                google_project_id=args.google_project_id,
+                ruta_config_json=args.config_salida,
+                configs_referencia_aislamiento=refs,
+                ruta_requisitos_institucionales=args.requisitos,
+            )
+            _emitir_resultado(res, como_json=como_json)
+            return 0
+        # diagnosticar (solo lectura; funciona con TEST, PREPRODUCCION y perfil PRODUCCION bloqueado)
+        conf_d = cfg_mod.cargar_configuracion(args.config)
+        otras_d = [cfg_mod.cargar_configuracion(p) for p in args.comparar_con]
+        if conf_d.es_operativo() and conf_d.base.is_file() and conf_d.diario.is_file():
+            try:
+                with servicios.abrir_custodia(conf_d) as ses_d:
+                    res = servicios.diagnosticar_entorno_y_seguridad(
+                        conf_d,
+                        sesion=ses_d,
+                        otras_configs=otras_d,
+                        ruta_requisitos_institucionales=args.requisitos,
+                    )
+            except ErrorCustodia:
+                res = servicios.diagnosticar_entorno_y_seguridad(
+                    conf_d,
+                    sesion=None,
+                    otras_configs=otras_d,
+                    ruta_requisitos_institucionales=args.requisitos,
+                )
+        else:
+            res = servicios.diagnosticar_entorno_y_seguridad(
+                conf_d,
+                sesion=None,
+                otras_configs=otras_d,
+                ruta_requisitos_institucionales=args.requisitos,
+            )
+        _emitir_resultado(res, como_json=como_json)
         return 0
 
     if cmd == "demo":
@@ -1981,22 +2897,27 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
         return 0 if res["valido"] else 1
 
     if cmd == "init":
-        cfg_mod.validar_entorno_test(args.entorno)
+        ent_init = cfg_mod.validar_entorno_operativo(args.entorno)
+        aviso_init = args.version_aviso or ("TEST-1" if ent_init == cfg_mod.ENTORNO_TEST else "PREPROD-FORM-A-V1")
         if args.raiz is not None:
             conf = cfg_mod.construir_config_desde_raiz(
                 args.raiz,
+                entorno=ent_init,
+                instancia_id=args.instancia_id,
                 usar_archivo_clave=not args.sin_archivo_clave,
                 zona_horaria=args.zona_horaria,
-                version_aviso_defecto=args.version_aviso,
+                version_aviso_defecto=aviso_init,
             )
-            ruta_cfg = args.config_salida or (Path(args.raiz).resolve() / "config_custodia_test.json")
+            nombre_cfg = "config_custodia_test.json" if ent_init == cfg_mod.ENTORNO_TEST else "config_custodia_preproduccion.json"
+            ruta_cfg = args.config_salida or (Path(args.raiz).resolve() / nombre_cfg)
         else:
             if not all((args.base, args.diario, args.informes, args.copias, args.lotes, args.exportaciones)):
                 raise ErrorCustodia(
                     "Indique --raiz o bien todas las rutas (--base, --diario, --informes, --copias, --lotes, --exportaciones)."
                 )
             conf = cfg_mod.ConfigCustodia(
-                entorno=args.entorno,
+                entorno=ent_init,
+                instancia_id=args.instancia_id,
                 base=args.base,
                 diario=args.diario,
                 informes=args.informes,
@@ -2004,8 +2925,9 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
                 dir_copias=args.copias,
                 dir_lotes=args.lotes,
                 dir_exportaciones=args.exportaciones,
+                dir_temporales=args.temporales,
                 zona_horaria=args.zona_horaria,
-                version_aviso_defecto=args.version_aviso,
+                version_aviso_defecto=aviso_init,
             )
             ruta_cfg = args.config_salida
         res = servicios.inicializar_custodia(
@@ -2016,7 +2938,111 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
         _emitir_resultado(res, como_json=como_json)
         return 0
 
+    # Comandos P3-B de copia que pueden operar sin --config (p. ej. reconstrucción total tras pérdida del host)
+    if cmd == "copia" and args.accion == "generar-clave-copia":
+        conf_opt = cfg_mod.cargar_configuracion(args.config) if args.config is not None else None
+        res = servicios.generar_clave_copia_completa(args.salida, config=conf_opt)
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    if cmd == "copia" and args.accion == "clave-hmac-envolver":
+        conf_env = cfg_mod.cargar_configuracion(args.config)
+        frase = _leer_codigo_stdin_o_prompt(args.frase_stdin, "Frase de custodia HMAC")
+        res = servicios.envolver_clave_hmac_para_custodia(
+            conf_env,
+            args.sobre_salida,
+            frase,
+            confirmada=args.confirmar,
+        )
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    if cmd == "copia" and args.accion == "clave-hmac-recuperar":
+        frase = _leer_codigo_stdin_o_prompt(args.frase_stdin, "Frase de custodia del sobre .tfgkey")
+        res = servicios.recuperar_clave_hmac_desde_sobre(
+            args.sobre,
+            args.clave_salida,
+            frase,
+            huella_esperada=args.huella_esperada,
+            entorno_esperado=args.entorno_esperado,
+            confirmada=args.confirmar,
+        )
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    if cmd == "copia" and args.accion == "completa-inspeccionar":
+        conf_opt = cfg_mod.cargar_configuracion(args.config) if args.config is not None else None
+        res = servicios.inspeccionar_copia_aislada(
+            args.paquete,
+            args.clave_copia,
+            archivo_clave_hmac=args.clave_hmac,
+            config=conf_opt,
+        )
+        _emitir_resultado(res, como_json=como_json)
+        return 0
+
+    if cmd == "copia" and args.accion in ("completa-verificar", "completa-simular", "completa-restaurar"):
+        conf_opt = cfg_mod.cargar_configuracion(args.config) if args.config is not None else None
+        if args.accion == "completa-verificar":
+            res = servicios.verificar_copia_completa(
+                conf_opt,
+                args.paquete,
+                args.clave_copia,
+                archivo_clave_hmac=args.clave_hmac,
+                diario_referencia=args.diario_referencia,
+                estado_proteccion_cifrado=args.estado_proteccion,
+                testigo_proteccion=args.testigo_proteccion,
+            )
+            _emitir_resultado(res, como_json=como_json)
+            return 0 if res["compatible_restauracion"] else 2
+        if args.accion == "completa-simular":
+            res = servicios.simular_restauracion_completa(
+                conf_opt,
+                args.paquete,
+                args.clave_copia,
+                args.raiz_destino,
+                archivo_clave_hmac=args.clave_hmac,
+                diario_referencia=args.diario_referencia,
+                estado_proteccion_cifrado=args.estado_proteccion,
+                testigo_proteccion=args.testigo_proteccion,
+                reconstruir_alojamiento_nuevo=args.reconstruir_alojamiento,
+                transferir_desde_original=args.transferir_generacion,
+                ruta_config_salida=args.config_salida,
+                sobrescribir_config=args.sobrescribir_config,
+            )
+            _emitir_resultado(res, como_json=como_json)
+            return 0 if res["compatible_restauracion"] else 2
+        res = servicios.restaurar_copia_completa(
+            conf_opt,
+            args.paquete,
+            args.clave_copia,
+            args.raiz_destino,
+            confirmada=args.confirmar,
+            archivo_clave_hmac=args.clave_hmac,
+            diario_referencia=args.diario_referencia,
+            estado_proteccion_cifrado=args.estado_proteccion,
+            testigo_proteccion=args.testigo_proteccion,
+            reconstruir_alojamiento_nuevo=args.reconstruir_alojamiento,
+            transferir_desde_original=args.transferir_generacion,
+            ruta_config_salida=args.config_salida,
+            sobrescribir_config=args.sobrescribir_config,
+        )
+        _emitir_resultado(res, como_json=como_json)
+        if res.get("config_pendiente"):
+            print(f"AVISO: {res['aviso']}", file=sys.stderr)
+            return 3
+        return 0
+
     conf = cfg_mod.cargar_configuracion(args.config)
+
+    if cmd == "copia" and args.accion == "completa-inventario":
+        res = servicios.consultar_inventario_copias(
+            conf,
+            ruta_paquete=args.paquete,
+            ruta_clave_copia=args.clave_copia,
+        )
+        _emitir_resultado(res, como_json=como_json)
+        return 0
 
     if cmd == "copia" and args.accion == "verificar":
         res = servicios.verificar_copia_base(conf, args.copia)
@@ -2053,6 +3079,9 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
             ruta_salida,
             confirmada=args.confirmar,
             sobrescribir=True,
+            diario_activo=args.diario_activo,
+            informes_activos=args.informes_activos,
+            raiz_restaurada=args.raiz_restaurada,
         )
         _emitir_resultado(res, como_json=como_json)
         return 0
@@ -2120,6 +3149,7 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
                     desde=_leer_fecha_opcional(args.desde or ""),
                     hasta=_leer_fecha_opcional(args.hasta or ""),
                     confirmada_simulacion_test=args.confirmar_simulacion_test,
+                    entorno=conf.entorno,
                 )
         elif cmd == "lote":
             res = servicios.recibir_lote_test(sesion, conf, args.lote)
@@ -2210,8 +3240,80 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
                 )
             elif args.accion == "plan-google":
                 res = servicios.plan_propagacion_retirada_google_test(sesion, conf, args.retirada)
+            elif args.accion == "verificar-codigo":
+                codigo = _leer_codigo_stdin_o_prompt(args.codigo_stdin, "Código personal o de invitación")
+                res = servicios.verificar_identidad_retirada_por_codigo(sesion, codigo)
+            elif args.accion == "registrar-p3c":
+                res = servicios.registrar_solicitud_retirada_p3c(
+                    sesion,
+                    args.persona,
+                    episodio=args.episodio,
+                    config=conf,
+                    responsable=args.responsable,
+                    confirmada=args.confirmar,
+                )
+            elif args.accion == "estado":
+                if args.retirada:
+                    res = servicios.consultar_estado_retirada_p3c(sesion, args.retirada, config=conf)
+                else:
+                    res = servicios.panel_retiradas_p3c(sesion, config=conf)
+            elif args.accion == "propagar":
+                res = servicios.registrar_propagacion_p3c(
+                    sesion,
+                    args.retirada,
+                    args.destino,
+                    args.estado,
+                    responsable=args.responsable,
+                    evidencia=args.evidencia,
+                    tipo_tratamiento=args.tipo_tratamiento,
+                    verificada_explicitamente=args.verificada,
+                )
+            elif args.accion == "google-localizar":
+                res = servicios.localizar_respuestas_remotas_retirada(sesion, args.retirada, config=conf)
+            elif args.accion == "google-verificar":
+                res = servicios.verificar_retirada_google_p3c1(
+                    sesion, conf, args.retirada, responsable=args.responsable,
+                    evidencia_manual=args.evidencia, confirmada=args.confirmar,
+                    copias_remotas_verificadas={
+                        "GOOGLE_FORMS_RESPUESTAS": args.forms_revisado,
+                        "GOOGLE_SHEETS_NO_VINCULADA_O_DEPURADA": args.sheets_revisado,
+                        "GOOGLE_DRIVE_EXPORTACIONES_O_COPIAS": args.drive_revisado,
+                        "GOOGLE_PAPELERA_Y_VERSIONES_REMOTAS": args.papelera_revisada,
+                    },
+                )
+            elif args.accion == "exportaciones-afectadas":
+                res = servicios.detectar_exportaciones_afectadas(
+                    sesion, conf, args.retirada, form_id=args.form_id
+                )
+            elif args.accion == "regenerar-exportacion":
+                res = servicios.regenerar_exportacion_sin_retirados(
+                    sesion,
+                    conf,
+                    args.retirada,
+                    args.lote,
+                    responsable=args.responsable,
+                    nombre_salida=args.nombre,
+                    confirmada=args.confirmar,
+                )
             else:
                 res = servicios.listar_retiradas(sesion)
+        elif cmd == "ciclo-vida":
+            if args.accion == "inventario":
+                res = servicios.inventario_ciclo_vida(
+                    sesion,
+                    conf,
+                    ruta_politica=args.politica,
+                    dir_artefactos_modelos=args.dir_modelos,
+                )
+            elif args.accion == "previsualizar-limpieza":
+                res = servicios.previsualizar_limpieza_local(sesion, conf, ruta_politica=args.politica)
+            else:
+                res = servicios.ejecutar_limpieza_local(
+                    sesion,
+                    conf,
+                    confirmada=args.confirmar,
+                    ruta_politica=args.politica,
+                )
         elif cmd == "exportar":
             res = servicios.procesar_y_exportar_test(
                 sesion,
@@ -2221,17 +3323,42 @@ def _ejecutar_cli(args: argparse.Namespace) -> int:
                 nombre_salida=args.nombre,
             )
         elif cmd == "vigencia":
-            res = servicios.consultar_vigencia_exportacion(sesion, args.directorio)
-        elif cmd == "copia":
-            res = servicios.crear_copia_base(
+            res = servicios.consultar_vigencia_exportacion(
                 sesion,
-                conf,
-                destino=args.destino,
-                nombre=args.nombre,
+                args.directorio,
+                entorno_esperado=conf.entorno,
+                config=conf,
             )
+        elif cmd == "copia":
+            if args.accion == "completa-crear":
+                res = servicios.crear_copia_completa(
+                    sesion,
+                    conf,
+                    args.clave_copia,
+                    destino=args.destino,
+                    nombre=args.nombre,
+                )
+            elif args.accion == "estado-proteccion-exportar":
+                res = servicios.exportar_estado_proteccion_cifrado(
+                    sesion,
+                    conf,
+                    args.clave_copia,
+                    args.salida,
+                    ruta_testigo_salida=args.testigo_salida,
+                    ruta_testigo_anterior=args.testigo_anterior,
+                )
+            else:
+                res = servicios.crear_copia_base(
+                    sesion,
+                    conf,
+                    destino=args.destino,
+                    nombre=args.nombre,
+                )
         else:
             raise ErrorCustodia("Subcomando no reconocido.")
     _emitir_resultado(res, como_json=como_json)
+    if cmd == "retirada" and args.accion == "google-verificar" and res.get("estado_destino") != "VERIFICADO":
+        return 2
     return 0
 
 

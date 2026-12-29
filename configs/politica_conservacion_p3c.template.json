@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0-P3C",
+  "descripcion": "Plantilla parametrizable de política de conservación y ciclo de vida (P3-C). No inventa plazos legales ni autoriza borrados destructivos en producción sin aprobación expresa de tutor, CEUMA y DPD UMA.",
+  "operaciones_destructivas_produccion_bloqueadas": true,
+  "nota_borrado_fisico": "La eliminación física de un archivo local elimina la entrada del sistema de archivos, pero no acredita por sí sola borrado irreversible en unidades SSD con wear-leveling, instantáneas del sistema operativo ni copias cifradas históricas.",
+  "categorias": {
+    "lotes_temporales_google": {
+      "plazo_horas": 0,
+      "plazo_dias": null,
+      "estado_aprobacion": "APROBADA_ENSAYO_FICTICIO",
+      "tipo_tratamiento": "ELIMINACION_FISICA",
+      "borrado_automatico_permitido": false,
+      "nota": "Lotes temporales descargados durante sincronización Google Forms; política P2.06/P3-A recomienda purga inmediata (0 h) tras verificación."
+    },
+    "lotes_locales": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "ELIMINACION_FISICA",
+      "borrado_automatico_permitido": false,
+      "nota": "Plazo sujeto a protocolo definitivo aprobado; no eliminar automáticamente."
+    },
+    "custodia_e1": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "BLOQUEO_LOGICO",
+      "borrado_automatico_permitido": false,
+      "nota": "Se conservan únicamente los registros mínimos de protección y exclusión necesarios para evitar reactivaciones."
+    },
+    "diario_proteccion": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "BLOQUEO_LOGICO",
+      "borrado_automatico_permitido": false,
+      "nota": "Diario inmutable encadenado por HMAC; nunca se purga ni se reescribe mientras existan copias o instancias de la custodia."
+    },
+    "informes_e2": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "BLOQUEO_LOGICO",
+      "borrado_automatico_permitido": false,
+      "nota": "Almacén privado de respuestas verificadas; los episodios retirados quedan excluidos de toda exportación."
+    },
+    "exportaciones_e3": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "ELIMINACION_FISICA",
+      "borrado_automatico_permitido": false,
+      "nota": "Las exportaciones invalidadas por retirada se bloquean vía vigente_test y se reemplazan por versiones regeneradas; su retirada física local requiere previsualización y confirmación."
+    },
+    "copias_completas_p3b": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "EXPIRACION_COPIA",
+      "borrado_automatico_permitido": false,
+      "nota": "Las copias cifradas históricas quedan protegidas frente a reactivaciones mediante el diario acreditado; su eliminación definitiva ocurre por expiración/rotación aprobada de soportes."
+    },
+    "estados_proteccion_tfgprot": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "EXPIRACION_COPIA",
+      "borrado_automatico_permitido": false,
+      "nota": "Conservar el último estado cifrado y su testigo mientras existan copias activas."
+    },
+    "futuros_artefactos_modelos": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "ELIMINACION_FISICA",
+      "borrado_automatico_permitido": false,
+      "nota": "Preparado para trazabilidad de futuros modelos entrenados (sin entrenar modelos en P3-C); todo artefacto vinculado a una exportación invalidada queda marcado para reentrenamiento."
+    }
+  }
+}

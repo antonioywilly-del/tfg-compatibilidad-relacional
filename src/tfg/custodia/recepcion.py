@@ -288,16 +288,48 @@ def _procesar(s, db, manifest, vistos):
     return resumen
 
 
-def recibir_test(s: Custodia, archivo: Path, formulario: dict, manifiesto: dict, listar) -> Resumen:
-    """Recorrer todas las páginas de la fuente TEST. Solo las novedades se dan de alta.
+def _verificar_vinculo_entorno_db(s: Custodia, db, entorno_manifiesto: str) -> None:
+    """Si la custodia tiene sello de entorno en gestor_vinculo_entorno, exige coincidencia exacta."""
+    tiene = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='gestor_vinculo_entorno'"
+    ).fetchone()
+    if not tiene:
+        # Base legada TEST previa a P3-A: solo compatible con manifiestos TEST.
+        _exigir(entorno_manifiesto == "TEST", "Base sin vínculo de entorno solo admitida en TEST")
+        return
+    fila = db.execute(
+        "SELECT entorno, instancia_id, version_contrato, sello FROM gestor_vinculo_entorno WHERE id=1"
+    ).fetchone()
+    _exigir(fila is not None, "Vínculo de entorno ausente o inválido")
+    ent_db, inst_id, ver_contrato, sello = fila
+    uuid = s._estado("main.instancia")[0]
+    esperado = _mac(s._key, "vinculo-entorno", uuid, ent_db, inst_id, ver_contrato)
+    _exigir(
+        isinstance(sello, bytes) and len(sello) == 32 and hmac.compare_digest(esperado, sello),
+        "Sello de vínculo de entorno inválido",
+    )
+    _exigir(ent_db == entorno_manifiesto, "Entorno del manifiesto incompatible con la instancia de custodia")
+
+
+def recibir_test(
+    s: Custodia,
+    archivo: Path,
+    formulario: dict,
+    manifiesto: dict,
+    listar,
+    *,
+    entorno_esperado: str | None = None,
+) -> Resumen:
+    """Recorrer todas las páginas de la fuente ficticia (TEST o PREPRODUCCION). Solo las novedades se dan de alta.
 
     listar(**parametros) devuelve un diccionario de responses.list. No se usan
     credenciales, no hay cliente de red y los tokens no se guardan.
     """
     try:
         # Evitar callbacks de E/S dentro de la transacción y no avanzar tras una página parcial.
-        registros = list(_leer_test(formulario, manifiesto, listar))
+        registros = list(_leer_test(formulario, manifiesto, listar, entorno_esperado=entorno_esperado))
         with _almacen(s, archivo) as db:
+            _verificar_vinculo_entorno_db(s, db, str(manifiesto.get("entorno") or ""))
             return _procesar(s, db, manifiesto, registros)
     except Exception:
         # No exponer la excepción de la fuente, ni respuestas, rutas, tokens o identificadores.

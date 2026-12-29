@@ -194,7 +194,18 @@ def _validar_scopes_token(scopes_raw: Any) -> list[str]:
     return sorted(conjunto)
 
 
-def _cargar_token_crudo(ruta_token: str | Path) -> dict[str, Any]:
+def _validar_entorno_oauth_operativo(entorno: str) -> str:
+    ent = str(entorno or "").strip().upper()
+    if ent not in ("TEST", "PREPRODUCCION"):
+        raise ErrorAutenticacionGoogle(
+            "Acceso OAuth a Google Forms bloqueado para este entorno: solo se admite TEST o PREPRODUCCION "
+            "(PRODUCCION permanece deshabilitado).",
+            requiere_reautorizacion=False,
+        )
+    return ent
+
+
+def _cargar_token_crudo(ruta_token: str | Path, *, entorno_esperado: str | None = None) -> dict[str, Any]:
     ruta = validar_ruta_externa_segura(ruta_token, es_directorio=False)
     if not ruta.is_file():
         raise ErrorAutenticacionGoogle(
@@ -214,6 +225,15 @@ def _cargar_token_crudo(ruta_token: str | Path) -> dict[str, Any]:
             requiere_reautorizacion=True,
         )
     _validar_scopes_token(datos.get("scopes"))
+    if entorno_esperado is not None:
+        ent_esp = str(entorno_esperado).strip().upper()
+        ent_tok = str(datos.get("entorno") or "").strip().upper()
+        if ent_tok != ent_esp:
+            raise ErrorAutenticacionGoogle(
+                f"Aislamiento de entornos: el token OAuth pertenece a '{ent_tok or 'DESCONOCIDO'}' "
+                f"y no puede reutilizarse en '{ent_esp}'.",
+                requiere_reautorizacion=True,
+            )
     return datos
 
 
@@ -279,9 +299,11 @@ def _construir_registro_token(
     creds: CredencialesClienteOAuth,
     oauth_resp: Mapping[str, Any],
     *,
+    entorno: str = "TEST",
     refresh_token_previo: str | None = None,
     ahora: datetime | None = None,
 ) -> dict[str, Any]:
+    ent = _validar_entorno_oauth_operativo(entorno)
     instante = ahora or _ahora_utc()
     scopes = _validar_scopes_token(oauth_resp.get("scope") or list(SCOPES_FORMS_SOLO_LECTURA))
     expires_in = int(oauth_resp.get("expires_in", 3600))
@@ -289,7 +311,7 @@ def _construir_registro_token(
     refresh = oauth_resp.get("refresh_token") or refresh_token_previo
     return {
         "token_schema_version": "1.0",
-        "entorno": "TEST",
+        "entorno": ent,
         "token_type": str(oauth_resp.get("token_type") or "Bearer"),
         "access_token": str(oauth_resp["access_token"]),
         "refresh_token": str(refresh) if isinstance(refresh, str) and refresh.strip() else None,
@@ -304,12 +326,14 @@ def autorizar_escritorio(
     ruta_credenciales: str | Path,
     ruta_token: str | Path,
     *,
+    entorno: str = "TEST",
     abrir_navegador: bool = True,
     timeout_segundos: float = 180.0,
     http_fn: HttpTransport = _default_http_transport,
     callback_url_fn: Callable[[str, str], str] | None = None,
 ) -> dict[str, Any]:
     """Ejecuta OAuth 2.0 nativo de escritorio (loopback + PKCE S256) con scopes mínimos de Forms."""
+    ent = _validar_entorno_oauth_operativo(entorno)
     creds = cargar_credenciales_cliente(ruta_credenciales)
     ruta_tok = validar_ruta_externa_segura(ruta_token, es_directorio=False)
 
@@ -412,11 +436,11 @@ def autorizar_escritorio(
         },
         http_fn=http_fn,
     )
-    registro = _construir_registro_token(creds, oauth_resp)
+    registro = _construir_registro_token(creds, oauth_resp, entorno=ent)
     guardado = _guardar_token_seguro(ruta_tok, registro)
     return {
         "autorizado": True,
-        "entorno": "TEST",
+        "entorno": ent,
         "token_path": str(guardado),
         "scopes": registro["scopes"],
         "tiene_refresh_token": bool(registro["refresh_token"]),
@@ -432,12 +456,14 @@ def renovar_token(
     ruta_credenciales: str | Path,
     ruta_token: str | Path,
     *,
+    entorno: str = "TEST",
     http_fn: HttpTransport = _default_http_transport,
     ahora: datetime | None = None,
 ) -> dict[str, Any]:
     """Renueva el access_token usando el refresh_token guardado y actualiza el archivo privado."""
+    ent = _validar_entorno_oauth_operativo(entorno)
     creds = cargar_credenciales_cliente(ruta_credenciales)
-    actual = _cargar_token_crudo(ruta_token)
+    actual = _cargar_token_crudo(ruta_token, entorno_esperado=ent)
     refresh = actual.get("refresh_token")
     if not isinstance(refresh, str) or not refresh.strip():
         raise ErrorAutenticacionGoogle(
@@ -457,6 +483,7 @@ def renovar_token(
     nuevo = _construir_registro_token(
         creds,
         oauth_resp,
+        entorno=ent,
         refresh_token_previo=refresh.strip(),
         ahora=ahora,
     )
@@ -468,12 +495,14 @@ def diagnostico_credenciales(
     ruta_credenciales: str | Path,
     ruta_token: str | Path,
     *,
+    entorno: str = "TEST",
     ahora: datetime | None = None,
 ) -> dict[str, Any]:
     """Inspecciona credenciales y token OAuth sin imprimir secretos ni realizar llamadas de red."""
+    ent = str(entorno or "TEST").strip().upper()
     instante = ahora or _ahora_utc()
     resultado: dict[str, Any] = {
-        "entorno": "TEST",
+        "entorno": ent,
         "scopes_requeridos": list(SCOPES_FORMS_SOLO_LECTURA),
         "credenciales_validas": False,
         "token_presente": False,
@@ -498,7 +527,7 @@ def diagnostico_credenciales(
         ruta_t = validar_ruta_externa_segura(ruta_token, es_directorio=False)
         resultado["ruta_token"] = str(ruta_t)
         resultado["token_presente"] = ruta_t.is_file()
-        tok = _cargar_token_crudo(ruta_t)
+        tok = _cargar_token_crudo(ruta_t, entorno_esperado=ent)
         resultado["scopes_token"] = tok["scopes"]
         resultado["tiene_refresh_token"] = bool(tok.get("refresh_token"))
         resultado["issued_at_utc"] = tok.get("issued_at_utc")
@@ -536,6 +565,7 @@ class GoogleFormsClient:
         ruta_credenciales: str | Path,
         ruta_token: str | Path,
         *,
+        entorno: str = "TEST",
         registry: Mapping[str, Any] | None = None,
         registry_path: str | Path | None = None,
         http_fn: HttpTransport = _default_http_transport,
@@ -544,6 +574,7 @@ class GoogleFormsClient:
         max_reintentos: int = 4,
         espera_base: float = 1.0,
     ) -> None:
+        self._entorno = _validar_entorno_oauth_operativo(entorno)
         self._ruta_credenciales = validar_ruta_externa_segura(ruta_credenciales, es_directorio=False)
         self._ruta_token = validar_ruta_externa_segura(ruta_token, es_directorio=False)
         self._creds = cargar_credenciales_cliente(self._ruta_credenciales)
@@ -563,8 +594,9 @@ class GoogleFormsClient:
         timezone_str: str | None = None,
     ) -> dict[str, Any]:
         try:
-            return forms_manifest.validar_form_id_test(
+            return forms_manifest.validar_form_id_entorno(
                 form_id,
+                entorno=self._entorno,
                 notice_version=notice_version,
                 timezone_str=timezone_str,
                 registry=self._registry,
@@ -574,7 +606,7 @@ class GoogleFormsClient:
             raise ErrorAutorizacionFormulario(str(err)) from None
 
     def _access_token_vigente(self, *, forzar_renovacion: bool = False) -> str:
-        tok = _cargar_token_crudo(self._ruta_token)
+        tok = _cargar_token_crudo(self._ruta_token, entorno_esperado=self._entorno)
         exp_raw = tok.get("expires_at_utc")
         expirado = True
         if isinstance(exp_raw, str):
@@ -584,7 +616,12 @@ class GoogleFormsClient:
             except ValueError:
                 expirado = True
         if forzar_renovacion or expirado:
-            tok = renovar_token(self._ruta_credenciales, self._ruta_token, http_fn=self._http)
+            tok = renovar_token(
+                self._ruta_credenciales,
+                self._ruta_token,
+                entorno=self._entorno,
+                http_fn=self._http,
+            )
         return str(tok["access_token"])
 
     def _espera_reintento(self, intento: int, headers: Mapping[str, str]) -> float:
@@ -743,6 +780,7 @@ class GoogleFormsClient:
         verificacion = forms_manifest.verificar_formulario_contra_manifiesto(
             formulario,
             manifest,
+            entorno_esperado=self._entorno,
             registry=self._registry,
             registry_path=self._registry_path,
         )
@@ -762,7 +800,7 @@ class GoogleFormsClient:
         pagina = self.listar_respuestas_pagina(formId=form_id, pageSize=10)
         return {
             "conexion_ok": True,
-            "entorno": "TEST",
+            "entorno": self._entorno,
             "form_id": form_id,
             "alias_instancia": reg["alias"],
             "titulo_formulario": (form.get("info") or {}).get("title"),

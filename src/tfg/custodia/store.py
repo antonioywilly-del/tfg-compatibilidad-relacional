@@ -68,11 +68,15 @@ def _ruta(valor, *, existente):
     p = Path(valor)
     _exigir(p.is_absolute() and not p.is_symlink() and not p.is_junction())
     _exigir(not str(p).startswith(("//", "\\\\")))
+    # Bloquear enlaces simbólicos o uniones de Windows en cualquier ancestro existente.
+    for ancestro in (p, *p.parents):
+        if ancestro.exists():
+            _exigir(not ancestro.is_symlink() and not ancestro.is_junction())
     # Revisar tanto la ruta escrita como su destino (enlaces y uniones de Windows).
     for q in (p, p.resolve()):
         _exigir(not q.is_relative_to(_ROOT))
         _exigir(not any(s.casefold().startswith("onedrive") for s in q.parts))
-        _exigir(not any((d / ".git").exists() for d in q.parents))
+        _exigir(not any((d / ".git").exists() for d in (q, *q.parents)))
         for env in ("OneDrive", "OneDriveConsumer", "OneDriveCommercial"):
             base = os.environ.get(env)
             if base:
@@ -211,7 +215,16 @@ class Custodia:
 
     @classmethod
     @_publica
-    def restaurar(cls, copia, destino, diario, *, archivo_clave=None, archivo_informes=None):
+    def restaurar(
+        cls,
+        copia,
+        destino,
+        diario,
+        *,
+        archivo_clave=None,
+        archivo_informes=None,
+        vinculo_entorno=None,
+    ):
         """Recuperar a una ruta nueva y desactivar la generación anterior al confirmar."""
         _exigir(copia is not None, "Se requiere una copia firmada")
         return cls._conectar(
@@ -220,6 +233,7 @@ class Custodia:
             archivo_clave,
             copia=copia,
             archivo_informes=archivo_informes,
+            vinculo_entorno=vinculo_entorno,
         )
 
     @classmethod
@@ -232,6 +246,7 @@ class Custodia:
         nueva=False,
         copia=None,
         archivo_informes=None,
+        vinculo_entorno=None,
     ):
         _exigir(sqlite3.sqlite_version_info >= (3, 37, 0), "Se necesita SQLite 3.37 o superior")
         base = _ruta(base, existente=not nueva and copia is None)
@@ -313,6 +328,8 @@ class Custodia:
                     for tabla in ("main.instancia", "diario.control"):
                         db.execute(f"INSERT INTO {tabla} VALUES (1,?,?,?,?,?)", (*inicial, sello))
                 self._identidad = tuple((p.stat().st_dev, p.stat().st_ino) for p in self._archivos)
+                if copia is not None:
+                    self._verificar_vinculo_entorno_en_tx(vinculo_entorno)
                 self._comprobar(restaurando=copia is not None)
                 if recepcion_adjunta:
                     self._verificar_informes_en_tx()
@@ -325,6 +342,62 @@ class Custodia:
                 db.execute("DETACH DATABASE recepcion")
             limpiar.pop_all()
         return self
+
+    def _verificar_vinculo_entorno_en_tx(self, vinculo_entorno):
+        """Valida dentro de la transacción de restauración el vínculo HMAC de entorno, instancia y contrato.
+
+        Se ejecuta antes de actualizar diario.control y antes de db.commit() para impedir activar
+        una nueva generación ante cualquier discordancia de entorno, instancia o contrato.
+        """
+        db = self._db
+        tiene_tabla = (
+            db.execute(
+                "SELECT 1 FROM main.sqlite_master "
+                "WHERE type='table' AND name='gestor_vinculo_entorno'"
+            ).fetchone()
+            is not None
+        )
+        if not tiene_tabla:
+            if vinculo_entorno is None:
+                return
+            ent_esp, inst_esp, contrato_esp = vinculo_entorno
+            _exigir(
+                ent_esp == "TEST"
+                and inst_esp is None
+                and contrato_esp == "0.2.0-hm-draft / custodia-v1-TEST",
+                "La copia legada sin vínculo de entorno solo es compatible con configuración TEST legada",
+            )
+            return
+
+        fila = db.execute(
+            "SELECT entorno, instancia_id, version_contrato, sello "
+            "FROM main.gestor_vinculo_entorno WHERE id=1"
+        ).fetchone()
+        _exigir(fila is not None, "Vínculo de entorno ausente o incompleto en la copia")
+        ent_db, inst_db, contrato_db, sello_db = fila
+        uuid = self._estado("main.instancia")[0]
+        esperado = _mac(self._key, "vinculo-entorno", uuid, ent_db, inst_db, contrato_db)
+        _exigir(
+            isinstance(sello_db, bytes)
+            and len(sello_db) == 32
+            and hmac.compare_digest(esperado, sello_db),
+            "Sello HMAC del vínculo de entorno inválido en la copia; restauración bloqueada",
+        )
+        if vinculo_entorno is not None:
+            ent_esp, inst_esp, contrato_esp = vinculo_entorno
+            _exigir(
+                ent_db == ent_esp,
+                "Mezcla de entornos bloqueada en restauración: la copia no pertenece al entorno indicado",
+            )
+            _exigir(
+                contrato_db == contrato_esp,
+                "Versión de contrato incompatible en la copia; restauración bloqueada",
+            )
+            inst_esperado = inst_esp if inst_esp is not None else ("test-local-default" if ent_esp == "TEST" else None)
+            _exigir(
+                inst_db == inst_esperado,
+                "Identificador de instancia incompatible en la copia; restauración bloqueada",
+            )
 
     def _verificar_informes_en_tx(self):
         """Verifica correspondencia exacta de revisiones y firmas HMAC de recepcion.informes."""
@@ -530,6 +603,158 @@ class Custodia:
                     dst.close()
             firma.write_bytes(_firma_copia(self._key, p))
             limpiar.pop_all()
+
+    @_publica
+    def instantanea_completa(
+        self,
+        destino_base,
+        destino_diario,
+        *,
+        archivo_informes=None,
+        destino_informes=None,
+    ):
+        """Instantánea consistente y bloqueada de base, diario y (si existe E2) informes.
+
+        Mantiene un bloqueo SHARED simultáneo sobre todas las bases adjuntas durante SQLite
+        Online Backup, impidiendo escrituras concurrentes entre componentes.
+        """
+        _exigir(not self._db.in_transaction, "No se permite iniciar copia durante otra transacción activa")
+        dst_base = _ruta(destino_base, existente=False)
+        dst_diario = _ruta(destino_diario, existente=False)
+        _exigir(dst_base != dst_diario)
+        prohibidos = {self._dir_clave, *(f.parent for f in self._archivos)}
+        _exigir(dst_base.parent not in prohibidos and dst_diario.parent not in prohibidos)
+
+        db = self._db
+        tiene_e2 = (
+            db.execute(
+                "SELECT 1 FROM main.sqlite_master "
+                "WHERE name IN ('forms_control', 'forms_historial', 'forms_cuarentena')"
+            ).fetchone()
+            is not None
+        )
+        dst_inf = None
+        recepcion_adjunta = False
+        with ExitStack() as limpiar:
+            _reservar(dst_base, limpiar)
+            _reservar(dst_diario, limpiar)
+            if tiene_e2:
+                _exigir(
+                    archivo_informes is not None and destino_informes is not None,
+                    "La instancia incluye recepción E2 y exige archivo_informes y destino_informes",
+                )
+                inf_origen = _ruta(archivo_informes, existente=True)
+                _exigir(
+                    inf_origen.parent not in prohibidos
+                    and inf_origen.parent.stat().st_dev == self._archivos[0].parent.stat().st_dev,
+                    "La base de informes requiere carpeta separada en el mismo volumen local",
+                )
+                dst_inf = _ruta(destino_informes, existente=False)
+                _exigir(
+                    dst_inf not in (dst_base, dst_diario)
+                    and dst_inf.parent not in (prohibidos | {inf_origen.parent}),
+                    "Destino de informes inválido o solapado",
+                )
+                _reservar(dst_inf, limpiar)
+                db.execute("ATTACH DATABASE ? AS recepcion", (_uri(inf_origen),))
+                recepcion_adjunta = True
+
+            try:
+                with self._transaccion() as tx_db:
+                    self._comprobar(restaurando=False)
+                    estado_ini = self._estado("main.instancia")
+                    n_informes = 0
+                    if recepcion_adjunta:
+                        self._verificar_informes_en_tx()
+                        n_informes = int(
+                            tx_db.execute("SELECT count(*) FROM recepcion.informes").fetchone()[0]
+                        )
+
+                    # Capturar estado de sincronización dentro de la misma instantánea consistente.
+                    forms_ctrl = []
+                    if tiene_e2:
+                        forms_ctrl = [
+                            {
+                                "formulario_hmac_prefix": row[0].hex()[:16],
+                                "contrato_hmac_prefix": row[1].hex()[:16],
+                                "ultima_ns": int(row[2]),
+                                "revisiones": int(row[3]),
+                            }
+                            for row in tx_db.execute(
+                                "SELECT formulario, contrato, ultima_ns, revisiones "
+                                "FROM main.forms_control ORDER BY ultima_ns ASC"
+                            ).fetchall()
+                        ]
+                    sync_hist = []
+                    if (
+                        tx_db.execute(
+                            "SELECT 1 FROM main.sqlite_master WHERE type='table' AND name='gestor_sync_google'"
+                        ).fetchone()
+                        is not None
+                    ):
+                        sync_hist = [
+                            {
+                                "sync_id": int(r[0]),
+                                "fecha_utc": int(r[1]),
+                                "form_id": str(r[2]),
+                                "estado": str(r[3]),
+                                "huella_verificada": r[4],
+                                "paginas": int(r[5]),
+                                "descargadas": int(r[6]),
+                                "aceptadas": int(r[7]),
+                                "repetidas": int(r[8]),
+                                "rechazadas": int(r[9]),
+                                "en_cuarentena": int(r[10]),
+                                "ausentes_inesperadas": int(r[11]),
+                                "ausentes_retiradas": int(r[12]),
+                            }
+                            for r in tx_db.execute(
+                                """SELECT sync_id, fecha_utc, form_id, estado, huella_verificada,
+                                          paginas, descargadas, aceptadas, repetidas, rechazadas,
+                                          en_cuarentena, ausentes_inesperadas, ausentes_retiradas
+                                   FROM main.gestor_sync_google ORDER BY sync_id ASC"""
+                            ).fetchall()
+                        ]
+
+                    # Copiar las bases bajo bloqueo SHARED coordinado (sin escrituras concurrentes).
+                    pares_copia = [("main", dst_base), ("diario", dst_diario)]
+                    if recepcion_adjunta and dst_inf is not None:
+                        pares_copia.append(("recepcion", dst_inf))
+                    for nombre_bd, ruta_dst in pares_copia:
+                        conn_dst = sqlite3.connect(_uri(ruta_dst), uri=True, isolation_level=None)
+                        try:
+                            tx_db.backup(conn_dst, name=nombre_bd)
+                            _exigir(conn_dst.execute("PRAGMA integrity_check").fetchall() == [("ok",)])
+                            _exigir(not conn_dst.execute("PRAGMA foreign_key_check").fetchall())
+                        finally:
+                            conn_dst.close()
+
+                    # Verificar que no cambió nada durante toda la instantánea.
+                    _exigir(
+                        self._estado("main.instancia") == self._estado("diario.control") == estado_ini,
+                        "Inconsistencia detectada durante la instantánea completa",
+                    )
+            finally:
+                if recepcion_adjunta:
+                    if db.in_transaction:
+                        db.rollback()
+                    try:
+                        db.execute("DETACH DATABASE recepcion")
+                    except sqlite3.Error:
+                        pass
+
+            limpiar.pop_all()
+            return {
+                "uuid": estado_ini[0],
+                "generacion": estado_ini[1],
+                "revision": int(estado_ini[2]),
+                "secuencia_diario": int(estado_ini[3]),
+                "ultimo_hecho_hex": estado_ini[4].hex(),
+                "incluye_e2": tiene_e2,
+                "informes_aceptados": n_informes,
+                "forms_control": forms_ctrl,
+                "sync_historial": sync_hist,
+            }
 
     def _huella(self, code, *, personal=False):
         patron = _PERSONAL if personal else INVITATION_CODE_RE

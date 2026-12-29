@@ -30,11 +30,20 @@ MANIFEST_VERSION = "2.0"
 SPEC_VERSION = "FORM-A-P2.01-v1.1"
 ZONAS_HORARIAS_VALIDAS = ("Europe/Madrid", "Atlantic/Canary", "UTC")
 _SIMULATED_FORM_ID_RE = re.compile(r"TEST-[A-Za-z0-9_-]{1,80}")
+_SIMULATED_PREPROD_FORM_ID_RE = re.compile(r"PREPROD-[A-Za-z0-9_-]{1,80}")
 _REAL_FORM_ID_RE = re.compile(r"[A-Za-z0-9_-]{10,120}")
 _NOTICE_TEST_RE = re.compile(r"TEST-[A-Za-z0-9._-]{1,40}")
+_NOTICE_PREPROD_RE = re.compile(r"PREPROD-[A-Za-z0-9._-]{1,40}")
+_NOTICE_PROD_RE = re.compile(r"PROD-[A-Za-z0-9._-]{1,40}")
+_NOTICE_RE_POR_ENTORNO = {
+    "TEST": _NOTICE_TEST_RE,
+    "PREPRODUCCION": _NOTICE_PREPROD_RE,
+    "PRODUCCION": _NOTICE_PROD_RE,
+}
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_REGISTRY_PATH = _REPO_ROOT / "configs" / "forms_test_registry.json"
+DEFAULT_ENV_REGISTRY_PATH = _REPO_ROOT / "configs" / "entornos_forms_registry.json"
 DEFAULT_SPEC_JSON_PATH = (
     _REPO_ROOT / "docs" / "04_formulario_y_custodia" / "esquemas_piloto" / "FORMULARIO_A_SPEC_V1.json"
 )
@@ -170,6 +179,154 @@ def validar_form_id_test(
 
     raise ValueError(
         f"form_id {form_id!r} no está autorizado en configs/forms_test_registry.json ni usa prefijo TEST-."
+    )
+
+
+def cargar_registro_entornos(path: str | Path | None = None) -> dict[str, Any]:
+    """Carga el registro maestro de separación de formularios por entorno (P3-A)."""
+    ruta = Path(path) if path is not None else DEFAULT_ENV_REGISTRY_PATH
+    datos = json.loads(ruta.read_text(encoding="utf-8-sig"))
+    if not isinstance(datos, dict) or not isinstance(datos.get("entornos"), dict):
+        raise ValueError("El registro de entornos de formularios está mal formado.")
+    entornos = datos["entornos"]
+    for obligatorio in ("TEST", "PREPRODUCCION", "PRODUCCION"):
+        if obligatorio not in entornos or not isinstance(entornos[obligatorio], dict):
+            raise ValueError(f"Falta la definición del entorno '{obligatorio}' en entornos_forms_registry.json.")
+    ids_test = set(entornos["TEST"].get("instancias_autorizadas", {}))
+    ids_preprod = set(entornos["PREPRODUCCION"].get("instancias_autorizadas", {}))
+    ids_prod = set(entornos["PRODUCCION"].get("instancias_reservadas_bloqueadas", {}))
+    ids_hist = set(datos.get("instancias_historicas_bloqueadas", {}))
+    if (ids_test & ids_preprod) or (ids_test & ids_prod) or (ids_preprod & ids_prod):
+        raise ValueError("Conflicto en entornos_forms_registry.json: un mismo formId aparece en varios entornos.")
+    if (ids_test | ids_preprod | ids_prod) & ids_hist:
+        raise ValueError("Conflicto en entornos_forms_registry.json: un formId histórico figura como activo.")
+    return datos
+
+
+def validar_form_id_entorno(
+    form_id: Any,
+    entorno: str = "TEST",
+    *,
+    notice_version: str | None = None,
+    timezone_str: str | None = None,
+    registry: Mapping[str, Any] | None = None,
+    registry_path: str | Path | None = None,
+    permitir_perfil_bloqueado: bool = False,
+) -> dict[str, Any]:
+    """Valida que un formId pertenezca exclusivamente al entorno indicado (sin mezclar entornos)."""
+    if not _texto_no_vacio(form_id):
+        raise ValueError("form_id vacío o mal formado.")
+    ent = str(entorno or "").strip().upper()
+    if ent == "TEST":
+        if _SIMULATED_PREPROD_FORM_ID_RE.fullmatch(form_id):
+            raise ValueError("No se permite reutilizar un formulario PREPROD-* en entorno TEST.")
+        return validar_form_id_test(
+            form_id,
+            notice_version=notice_version,
+            timezone_str=timezone_str,
+            registry=registry if (registry is not None and "instancias_test_autorizadas" in registry) else None,
+            registry_path=registry_path,
+        )
+
+    if ent not in ("PREPRODUCCION", "PRODUCCION"):
+        raise ValueError(f"Entorno no reconocido para validación de formulario: {entorno!r}")
+
+    reg_env = (
+        dict(registry)
+        if (registry is not None and "entornos" in registry)
+        else cargar_registro_entornos(
+            registry_path
+            if (registry_path is not None and Path(registry_path).name != "forms_test_registry.json")
+            else None
+        )
+    )
+    bloques = reg_env["entornos"]
+    hist = reg_env.get("instancias_historicas_bloqueadas", {})
+    if form_id in hist:
+        alias = hist[form_id].get("alias", form_id)
+        raise ValueError(f"Formulario histórico bloqueado ({alias}): prohibido en {ent}.")
+
+    ids_test = bloques["TEST"].get("instancias_autorizadas", {})
+    ids_preprod = bloques["PREPRODUCCION"].get("instancias_autorizadas", {})
+    ids_prod = bloques["PRODUCCION"].get("instancias_reservadas_bloqueadas", {})
+
+    if ent == "PREPRODUCCION":
+        if form_id in ids_test or _SIMULATED_FORM_ID_RE.fullmatch(form_id):
+            raise ValueError(
+                "Aislamiento de entornos: no se permite reutilizar formularios ni prefijos TEST en PREPRODUCCION."
+            )
+        if form_id in ids_prod or form_id.startswith("PROD-"):
+            raise ValueError(
+                "Aislamiento de entornos: formulario reservado a PRODUCCION bloqueado en PREPRODUCCION."
+            )
+        if form_id in ids_preprod:
+            meta = ids_preprod[form_id]
+            if not isinstance(meta, Mapping) or meta.get("estado") != "PREPRODUCCION_AUTORIZADO":
+                raise ValueError(f"La instancia {form_id} no tiene estado PREPRODUCCION_AUTORIZADO.")
+            if not _REAL_FORM_ID_RE.fullmatch(form_id):
+                raise ValueError(f"Formato de form_id no válido en registro PREPRODUCCION: {form_id!r}")
+            if notice_version is not None:
+                esp = meta.get("notice_version_esperada")
+                if esp and notice_version != esp:
+                    raise ValueError(
+                        f"notice_version ({notice_version!r}) no coincide con la autorizada en PREPRODUCCION: {esp!r}."
+                    )
+            if timezone_str is not None:
+                tz_esp = meta.get("timezone_esperada")
+                if tz_esp and timezone_str != tz_esp:
+                    raise ValueError(
+                        f"timezone ({timezone_str!r}) no coincide con la autorizada en PREPRODUCCION: {tz_esp!r}."
+                    )
+            return {
+                "modo": "INSTANCIA_REAL_PREPROD_AUTORIZADA",
+                "entorno": "PREPRODUCCION",
+                "form_id": form_id,
+                "alias": meta.get("alias", form_id),
+                "estado": meta["estado"],
+                "operativo": True,
+            }
+        if bloques["PREPRODUCCION"].get("permitir_prefijo_simulado", True) and _SIMULATED_PREPROD_FORM_ID_RE.fullmatch(form_id):
+            return {
+                "modo": "SIMULADO_PREPRODUCCION",
+                "entorno": "PREPRODUCCION",
+                "form_id": form_id,
+                "alias": form_id,
+                "estado": "PREPROD_SIMULADO",
+                "operativo": True,
+            }
+        raise ValueError(
+            f"form_id {form_id!r} no está autorizado para PREPRODUCCION ni usa prefijo PREPROD-."
+        )
+
+    # ent == "PRODUCCION"
+    if form_id in ids_test or _SIMULATED_FORM_ID_RE.fullmatch(form_id):
+        raise ValueError(
+            "Aislamiento de entornos: prohibido reutilizar formularios TEST en PRODUCCION."
+        )
+    if form_id in ids_preprod or _SIMULATED_PREPROD_FORM_ID_RE.fullmatch(form_id):
+        raise ValueError(
+            "Aislamiento de entornos: prohibido reutilizar formularios PREPRODUCCION en PRODUCCION."
+        )
+    if not permitir_perfil_bloqueado:
+        raise ValueError(
+            "Entorno PRODUCCION bloqueado: no se permite operar, autorizar ni importar datos reales en P3-A."
+        )
+    if form_id in ids_prod:
+        meta = ids_prod[form_id]
+        if notice_version is not None and not _NOTICE_PROD_RE.fullmatch(notice_version):
+            raise ValueError("En PRODUCCION, notice_version debe comenzar por 'PROD-'.")
+        if timezone_str is not None and timezone_str not in ZONAS_HORARIAS_VALIDAS:
+            raise ValueError(f"timezone no admitida en PRODUCCION: {timezone_str!r}")
+        return {
+            "modo": "INSTANCIA_PRODUCCION_BLOQUEADA",
+            "entorno": "PRODUCCION",
+            "form_id": form_id,
+            "alias": meta.get("alias", form_id),
+            "estado": "PRODUCCION_BLOQUEADO",
+            "operativo": False,
+        }
+    raise ValueError(
+        f"form_id {form_id!r} no figura como instancia reservada de PRODUCCION en entornos_forms_registry.json."
     )
 
 
@@ -442,10 +599,11 @@ def construir_manifiesto_desde_forms_get(
     form: Mapping[str, Any],
     *,
     notice_version: str,
+    entorno: str = "TEST",
     timezone_str: str = "Europe/Madrid",
     revisado_por: str = "Equipo TFG",
     evidencia_revision: str = "Verificación estructural P2.03",
-    estado: str = "CONGELADO_TEST",
+    estado: str | None = None,
     fecha_congelacion: str | None = None,
     registry: Mapping[str, Any] | None = None,
     registry_path: str | Path | None = None,
@@ -453,15 +611,24 @@ def construir_manifiesto_desde_forms_get(
     estricto_opciones: bool = True,
 ) -> dict[str, Any]:
     """Construye y congela un manifiesto v2.0 completo a partir del JSON oficial `forms.get`."""
-    if not _NOTICE_TEST_RE.fullmatch(str(notice_version or "")):
-        raise ValueError("En entorno TEST, notice_version debe comenzar por 'TEST-'.")
+    ent = str(entorno or "").strip().upper()
+    if ent not in ("TEST", "PREPRODUCCION"):
+        raise ValueError(
+            "Solo se permite congelar manifiestos operativos en entorno 'TEST' o 'PREPRODUCCION' "
+            "(PRODUCCION permanece bloqueado)."
+        )
+    patron_aviso = _NOTICE_RE_POR_ENTORNO[ent]
+    prefijo_esperado = "TEST-" if ent == "TEST" else "PREPROD-"
+    if not patron_aviso.fullmatch(str(notice_version or "")):
+        raise ValueError(f"En entorno {ent}, notice_version debe comenzar por '{prefijo_esperado}'.")
     if timezone_str not in ZONAS_HORARIAS_VALIDAS:
         raise ValueError(f"timezone no admitida: {timezone_str!r}. Use {ZONAS_HORARIAS_VALIDAS}.")
 
     estructura = normalizar_estructura_formulario(form)
     form_id = estructura["form_id"]
-    reg_info = validar_form_id_test(
+    reg_info = validar_form_id_entorno(
         form_id,
+        entorno=ent,
         notice_version=notice_version,
         timezone_str=timezone_str,
         registry=registry,
@@ -502,10 +669,11 @@ def construir_manifiesto_desde_forms_get(
     )
     huella = _sha256_canonico(payload)
     fecha = fecha_congelacion or datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    estado_final = estado or ("CONGELADO_TEST" if ent == "TEST" else "CONGELADO_PREPRODUCCION")
 
     return {
         "manifest_version": MANIFEST_VERSION,
-        "entorno": "TEST",
+        "entorno": ent,
         "perfil": "GIT",
         "form_id": form_id,
         "alias_instancia": reg_info["alias"],
@@ -524,7 +692,7 @@ def construir_manifiesto_desde_forms_get(
         "normalized_spec_sha256": huella,
         "revision": {
             "fecha_congelacion": fecha,
-            "estado": estado,
+            "estado": estado_final,
             "revisado_por": revisado_por,
             "evidencia_revision": evidencia_revision,
         },
@@ -541,6 +709,7 @@ def verificar_formulario_contra_manifiesto(
     form: Mapping[str, Any],
     manifest: Mapping[str, Any],
     *,
+    entorno_esperado: str | None = None,
     registry: Mapping[str, Any] | None = None,
     registry_path: str | Path | None = None,
 ) -> ResultadoVerificacion:
@@ -548,16 +717,30 @@ def verificar_formulario_contra_manifiesto(
     diferencias: list[DiferenciaEstructura] = []
     form_id_man = str(manifest.get("form_id", ""))
     notice_man = str(manifest.get("notice_version", ""))
+    entorno_man = str(manifest.get("entorno", "")).strip().upper()
     estado_reg = "NO_AUTORIZADO"
 
-    # 1. Metadatos de entorno, contrato y autorización de instancia TEST
-    if manifest.get("entorno") != "TEST" or manifest.get("perfil") != "GIT":
+    # 1. Metadatos de entorno, contrato y autorización de instancia por entorno
+    entornos_admitidos = ("TEST", "PREPRODUCCION")
+    if entorno_esperado is not None:
+        ent_esp = str(entorno_esperado).strip().upper()
+        if entorno_man != ent_esp or ent_esp not in entornos_admitidos or manifest.get("perfil") != "GIT":
+            diferencias.append(
+                DiferenciaEstructura(
+                    "ENTORNO_NO_VALIDO",
+                    "manifest.entorno/perfil",
+                    f"El manifiesto no corresponde al entorno operativo esperado '{ent_esp}' con perfil 'GIT'.",
+                    {"entorno": ent_esp, "perfil": "GIT"},
+                    {"entorno": manifest.get("entorno"), "perfil": manifest.get("perfil")},
+                )
+            )
+    elif entorno_man not in entornos_admitidos or manifest.get("perfil") != "GIT":
         diferencias.append(
             DiferenciaEstructura(
                 "ENTORNO_NO_VALIDO",
                 "manifest.entorno/perfil",
-                "Solo se admite entorno='TEST' y perfil='GIT'.",
-                {"entorno": "TEST", "perfil": "GIT"},
+                "Solo se admite entorno operativo 'TEST' o 'PREPRODUCCION' con perfil 'GIT' (PRODUCCION bloqueado).",
+                {"entorno": list(entornos_admitidos), "perfil": "GIT"},
                 {"entorno": manifest.get("entorno"), "perfil": manifest.get("perfil")},
             )
         )
@@ -581,13 +764,20 @@ def verificar_formulario_contra_manifiesto(
                 manifest.get("contract_version"),
             )
         )
-    if not _NOTICE_TEST_RE.fullmatch(notice_man):
+    ent_eval = (
+        str(entorno_esperado).strip().upper()
+        if entorno_esperado is not None
+        else (entorno_man if entorno_man in entornos_admitidos else "TEST")
+    )
+    patron_aviso = _NOTICE_RE_POR_ENTORNO.get(ent_eval, _NOTICE_TEST_RE)
+    prefijo_aviso = "TEST-" if ent_eval == "TEST" else ("PREPROD-" if ent_eval == "PREPRODUCCION" else "PROD-")
+    if not patron_aviso.fullmatch(notice_man):
         diferencias.append(
             DiferenciaEstructura(
-                "AVISO_NO_TEST",
+                "AVISO_NO_TEST" if ent_eval == "TEST" else "AVISO_ENTORNO_INVALIDO",
                 "notice_version",
-                "notice_version debe comenzar por 'TEST-'.",
-                "TEST-*",
+                f"En entorno {ent_eval}, notice_version debe comenzar por '{prefijo_aviso}'.",
+                f"{prefijo_aviso}*",
                 notice_man,
             )
         )
@@ -604,9 +794,10 @@ def verificar_formulario_contra_manifiesto(
         )
 
     try:
-        reg_info = validar_form_id_test(
+        reg_info = validar_form_id_entorno(
             form_id_man,
-            notice_version=notice_man if _NOTICE_TEST_RE.fullmatch(notice_man) else None,
+            entorno=ent_eval,
+            notice_version=notice_man if patron_aviso.fullmatch(notice_man) else None,
             timezone_str=tz_man if tz_man in ZONAS_HORARIAS_VALIDAS else None,
             registry=registry,
             registry_path=registry_path,

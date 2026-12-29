@@ -1,10 +1,48 @@
-"""Custodia persistente de ensayo y gestor operativo TEST. Sin respuestas de estudio reales."""
-from .config import CONTRATO_VERSION, ENTORNO_TEST, ConfigCustodia
+"""Custodia persistente y gestor operativo (TEST, PREPRODUCCION y perfil PRODUCCION bloqueado)."""
+from .config import (
+    CONTRATO_PREPRODUCCION,
+    CONTRATO_PRODUCCION,
+    CONTRATO_VERSION,
+    ENTORNO_PREPRODUCCION,
+    ENTORNO_PRODUCCION,
+    ENTORNO_TEST,
+    ConfigCustodia,
+)
+from .ciclo_vida import (
+    DESTINOS_P3C,
+    ESTADOS_PROPAGACION_P3C,
+    TIPOS_TRATAMIENTO_P3C,
+)
+from .copias_completas import (
+    EXTENSION_COPIA_COMPLETA,
+    EXTENSION_ESTADO_PROTECCION,
+    FORMATO_ESTADO_PROTECCION,
+    FORMATO_TESTIGO_PROTECCION,
+    FORMATO_VERSION_P3B,
+    TIPO_COPIA_COMPLETA,
+)
+from .seguridad import ESTADO_APTO, ESTADO_BLOQUEADO, ESTADO_NO_VERIFICABLE
 from .store import Custodia, ErrorCustodia
 
 __all__ = [
+    "CONTRATO_PREPRODUCCION",
+    "CONTRATO_PRODUCCION",
     "CONTRATO_VERSION",
+    "DESTINOS_P3C",
+    "ENTORNO_PREPRODUCCION",
+    "ENTORNO_PRODUCCION",
     "ENTORNO_TEST",
+    "ESTADO_APTO",
+    "ESTADO_BLOQUEADO",
+    "ESTADO_NO_VERIFICABLE",
+    "ESTADOS_PROPAGACION_P3C",
+    "EXTENSION_COPIA_COMPLETA",
+    "EXTENSION_ESTADO_PROTECCION",
+    "FORMATO_ESTADO_PROTECCION",
+    "FORMATO_TESTIGO_PROTECCION",
+    "FORMATO_VERSION_P3B",
+    "TIPO_COPIA_COMPLETA",
+    "TIPOS_TRATAMIENTO_P3C",
     "ConfigCustodia",
     "Custodia",
     "ErrorCustodia",

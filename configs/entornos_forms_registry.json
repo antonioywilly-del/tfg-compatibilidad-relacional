@@ -1,0 +1,59 @@
+{
+  "registry_version": "1.0",
+  "bloque": "P3-A",
+  "descripcion": "Registro maestro de separación estricta de instancias de Google Forms por entorno (TEST, PREPRODUCCION y PRODUCCION bloqueada). Impide reutilizar formularios o manifiestos entre entornos.",
+  "entornos": {
+    "TEST": {
+      "operativo": true,
+      "permite_datos_reales": false,
+      "prefijo_aviso": "TEST-",
+      "permitir_prefijo_simulado": true,
+      "prefijo_simulado": "TEST-",
+      "instancias_autorizadas": {
+        "1sFudAPov3XRIvk2jSuH2gbQFFmj1WY4NbZAUvaLYcDI": {
+          "alias": "Formulario A · TEST API",
+          "estado": "TEST_AUTORIZADO",
+          "contract_version": "0.2.0-hm-draft",
+          "spec_version": "FORM-A-P2.01-v1.1",
+          "notice_version_esperada": "TEST-FORM-A-V1",
+          "timezone_esperada": "Europe/Madrid",
+          "fecha_autorizacion": "2026-12-28",
+          "evidencia": "docs/04_formulario_y_custodia/P2_02_FORMULARIOS_SEPARADOS_CHECKLIST.md"
+        }
+      }
+    },
+    "PREPRODUCCION": {
+      "operativo": true,
+      "permite_datos_reales": false,
+      "prefijo_aviso": "PREPROD-",
+      "permitir_prefijo_simulado": true,
+      "prefijo_simulado": "PREPROD-",
+      "instancias_autorizadas": {}
+    },
+    "PRODUCCION": {
+      "operativo": false,
+      "permite_datos_reales": false,
+      "motivo_bloqueo_global": "Producción bloqueada en P3-A: faltan copias completas P3-B, retiradas P3-C, apertura controlada P3-D, diagnóstico de seguridad Windows APTO y aprobaciones institucionales (CEUMA, DPD, tutor, F2.07).",
+      "prefijo_aviso": "PROD-",
+      "permitir_prefijo_simulado": false,
+      "prefijo_simulado": null,
+      "instancias_reservadas_bloqueadas": {
+        "1v352Gh8nf5pp1Mhs_bMdyADWpLqESexR8CORICyXp8Q": {
+          "alias": "Formulario A · candidato definitivo",
+          "estado": "PRODUCCION_BLOQUEADO",
+          "contract_version": "0.2.0-hm-draft",
+          "spec_version": "FORM-A-P2.01-v1.1",
+          "notice_version_esperada": "PROD-FORM-A-V1",
+          "timezone_esperada": "Europe/Madrid",
+          "motivo_bloqueo": "Reservado exclusivamente para el estudio real tras completar P3-A/P3-B/P3-C/P3-D y aprobaciones institucionales."
+        }
+      }
+    }
+  },
+  "instancias_historicas_bloqueadas": {
+    "1AycldWc0ZhjHdbUWk-BX1_EWFPtH16c3S-lfAryEfQ0": {
+      "alias": "Piloto TFG · Compatibilidad relacional (original UMA pausado)",
+      "motivo_bloqueo": "Respaldo histórico pausado del 19-12; prohibido en TEST, PREPRODUCCION y PRODUCCION."
+    }
+  }
+}

@@ -1,7 +1,8 @@
-"""Configuración externa y validaciones estrictas de entorno TEST para el gestor de custodia."""
+"""Configuración externa y validaciones estrictas de entornos (TEST, PREPRODUCCION y PRODUCCION bloqueada)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -15,9 +16,30 @@ from tfg.data import forms_hm, forms_manifest
 from .store import ErrorCustodia, _ROOT, _exigir, _ruta
 
 ENTORNO_TEST = "TEST"
+ENTORNO_PREPRODUCCION = "PREPRODUCCION"
+ENTORNO_PRODUCCION = "PRODUCCION"
+ENTORNOS_CONOCIDOS = (ENTORNO_TEST, ENTORNO_PREPRODUCCION, ENTORNO_PRODUCCION)
+ENTORNOS_OPERATIVOS = (ENTORNO_TEST, ENTORNO_PREPRODUCCION)
+
 CONTRATO_VERSION = "0.2.0-hm-draft / custodia-v1-TEST"
+CONTRATO_PREPRODUCCION = "0.2.0-hm-draft / custodia-v1-PREPRODUCCION"
+CONTRATO_PRODUCCION = "0.2.0-hm-draft / custodia-v1-PRODUCCION-BLOQUEADA"
+CONTRATOS_POR_ENTORNO = {
+    ENTORNO_TEST: CONTRATO_VERSION,
+    ENTORNO_PREPRODUCCION: CONTRATO_PREPRODUCCION,
+    ENTORNO_PRODUCCION: CONTRATO_PRODUCCION,
+}
+
 ZONAS_HORARIAS_VALIDAS = ("UTC", "Europe/Madrid", "Atlantic/Canary")
 _AVISO_TEST_RE = re.compile(r"TEST-[A-Za-z0-9._-]{1,40}")
+_AVISO_PREPROD_RE = re.compile(r"PREPROD-[A-Za-z0-9._-]{1,40}")
+_AVISO_PROD_RE = re.compile(r"PROD-[A-Za-z0-9._-]{1,40}")
+_AVISO_RE_POR_ENTORNO = {
+    ENTORNO_TEST: _AVISO_TEST_RE,
+    ENTORNO_PREPRODUCCION: _AVISO_PREPROD_RE,
+    ENTORNO_PRODUCCION: _AVISO_PROD_RE,
+}
+_INSTANCIA_ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{2,63}")
 _HEX64_RE = re.compile(r"[a-fA-F0-9]{64}")
 PREFIJO_LOTE_TMP_GOOGLE = "google_sync_tmp_"
 MAX_RETENCION_LOTE_HORAS = 168
@@ -29,6 +51,7 @@ _CLAVES_PROHIBIDAS = frozenset({
 })
 _CAMPOS_CONFIG = frozenset({
     "entorno",
+    "instancia_id",
     "version_contrato",
     "base",
     "diario",
@@ -37,6 +60,7 @@ _CAMPOS_CONFIG = frozenset({
     "dir_copias",
     "dir_lotes",
     "dir_exportaciones",
+    "dir_temporales",
     "zona_horaria",
     "version_aviso_defecto",
     "descripcion",
@@ -46,6 +70,8 @@ _CAMPOS_CONFIG = frozenset({
     "google_ruta_token",
     "google_ruta_manifiesto",
     "google_retencion_lote_horas",
+    "google_project_id",
+    "google_cuenta_autorizada_esperada",
 })
 
 
@@ -117,6 +143,54 @@ def validar_entorno_test(entorno: Any) -> str:
     return ENTORNO_TEST
 
 
+def validar_entorno_operativo(entorno: Any) -> str:
+    """Admite únicamente entornos operativos ficticios (TEST o PREPRODUCCION); bloquea PRODUCCION."""
+    _exigir(isinstance(entorno, str), "El entorno debe ser una cadena válida")
+    limpio = entorno.strip().upper()
+    if limpio == ENTORNO_PRODUCCION:
+        raise ErrorCustodia(
+            "Operación bloqueada: el entorno PRODUCCION permanece deshabilitado hasta "
+            "completar P3-B, P3-C, P3-D, diagnóstico de seguridad Windows APTO y aprobaciones institucionales."
+        )
+    if limpio not in ENTORNOS_OPERATIVOS:
+        raise ErrorCustodia(
+            f"Entorno operativo rechazado ({entorno!r}): solo se admiten TEST o PREPRODUCCION con datos ficticios."
+        )
+    return limpio
+
+
+def validar_entorno_perfil(entorno: Any) -> str:
+    """Valida el nombre de entorno para perfiles de configuración (TEST, PREPRODUCCION o PRODUCCION bloqueado)."""
+    _exigir(isinstance(entorno, str), "El entorno debe ser una cadena válida")
+    limpio = entorno.strip().upper()
+    if limpio not in ENTORNOS_CONOCIDOS:
+        raise ErrorCustodia(
+            "Entorno no reconocido: utilice TEST, PREPRODUCCION o PRODUCCION (perfil bloqueado)."
+        )
+    return limpio
+
+
+def validar_instancia_id(instancia_id: Any, *, entorno: str) -> str:
+    """Valida el identificador único de instancia y evita confusión nominal entre entornos."""
+    _exigir(
+        isinstance(instancia_id, str) and bool(_INSTANCIA_ID_RE.fullmatch(instancia_id.strip())),
+        "instancia_id debe tener entre 3 y 64 caracteres alfanuméricos (o '.', '_', '-')",
+    )
+    limpio = instancia_id.strip()
+    cf = limpio.casefold()
+    if entorno == ENTORNO_PRODUCCION:
+        _exigir(
+            "test" not in cf and "preprod" not in cf,
+            "Un perfil PRODUCCION no puede usar un instancia_id con referencia a TEST o PREPRODUCCION",
+        )
+    elif entorno == ENTORNO_PREPRODUCCION:
+        _exigir(
+            not (cf.startswith("test") or cf.endswith("test") or "-test-" in cf or "_test_" in cf),
+            "Una instancia PREPRODUCCION no puede usar un instancia_id etiquetado como TEST",
+        )
+    return limpio
+
+
 def crear_directorio_privado(carpeta: str | Path) -> Path:
     """Crea una carpeta con permisos privados 0o700 en POSIX sin depender de umask."""
     p = Path(carpeta)
@@ -185,11 +259,13 @@ def escribir_archivo_privado(
     return destino
 
 
-def validar_version_contrato(version: Any) -> str:
-    """Exige exactamente la versión vigente del contrato de custodia TEST."""
+def validar_version_contrato(version: Any, *, entorno: str = ENTORNO_TEST) -> str:
+    """Exige exactamente la versión vigente del contrato correspondiente al entorno."""
+    ent = validar_entorno_perfil(entorno)
+    esperada = CONTRATOS_POR_ENTORNO[ent]
     _exigir(
-        isinstance(version, str) and version == CONTRATO_VERSION,
-        f"Versión de contrato inválida: se exige exactamente '{CONTRATO_VERSION}'",
+        isinstance(version, str) and version == esperada,
+        f"Versión de contrato inválida para {ent}: se exige exactamente '{esperada}'",
     )
     return version
 
@@ -211,12 +287,19 @@ def _verificar_directorios_sin_solape_ni_anidamiento(
                 )
 
 
-def validar_version_aviso_test(version: Any) -> str:
+def validar_version_aviso(version: Any, *, entorno: str = ENTORNO_TEST) -> str:
+    ent = validar_entorno_perfil(entorno)
+    patron = _AVISO_RE_POR_ENTORNO[ent]
+    prefijo = "TEST-" if ent == ENTORNO_TEST else ("PREPROD-" if ent == ENTORNO_PREPRODUCCION else "PROD-")
     _exigir(
-        isinstance(version, str) and bool(_AVISO_TEST_RE.fullmatch(version)),
-        "La versión del aviso debe tener prefijo TEST- (p. ej. TEST-1)",
+        isinstance(version, str) and bool(patron.fullmatch(version)),
+        f"La versión del aviso para {ent} debe tener prefijo {prefijo} (p. ej. {prefijo}1)",
     )
     return version
+
+
+def validar_version_aviso_test(version: Any) -> str:
+    return validar_version_aviso(version, entorno=ENTORNO_TEST)
 
 
 def validar_ruta_manifiesto_segura(valor: str | Path) -> Path:
@@ -320,7 +403,7 @@ def _verificar_sin_secretos_en_dict(datos: dict[str, Any]) -> None:
 
 @dataclass(frozen=True)
 class ConfigCustodia:
-    """Configuración persistente de una custodia local en entorno TEST."""
+    """Configuración persistente de una instancia de custodia (TEST, PREPRODUCCION o perfil PRODUCCION bloqueado)."""
 
     base: Path
     diario: Path
@@ -330,9 +413,9 @@ class ConfigCustodia:
     dir_exportaciones: Path
     archivo_clave: Path | None = None
     entorno: str = ENTORNO_TEST
-    version_contrato: str = CONTRATO_VERSION
+    version_contrato: str | None = None
     zona_horaria: str = "UTC"
-    version_aviso_defecto: str = "TEST-1"
+    version_aviso_defecto: str | None = None
     descripcion: str = "Custodia operativa local TEST (datos ficticios)"
     google_form_id: str | None = None
     google_form_url: str | None = None
@@ -340,23 +423,64 @@ class ConfigCustodia:
     google_ruta_token: Path | None = None
     google_ruta_manifiesto: Path | None = None
     google_retencion_lote_horas: int = 24
+    instancia_id: str | None = None
+    dir_temporales: Path | None = None
+    google_project_id: str | None = None
+    google_cuenta_autorizada_esperada: str | None = None
 
     def __post_init__(self) -> None:
-        validar_entorno_test(self.entorno)
-        object.__setattr__(self, "entorno", ENTORNO_TEST)
-        validar_version_contrato(self.version_contrato)
+        ent = validar_entorno_perfil(self.entorno)
+        object.__setattr__(self, "entorno", ent)
+
+        contrato = (
+            self.version_contrato
+            if self.version_contrato is not None
+            else CONTRATOS_POR_ENTORNO[ent]
+        )
+        validar_version_contrato(contrato, entorno=ent)
+        object.__setattr__(self, "version_contrato", contrato)
+
+        aviso = (
+            self.version_aviso_defecto
+            if self.version_aviso_defecto is not None
+            else ("TEST-1" if ent == ENTORNO_TEST else ("PREPROD-1" if ent == ENTORNO_PREPRODUCCION else "PROD-1"))
+        )
+        validar_version_aviso(aviso, entorno=ent)
+        object.__setattr__(self, "version_aviso_defecto", aviso)
+
         _exigir(
             self.zona_horaria in ZONAS_HORARIAS_VALIDAS,
             "Zona horaria no admitida (use UTC, Europe/Madrid o Atlantic/Canary)",
         )
-        validar_version_aviso_test(self.version_aviso_defecto)
         retencion = validar_retencion_lote_horas(self.google_retencion_lote_horas)
+
+        inst_id = None
+        if self.instancia_id is not None and str(self.instancia_id).strip():
+            inst_id = validar_instancia_id(self.instancia_id, entorno=ent)
+        elif ent in (ENTORNO_PREPRODUCCION, ENTORNO_PRODUCCION):
+            raise ErrorCustodia(
+                f"El entorno {ent} exige un identificador explícito de instancia ('instancia_id')"
+            )
+
+        if ent in (ENTORNO_PREPRODUCCION, ENTORNO_PRODUCCION):
+            _exigir(
+                self.archivo_clave is not None,
+                f"El entorno {ent} exige un archivo_clave exclusivo dedicado (no se permite omitirlo)",
+            )
+            _exigir(
+                self.dir_temporales is not None,
+                f"El entorno {ent} exige una carpeta dedicada y protegida 'dir_temporales'",
+            )
 
         google_form_id = None
         if self.google_form_id is not None and str(self.google_form_id).strip():
             fid = str(self.google_form_id).strip()
             try:
-                forms_manifest.validar_form_id_test(fid)
+                forms_manifest.validar_form_id_entorno(
+                    fid,
+                    entorno=ent,
+                    permitir_perfil_bloqueado=(ent == ENTORNO_PRODUCCION),
+                )
             except ValueError as err:
                 raise ErrorCustodia(str(err)) from None
             google_form_id = fid
@@ -367,12 +491,40 @@ class ConfigCustodia:
             else None
         )
 
+        google_project_id = (
+            str(self.google_project_id).strip()
+            if self.google_project_id is not None and str(self.google_project_id).strip()
+            else None
+        )
+        if google_project_id is not None:
+            _exigir(
+                bool(re.fullmatch(r"[a-zA-Z0-9._-]{3,64}", google_project_id)),
+                "google_project_id no tiene un formato válido",
+            )
+
+        google_cuenta = (
+            str(self.google_cuenta_autorizada_esperada).strip()
+            if self.google_cuenta_autorizada_esperada is not None
+            and str(self.google_cuenta_autorizada_esperada).strip()
+            else None
+        )
+        if google_cuenta is not None:
+            _exigir(
+                "@" not in google_cuenta and len(google_cuenta) <= 80,
+                "google_cuenta_autorizada_esperada debe describir un dominio/tipo institucional, nunca un correo personal",
+            )
+
         base = validar_ruta_externa_segura(self.base, es_directorio=False)
         diario = validar_ruta_externa_segura(self.diario, es_directorio=False)
         informes = validar_ruta_externa_segura(self.informes, es_directorio=False)
         dir_copias = validar_ruta_externa_segura(self.dir_copias, es_directorio=True)
         dir_lotes = validar_ruta_externa_segura(self.dir_lotes, es_directorio=True)
         dir_exportaciones = validar_ruta_externa_segura(self.dir_exportaciones, es_directorio=True)
+        dir_temporales = (
+            validar_ruta_externa_segura(self.dir_temporales, es_directorio=True)
+            if self.dir_temporales is not None
+            else None
+        )
         archivo_clave = (
             validar_ruta_externa_segura(self.archivo_clave, es_directorio=False)
             if self.archivo_clave is not None
@@ -392,6 +544,11 @@ class ConfigCustodia:
         )
         if google_tok is not None:
             _exigir(google_tok.suffix.casefold() == ".json", "google_ruta_token debe ser un archivo .json")
+        if google_cred is not None and google_tok is not None:
+            _exigir(
+                google_cred != google_tok,
+                "google_ruta_credenciales y google_ruta_token no pueden apuntar al mismo archivo",
+            )
         google_man = (
             validar_ruta_manifiesto_segura(self.google_ruta_manifiesto)
             if self.google_ruta_manifiesto is not None
@@ -407,13 +564,15 @@ class ConfigCustodia:
             ("copias", dir_copias),
             ("exportaciones", dir_exportaciones),
         ]
+        if dir_temporales is not None:
+            directorios_criticos.append(("temporales", dir_temporales))
         if archivo_clave is not None:
             directorios_criticos.append(("clave", archivo_clave.parent))
 
         _verificar_directorios_sin_solape_ni_anidamiento(directorios_criticos)
 
         # Credenciales y token OAuth no pueden ubicarse dentro de carpetas operativas de custodia,
-        # ni las carpetas operativas de custodia (incl. una base restaurada) pueden invadir OAuth.
+        # ni las carpetas operativas de custodia (incl. una base restaurada o temporales) pueden invadir OAuth.
         for etiqueta, ruta_oauth in (("google_ruta_credenciales", google_cred), ("google_ruta_token", google_tok)):
             if ruta_oauth is not None:
                 for nombre_dir, carpeta_op in directorios_criticos:
@@ -432,8 +591,8 @@ class ConfigCustodia:
                     f"Separación requerida: 'google_ruta_manifiesto' no puede residir dentro de '{nombre_dir}'",
                 )
             _exigir(
-                google_man not in {base, diario, informes, archivo_clave},
-                "Separación requerida: 'google_ruta_manifiesto' no puede coincidir con un archivo de custodia",
+                google_man not in {base, diario, informes, archivo_clave, google_cred, google_tok},
+                "Separación requerida: 'google_ruta_manifiesto' no puede coincidir con un archivo de custodia ni OAuth",
             )
 
         # Mismo volumen local para transacciones adjuntas SQLite (base, diario, informes).
@@ -451,6 +610,7 @@ class ConfigCustodia:
         object.__setattr__(self, "dir_copias", dir_copias)
         object.__setattr__(self, "dir_lotes", dir_lotes)
         object.__setattr__(self, "dir_exportaciones", dir_exportaciones)
+        object.__setattr__(self, "dir_temporales", dir_temporales)
         object.__setattr__(self, "archivo_clave", archivo_clave)
         object.__setattr__(self, "google_form_id", google_form_id)
         object.__setattr__(self, "google_form_url", google_form_url)
@@ -458,6 +618,13 @@ class ConfigCustodia:
         object.__setattr__(self, "google_ruta_token", google_tok)
         object.__setattr__(self, "google_ruta_manifiesto", google_man)
         object.__setattr__(self, "google_retencion_lote_horas", retencion)
+        object.__setattr__(self, "instancia_id", inst_id)
+        object.__setattr__(self, "google_project_id", google_project_id)
+        object.__setattr__(self, "google_cuenta_autorizada_esperada", google_cuenta)
+
+    def es_operativo(self) -> bool:
+        """Indica si el entorno admite operaciones ficticias (True en TEST/PREPRODUCCION, False en PRODUCCION)."""
+        return self.entorno in ENTORNOS_OPERATIVOS
 
     def directorios_protegidos(self) -> list[tuple[str, Path]]:
         dirs: list[tuple[str, Path]] = [
@@ -468,6 +635,8 @@ class ConfigCustodia:
             ("copias", self.dir_copias),
             ("exportaciones", self.dir_exportaciones),
         ]
+        if self.dir_temporales is not None:
+            dirs.append(("temporales", self.dir_temporales))
         if self.archivo_clave is not None:
             dirs.append(("clave", self.archivo_clave.parent))
         return dirs
@@ -479,6 +648,10 @@ class ConfigCustodia:
         if self.google_ruta_token is not None:
             dirs.append(("google_token", self.google_ruta_token.parent))
         return dirs
+
+    def carpetas_sensibles_diagnostico(self) -> list[tuple[str, Path]]:
+        """Devuelve todas las carpetas sensibles sujetas a diagnóstico de seguridad Windows."""
+        return self.directorios_protegidos() + self.directorios_oauth()
 
     def archivos_protegidos(self) -> set[Path]:
         protegidos = {self.base, self.diario, self.informes}
@@ -501,6 +674,7 @@ class ConfigCustodia:
         """Devuelve una nueva ConfigCustodia cambiando únicamente `base` y preservando todos los campos."""
         return ConfigCustodia(
             entorno=self.entorno,
+            instancia_id=self.instancia_id,
             version_contrato=self.version_contrato,
             descripcion=self.descripcion,
             base=Path(nueva_base),
@@ -510,6 +684,7 @@ class ConfigCustodia:
             dir_copias=self.dir_copias,
             dir_lotes=self.dir_lotes,
             dir_exportaciones=self.dir_exportaciones,
+            dir_temporales=self.dir_temporales,
             zona_horaria=self.zona_horaria,
             version_aviso_defecto=self.version_aviso_defecto,
             google_form_id=self.google_form_id,
@@ -518,10 +693,13 @@ class ConfigCustodia:
             google_ruta_token=self.google_ruta_token,
             google_ruta_manifiesto=self.google_ruta_manifiesto,
             google_retencion_lote_horas=self.google_retencion_lote_horas,
+            google_project_id=self.google_project_id,
+            google_cuenta_autorizada_esperada=self.google_cuenta_autorizada_esperada,
         )
 
     def preparar_directorios(self) -> None:
         """Crea las carpetas externas configuradas con permisos privados 0o700 en POSIX."""
+        validar_entorno_operativo(self.entorno)
         for _, carpeta in self.directorios_protegidos():
             crear_directorio_privado(carpeta)
         # Revalidar volumen efectivo tras crear los directorios.
@@ -547,6 +725,10 @@ class ConfigCustodia:
             "zona_horaria": self.zona_horaria,
             "version_aviso_defecto": self.version_aviso_defecto,
         }
+        if self.instancia_id is not None:
+            salida["instancia_id"] = self.instancia_id
+        if self.dir_temporales is not None:
+            salida["dir_temporales"] = str(self.dir_temporales)
         if any(
             v is not None
             for v in (
@@ -555,6 +737,8 @@ class ConfigCustodia:
                 self.google_ruta_credenciales,
                 self.google_ruta_token,
                 self.google_ruta_manifiesto,
+                self.google_project_id,
+                self.google_cuenta_autorizada_esperada,
             )
         ) or self.google_retencion_lote_horas != 24:
             salida["google_form_id"] = self.google_form_id
@@ -569,14 +753,18 @@ class ConfigCustodia:
                 str(self.google_ruta_manifiesto) if self.google_ruta_manifiesto is not None else None
             )
             salida["google_retencion_lote_horas"] = self.google_retencion_lote_horas
+            if self.google_project_id is not None:
+                salida["google_project_id"] = self.google_project_id
+            if self.google_cuenta_autorizada_esperada is not None:
+                salida["google_cuenta_autorizada_esperada"] = self.google_cuenta_autorizada_esperada
         return salida
 
     @classmethod
     def from_dict(cls, datos: dict[str, Any]) -> ConfigCustodia:
         _exigir(isinstance(datos, dict), "La configuración debe ser un objeto JSON")
         _verificar_sin_secretos_en_dict(datos)
-        validar_entorno_test(datos.get("entorno"))
-        version_contrato = validar_version_contrato(datos.get("version_contrato"))
+        ent = validar_entorno_perfil(datos.get("entorno"))
+        version_contrato = validar_version_contrato(datos.get("version_contrato"), entorno=ent)
         requeridos = ("base", "diario", "informes", "dir_copias", "dir_lotes", "dir_exportaciones")
         for campo in requeridos:
             _exigir(
@@ -595,10 +783,22 @@ class ConfigCustodia:
             _exigir(isinstance(val, str) and bool(val.strip()), f"Ruta de {nombre} inválida")
             return Path(val)
 
+        aviso_def = "TEST-1" if ent == ENTORNO_TEST else ("PREPROD-1" if ent == ENTORNO_PREPRODUCCION else "PROD-1")
+        desc_def = (
+            "Custodia operativa local TEST (datos ficticios)"
+            if ent == ENTORNO_TEST
+            else (
+                "Custodia de preproducción aislada (datos ficticios, condiciones equivalentes a producción)"
+                if ent == ENTORNO_PREPRODUCCION
+                else "Perfil PRODUCCION preparado y BLOQUEADO (sin datos reales)"
+            )
+        )
+
         return cls(
-            entorno=ENTORNO_TEST,
+            entorno=ent,
+            instancia_id=datos.get("instancia_id"),
             version_contrato=version_contrato,
-            descripcion=str(datos.get("descripcion") or "Custodia operativa local TEST (datos ficticios)"),
+            descripcion=str(datos.get("descripcion") or desc_def),
             base=Path(datos["base"]),
             diario=Path(datos["diario"]),
             informes=Path(datos["informes"]),
@@ -606,14 +806,17 @@ class ConfigCustodia:
             dir_copias=Path(datos["dir_copias"]),
             dir_lotes=Path(datos["dir_lotes"]),
             dir_exportaciones=Path(datos["dir_exportaciones"]),
+            dir_temporales=_ruta_opt("dir_temporales"),
             zona_horaria=str(datos.get("zona_horaria") or "UTC"),
-            version_aviso_defecto=str(datos.get("version_aviso_defecto") or "TEST-1"),
+            version_aviso_defecto=str(datos.get("version_aviso_defecto") or aviso_def),
             google_form_id=datos.get("google_form_id"),
             google_form_url=datos.get("google_form_url"),
             google_ruta_credenciales=_ruta_opt("google_ruta_credenciales"),
             google_ruta_token=_ruta_opt("google_ruta_token"),
             google_ruta_manifiesto=_ruta_opt("google_ruta_manifiesto"),
             google_retencion_lote_horas=datos.get("google_retencion_lote_horas", 24),
+            google_project_id=datos.get("google_project_id"),
+            google_cuenta_autorizada_esperada=datos.get("google_cuenta_autorizada_esperada"),
         )
 
 
@@ -721,28 +924,263 @@ def purgar_lotes_temporales_google(
     }
 
 
+def validar_destino_copia_nuevo(
+    config: ConfigCustodia,
+    ruta_copia: str | Path,
+) -> Path:
+    """Valida que una copia firmada nueva sea un .sqlite inexistente estrictamente dentro de config.dir_copias."""
+    dir_copias = validar_ruta_externa_segura(config.dir_copias, es_directorio=True)
+    destino = validar_ruta_externa_segura(ruta_copia, es_directorio=False)
+    _exigir(
+        destino.suffix.casefold() == ".sqlite",
+        "El archivo de copia firmada debe tener extensión .sqlite",
+    )
+    _exigir(
+        destino != dir_copias and destino.is_relative_to(dir_copias),
+        "Las copias firmadas solo pueden crearse dentro del directorio autorizado dir_copias",
+    )
+    _exigir(
+        destino not in config.archivos_protegidos(),
+        "El destino de copia coincide con un archivo protegido de custodia u OAuth",
+    )
+    otros_dirs = [
+        (nombre, carpeta)
+        for nombre, carpeta in config.directorios_protegidos()
+        if nombre != "copias"
+    ] + config.directorios_oauth()
+    for nombre, carpeta in otros_dirs:
+        _exigir(
+            not destino.is_relative_to(carpeta),
+            f"El destino de copia no puede invadir el directorio protegido '{nombre}'",
+        )
+    firma = validar_ruta_externa_segura(str(destino) + ".mac", es_directorio=False)
+    _exigir(
+        not destino.exists() and not firma.exists(),
+        "El archivo de copia o su firma .mac ya existen; no se permite sobrescribir",
+    )
+    return destino
+
+
+def validar_destino_exportacion_nuevo(
+    config: ConfigCustodia,
+    *,
+    destino: str | Path | None = None,
+    nombre_salida: str | None = None,
+    directorios_extra_protegidos: tuple[Path, ...] = (),
+) -> Path:
+    """Valida que el destino de exportación sea una carpeta NUEVA estrictamente dentro de config.dir_exportaciones."""
+    dir_exp = validar_ruta_externa_segura(config.dir_exportaciones, es_directorio=True)
+    if destino is not None:
+        dir_destino = validar_ruta_externa_segura(destino, es_directorio=False)
+        _exigir(
+            dir_destino != dir_exp and dir_destino.is_relative_to(dir_exp),
+            "Las exportaciones solo pueden guardarse en una carpeta nueva dentro de dir_exportaciones",
+        )
+    else:
+        prefijo = "export_PREPROD_" if config.entorno == ENTORNO_PREPRODUCCION else "export_TEST_"
+        etiqueta = nombre_salida.strip() if nombre_salida else (
+            prefijo
+            + time.strftime("%Y%m%d_%H%M%S", time.gmtime())
+            + "_"
+            + secrets.token_hex(2)
+        )
+        _exigir(
+            bool(re.fullmatch(r"[A-Za-z0-9._-]{1,64}", etiqueta)),
+            "Nombre de exportación no válido (use letras, números, punto, guion o guion bajo)",
+        )
+        dir_destino = validar_ruta_externa_segura(dir_exp / etiqueta, es_directorio=False)
+        _exigir(
+            dir_destino != dir_exp and dir_destino.is_relative_to(dir_exp),
+            "El destino de exportación debe permanecer dentro de dir_exportaciones",
+        )
+
+    _exigir(not dir_destino.exists(), "El directorio de destino ya existe; indique uno nuevo")
+    _exigir(
+        dir_destino not in config.archivos_protegidos(),
+        "El destino de exportación coincide con un archivo protegido",
+    )
+    prohibidos = [
+        (nombre, carpeta)
+        for nombre, carpeta in config.directorios_protegidos()
+        if nombre != "exportaciones"
+    ] + config.directorios_oauth()
+    for nombre, carpeta in prohibidos:
+        _exigir(
+            not dir_destino.is_relative_to(carpeta) and not carpeta.is_relative_to(dir_destino),
+            f"El destino de exportación no puede solaparse con el directorio protegido '{nombre}'",
+        )
+    for d_ext in directorios_extra_protegidos:
+        try:
+            d_res = Path(d_ext).resolve()
+        except OSError:
+            continue
+        _exigir(
+            not dir_destino.is_relative_to(d_res) and not d_res.is_relative_to(dir_destino),
+            "El destino de exportación no puede solaparse con un directorio OAuth protegido",
+        )
+    return dir_destino
+
+
+def validar_destino_temporal_nuevo(config: ConfigCustodia, ruta_tmp: str | Path) -> Path:
+    """Valida que un archivo temporal se cree exclusivamente dentro de config.dir_temporales."""
+    _exigir(
+        config.dir_temporales is not None,
+        "La configuración no define dir_temporales protegido",
+    )
+    assert config.dir_temporales is not None
+    dir_tmp = validar_ruta_externa_segura(config.dir_temporales, es_directorio=True)
+    destino = validar_ruta_externa_segura(ruta_tmp, es_directorio=False)
+    _exigir(
+        destino != dir_tmp and destino.is_relative_to(dir_tmp),
+        "Los archivos temporales solo pueden residir dentro de dir_temporales",
+    )
+    _exigir(destino not in config.archivos_protegidos(), "El destino temporal coincide con un archivo protegido")
+    _exigir(not destino.exists(), "El archivo temporal de destino ya existe")
+    return destino
+
+
+def validar_destino_restauracion_nuevo(config: ConfigCustodia, destino_nuevo: str | Path) -> tuple[Path, ConfigCustodia]:
+    """Valida un destino .sqlite nuevo para restauración preservando toda la configuración y OAuth."""
+    destino = validar_ruta_externa_segura(destino_nuevo, es_directorio=False)
+    _exigir(destino.suffix.casefold() == ".sqlite", "El destino de restauración debe tener extensión .sqlite")
+    _exigir(not destino.exists(), "El destino de restauración debe ser un archivo nuevo inexistente")
+    nueva_config = config.con_base(destino)
+    return destino, nueva_config
+
+
+def huella_publica_clave_archivo(ruta_clave: str | Path) -> str:
+    """Calcula una huella SHA-256 truncada no reversible de una clave externa de 32 bytes sin exponerla."""
+    ruta = _ruta(ruta_clave, existente=True)
+    with ruta.open("rb") as fh:
+        datos = fh.read(33)
+    _exigir(len(datos) == 32, "El archivo de clave externa debe medir exactamente 32 bytes")
+    return hashlib.sha256(b"TFG-KEY-FP-V1\0" + datos).hexdigest()[:16]
+
+
+def validar_aislamiento_entre_configs(
+    config_a: ConfigCustodia,
+    config_b: ConfigCustodia,
+) -> dict[str, Any]:
+    """Verifica aislamiento estricto entre dos instancias/entornos (rutas, OAuth, manifiesto, form_id y clave)."""
+    conflictos: list[str] = []
+    if config_a.instancia_id and config_b.instancia_id and config_a.instancia_id == config_b.instancia_id:
+        conflictos.append(
+            f"Ambas instancias comparten el mismo instancia_id ('{config_a.instancia_id}')."
+        )
+    if config_a.google_form_id and config_b.google_form_id and config_a.google_form_id == config_b.google_form_id:
+        conflictos.append(
+            f"Ambas instancias reutilizan el mismo google_form_id ('{config_a.google_form_id}')."
+        )
+    if (
+        config_a.google_ruta_manifiesto is not None
+        and config_b.google_ruta_manifiesto is not None
+        and config_a.google_ruta_manifiesto == config_b.google_ruta_manifiesto
+    ):
+        conflictos.append("Ambas instancias apuntan al mismo archivo de manifiesto congelado.")
+
+    archivos_a = config_a.archivos_protegidos()
+    archivos_b = config_b.archivos_protegidos()
+    for compartido in sorted(archivos_a & archivos_b):
+        conflictos.append(f"Archivo protegido compartido entre entornos: {compartido.name}")
+
+    dirs_a = config_a.carpetas_sensibles_diagnostico()
+    dirs_b = config_b.carpetas_sensibles_diagnostico()
+    for nom_a, pa in dirs_a:
+        for nom_b, pb in dirs_b:
+            if pa == pb or pa.is_relative_to(pb) or pb.is_relative_to(pa):
+                conflictos.append(
+                    f"Solapamiento o anidamiento de directorios entre {config_a.entorno}:{nom_a} y {config_b.entorno}:{nom_b}."
+                )
+
+    if (
+        config_a.archivo_clave is not None
+        and config_b.archivo_clave is not None
+        and config_a.archivo_clave.is_file()
+        and config_b.archivo_clave.is_file()
+    ):
+        try:
+            fp_a = huella_publica_clave_archivo(config_a.archivo_clave)
+            fp_b = huella_publica_clave_archivo(config_b.archivo_clave)
+            if fp_a == fp_b:
+                conflictos.append(
+                    "Reutilización de clave HMAC detectada entre instancias (misma huella criptográfica de clave)."
+                )
+        except ErrorCustodia:
+            conflictos.append("No se pudo verificar la unicidad criptográfica de las claves externas.")
+
+    return {
+        "aisladas": len(conflictos) == 0,
+        "entorno_a": config_a.entorno,
+        "entorno_b": config_b.entorno,
+        "num_conflictos": len(conflictos),
+        "conflictos": conflictos,
+    }
+
+
 def construir_config_desde_raiz(
     raiz: str | Path,
     *,
+    entorno: str = ENTORNO_TEST,
+    instancia_id: str | None = None,
     usar_archivo_clave: bool = True,
+    incluir_temporales: bool | None = None,
     zona_horaria: str = "UTC",
-    version_aviso_defecto: str = "TEST-1",
-    descripcion: str = "Custodia operativa local TEST (datos ficticios)",
+    version_aviso_defecto: str | None = None,
+    descripcion: str | None = None,
+    google_form_id: str | None = None,
+    google_form_url: str | None = None,
+    google_ruta_credenciales: str | Path | None = None,
+    google_ruta_token: str | Path | None = None,
+    google_ruta_manifiesto: str | Path | None = None,
+    google_retencion_lote_horas: int = 24,
+    google_project_id: str | None = None,
+    google_cuenta_autorizada_esperada: str | None = None,
 ) -> ConfigCustodia:
     """Propone una distribución limpia con carpetas separadas bajo una raíz externa."""
+    ent = validar_entorno_perfil(entorno)
     raiz_segura = validar_ruta_externa_segura(raiz, es_directorio=True)
+    sufijo_ent = "test" if ent == ENTORNO_TEST else ("preprod" if ent == ENTORNO_PREPRODUCCION else "prod")
+    con_tmp = (ent in (ENTORNO_PREPRODUCCION, ENTORNO_PRODUCCION)) if incluir_temporales is None else bool(incluir_temporales)
+    if ent in (ENTORNO_PREPRODUCCION, ENTORNO_PRODUCCION):
+        usar_archivo_clave = True
+        con_tmp = True
+        if instancia_id is None:
+            instancia_id = f"{sufijo_ent}-instancia-01"
+    aviso = version_aviso_defecto or (
+        "TEST-1" if ent == ENTORNO_TEST else ("PREPROD-FORM-A-V1" if ent == ENTORNO_PREPRODUCCION else "PROD-FORM-A-V1")
+    )
+    desc = descripcion or (
+        "Custodia operativa local TEST (datos ficticios)"
+        if ent == ENTORNO_TEST
+        else (
+            "Custodia de preproducción aislada (datos ficticios, condiciones equivalentes a producción)"
+            if ent == ENTORNO_PREPRODUCCION
+            else "Perfil PRODUCCION preparado y BLOQUEADO (sin recogida de datos reales)"
+        )
+    )
     return ConfigCustodia(
-        entorno=ENTORNO_TEST,
-        base=raiz_segura / "base" / "custodia_test.sqlite",
-        diario=raiz_segura / "diario" / "diario_proteccion.sqlite",
-        informes=raiz_segura / "informes" / "informes_test.sqlite",
-        archivo_clave=(raiz_segura / "clave" / "custodia_test.key") if usar_archivo_clave else None,
+        entorno=ent,
+        instancia_id=instancia_id,
+        version_contrato=CONTRATOS_POR_ENTORNO[ent],
+        base=raiz_segura / "base" / f"custodia_{sufijo_ent}.sqlite",
+        diario=raiz_segura / "diario" / f"diario_proteccion_{sufijo_ent}.sqlite" if ent != ENTORNO_TEST else raiz_segura / "diario" / "diario_proteccion.sqlite",
+        informes=raiz_segura / "informes" / f"informes_{sufijo_ent}.sqlite",
+        archivo_clave=(raiz_segura / "clave" / f"custodia_{sufijo_ent}.key") if usar_archivo_clave else None,
         dir_copias=raiz_segura / "copias",
         dir_lotes=raiz_segura / "lotes",
         dir_exportaciones=raiz_segura / "exportaciones",
+        dir_temporales=(raiz_segura / "temporales") if con_tmp else None,
         zona_horaria=zona_horaria,
-        version_aviso_defecto=version_aviso_defecto,
-        descripcion=descripcion,
+        version_aviso_defecto=aviso,
+        descripcion=desc,
+        google_form_id=google_form_id,
+        google_form_url=google_form_url,
+        google_ruta_credenciales=Path(google_ruta_credenciales) if google_ruta_credenciales is not None else None,
+        google_ruta_token=Path(google_ruta_token) if google_ruta_token is not None else None,
+        google_ruta_manifiesto=Path(google_ruta_manifiesto) if google_ruta_manifiesto is not None else None,
+        google_retencion_lote_horas=google_retencion_lote_horas,
+        google_project_id=google_project_id,
+        google_cuenta_autorizada_esperada=google_cuenta_autorizada_esperada,
     )
 
 
@@ -799,21 +1237,21 @@ def validar_destino_configuracion(
                 "El destino ya existe y no es un archivo de configuración JSON válido; no se sobrescribirá"
             ) from None
         _exigir(
-            isinstance(previo, dict) and previo.get("entorno") == ENTORNO_TEST,
-            "Solo se permite sobrescribir un archivo de configuración TEST previo",
+            isinstance(previo, dict) and previo.get("entorno") == config.entorno,
+            f"Solo se permite sobrescribir un archivo de configuración previo del mismo entorno ({config.entorno})",
         )
     return destino
 
 
 def guardar_configuracion(config: ConfigCustodia, ruta_json: str | Path, *, sobrescribir: bool = False) -> Path:
-    """Guarda la configuración TEST en una ruta externa a Git, sin claves ni sobrescribir protegidos."""
+    """Guarda la configuración en una ruta externa a Git, sin claves ni sobrescribir protegidos."""
     destino = validar_destino_configuracion(config, ruta_json, sobrescribir=sobrescribir)
     contenido = json.dumps(config.to_dict(), ensure_ascii=False, indent=2) + "\n"
     return escribir_archivo_privado(destino, contenido, sobrescribir=sobrescribir)
 
 
 def cargar_configuracion(ruta_json: str | Path) -> ConfigCustodia:
-    """Carga y valida una configuración TEST desde un archivo JSON externo."""
+    """Carga y valida una configuración desde un archivo JSON externo."""
     ruta = _ruta(ruta_json, existente=True)
     try:
         datos = json.loads(ruta.read_text(encoding="utf-8-sig"))
@@ -848,4 +1286,72 @@ def plantilla_configuracion() -> dict[str, Any]:
         "google_ruta_token": "C:\\CustodiaTFG_TEST\\google_oauth\\token_forms_test.json",
         "google_ruta_manifiesto": "C:\\CustodiaTFG_TEST\\google_oauth\\manifiesto_form_a_test_api_v2.json",
         "google_retencion_lote_horas": 24,
+    }
+
+
+def plantilla_configuracion_preproduccion() -> dict[str, Any]:
+    """Devuelve la plantilla de configuración PREPRODUCCION (datos ficticios, condiciones equivalentes a producción)."""
+    return {
+        "_aviso": (
+            "Plantilla de configuración PREPRODUCCION (P3-A). Reproduce la separación y seguridad "
+            "de producción usando ÚNICAMENTE datos ficticios. No reutilice rutas, claves, manifiestos "
+            "ni credenciales OAuth de TEST ni de PRODUCCION. Nunca escriba secretos en este JSON."
+        ),
+        "entorno": ENTORNO_PREPRODUCCION,
+        "instancia_id": "preprod-ensayo-01",
+        "version_contrato": CONTRATO_PREPRODUCCION,
+        "descripcion": "Instancia de preproducción vacía y aislada (datos ficticios, sin recogida real)",
+        "base": "C:\\CustodiaTFG_PREPROD\\instancia_01\\base\\custodia_preprod.sqlite",
+        "diario": "C:\\CustodiaTFG_PREPROD\\instancia_01\\diario\\diario_proteccion_preprod.sqlite",
+        "informes": "C:\\CustodiaTFG_PREPROD\\instancia_01\\informes\\informes_preprod.sqlite",
+        "archivo_clave": "C:\\CustodiaTFG_PREPROD\\instancia_01\\clave\\custodia_preprod.key",
+        "dir_copias": "C:\\CustodiaTFG_PREPROD\\instancia_01\\copias",
+        "dir_lotes": "C:\\CustodiaTFG_PREPROD\\instancia_01\\lotes",
+        "dir_exportaciones": "C:\\CustodiaTFG_PREPROD\\instancia_01\\exportaciones",
+        "dir_temporales": "C:\\CustodiaTFG_PREPROD\\instancia_01\\temporales",
+        "zona_horaria": "Europe/Madrid",
+        "version_aviso_defecto": "PREPROD-FORM-A-V1",
+        "google_form_id": "PREPROD-FORM-A-SIM-01",
+        "google_form_url": None,
+        "google_ruta_credenciales": "C:\\CustodiaTFG_PREPROD\\oauth_preprod\\client_secret_preprod.json",
+        "google_ruta_token": "C:\\CustodiaTFG_PREPROD\\oauth_preprod\\token_forms_preprod.json",
+        "google_ruta_manifiesto": "C:\\CustodiaTFG_PREPROD\\manifiestos\\manifiesto_form_a_preprod_v2.json",
+        "google_retencion_lote_horas": 0,
+        "google_project_id": "tfg-forms-preprod-pendiente",
+        "google_cuenta_autorizada_esperada": "CUENTA_ENSAYO_SEPARADA_PREPROD",
+    }
+
+
+def plantilla_configuracion_produccion() -> dict[str, Any]:
+    """Devuelve la plantilla del perfil PRODUCCION preparado y BLOQUEADO (sin datos reales ni secretos)."""
+    return {
+        "_aviso": (
+            "PERFIL PRODUCCION BLOQUEADO (P3-A). Este archivo describe únicamente la topología "
+            "prevista para una futura recogida real autorizada. El gestor bloquea toda inicialización, "
+            "apertura o importación en PRODUCCION hasta completar P3-B, P3-C, P3-D, diagnóstico de "
+            "seguridad Windows APTO y aprobaciones institucionales (CEUMA, DPD, tutor y F2.07). "
+            "No migrar nunca datos ficticios ni reutilizar claves, formularios o credenciales de TEST."
+        ),
+        "entorno": ENTORNO_PRODUCCION,
+        "instancia_id": "prod-estudio-a-bloqueada",
+        "version_contrato": CONTRATO_PRODUCCION,
+        "descripcion": "Perfil PRODUCCION preparado y BLOQUEADO (0 participantes reales)",
+        "base": "C:\\CustodiaTFG_PROD\\estudio_a\\base\\custodia_prod.sqlite",
+        "diario": "C:\\CustodiaTFG_PROD\\estudio_a\\diario\\diario_proteccion_prod.sqlite",
+        "informes": "C:\\CustodiaTFG_PROD\\estudio_a\\informes\\informes_prod.sqlite",
+        "archivo_clave": "C:\\CustodiaTFG_PROD\\estudio_a\\clave\\custodia_prod.key",
+        "dir_copias": "C:\\CustodiaTFG_PROD\\estudio_a\\copias",
+        "dir_lotes": "C:\\CustodiaTFG_PROD\\estudio_a\\lotes",
+        "dir_exportaciones": "C:\\CustodiaTFG_PROD\\estudio_a\\exportaciones",
+        "dir_temporales": "C:\\CustodiaTFG_PROD\\estudio_a\\temporales",
+        "zona_horaria": "Europe/Madrid",
+        "version_aviso_defecto": "PROD-FORM-A-V1",
+        "google_form_id": "1v352Gh8nf5pp1Mhs_bMdyADWpLqESexR8CORICyXp8Q",
+        "google_form_url": None,
+        "google_ruta_credenciales": "C:\\CustodiaTFG_PROD\\oauth_prod\\client_secret_prod.json",
+        "google_ruta_token": "C:\\CustodiaTFG_PROD\\oauth_prod\\token_forms_prod.json",
+        "google_ruta_manifiesto": "C:\\CustodiaTFG_PROD\\manifiestos\\manifiesto_form_a_prod_v2.json",
+        "google_retencion_lote_horas": 0,
+        "google_project_id": "tfg-forms-uma-prod-pendiente",
+        "google_cuenta_autorizada_esperada": "CUENTA_INSTITUCIONAL_UMA_F2_07",
     }

@@ -1,0 +1,43 @@
+{
+  "_aviso": "Plantilla de trazabilidad de requisitos institucionales para futura producción (P3-A). Ningún requisito se inventa ni se da por aprobado automáticamente; producción permanece BLOQUEADA hasta completar P3-B, P3-C, P3-D y acreditar formalmente cada punto.",
+  "schema_version": "1.0",
+  "bloque_base": "P3-A",
+  "produccion_habilitada": false,
+  "requisitos": {
+    "CEUMA_RESOLUCION_FAVORABLE": {
+      "estado": "PENDIENTE",
+      "referencia_evidencia": null,
+      "fecha_utc": null
+    },
+    "DPD_UMA_EIPD_RAT": {
+      "estado": "PENDIENTE",
+      "referencia_evidencia": null,
+      "fecha_utc": null
+    },
+    "TUTOR_RATIFICACION_METODOLOGICA": {
+      "estado": "PENDIENTE",
+      "referencia_evidencia": null,
+      "fecha_utc": null
+    },
+    "CUENTA_GOOGLE_UMA_F2_07": {
+      "estado": "PENDIENTE",
+      "referencia_evidencia": null,
+      "fecha_utc": null
+    },
+    "BLOQUE_P3_B_COPIAS_COMPLETAS": {
+      "estado": "PENDIENTE",
+      "referencia_evidencia": null,
+      "fecha_utc": null
+    },
+    "BLOQUE_P3_C_RETIRADAS_PRODUCCION": {
+      "estado": "PENDIENTE",
+      "referencia_evidencia": null,
+      "fecha_utc": null
+    },
+    "BLOQUE_P3_D_APERTURA_CONTROLADA": {
+      "estado": "PENDIENTE",
+      "referencia_evidencia": null,
+      "fecha_utc": null
+    }
+  }
+}

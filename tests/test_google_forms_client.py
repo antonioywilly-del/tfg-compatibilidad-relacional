@@ -378,3 +378,25 @@ def test_sincronizacion_completa_api_real_shaped_a_custodia_y_bloqueo_por_cambio
                 http_fn=http_servidor,
             )
         assert estado_servidor["llamadas_responses"] == llamadas_antes
+
+        # P3-C.1: el comando de verificación usa el cliente OAuth real de solo lectura,
+        # con paginación simulada HTTP (nunca una consulta a Google de verdad).
+        from dataclasses import replace
+        from tfg.custodia import ciclo_vida
+        estado_servidor["form"] = deepcopy(form)
+        conf_google = replace(conf, google_form_id=FORM_ID_TEST_REAL,
+                             google_ruta_credenciales=creds, google_ruta_token=token,
+                             google_ruta_manifiesto=man_path)
+        wid = servicios.registrar_solicitud_retirada_p3c(sesion, p_h,
+            episodio=ep["relationship_id"], config=conf_google, confirmada=True)["withdrawal_id"]
+        kwargs = dict(responsable="CUSTODIO_TFG", evidencia_manual="Actuacion manual simulada en entorno de ensayo",
+                      confirmada=True, http_fn=http_servidor,
+                      copias_remotas_verificadas={k: True for k in ciclo_vida.COPIAS_REMOTAS_GOOGLE_CHECKLIST})
+        with pytest.raises(ErrorCustodia, match="siguen presentes"):
+            servicios.verificar_retirada_google_p3c1(sesion, conf_google, wid, **kwargs)
+        estado_servidor["paginas"] = [{"responses": [], "nextPageToken": "1"}, {"responses": []}]
+        anterior = estado_servidor["llamadas_responses"]
+        ver = servicios.verificar_retirada_google_p3c1(sesion, conf_google, wid, **kwargs)
+        assert estado_servidor["llamadas_responses"] == anterior + 2
+        assert ver["estado_destino"] == "VERIFICADO" and ver["ausentes_en_forms_verificadas"] == 2
+        assert ver["estado_retirada"]["destinos"]["RECEPCION_GOOGLE"]["estado"] == "VERIFICADO"
