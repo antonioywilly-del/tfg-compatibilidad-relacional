@@ -16,8 +16,8 @@ La [página oficial de Gosling](https://gosling.psy.utexas.edu/scales-weve-devel
 
 | Copia archivada | Bytes | SHA-256 |
 |---|---:|---|
-| [Institucional licenciada, canónica](sources/Renau_2013_TIPI_SPA_CAT_DAU_licensed.pdf) | 285667 | 0dbb11a825d12a15fb22451c32aac0f6379c680394e835aa3daf132a3e32dea0 |
-| [Distribuida por Gosling](sources/Renau_2013_TIPI_SPA_CAT_original.pdf) | 285392 | 15d7a487452b22ec04f2d35eea2feb8620361784e0aadd5af068fe9f01aed9e7 |
+| Institucional licenciada, canónica (`MANUAL/Bibliografía/01. Principal/02. Diseño del dataset/Renau_2013_TIPI_SPA_CAT_DAU_licensed.pdf`) | 285667 | 0dbb11a825d12a15fb22451c32aac0f6379c680394e835aa3daf132a3e32dea0 |
+| Distribuida por Gosling (`MANUAL/Bibliografía/01. Principal/02. Diseño del dataset/Renau_2013_TIPI_SPA_CAT_original.pdf`) | 285392 | 15d7a487452b22ec04f2d35eea2feb8620361784e0aadd5af068fe9f01aed9e7 |
 
 Ambas tienen trece páginas. No son binariamente idénticas; coinciden los trece textos extraídos y normalizados por espacios. No se infiere igualdad de metadatos o bytes. La referencia de reutilización es la copia DAU.
 

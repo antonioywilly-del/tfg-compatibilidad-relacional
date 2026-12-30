@@ -2,7 +2,7 @@
 
 El usuario indicó el 2026-10-15 que todo el trabajo debe mantenerse bajo el anteproyecto presentado. Consultar `docs/01_gestion_y_alcance/PROJECT_SCOPE.md` antes de cambiar metodología, arquitectura o planificación.
 
-- Fuente de alcance: `Entregables/Anteproyecto_AntonioVera_V2_1_signed.pdf`, copia íntegra cuyo SHA-256 figura en PROJECT_SCOPE. Mantener el PDF sin modificar y excluido de Git.
+- Fuente de alcance: `MANUAL/Entregables/Anteproyecto/Anteproyecto_AntonioVera_V2_1_signed.pdf`, copia íntegra cuyo SHA-256 figura en PROJECT_SCOPE. Mantener el PDF sin modificar y excluido de Git.
 - Título presentado: **Predicción de Compatibilidad Relacional y Recomendación de Emparejamientos mediante Aprendizaje Automático Multimodal**.
 - El anteproyecto rige siete objetivos, cuatro entregables, diez fases y 296 horas previstas. Registrar posteriores cambios explícitos del usuario o comunicados del tutor, conservando el historial y explicando el impacto. No alterar el alcance por iniciativa propia.
 - Mantener separación T0/T1, splits person-disjoint, baselines y reproducibilidad. Los sintéticos validan ingeniería; no fundamentan conclusiones sobre personas reales.

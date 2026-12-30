@@ -4,7 +4,7 @@
 
 **28-12-2026 · DEC-071 (`PILOT_S16` alineado con `PILOT_CSV_20261219.json`).** El investigador adopta como **principal** la redacción variada vigente de **Google Forms A** (en `RAS-7` combina presente/pasado, compara la *relación* en `ras7_03` y omite *«que tenías al empezar»* en `ras7_05`; en `TIPI-7` conserva `7. Comprensiva, calido/a.`, frente al texto literal «Comprensiva, amable.» de Renau et al., 2013; corrección opcional de la tilde pendiente si se edita el formulario).
 
-**27-12-2026 · DEC-066, DEC-067 y DEC-070 (`F4.01`).** El scoring determinista de las tres escalas está implementado y verificado en [src/tfg/data/scoring.py](../../src/tfg/data/scoring.py) (sin imputación ni redondeo previo). Se utiliza **TIPI-SPA v2** (10 ítems, 1–7), **Spanish ECR-12** orden 2023 (12 ítems, 1–7, referente general a relaciones anteriores) y **RAS-7 de Moral (2008) adaptada** a toda la relación (7 ítems, 1–5, inversión única `6 − x` en ítems 4 y 7; ver [PILOT_S16_20261218.json](../04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json)). **Pendiente antes de abrir recogida** ([PILOT_QA_20261219.md](../04_formulario_y_custodia/PILOT_QA_20261219.md)): fijar la regla definitiva de incompletos.
+**27-12-2026 · DEC-066, DEC-067 y DEC-070 (`F4.01`).** El scoring determinista de las tres escalas está implementado y verificado en [src/tfg/data/scoring.py](../../src/tfg/data/scoring.py) (sin imputación ni redondeo previo). Se utiliza **TIPI-SPA v2** (10 ítems, 1–7), **Spanish ECR-12** orden 2023 (12 ítems, 1–7, referente general a relaciones anteriores) y **RAS-7 de Moral (2008) adaptada** a toda la relación (7 ítems, 1–5, inversión única `6 − x` en ítems 4 y 7; ver [PILOT_S16_20261218.json](../04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json)). **Pendiente antes de abrir recogida** ([PILOT_QA_20261219.md](../08_archivo_historico/custodia_y_piloto_previos/PILOT_QA_20261219.md)): fijar la regla definitiva de incompletos.
 
 **Documento base · 7 de diciembre de 2026.** Guía para comprender qué mide cada escala, qué variables genera y cómo calcular sus puntuaciones. No sustituye el cierre del protocolo ni valida psicométricamente la adaptación retrospectiva.
 
@@ -63,7 +63,7 @@ Se guarda siempre la respuesta original. La inversión se calcula en una copia p
 
 ### 3.1. Qué versión se utiliza como referencia
 
-La copia documentada es **TIPI-SPA v2**, apéndice de Renau, Oberst, Gosling, Rusiñol y Chamarro (2013), página impresa 97. Contiene diez pares de descriptores: cada par recibe una respuesta, no dos. Se respeta el orden del apéndice. [Fuente institucional](https://dau.url.edu/handle/20.500.14342/2035?show=full) y [copia local](seleccion_items/sources/Renau_2013_TIPI_SPA_CAT_DAU_licensed.pdf).
+La copia documentada es **TIPI-SPA v2**, apéndice de Renau, Oberst, Gosling, Rusiñol y Chamarro (2013), página impresa 97. Contiene diez pares de descriptores: cada par recibe una respuesta, no dos. Se respeta el orden del apéndice. [Fuente institucional](https://dau.url.edu/handle/20.500.14342/2035?show=full) y copia local en `MANUAL/Bibliografía/01. Principal/02. Diseño del dataset/Renau_2013_TIPI_SPA_CAT_DAU_licensed.pdf` (excluida de Git).
 
 Las respuestas de trabajo son enteros **1–7**, de menor a mayor acuerdo con la descripción. La redacción definitiva de las siete etiquetas españolas debe documentarse; no se presenta una traducción nueva de anclajes como si fuera el original.
 
@@ -272,7 +272,7 @@ Los nombres sin sufijo de esta guía se repiten con `_H` y `_M` en la plantilla 
 | Puntuación RAS | `satisfaccion_ras`, con sufijo | Resultado individual calculable cuando la receta esté verificada |
 | Metadatos de versión | `tipi_version`, `ecr12_version`, `ras7_version` y versión de puntuación | Copia, instrucciones, rango y receta realmente utilizados |
 
-En los prototipos SEM, los nombres `ANX_H/M`, `AVO_H/M` y `RAS7_H/M` identifican **factores latentes**, no las medias observadas de esta guía. Un score factorial o compuesto PLS se estima bajo un modelo y no se obtiene aplicando estas medias. No introducir el total calculado como otro indicador junto a todos los ítems que lo generan. [Antecedente SEM H/M](../06_modelos_y_variable_objetivo/SEM_DYADIC_HM.md).
+En los prototipos SEM, los nombres `ANX_H/M`, `AVO_H/M` y `RAS7_H/M` identifican **factores latentes**, no las medias observadas de esta guía. Un score factorial o compuesto PLS se estima bajo un modelo y no se obtiene aplicando estas medias. No introducir el total calculado como otro indicador junto a todos los ítems que lo generan. [Antecedente SEM H/M](../08_archivo_historico/exploracion_sem_pls/SEM_DYADIC_HM.md).
 
 ## 7. Transformar a 0–1 o 0–100, si se acuerda
 
@@ -324,7 +324,7 @@ Estos cálculos producen puntuaciones observadas. Su fiabilidad, contenido, comp
 | González-Rivera (2020), método p. 14 | Referencia de la variante RAS 1–5 e inversión 4/7; fuente GONZALEZ2020 del anexo. [Artículo](https://revistas.upb.edu.co/index.php/informespsicologicos/es/article/view/132) |
 | Molero et al. (2016) y Bretaña et al. (2019/2022) | Antecedentes españoles y discrepancia documental de rango; detalle en el anexo, sin sustituir sus formularios por el antecedente mexicano |
 | [F1.19](F1_19_ITEM_SELECTION_PROTOCOL.md), [fuente TIPI](seleccion_items/TIPI_SOURCE_SPEC_2026-11-25.md) y [pool de apego/satisfacción](seleccion_items/ATTACHMENT_SATISFACTION_POOL_2026-11-25.md) | Procedencia, claves cotejadas, propuestas de omisiones y pendientes |
-| [Marco de constructos](../06_modelos_y_variable_objetivo/ITEM_SELECTION_PLS_THEORY.md), [relaciones candidatas](../06_modelos_y_variable_objetivo/CANDIDATE_CAUSAL_RELATIONS.md) y [dataset H/M](../08_archivo_historico/dataset_legado/DATASET_HM_DESIGN.md) | Relación entre contenido, hipótesis y nombres de columnas |
+| [Marco de constructos](../08_archivo_historico/exploracion_sem_pls/ITEM_SELECTION_PLS_THEORY.md), [relaciones candidatas](../08_archivo_historico/exploracion_sem_pls/CANDIDATE_CAUSAL_RELATIONS.md) y [dataset H/M](../08_archivo_historico/dataset_legado/DATASET_HM_DESIGN.md) | Relación entre contenido, hipótesis y nombres de columnas |
 | [PROJECT_SCOPE](../01_gestion_y_alcance/PROJECT_SCOPE.md), [DECISIONS](../01_gestion_y_alcance/DECISIONS.md) y [catálogo](../02_bibliografia_y_estado_del_arte/catalog.json) | Alcance presentado, acuerdos posteriores e identificadores bibliográficos |
 
 Se reutilizan fuentes ya documentadas en el catálogo o en el anexo F1.19, sin presentar ese anexo como nuevas altas del catálogo ni modificar estados de lectura. Las tablas ECR y RAS son resúmenes explicativos; sus fuentes completas conservan las condiciones de uso propias. La selección de TIPI10/ECR12/RAS7 procede de las decisiones existentes, no de una nueva aprobación del tutor. Esta entrega no altera el anteproyecto, las diez fases o las 296 horas, ni cierra el formulario, el target Q o la recogida.

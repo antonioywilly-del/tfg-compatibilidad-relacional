@@ -8,7 +8,7 @@
 
 El resultado principal será el que se acuerde antes de evaluar datos reales, obtenido de ambas satisfacciones válidas y temporalmente compatibles. A sigue como propuesta si se quiere nivel medio bilateral; H permanece operativa en v0.1. Ventanas e instrumento están abiertos. El acta propone estudiar ecuaciones estructurales, pero no especifica indicadores o procedimiento: no se genera Q mediante esa técnica por este documento.
 
-Cada comparación tiene la misma población analítica, información disponible, particiones, preprocesamiento elegible y presupuesto declarado. RAW frente RAW+PAIR pregunta por el aporte del par; las ablaciones retiran un bloque y todo derivado que dependa de él. No comparar un modelo con más información T1 frente a otro T0 y atribuir la diferencia al algoritmo. El [informe F1.09](../03_diseno_metodologico_y_datos/VARIABLE_PAIR_FEATURE_AUDIT.md) audita la elegibilidad estructural/semántica; no prueba validez psicológica de los atributos.
+Cada comparación tiene la misma población analítica, información disponible, particiones, preprocesamiento elegible y presupuesto declarado. RAW frente RAW+PAIR pregunta por el aporte del par; las ablaciones retiran un bloque y todo derivado que dependa de él. No comparar un modelo con más información T1 frente a otro T0 y atribuir la diferencia al algoritmo. El [informe F1.09](../08_archivo_historico/dataset_legado/VARIABLE_PAIR_FEATURE_AUDIT.md) audita la elegibilidad estructural/semántica; no prueba validez psicológica de los atributos.
 
 ## 2. Unidades y particiones
 

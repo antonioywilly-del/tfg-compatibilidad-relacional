@@ -2,7 +2,7 @@
 
 **Guía explicativa — 07-12-2026:** [TIPI10, ECR12 y RAS7: tablas, componentes y cálculos](SCALES_AND_SCORING_GUIDE.md) reúne las claves documentadas y ejemplos ficticios comprobados; [versión en Notion](https://app.notion.com/p/42f512f7b512818da6acf09f23ba93e1). Conserva pendientes la copia RAS completa, instrucciones/omisiones y adaptación temporal. No cambia este protocolo ni representa selección o validación empírica.
 
-**Dependencia documental desarrollada — 01-12-2026:** [F1.18: medidaSEM/viabilidad](../06_modelos_y_variable_objetivo/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md) especifica Qcandidato, restricciones, ancla y calibración interna, con comprobación estructural ficticia. La entrega no ratifica target o scorerordinal. La selección de ítems aquí descrita mantiene execution_ready=false; siguiente definiciónT1 enF1.20 y cierre de copias antes de implementar. El orden del cuerpo25-11 es histórico.
+**Dependencia documental desarrollada — 01-12-2026:** [F1.18: medida SEM / viabilidad](../08_archivo_historico/exploracion_sem_pls/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md) especifica Q candidato, restricciones, ancla y calibración interna, con comprobación estructural ficticia. La entrega no ratifica target o scorer ordinal. La selección de ítems aquí descrita mantiene `execution_ready=false`; siguiente definición T1 en F1.20 y cierre de copias antes de implementar. El orden del cuerpo 25-11 es histórico.
 
 **25-11-2026 · Entrega documental.** Se especifican la fuente de TIPI-SPA10, las candidatas de apego/satisfacción y un procedimiento evaluable de reducción. No hay selección realizada con personas, forma breve validada ni autorización de recogida. Se desarrolla el encargo de DEC-036/038/040, sin cerrar F1.18 o F1.20 y sin modificar el contrato científico v0.1. Marco: [anteproyecto](../01_gestion_y_alcance/PROJECT_SCOPE.md), [acta y aclaraciones](../08_archivo_historico/cortes_anteriores/POST_TUTOR_PROJECT_UPDATE_2026-11-23.md).
 
@@ -75,7 +75,7 @@ Para P se propone mantener al menos una pregunta por cada dominio de personalida
 
 1. Resolver identidades, pares/episodios y elegibilidad; separar **componentes conexas de personas**. Personas compartidas conectan relaciones, no pueden aparecer en ambos lados. Elegir K externo/interno según tamaños y viabilidad, antes de comparar resultados; los cinco folds sintéticos no fijan K real.
 2. En cada train externo, generar folds internos separados por componentes. Compartirlos para todos los candidatos. El test externo queda reservado a evaluar, sin elegir máscara, K, semillas o límites.
-3. Empezar con las22 preguntas T0 del escenarioECR12; cada grupo contiene las respuestas del mismo ítem A/B. Guardar la máscara completa.
+3. Empezar con las 22 preguntas T0 del escenario ECR-12; cada grupo contiene las respuestas del mismo ítem A/B. Guardar la máscara completa.
 4. Para la máscara actual, evaluar cada eliminación individual legal usando la misma validación interna. Cada ajuste aprende imputación, escalado y predictor solo con innertrain. Registrar MAE interna por relación, cobertura, ítems y coste. Escoger la eliminación con menor MAE; desempatar de forma determinista por IDs estables. Repetir hasta que ninguna eliminación respete cobertura.
 5. Entre todas las máscaras del camino, **incluida la completa**, elegir la de menor MAE interna. En igualdad exacta, preferir menor número de preguntas y luego IDs. La longitud se elige dentro de train; no se fuerza una reducción.
 6. Reajustar en todo el train externo la receta seleccionada y la completa; evaluar ambas en el test externo con el mismo Q_ref y la misma población evaluable. No corregir la máscara a partir de este resultado.
@@ -102,7 +102,7 @@ MAE primaria propuesta, RMSE/R²/asociación secundarias segúnF1.12; mismos cas
 
 La incertidumbre debe respetar componentes; remuestrear predicciones OOF ya calculadas solo representa incertidumbre condicional a esos ajustes, no toda la variabilidad de reentrenamiento/selección. No interpretar folds como muestras independientes. Nivel, réplicas y estimando se congelarán conF1.12 antes de ejecutar. Ausencia de diferencia significativa no demuestra equivalencia. Un margen de equivalencia exigiría significado sustantivo y fijación previa; permanece `null`.
 
-La adaptación temporal, dos indicadores TIPI y la dependencia A/B limitan la psicometría. No se promete CFA de cinco factores de dos indicadores identificada sin restricciones, ni se usa alfa como único filtro. Para satisfacción/SEM, tamaño necesario depende del modelo, calidad de indicadores y faltantes;250–400relaciones no garantizan viabilidad por regla universal. [Wolf etal2013](https://doi.org/10.1177/0013164413495237).
+La adaptación temporal, dos indicadores TIPI y la dependencia A/B limitan la psicometría. No se promete CFA de cinco factores de dos indicadores identificada sin restricciones, ni se usa alfa como único filtro. Para satisfacción/SEM, el tamaño necesario depende del modelo, calidad de indicadores y faltantes; 250–400 relaciones no garantizan viabilidad por regla universal. [Wolf et al. (2013)](https://doi.org/10.1177/0013164413495237).
 
 ## 8. Versionado, custodia e impacto en ética
 
@@ -116,7 +116,7 @@ Este diseño aporta al expediente UMA la carga inicial condicionada58, la autorr
 
 | Criterio original | Evidencia entregada | Límite conservado |
 | --- | --- | --- |
-| TIPI copia/clave/dominios/omisiones; candidatas apego/RAS | Secciones2–3; anexos primariosTIPI y pool con JSON | Adoptar copias/instrucciones/anclajes/omisiones sigue en cierre de instrumentos |
+| TIPI copia/clave/dominios/omisiones; candidatas apego/RAS | Secciones 2–3; anexos primarios TIPI y pool con JSON | Adoptar copias/instrucciones/anclajes/omisiones sigue en cierre de instrumentos |
 | Pool, medir/predecir/construirQ y carga explícita | Secciones3–4;29/58 y26/52; rolesT0/T1 | No es el total definitivo de Forms ni selección efectuada |
 | Seleccióntrain/calibración, validación y versiónexperimental | Secciones5–8; protocolo estructurado y verificación ficticia | Requiere Q/F1.18, T1/F1.20, viabilidad y congelación antes de datos |
 
@@ -129,5 +129,5 @@ Este diseño aporta al expediente UMA la carga inicial condicionada58, la autorr
 - [Revisión estadística ampliada](seleccion_items/SELECTION_DESIGN_REVIEW_2026-11-25.md).
 - [Protocolo estructurado](seleccion_items/ITEM_SELECTION_PROTOCOL_2026-11-25.json), [banco de posiciones por rol](seleccion_items/CANDIDATE_ITEM_BANK_2026-11-25.json), evidencia de entrega (`F1_19_EVIDENCE_2026-11-25.json`, *histórico en Git `4753e25`*).
 
-Estas referencias desarrollan la bibliografía existente deF1.02/03/04 y la ampliación del23-11; no se declara una lectura íntegra de todas las obras por citarlas. Las discrepancias se conservan con procedencia, sin cambiar las63fichas de lectura existentes.
+Estas referencias desarrollan la bibliografía existente de F1.02/03/04 y la ampliación del 23-11; no se declara una lectura íntegra de todas las obras por citarlas. Las discrepancias se conservan con procedencia, sin cambiar las 63 fichas de lectura existentes.
 

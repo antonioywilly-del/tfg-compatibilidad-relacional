@@ -1,13 +1,14 @@
 {
   "status": "draft_not_executable",
   "prepared_date": "2026-11-23",
+  "updated_date": "2026-12-30",
   "execution_ready": false,
   "institutional_clearance_record": null,
   "population_and_inclusion_version": null,
   "instrument_and_instructions_version": null,
   "scoring_and_missingness_rules": null,
   "t0_reference_rule": null,
-  "t1_window_and_ab_compatibility_rule": null,
+  "t1_reference_and_ab_compatibility_rule": null,
   "primary_target_definition": null,
   "target_sensitivities_selected": null,
   "private_dataset_version_and_hash": null,
@@ -16,7 +17,7 @@
   "real_inner_split_strategy": null,
   "split_seed_and_manifest": null,
   "comparisons_and_search_budget": null,
-  "planned_primary_metric_from_experiments": "MAE; to ratify before freeze",
+  "planned_primary_metric_from_experiments": "MAE (por relación y por componente); to ratify before freeze",
   "planned_secondary_metrics": [
     "RMSE",
     "R2",
@@ -30,19 +31,22 @@
   "code_feature_environment_versions": null,
   "freeze_author_and_source": null,
   "freeze_date": null,
-  "note": "Null significa pendiente. El checklist documenta requisitos y no autoriza recogida, entrenamiento o selección científica. No incluir datos o identificadores reales.",
+  "note": "Null significa pendiente de ratificación formal y autorización institucional. El checklist documenta requisitos y no autoriza recogida, entrenamiento real ni selección científica. No incluir datos o identificadores reales.",
   "supporting_documentary_protocols": {
-    "F1.19": "f1_19/ITEM_SELECTION_PROTOCOL_2026-11-25.json",
-    "candidate_bank": "f1_19/CANDIDATE_ITEM_BANK_2026-11-25.json",
-    "note": "Documentary proposals only; frozen values above remain null until adopted with evidence.",
-    "F1.18": "f1_18/SEM_MEASUREMENT_SPEC_2026-12-01.json",
-    "F1.20": "f1_20/TEMPORAL_PROTOCOL_SPEC_2026-12-01.json"
+    "contract_v02_hm": "configs/relationship_hm_v02.schema.json",
+    "matrix_49_variables": "docs/04_formulario_y_custodia/DICCIONARIO_DATOS_Y_49_VARIABLES.md",
+    "F1.19_item_selection": "docs/03_diseno_metodologico_y_datos/seleccion_items/ITEM_SELECTION_PROTOCOL_2026-11-25.json",
+    "F1.19_candidate_bank": "docs/03_diseno_metodologico_y_datos/seleccion_items/CANDIDATE_ITEM_BANK_2026-11-25.json",
+    "F1.20_temporal_check": "docs/03_diseno_metodologico_y_datos/reglas_temporales/TEMPORAL_ENGINEERING_CHECK_2026-12-18.json",
+    "opening_checklist": "docs/04_formulario_y_custodia/RIESGOS_Y_CHECKLIST_APERTURA.md",
+    "note": "Propuestas y especificaciones vigentes en TEST; los campos de congelación superiores permanecen null hasta ratificación del tutor y resolución CEUMA/UMA/DPD."
   },
-  "working_T1_direction_selected_by_user": {
-    "date": "2026-12-01",
-    "id": "T1_30D_STATE_ANCHORED_WORKING_V1",
-    "record": "f1_20/USER_WINDOW_SELECTION_2026-12-01.json",
-    "status": "working_proposal_selected_not_formally_frozen",
-    "note": "Frozen-rule fields above remain null until instrument, operational rules, comparability and execution conditions are adopted."
+  "working_provisional_directions_pending_tutor_ratification": {
+    "date": "2026-12-29",
+    "t1_reference": "DEC-067 (relacion_completa; sustituye la ventana de 30 días del 01-12)",
+    "form_version": "FORM-A-P2.01-v1.2 (DEC-074..077)",
+    "inclusion_hm": "DEC-072 / DEC-075 (parejas heterosexuales H/M, 18+, España, 3-12m)",
+    "target_hierarchy": "DEC-073 (M05_025 principal provisional, M01 baseline, PLS-SEM exploratorio)",
+    "status": "provisional_pending_tutor_and_institutional_approval"
   }
 }

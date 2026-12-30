@@ -28,7 +28,7 @@ El contrato operativo para recogida y análisis real es **`v0.2-hm`** (`0.2.0-hm
 | `derivados_par` | `relationship_id` | Derivados T0 de pareja: 15 `dif_abs_*` (5 Big Five, 2 Apego, 8 Valores), 3 `coincide_*` (proyecto vital), `jaccard_intereses` (13 intereses, unión vacía → `None`), ajustes de edad ($\tau=2{,}0$), distancia ($\alpha=0{,}7$), ocio nocturno, mascotas, rutina, valor familia, ritmo de relación y `combinacion_estilos_conflicto` (15 categorías simétricas). | **Entradas permitidas (`T0_DERIVED`)** |
 
 ### 1.2. Reglas *fail-closed* y privacidad (`DEC-059`, `DEC-060`)
-- **Custodia separada:** el código personal permanente (`P-...`) nunca entra en Forms; el código de invitación (`XXXX-XXXX-XXXX`) se resuelve en custodia y se elimina antes de generar las tablas analíticas ([CUSTODIA_CODIGOS.md](../04_formulario_y_custodia/CUSTODIA_CODIGOS.md)).
+- **Custodia separada:** el código personal permanente (`P-...`) nunca entra en Forms; el código de invitación (`XXXX-XXXX-XXXX`) se resuelve en custodia y se elimina antes de generar las tablas analíticas ([CUSTODIA_CODIGOS.md](../08_archivo_historico/custodia_y_piloto_previos/CUSTODIA_CODIGOS.md)).
 - **Bloqueo de PII:** `validate_hm_tables()` rechaza cualquier clave identificable (`email`, `nombre`, `telefono`, `dni`, `codigo`, `foto`, etc.).
 - **Sin imputación silenciosa:** las omisiones T0/T1 permanecen en `None` (nunca se recodifican a cero). Sin 7/7 ítems RAS válidos, `satisfaccion_ras` queda en `None`.
 - **Integridad de datos:** se rechazan fechas imposibles (`2024-02-31`), edades `<18`, rangos de edad preferida invertidos, `sector_profesional` residual si no trabajaba, contradicciones entre filtro de intereses/S15 y sus ítems, pares repetidos (`Q14`) y distancias comunes inventadas ante desacuerdo H/M.
@@ -36,7 +36,7 @@ El contrato operativo para recogida y análisis real es **`v0.2-hm`** (`0.2.0-hm
 - **Correspondencia de conteos entre esquemas (para evitar confusiones):**
   - `configs/relationship_hm_v02.schema.json` (`0.2.0-hm-draft`): **180 campos** planos por relación (`85 h_* + 85 m_* + 10 compartidas`, `additionalProperties: false`); los derivados T0 viven aparte en la tabla `derivados_par`.
   - Diseño ancho histórico `DEC-049` / `SEM_DYADIC_HM.md`: **232 columnas** (incluía metadatos y derivados en una sola fila).
-  - Inventario Excel `Variables_dtype.xlsx`: **135 entradas** (134 combinaciones tabla/variable cotejadas en [PILOT_QA_20261219.md](../04_formulario_y_custodia/PILOT_QA_20261219.md)).
+  - Inventario Excel `Variables_dtype.xlsx`: **135 entradas** (134 combinaciones tabla/variable cotejadas en [PILOT_QA_20261219.md](../08_archivo_historico/custodia_y_piloto_previos/PILOT_QA_20261219.md)).
   - Prototipo legado `v0.1.1` (`configs/relationship.schema.json`): **153 campos** A/B.
 
 ### 1.3. Prevención de fugas y particiones

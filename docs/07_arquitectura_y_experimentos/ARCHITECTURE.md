@@ -24,7 +24,7 @@ flowchart TD
   GEST --> FL
   D --> FL
   Q --> FL
-  FL --> M["Modelos F4: baselines v0.1 + XGBoost/PLS-SEM pendientes"]
+  FL --> M["Modelos F4 v0.2-hm (sintético listo): f4_hm.py + cli_f4.py (Dummy, Ridge, RF, GB, XGBoost, PLS*)"]
   M -.-> R["Integración, ranking y matching (F7, pendiente)"]
   V["Estudio B visual 40–80 personas + CNN PyTorch (F6, pendiente)"] -.-> R
   R -.-> H["Modern Hopfield vs. baselines (F8, pendiente)"]
@@ -52,10 +52,15 @@ Documentación consolidada en lenguaje claro en [ARQUITECTURA_CUSTODIA_Y_FLUJO.m
 - **Gestor, entornos, copias cifradas, retiradas y preflight (`P1` + `P3-A/B/C/D`):** `src/tfg/custodia/{config,consultas,servicios,seguridad,copias_completas,ciclo_vida,preflight,gestor,demo_test}.py` y `INICIAR_CUSTODIA_TEST.cmd` integran aislamiento `TEST`/`PREPRODUCCION`/`PRODUCCION` (bloqueada), copias completas cifradas `.tfgbkp` (`AES-256-GCM`), sobres `.tfgkey` (`Scrypt`), `.tfgprot`, testigo HMAC, bloqueo de activación sin diario vigente (`P3-B.2`), retiradas en 6 destinos con barrido Google OAuth firmado (`P3-C.1`) y panel/`preflight`. Batería automatizada actual: **314 pruebas recolectadas y 15 subpruebas**; ensayo `P4` cerrado en `TEST` ficticio con reservas abiertas ([RIESGOS_Y_CHECKLIST_APERTURA.md](../04_formulario_y_custodia/RIESGOS_Y_CHECKLIST_APERTURA.md)).
 - **Frontera `TEST` vs. producción:** el software bloquea por código `PRODUCCION`, no acredita OAuth en `PREPRODUCCION`, requiere corregir la propiedad/ACL de archivos nuevos en Windows y espera autorización institucional (`CEUMA`/`UMA`/`DPD`) y ratificación del tutor antes de recoger datos reales.
 
-### C. Backend SEM experimental (`src/tfg/sem/ordinal.py`)
+### C. Modelado tabular `F4` sobre `v0.2-hm` (verificado en entorno sintético, 30-12-2026)
+- `src/tfg/data/synthetic_hm.py`: generador sintético determinista `v0.2-hm` (respeta `Q14`, componentes conexas, `DISC-01`–`03`, 7/7 ítems RAS-7 y exactitud `M05_025`/`M01`) y exportador de paquetes en el mismo formato que `flujo_test.py`.
+- `src/tfg/compatibility/f4_hm.py`: carga *fail-closed* de paquetes exportados (`cargar_paquete_hm`, bloqueando `PRODUCCION` por defecto) o sintéticos (`desde_sintetico`), `PreprocesadorHM` con paridad exacta respecto a `matriz_hm.ajustar`/`transformar`, evaluación OOF sobre los 4 pliegues de desarrollo excluyendo estrictamente el bloque `0` de reserva (protegido tras `evaluar_reserva_congelada(..., confirmar_evaluacion_reserva=True)`), modelos `dummy`, `ridge`, `random_forest`, `gradient_boosting`, **`xgboost`** y `pls` exploratorio (`DEC-055`/`DEC-073`), tuning interno `GroupKFold` opcional, bootstrap pareado por componentes conexas (`F1.12`), ablaciones por 10 bloques T0 retirando todo derivado dependiente vía `mx.linaje()` e importancia por permutación solo en validación.
+- `src/tfg/compatibility/cli_f4.py`: CLI reproducible (`python -m tfg.compatibility.cli_f4`) que escribe manifiesto, tablas CSV, informe Markdown y figura PNG dentro de `--output`. Cubierto por `tests/test_f4_hm.py` (**9 pruebas** → total **323 casos recolectados**).
+
+### D. Backend SEM experimental (`src/tfg/sem/ordinal.py`)
 Modelo probit ordinal intercambiable por máxima verosimilitud marginal aproximada y puntuación EAP ([SEM_MODEL.md](../06_modelos_y_variable_objetivo/SEM_MODEL.md)). La calibración sin `X` produce proxy latente solo desde T1; el SEM estructural con `X` no puede construir el target. WLSMV/robustez (`lavaan`) y la vía compuesta PLS-SEM ([PLS_Q_PREDICTION_PLAN.md](../06_modelos_y_variable_objetivo/PLS_Q_PREDICTION_PLAN.md), `DEC-055`) siguen pendientes de cierre con el tutor.
 
-### D. Prototipo tabular sintético legado `v0.1.1` (aislado)
+### E. Prototipo tabular sintético legado `v0.1.1` (aislado)
 - `src/tfg/data/{schema,synthetic,target}.py`, `src/tfg/features/pairs.py`, `src/tfg/compatibility/models.py` (Dummy, Ridge, Random Forest, Gradient Boosting), `src/tfg/evaluation/{splits,metrics,eda}.py`.
 - `src/tfg/cli.py` está aislada desde `F4.01`: escribe todos sus artefactos dentro de `--output`, rechaza rutas o configuraciones no sintéticas y solo modifica rutas fijas legadas (`data/synthetic/`, `configs/relationship.schema.json`, `experiments/synthetic_summary.md`) si se indica `--update-legacy-artifacts`. Auditable con `scripts/verify_run.py --output <dir>`.
 
@@ -65,10 +70,10 @@ Modelo probit ordinal intercambiable por máxima verosimilitud marginal aproxima
 - **Particiones sin personas compartidas (`person-disjoint`):** grafo no dirigido persona–persona sobre enlaces autorizados **antes del filtro por $Q$** (para conservar puentes sin puntuación, sin reconstruir enlaces con retiradas) → componentes conexas → `GroupKFold` (4 pliegues de desarrollo + bloque 0 de reserva ~20 % en `matriz_hm.py`). Una componente nunca se divide entre *train*, validación y reserva; con menos de 5 componentes elegibles se detiene como `COMPONENTES_INSUFICIENTES`.
 - **Ajuste exclusivamente en *train*:** imputación (mediana de `jaccard_intereses`, `dif_abs_apego_ansiedad` y `dif_abs_apego_evitacion` solo de *train*; `JACCARD_SIN_AJUSTE` si falta por completo en entrenamiento), codificación, estandarización poblacional de las 25 columnas `CONTINUAS` (manteniendo binarias las 24 restantes), selección estadística de ítems ([F1_19_ITEM_SELECTION_PROTOCOL.md](../03_diseno_metodologico_y_datos/F1_19_ITEM_SELECTION_PROTOCOL.md)) y cualquier calibración aprendida de $Q$ se ajustan dentro de cada pliegue de entrenamiento. Las pruebas verifican que modificar validación o reserva no altera los parámetros de ajuste de *train*.
 
-## 4. Módulos pendientes de implementación (`F4` y `F6`–`F9`)
+## 4. Módulos pendientes de implementación (`F5` y `F6`–`F9`)
 
-- **Compatibilidad (`F4`, `src/tfg/compatibility/`):** incorporar **XGBoost** y conectar el entrenamiento/CV al contrato real `v0.2-hm` (y PLS-SEM si se ratifica con el tutor en `DEC-055`).
-- **Atracción visual (`F6`, `src/tfg/vision/`):** Estudio B independiente (`DEC-069`: 40–80 personas, 1 fotografía por participante, escala 1–5, borrado seguro al cierre), extractor CNN con *transfer learning* en PyTorch/Torchvision y splits disjuntos por observador/fotografiado.
+- **Análisis de variables y sesgos (`F5`):** extender `f4_hm.py` con evaluación sistemática por subgrupos (edad/cohorte, estado vigente vs. finalizada, duración post-hoc) y selección estadística de ítems `F1.19` dentro de *train*, más evaluación congelada con datos reales cuando se autorice producción.
+- **Atracción visual (`F6`, `src/tfg/vision/`):** Estudio B independiente (`DEC-069`: 40–80 personas, 1 fotografía por participante, escala 1–5, borrado seguro al cierre), extractor CNN con *transfer learning* en PyTorch/Torchvision y splits disjuntos por observador/fotografiado (sujeto a revisión de alcance con el tutor).
 - **Integración y matching (`F7`, `src/tfg/recommender/`):** fusión multimodal, ranking directo, matching bipartito y comparador genético (`F7.01` debe precisar antes qué optimiza el genético), evaluados con relevancia independiente.
 - **Modern Hopfield (`F8`, `src/tfg/hopfield/`):** recuperación asociativa acotada comparada en igualdad de condiciones frente a ranking directo sobre el mismo catálogo y etiquetas externas.
 - **Aplicación demostradora (`F9`, `app/`):** interfaz en **Streamlit** que reciba un perfil de entrada y devuelva candidatos ordenados con datos autorizados/sintéticos por defecto y explicación explícita de incertidumbre y límites. FastAPI y LightGBM no forman parte del alcance presentado.

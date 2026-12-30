@@ -1,6 +1,6 @@
 # F1.20 · Satisfacción general y criterios de elegibilidad
 
-18 de diciembre de 2026 · [DEC-067](../01_gestion_y_alcance/DECISIONS.md) · [Texto y rutas de S15 y S16](../04_formulario_y_custodia/PILOT_S15_S16_20261217.md)
+18 de diciembre de 2026 · [DEC-067](../01_gestion_y_alcance/DECISIONS.md) · [Texto y rutas de S15 y S16](../08_archivo_historico/custodia_y_piloto_previos/PILOT_S15_S16_20261217.md)
 
 ## Experiencia que se valora
 

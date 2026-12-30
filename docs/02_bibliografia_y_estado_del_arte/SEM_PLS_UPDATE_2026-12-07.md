@@ -95,7 +95,7 @@ La fecha corresponde al registro de la petición, no a una aprobación del tutor
 | DEC-051 ·06-12 | Documento de selección desde Variables_dtype y constructos candidatos PLS-SEM; satisfacción como objetivo. | No diseñar aún el modelo PLS, rutas, modos, algoritmo o agregación. Mapa sin conexiones. |
 | Petición ·07-12 | Extender F1.10 y sincronizar decisiones/bibliografía en local y Notion. | Entrega documental; no es una nueva decisión científica de estimador o arquitectura. |
 
-Como antecedentes ya registrados se mantienen T0 anterior al inicio y bilateralidad; códigos personales; vía SEM para estudiar el resultado; TIPI10/persona; línea RAS; estudio de selección empírica; filtros3meses de duración/12desde ruptura; participantes18+ y España; cauce institucional; opción provisional T1 de30días. Las fichas de acta y F1.18–20 conservan su procedencia y condiciones. No se dan por resueltas copia RAS, agregación, adaptación, cuenta, autorización o validación por reunirlas aquí.
+Como antecedentes ya registrados en aquel corte se mantenían T0 anterior al inicio y bilateralidad; códigos personales; vía SEM para estudiar el resultado; TIPI 10/persona; línea RAS; estudio de selección empírica; filtros 3 meses de duración / 12 desde ruptura; participantes 18+ y España; cauce institucional; opción provisional T1 de 30 días *(sustituida después por `DEC-067`: valoración global de la relación completa)*. Las fichas de acta y F1.18–20 conservan su procedencia y condiciones. No se dan por resueltas copia RAS, agregación, adaptación, cuenta, autorización o validación por reunirlas aquí.
 
 Las correcciones visuales de los diagramas no crean acuerdos científicos nuevos. En particular, no se afirma que se haya verificado un APIM final a partir de sus imágenes ni que el usuario haya ratificado una parametrización PLS.
 
@@ -114,7 +114,7 @@ Se amplía F1.10 como síntesis documental y el capítulo permanece **Borrador**
 
 ## Referencias y documentos asociados a esta ampliación
 
-**Petición posterior del mismo día, DEC-052:** el investigador encarga una lista de relaciones causales candidatas justificadas. El [banco teórico](../06_modelos_y_variable_objetivo/CANDIDATE_CAUSAL_RELATIONS.md) precisa la restricción anterior: se permiten hipótesis para revisión, conservando el aplazamiento del modelo PLS-SEM final. Se reutilizan LOCAL-05/06/07/12/14, N12 y F110SEM-02, con sus límites de lectura y evidencia; el catálogo conserva 75 registros. Las asociaciones y explicaciones propuestas no se presentan como causalidad demostrada.
+**Petición posterior del mismo día, DEC-052:** el investigador encarga una lista de relaciones causales candidatas justificadas. El [banco teórico](../08_archivo_historico/exploracion_sem_pls/CANDIDATE_CAUSAL_RELATIONS.md) precisa la restricción anterior: se permiten hipótesis para revisión, conservando el aplazamiento del modelo PLS-SEM final. Se reutilizan LOCAL-05/06/07/12/14, N12 y F110SEM-02, con sus límites de lectura y evidencia; el catálogo conserva 75 registros. Las asociaciones y explicaciones propuestas no se presentan como causalidad demostrada.
 
 Las nueve adiciones F110SEM-01…09 tienen metadatos, fuente primaria, alcance de consulta, aplicación y límites en `SEM_PLS_SOURCES_2026-12-07.json`, el catálogo vigente y sus fichas de Notion. Se reutilizan N12, N28, PTB-01/02/06 y F118-01/02/03 sin duplicarlas. Los estados de lectura de las fichas anteriores se conservan.
 

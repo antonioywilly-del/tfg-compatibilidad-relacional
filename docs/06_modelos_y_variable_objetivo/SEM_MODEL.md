@@ -1,8 +1,8 @@
 # Modelo SEM propuesto para el TFG
 
-**Desarrollo posterior solicitado — 05-12-2026:** [DEC-050 y arquitectura H/M](SEM_DYADIC_HM.md) proponen AFC separado, errores homólogos, APIM distinguible y DRSA selectiva en R/lavaan. El modelo simétrico descrito debajo se conserva íntegro como prototipo experimental histórico; no es la nueva especificación APIM ni se trasladan sus supuestos de intercambiabilidad a H/M por defecto.
+**Desarrollo posterior solicitado — 05-12-2026:** [DEC-050 y arquitectura H/M](../08_archivo_historico/exploracion_sem_pls/SEM_DYADIC_HM.md) proponen AFC separado, errores homólogos, APIM distinguible y DRSA selectiva en R/lavaan. El modelo simétrico descrito debajo se conserva íntegro como prototipo experimental histórico; no es la nueva especificación APIM ni se trasladan sus supuestos de intercambiabilidad a H/M por defecto.
 
-**3 de diciembre de 2026 · Especificación y prototipo ordinal experimental.** Responde a la petición del investigador de realizar el modelo con los datos propuestos. Marco: [anteproyecto](../01_gestion_y_alcance/PROJECT_SCOPE.md), [dataset MVP](../08_archivo_historico/dataset_legado/DATASET_MVP_DESIGN.md), DEC-035/047/048 y [medida diádica previa](F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md). No existen observaciones reales disponibles para estimar resultados científicos. La copia RAS y el cierre del target siguen pendientes.
+**3 de diciembre de 2026 · Especificación y prototipo ordinal experimental.** Responde a la petición del investigador de realizar el modelo con los datos propuestos. Marco: [anteproyecto](../01_gestion_y_alcance/PROJECT_SCOPE.md), [dataset MVP](../08_archivo_historico/dataset_legado/DATASET_MVP_DESIGN.md), DEC-035/047/048 y [medida diádica previa](../08_archivo_historico/exploracion_sem_pls/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md). No existen observaciones reales disponibles para estimar resultados científicos. La copia RAS y el cierre del target siguen pendientes.
 
 ## 1. Qué se propone modelar
 

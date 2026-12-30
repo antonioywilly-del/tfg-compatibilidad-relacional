@@ -87,7 +87,7 @@ Preparar primero el contrato de un scorer bilateral T1 y una estructura PLS pequ
 
 ## 7. Fuentes y trazabilidad
 
-Recursos internos: [guía de escalas](../03_diseno_metodologico_y_datos/SCALES_AND_SCORING_GUIDE.md), [F1.18 y su componente común histórico](F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md), [SEM H/M](SEM_DYADIC_HM.md), [F1.10, §§20–22](../02_bibliografia_y_estado_del_arte/SEM_PLS_UPDATE_2026-12-07.md), [nivel C](LEVEL_C_HYPOTHESES_PLSSEM.md) y [alcance](../01_gestion_y_alcance/PROJECT_SCOPE.md). Se reutilizan las referencias F110SEM-03/04/05/09, sin afirmar nuevas lecturas íntegras.
+Recursos internos: [guía de escalas](../03_diseno_metodologico_y_datos/SCALES_AND_SCORING_GUIDE.md), [F1.18 y su componente común histórico](../08_archivo_historico/exploracion_sem_pls/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md), [SEM H/M](../08_archivo_historico/exploracion_sem_pls/SEM_DYADIC_HM.md), [F1.10, §§20–22](../02_bibliografia_y_estado_del_arte/SEM_PLS_UPDATE_2026-12-07.md), [nivel C](../08_archivo_historico/exploracion_sem_pls/LEVEL_C_HYPOTHESES_PLSSEM.md) y [alcance](../01_gestion_y_alcance/PROJECT_SCOPE.md). Se reutilizan las referencias F110SEM-03/04/05/09, sin afirmar nuevas lecturas íntegras.
 
 Fuentes externas consultadas focalmente el 12-12-2026:
 
