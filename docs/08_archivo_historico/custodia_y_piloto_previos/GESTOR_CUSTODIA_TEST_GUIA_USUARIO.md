@@ -1,6 +1,6 @@
 # Guía de usuario · Gestor operativo de custodia TFG (Entorno TEST)
 
-> **Aviso de vigencia (30-12-2026 · R1):** esta guía corresponde al **Bloque P1** (46 columnas, sin Google Forms API ni comandos P3). Para la operativa diaria vigente (`TEST` y `PREPRODUCCION`, menú ampliado, `panel` y `preflight`), consulta [P3_D_MANUAL_Y_PREPARACION.md](P3_D_MANUAL_Y_PREPARACION.md) y [README.md](README.md).
+> **Aviso de vigencia (30-12-2026 · R1):** esta guía corresponde al **Bloque P1** (46 columnas, sin Google Forms API ni comandos P3). Para la operativa diaria vigente (`TEST` y `PREPRODUCCION`, menú ampliado, `panel` y `preflight`), consulta [P3_D_MANUAL_Y_PREPARACION.md](../../04_formulario_y_custodia/P3_D_MANUAL_Y_PREPARACION.md) y [README.md](../../04_formulario_y_custodia/README.md).
 
 > **Alcance estricto:** esta herramienta opera **exclusivamente en entorno `TEST` con datos ficticios**. Rechaza de forma automática cualquier intento de configuración `REAL` o `PRODUCCION`, no se conecta a Google Forms ni usa credenciales OAuth, no envía correos ni notificaciones y no habilita recogida con personas reales.
 

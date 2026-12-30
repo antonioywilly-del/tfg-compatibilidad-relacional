@@ -11,7 +11,7 @@
 
 > *Registro histórico del 14-12-2026 (prototipo inicial en memoria; conservado sin reescritura; su esquema original vive hoy en `tests/fixtures/custodia_piloto_legacy.sql`):*
 
-14 de diciembre de 2026. DEC-060. Esquema de ensayo para la opción B de DEC-059. El [Excel](../../outputs/custodia_20261214/Esquema_custodia.xlsx) muestra las cinco tablas vacías, el diccionario y un ejemplo con etiquetas ficticias. Las reglas se ejecutan en el [esquema SQLite](../../configs/custodia_piloto.sql) y el [prototipo en Python](../../tools/custodia_piloto.py). La base de ensayo se crea en memoria. No hay un servicio de emisión desplegado.
+14 de diciembre de 2026. DEC-060. Esquema de ensayo para la opción B de DEC-059. El [Excel](../../outputs/custodia_20261214/Esquema_custodia.xlsx) muestra las cinco tablas vacías, el diccionario y un ejemplo con etiquetas ficticias. Las reglas se ejecutan en el [esquema SQLite](../../../configs/custodia_piloto.sql) y el [prototipo en Python](../../../tools/custodia_piloto.py). La base de ensayo se crea en memoria. No hay un servicio de emisión desplegado.
 
 ## Lo que recibe cada participante
 
@@ -46,11 +46,11 @@ erDiagram
 
 **Ejemplo de uso.** Una persona en dos relaciones mantiene un person_id. Cada relación incorpora a otra persona y genera dos invitaciones distintas. Con tres personas hay dos pares, cuatro invitaciones y, si todos responden una vez por relación, cuatro envíos. La identidad estable permite separar personas al formar particiones de entrenamiento y evaluación. Si se presenta un código desconocido o se ha perdido, el caso pasa a revisión. No inferir identidad por fechas o por la pareja.
 
-**Interpretar el estado.** control_par distingue sin_envios, falta_un_envio, dos_envios, revisar y retirada. Una nueva importación del mismo response_id se rechaza. Si hay envíos distintos con la misma invitación, el par pasa a revisión. Una retirada bloquea el enlace del par afectado. El otro miembro mantiene su propio registro. La vista enlace_revision solo devuelve response_id, person_id y relationship_id para pares con un envío por miembro. A continuación se contrastan las fechas y los criterios de [S04](../08_archivo_historico/entregas_piloto_anteriores/PILOT_ENTRY_20261214.md). El estado dos_envios no acredita compatibilidad temporal ni inclusión científica.
+**Interpretar el estado.** control_par distingue sin_envios, falta_un_envio, dos_envios, revisar y retirada. Una nueva importación del mismo response_id se rechaza. Si hay envíos distintos con la misma invitación, el par pasa a revisión. Una retirada bloquea el enlace del par afectado. El otro miembro mantiene su propio registro. La vista enlace_revision solo devuelve response_id, person_id y relationship_id para pares con un envío por miembro. A continuación se contrastan las fechas y los criterios de [S04](../entregas_piloto_anteriores/PILOT_ENTRY_20261214.md). El estado dos_envios no acredita compatibilidad temporal ni inclusión científica.
 
 ## Verificación y límites
 
-Desde la raíz del proyecto, ejecutar `python -m unittest discover -s tests -p "*pilot*.py" -v`. Los [ensayos de custodia](../../tests/test_custodia_piloto.py) y los [controles de entrada](../../tests/test_pilot_entry.py) usan casos ficticios. El prototipo presupone que el custodio verifica cada código personal en privado, que la evidencia procede del [adaptador de consentimiento](../../src/tfg/data/forms_consent.py) y que las retiradas ya se han verificado. No acredita la identidad física del portador. El registro en claro del ensayo anterior no se utiliza para almacenar las correspondencias de esta propuesta.
+Desde la raíz del proyecto, ejecutar `python -m unittest discover -s tests -p "*pilot*.py" -v`. Los [ensayos de custodia](../../../tests/test_custodia_piloto.py) y los [controles de entrada](../../../tests/test_pilot_entry.py) usan casos ficticios. El prototipo presupone que el custodio verifica cada código personal en privado, que la evidencia procede del [adaptador de consentimiento](../../../src/tfg/data/forms_consent.py) y que las retiradas ya se han verificado. No acredita la identidad física del portador. El registro en claro del ensayo anterior no se utiliza para almacenar las correspondencias de esta propuesta.
 
 El código de invitación sí queda en la respuesta original de Forms si se envía. Retirarlo de las copias de análisis tras el enlace. El código personal, la clave HMAC y las huellas nunca se incorporan al análisis. Evitar cualquier registro real en Excel de ejemplo, Git, Notion o entornos de prueba.
 

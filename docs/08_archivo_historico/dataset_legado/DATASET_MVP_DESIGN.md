@@ -1,6 +1,6 @@
 # Dataset MVP del predictor de compatibilidad
 
-**18-12-2026 · DEC-067.** [S15 y S16](../../04_formulario_y_custodia/PILOT_S15_S16_20261217.md). Cada persona valora la relación en su conjunto desde el inicio hasta su respuesta si sigue vigente o hasta la ruptura si terminó. Se retiran la ventana fija y la tarjeta común. Se conserva T0 anterior al inicio. Las propuestas temporales anteriores quedan como historial. [Reglas de elegibilidad](../../03_diseno_metodologico_y_datos/F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md).
+**18-12-2026 · DEC-067.** [S15 y S16](../custodia_y_piloto_previos/PILOT_S15_S16_20261217.md). Cada persona valora la relación en su conjunto desde el inicio hasta su respuesta si sigue vigente o hasta la ruptura si terminó. Se retiran la ventana fija y la tarjeta común. Se conserva T0 anterior al inicio. Las propuestas temporales anteriores quedan como historial. [Reglas de elegibilidad](../../03_diseno_metodologico_y_datos/F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md).
 
 **Actualización posterior 05-12-2026:** el investigador solicita [una tabla ancha con miembros distinguibles H/M](DATASET_HM_DESIGN.md), `relationship_id` único y control/relaciones/derivados una sola vez (DEC-049). Las cinco tablas y posiciones A/B siguientes se conservan como diseño 0.2 histórico. La plantilla 0.3 se deriva exactamente del inventario `Variables.xlsx`, sin migrar la CLI ni cerrar copias, recetas o protocolo.
 

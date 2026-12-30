@@ -1,13 +1,15 @@
 # R1.1 · Inventario técnico, clasificación de vigencia y auditoría documental
 
-**Fecha de auditoría:** 30-12-2026 · **Revisión base en Git:** `cccc75e` (ensayo P4 sobre `7f702ce`).  
+**Fecha de auditoría original:** 30-12-2026 · **Revisión base R1:** `cccc75e` (ensayo P4 sobre `7f702ce`).
+
+**Actualización:** depuración selectiva aprobada por el investigador sobre `7c6e76c` (F4 sintético + reorganización documental). La trazabilidad del ensayo P4 se mantiene; el código de producción sigue bloqueado.
 **Propósito:** inventariar de forma clara qué archivos existen en la parte de formulario y custodia, cuáles están vigentes, cuáles son históricos o legados, qué contradicciones se detectaron y qué debe permanecer siempre fuera de GitHub.
 
 ---
 
 ## Resumen en una frase
 
-El código y las pruebas están actualizados al cierre de **P4** (**49 variables**, **Google Forms API TEST**, **entornos P3-A**, **copias cifradas P3-B**, **retiradas/ciclo de vida P3-C**, **preflight P3-D** y **314 pruebas**), pero varios documentos anteriores se habían quedado anclados en fases previas (`E1–E3` o `P1`, con 46 variables y sin conexión API). Este inventario clasifica cada pieza sin borrar el historial.
+El código y las pruebas están actualizados al cierre de **P4** (**49 variables**, **Google Forms API TEST**, **entornos P3-A**, **copias cifradas P3-B**, **retiradas/ciclo de vida P3-C**, **preflight P3-D** y **314 pruebas** en aquel corte), pero varios documentos anteriores se habían quedado anclados en fases previas (`E1–E3` o `P1`, con 46 variables y sin conexión API). Este inventario clasifica cada pieza sin borrar el historial.
 
 ### Leyenda de clasificación
 
@@ -26,7 +28,7 @@ El código y las pruebas están actualizados al cierre de **P4** (**49 variables
 | Archivo | Estado | Función | Decisión |
 | --- | --- | --- | --- |
 | `README.md` | **Vigente (maestro R1)** | Puerta de entrada, resumen simple y mapa hacia capítulos de la memoria. | Conservar como índice principal de la carpeta. |
-| `R1_PLAN_DOCUMENTAL.md` | **Vigente (maestro R1)** | Plan actualizado de las seis subtareas R1.1–R1.6. | Conservar como guía de la revisión documental. |
+| [R1_PLAN_DOCUMENTAL.md — versión previa en Git](https://github.com/antonioywilly-del/tfg-compatibilidad-relacional/blob/7c6e76c9f61b6af123f40eeb72a7a85b9ed180d1/docs/08_archivo_historico/custodia_y_piloto_previos/R1_PLAN_DOCUMENTAL.md) | **Retirado del árbol actual** | Plan finalizado de las seis subtareas R1.1–R1.6. | Sus entregables vigentes se conservan; el plan está disponible en Git. |
 | `R1_INVENTARIO_Y_VIGENCIA.md` | **Vigente (maestro R1)** | Este inventario clasificado y registro de contradicciones. | Actualizar solo ante cambios de bloque. |
 | `ARQUITECTURA_CUSTODIA_Y_FLUJO.md` | **Vigente (maestro R1)** | Arquitectura definitiva consolidada (E1–P4) con diagramas Mermaid. | Fuente única de arquitectura de custodia. |
 | `DICCIONARIO_DATOS_Y_49_VARIABLES.md` | **Vigente (maestro R1)** | Diccionario verificado de las 49 columnas de `X`, `M05_025`, `M01`, `Q14` y splits. | Fuente única de variables de entrada de ML. |
@@ -42,7 +44,7 @@ El código y las pruebas están actualizados al cierre de **P4** (**49 variables
 | `FORMULARIO_A_ESPECIFICACION_V1.md` | P2.01 v1.2 · 29-12-2026 | **Vigente (referencia detallada)** | Especificación completa pregunta a pregunta (`A01–A80`, 27 secciones). Conservar íntegro. |
 | `PEND_CONSOLIDACION_20261229.md` | Consolidación v1.2 · 29-12-2026 | **Vigente (referencia v1.2)** | Resumen de decisiones `DEC-074`–`077` y aceptación visual. Resumido en R1.5. |
 | `PEND01_TIPI_REVISION_20261229.md` | PEND-01 · 29-12-2026 | **Vigente (referencia v1.2)** | Detalle de los 5 cambios TIPI y verificación estructural `forms.get`. Conservar. |
-| `GOOGLE_FORM_PILOT_STRUCTURE.md` | Diseño piloto · 29-12-2026 | **Vigente (referencia diseño)** | Estructura de secciones del formulario y trazabilidad de diseño. Conservar. |
+| [GOOGLE_FORM_PILOT_STRUCTURE.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/GOOGLE_FORM_PILOT_STRUCTURE.md) | Diseño piloto · 29-12-2026 | **Histórico (diseño inicial)** | Estructura anterior; v1.2 y los maestros R1 tienen precedencia. Conservar archivado. |
 | `P2_02_FORMULARIOS_SEPARADOS_CHECKLIST.md` | P2.02 · 29-12-2026 | **Vigente (referencia P2)** | Checklist de separación de instancias de Google Forms. Conservar. |
 | `P2_03_MANIFIESTO_CONGELADO.md` | P2.03 · 29-12-2026 | **Vigente (referencia P2)** | Reglas del manifiesto congelado v2 y huella SHA-256. Conservar. |
 | `P2_04_P2_05_GOOGLE_FORMS_API_TEST.md` | P2.04–05 · 29-12-2026 | **Vigente (referencia P2)** | Detalle del cliente OAuth de escritorio y lectura paginada de Google Forms. Conservar. |
@@ -52,15 +54,15 @@ El código y las pruebas están actualizados al cierre de **P4** (**49 variables
 | `P3_B_COPIAS_COMPLETAS_Y_RESTAURACION.md` | P3-B/B.1 · 29-12-2026 | **Vigente (referencia P3)** | Especificación binaria `.tfgbkp`, `.tfgkey`, `.tfgprot`, testigo y comandos. Conservar (ver nota P3-B.2). |
 | `P3_B2_C1_CORRECCIONES.md` | P3-B.2/C.1 · 29-12-2026 | **Vigente (referencia P3)** | Reglas críticas: bloqueo sin diario vigente y comprobante firmado de barrido Google. Conservar. |
 | `P3_C_RETIRADAS_CONSERVACION_Y_CICLO_DE_VIDA.md` | P3-C · 29-12-2026 | **Vigente (referencia P3)** | Detalle de 6 destinos de retirada, correspondencia cifrada y conservación. Conservar. |
-| `GESTOR_CUSTODIA_TEST_ARQUITECTURA.md` | P1 · 28-12-2026 | **Histórico (superado por R1.2)** | Describe solo P1 (sin Google API, sin P3, 7 carpetas). Añadir aviso de vigencia hacia R1.2. |
-| `GESTOR_CUSTODIA_TEST_GUIA_USUARIO.md` | P1 · 28-12-2026 | **Histórico (superado por P3-D)** | Menú original P1 (12 opciones y mención a 46 cols). Añadir aviso hacia `P3_D_MANUAL_Y_PREPARACION.md`. |
-| `FLUJO_HM_TEST.md` | E3 · 28-12-2026 | **Histórico (superado por R1.3)** | Guía de parche `git apply` E3 y matriz antigua de 46 cols. Añadir aviso hacia R1.3. |
-| `RECEPCION_FORMS_TEST.md` | E2 · 28-12-2026 | **Histórico (fase E2)** | Guía de parche `git apply` E2 (recepción simulada). Añadir aviso hacia R1.2. |
-| `CUSTODIA_PERSISTENTE.md` | E1 · 28-12-2026 | **Histórico (fase E1)** | Guía de parche `git apply` E1 (esquema SQLite inicial). Añadir aviso hacia R1.2. |
-| `CUSTODIA_CODIGOS.md` | Piloto inicial · dic 2026 | **Histórico (diseño previo)** | Planteamiento conceptual de custodia sin correo (`DEC-059`/`060`); menciona 46 cols. Conservar. |
-| `FORM_DESIGN.md` | Diseño inicial · 28-12-2026 | **Histórico (resumen previo)** | Resumen temprano del formulario antes de P2.01 v1.2. Conservar. |
-| `PILOT_QA_20261219.md` | QA 19-12-2026 | **Histórico (evidencia QA)** | Comprobación técnica del piloto del 19-12 (pareja ficticia y 134 variables Excel). Conservar. |
-| `PILOT_S15_S16_20261217.md` | Entrega 6 · 17-12-2026 | **Histórico (antecedente T1)** | Antecedente de S15 y S16 antes de consolidar `DEC-067` y v1.2. Conservar. |
+| [GESTOR_CUSTODIA_TEST_ARQUITECTURA.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/GESTOR_CUSTODIA_TEST_ARQUITECTURA.md) | P1 · 28-12-2026 | **Histórico (superado por R1.2)** | Describe solo P1 (sin Google API, sin P3, 7 carpetas). Añadir aviso de vigencia hacia R1.2. |
+| [GESTOR_CUSTODIA_TEST_GUIA_USUARIO.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/GESTOR_CUSTODIA_TEST_GUIA_USUARIO.md) | P1 · 28-12-2026 | **Histórico (superado por P3-D)** | Menú original P1 (12 opciones y mención a 46 cols). Añadir aviso hacia `P3_D_MANUAL_Y_PREPARACION.md`. |
+| [FLUJO_HM_TEST.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/FLUJO_HM_TEST.md) | E3 · 28-12-2026 | **Histórico (superado por R1.3)** | Guía de parche `git apply` E3 y matriz antigua de 46 cols. Añadir aviso hacia R1.3. |
+| [RECEPCION_FORMS_TEST.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/RECEPCION_FORMS_TEST.md) | E2 · 28-12-2026 | **Histórico (fase E2)** | Guía de parche `git apply` E2 (recepción simulada). Añadir aviso hacia R1.2. |
+| [CUSTODIA_PERSISTENTE.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/CUSTODIA_PERSISTENTE.md) | E1 · 28-12-2026 | **Histórico (fase E1)** | Guía de parche `git apply` E1 (esquema SQLite inicial). Añadir aviso hacia R1.2. |
+| [CUSTODIA_CODIGOS.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/CUSTODIA_CODIGOS.md) | Piloto inicial · dic 2026 | **Histórico (diseño previo)** | Planteamiento conceptual de custodia sin correo (`DEC-059`/`060`); menciona 46 cols. Conservar. |
+| [FORM_DESIGN.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/FORM_DESIGN.md) | Diseño inicial · 28-12-2026 | **Histórico (resumen previo)** | Resumen temprano del formulario antes de P2.01 v1.2. Conservar. |
+| [PILOT_QA_20261219.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/PILOT_QA_20261219.md) | QA 19-12-2026 | **Histórico (evidencia QA)** | Comprobación técnica del piloto del 19-12 (pareja ficticia y 134 variables Excel). Conservar. |
+| [PILOT_S15_S16_20261217.md (archivo)](../08_archivo_historico/custodia_y_piloto_previos/PILOT_S15_S16_20261217.md) | Entrega 6 · 17-12-2026 | **Histórico (antecedente T1)** | Antecedente de S15 y S16 antes de consolidar `DEC-067` y v1.2. Conservar. |
 
 ### 1.3. Esquemas JSON críticos en `docs/04_formulario_y_custodia/esquemas_piloto/`
 
@@ -125,10 +127,20 @@ El código y las pruebas están actualizados al cierre de **P4** (**49 variables
 | Grupo | Archivos | Clasificación | Para qué sirven |
 | --- | --- | --- | --- |
 | Verificación de formulario v1.2 | `tools/verificar_revision_form_a.py` | **Auxiliar vigente** | Contrasta manifiesto v1.2 frente a captura `forms.get` (80 preguntas, 5 TIPI, saltos A80). |
-| QA y auditorías de piloto/contrato | `tools/qa_forms_pilot.py`, `tools/check_pilot_entry.py`, `tools/audit_person_components.py`, `tools/audit_variable_pair_features.py`, `tools/verify_f1_20_temporal_rules.py`, `tools/verify_f1_18_identification.py` | **Auxiliares de verificación** | Auditorías puntuales de piloto, componentes, variables, calendario y modelo SEM. |
+| QA y auditorías de piloto/contrato | `tools/qa_forms_pilot.py`, `tools/check_pilot_entry.py`, `tools/audit_person_components.py`, `tools/verify_f1_20_temporal_rules.py` | **Auxiliares de verificación** | Auditorías puntuales de piloto, componentes, variables, calendario y modelo SEM. |
 | Prototipo histórico de custodia | `tools/custodia_piloto.py` | **Legado (piloto en memoria)** | Primer prototipo en memoria anterior a E1; usa `tests/fixtures/custodia_piloto_legacy.sql`. |
-| Expediente ético UMA | `tools/build_uma_ethics_annexes.py`, `tools/package_uma_ethics.py`, `tools/prepare_uma_ethics_pdfs.py` | **Auxiliar ético (local)** | Generación local de anexos PDF del expediente CEUMA (sus salidas quedan fuera de Git). |
-| Bibliografía y SEM en R | `scripts/*.py`, `scripts/sem_dyadic_hm.R`, `tools/check_sem_hm_prototype.R`, `tools/document_sem_hm_columns.py`, `tools/run_sem_synthetic.py`, `tools/extend_f1_10_sem_bibliography.py`, `tools/prepare_item_selection_context.py`, `tools/check_construct_nodes.cjs` | **Auxiliares metodológicos / experimentales** | Revisión bibliográfica, tablas de diseño y prototipos SEM/R. |
+| Expediente ético UMA anterior | [herramientas archivadas](../08_archivo_historico/expediente_uma_2026_11/herramientas/) | **Histórico** | Generación y empaquetado del expediente de noviembre; el preparador de PDF retirado es recuperable desde Git. No reutilizar como expediente vigente. |
+| Bibliografía y SEM en R | `scripts/sem_dyadic_hm.R`, `tools/run_sem_synthetic.py`, `tools/extend_f1_10_sem_bibliography.py` y scripts bibliográficos vigentes | **Auxiliares metodológicos / experimentales** | Prototipos SEM/R; los verificadores y generadores anteriores se han archivado en [herramientas SEM/PLS](../08_archivo_historico/exploracion_sem_pls/herramientas/) y [dataset legado](../08_archivo_historico/dataset_legado/herramientas/). |
+
+### 2.4. F4 sobre contrato H/M `v0.2-hm`
+
+| Archivo | Clasificación | Función |
+| --- | --- | --- |
+| `src/tfg/data/synthetic_hm.py` | F4, generador ficticio vigente | Generación de conjuntos coherentes con el contrato, reproducibles por semilla y componentes. |
+| `src/tfg/compatibility/f4_hm.py` | F4, motor experimental vigente | Comparación de Dummy, Ridge, RF, GB, XGBoost y PLS exploratorio, ablaciones, bootstrap y validación por componentes. |
+| `src/tfg/compatibility/cli_f4.py` | F4, CLI experimental vigente | Ejecuta y guarda artefactos de F4 sobre sintéticos y paquetes de prueba. |
+
+**Reserva de integración detectada en auditoría:** `cargar_paquete_hm` valida estructura y linaje pero no acredita todavía firma/vigencia E3 de paquetes custodia. Usar sintéticos para desarrollo y no reutilizar paquetes operativos invalidados. La corrección RSK-01 y la habilitación de producción siguen pendientes e independientes.
 
 ---
 
@@ -154,7 +166,7 @@ El código y las pruebas están actualizados al cierre de **P4** (**49 variables
 
 ## 4. Batería de pruebas automatizadas (`tests/`)
 
-Total verificado mediante `pytest --collect-only -q`: **314 casos recolectados** en **21 archivos** (más 15 subpruebas con `unittest.subTest`).
+Corte P4: **314 casos** en **21 archivos** (más 15 subpruebas con `unittest.subTest`). Estado de referencia F4 en `7c6e76c`: **323 casos y 15 subpruebas** verificados en Linux con datos ficticios. El parche RSK-01 no forma parte de esta revisión.
 
 | Bloque | Archivos de prueba | Casos (`def test_`) | Qué valida |
 | --- | --- | ---: | --- |
@@ -164,6 +176,7 @@ Total verificado mediante `pytest --collect-only -q`: **314 casos recolectados**
 | Seguridad, copias, retiradas y preflight P3 | `test_p3a_entornos_seguridad.py`, `test_p3b_copias_completas.py`, `test_p3c_retiradas_ciclo_vida.py`, `test_p3d_preflight.py` | 46 | Aislamiento `TEST`/`PREPROD`/`PROD`, `.tfgbkp`/`.tfgkey`/`.tfgprot`/testigo, bloqueo sin diario, 6 destinos, verificación Google y `preflight`. |
 | Contrato `v0.2-hm`, piloto y SEM | `test_contract_hm.py`, `test_pilot_entry.py`, `test_qa_forms_pilot.py`, `test_satisfaccion_global.py`, `test_sem.py` | 32 | Escalas TIPI/ECR-12/RAS-7, calendario civil, derivados T0, linaje anti-fugas, `M00`–`M10` y SEM ordinal. |
 | Aislamiento legado `v0.1` | `test_cli_isolation.py`, `test_pipeline.py` | 17 | Aislamiento de `--output` y pipeline sintético `v0.1`. |
+| F4 sintético H/M | `test_f4_hm.py` | 9 | Generación sintética, preprocesamiento por train, particiones, modelos, ablaciones y CLI. No acredita vigencia criptográfica de un paquete custodia. |
 
 *(Nota: la diferencia entre 218 funciones `def test_` y 314 casos recolectados corresponde a las parametrizaciones de `pytest.mark.parametrize`.)*
 
@@ -192,3 +205,12 @@ La revisión de [.gitignore](../../.gitignore) (endurecido en el commit `7f702ce
 | **Guías E1–E3 escritas como instalación por `.patch`** | `CUSTODIA_PERSISTENTE.md`, `RECEPCION_FORMS_TEST.md`, `FLUJO_HM_TEST.md` | Todo el código ya está integrado en Git; los `.patch` son historial de entrega. | Se conservan con aviso de vigencia en cabecera apuntando a R1.2 y R1.3. |
 | **Corte de `docs/README.md` y `ROADMAP.md` en 28/29-12** | `docs/README.md`, `ROADMAP.md` | Ya se cerró P4 (`30-12-2026`) y se consolidaron `DEC-074`–`077`. | Sincronizado en R1.6. |
 | **Pendientes y reservas repartidos en 4 documentos** | `P4_ACTA_ACEPTACION_TECNICA.md` §5, `P3_D_MANUAL_Y_PREPARACION.md`, `PEND_CONSOLIDACION_20261229.md`, `EIPD_AND_RISK_ASSESSMENT.md` | Mismos riesgos y `PEND-01`–`07` repetidos con distinto detalle. | Unificados en una sola tabla maestra en R1.5, enlazando `05_etica_y_privacidad/`. |
+
+## Actualización: decisiones de depuración selectiva
+
+- API reservada, prototipo v0.1, configuraciones legadas, manifiesto TEST v1.1 y esquemas JSON de piloto necesarios se conservan en su ubicación original.
+- Herramientas archivadas: `check_construct_nodes.cjs`, `prepare_item_selection_context.py`, `build_design_tables.py`, `document_sem_hm_columns.py`, `verify_f1_18_identification.py`, `check_sem_hm_prototype.R`, `build_uma_ethics_annexes.py`, `package_uma_ethics.py`. Los originales permanecen íntegros, con rutas históricas, fuera de herramientas activas.
+- Bibliografía octubre: `REMAINING_REVIEW_2026-10-22.md` y `GUIDED_REVIEW.md` en [archivo bibliográfico](../08_archivo_historico/bibliografia_2026_10/). El segundo se conserva por falta de prueba de equivalencia íntegra con las notas actuales.
+- Resumen sintético v0.1: [archivo de ITERATION_001](../08_archivo_historico/cortes_anteriores/synthetic_summary.md). Los resúmenes regenerados se ignoran, no se sobrescribe la evidencia archivada.
+- Retirados del árbol actual: `tools/audit_variable_pair_features.py`, `tools/prepare_uma_ethics_pdfs.py`, `R1_PLAN_DOCUMENTAL.md` y la carpeta archivada `ventana_30d_sustituida/`. La última versión de todos permanece en [el árbol Git previo](https://github.com/antonioywilly-del/tfg-compatibilidad-relacional/tree/7c6e76c9f61b6af123f40eeb72a7a85b9ed180d1). Las decisiones vigentes DEC-067 y las pruebas temporales se conservan.
+- Se preservan el acta P4, los archivos de custodia y sus pruebas, las autorizaciones pendientes y la producción bloqueada. Esta depuración solo afecta archivos versionados seleccionados, no OneDrive, `TFGMANUAL` ni el almacenamiento operativo.

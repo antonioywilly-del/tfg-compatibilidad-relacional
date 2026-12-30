@@ -1,6 +1,6 @@
 # Entrega 2 · Recepción incremental de Forms A en TEST
 
-> **Aviso de vigencia (30-12-2026 · R1):** guía **histórica de instalación de la Entrega 2** (el código ya está integrado en Git y ampliado con Google Forms API en P2 y P3). Para el flujo vigente consolidado, consulta [ARQUITECTURA_CUSTODIA_Y_FLUJO.md](ARQUITECTURA_CUSTODIA_Y_FLUJO.md).
+> **Aviso de vigencia (30-12-2026 · R1):** guía **histórica de instalación de la Entrega 2** (el código ya está integrado en Git y ampliado con Google Forms API en P2 y P3). Para el flujo vigente consolidado, consulta [ARQUITECTURA_CUSTODIA_Y_FLUJO.md](../../04_formulario_y_custodia/ARQUITECTURA_CUSTODIA_Y_FLUJO.md).
 
 **Punto de partida.** La verificación de la Entrega 1 en Windows quedó cerrada con 28 pruebas superadas. El aviso de caché se refería a permisos de pytest. La entrega se aplica encima de aquella instalación aunque sus archivos aún no estén en un commit. No hay que volver a aplicar el primer parche.
 

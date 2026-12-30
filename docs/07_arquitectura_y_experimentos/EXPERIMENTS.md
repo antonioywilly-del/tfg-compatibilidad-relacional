@@ -38,7 +38,7 @@
 2. **Custodia persistente SQLite, OAuth `TEST`, copias cifradas y flujo `Forms → X (49 cols) / y` (`E1`–`E3`, `P1`–`P4`, 28–30 dic):** validado en ensayo operativo `P4` ([P4_ACTA_ACEPTACION_TECNICA.md](../04_formulario_y_custodia/P4_ACTA_ACEPTACION_TECNICA.md), [MATRIZ_TRAZABILIDAD_Y_VALIDACION.md](../04_formulario_y_custodia/MATRIZ_TRAZABILIDAD_Y_VALIDACION.md); **314 pruebas** + 15 subpruebas; total repositorio **323 pruebas recolectadas**).
 3. **Sensibilidad T1 y AFC ordinal (`v043` + `target_candidates.py`, 20–28 dic):** comparación sintética de 20 variantes en 11 familias (`M00`–`M10`) con concordancia Spearman/Kendall $\tau_b$.
 4. **Prototipo SEM ordinal (`src/tfg/sem/ordinal.py`, 03-12):** ajuste marginal ML aproximado y puntuación EAP verificados contra Monte Carlo y separación T0/T1 ([SYNTHETIC_CHECK.json](../06_modelos_y_variable_objetivo/estudio_sem_q/SYNTHETIC_CHECK.json)).
-5. **Pipeline tabular sintético legado (`v0.1.1`, `configs/baseline.json`):** semilla `20260927`, `N=300`, 5 folds por componentes, 4 modelos × 9 variantes = 180 ajustes OOF. Aislado en [cli.py](../../src/tfg/cli.py) y auditable con `scripts/verify_run.py --output <dir>`. Resumen en `experiments/synthetic_summary.md`.
+5. **Pipeline tabular sintético legado (`v0.1.1`, `configs/baseline.json`):** semilla `20260927`, `N=300`, 5 folds por componentes, 4 modelos × 9 variantes = 180 ajustes OOF. Aislado en [cli.py](../../src/tfg/cli.py) y auditable con `scripts/verify_run.py --output <dir>`. Resumen en `docs/08_archivo_historico/cortes_anteriores/synthetic_summary.md`.
 
 ---
 

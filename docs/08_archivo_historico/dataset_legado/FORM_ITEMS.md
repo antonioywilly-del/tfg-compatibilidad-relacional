@@ -1,8 +1,8 @@
 # Matriz de preguntas individuales v0.1.1
 
-**18-12-2026 · DEC-067.** [S15 y S16](../../04_formulario_y_custodia/PILOT_S15_S16_20261217.md). Para T1 usar el [diccionario de siete respuestas individuales](../../04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json) de Moral (2008) adaptadas a toda la relación. La matriz inferior corresponde al prototipo anterior.
+**18-12-2026 · DEC-067.** [S15 y S16](../custodia_y_piloto_previos/PILOT_S15_S16_20261217.md). Para T1 usar el [diccionario de siete respuestas individuales](../../04_formulario_y_custodia/esquemas_piloto/PILOT_S16_20261218.json) de Moral (2008) adaptadas a toda la relación. La matriz inferior corresponde al prototipo anterior.
 
-**17-12-2026. DEC-065.** [Entrega 6](../../04_formulario_y_custodia/PILOT_S15_S16_20261217.md). La confirmación de S15 es un control de recorrido. Los siete campos de satisfacción pertenecen a T1 y se conservan separados por persona.
+**17-12-2026. DEC-065.** [Entrega 6](../custodia_y_piloto_previos/PILOT_S15_S16_20261217.md). La confirmación de S15 es un control de recorrido. Los siete campos de satisfacción pertenecen a T1 y se conservan separados por persona.
 
 **17-12-2026. DEC-064.** [Entrega 5](../entregas_piloto_anteriores/PILOT_S12_S14_20261217.md). Para las filas 26–50 del inventario, usar los enunciados de esta entrega y el [diccionario de opciones](../../04_formulario_y_custodia/esquemas_piloto/PILOT_S12_S14_20261217.json). Las filas de la matriz v0.1 se conservan como antecedente.
 

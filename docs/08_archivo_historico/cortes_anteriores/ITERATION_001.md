@@ -28,7 +28,7 @@ PROV-001 a PROV-009 registran recomendaciones y alternativas: target de satisfac
 - Pruebas y herramientas: tests/test_pipeline.py; scripts/build_design_tables.py; scripts/verify_run.py.
 - Documentación: docs/ROADMAP.md, DECISIONS.md, QUESTIONS_TUTOR.md, DATASET.md, FORM_DESIGN.md, ETHICS.md, ARCHITECTURE.md, EXPERIMENTS.md, INVENTORY.md, REFERENCES.md, DATA_DICTIONARY.md, FORM_ITEMS.md e ITERATION_001.md.
 - Estructura y guías: README de data, synthetic, experiments, notebooks, app, vision, recommender, hopfield y api; carpetas locales raw/interim/processed.
-- Resultados: experiments/synthetic_summary.md; JSONL sintético; EDA, gráficos, métricas, predicciones, linaje, splits y manifiesto bajo experiments/synthetic_baseline, excluidos de Git.
+- Resultados: docs/08_archivo_historico/cortes_anteriores/synthetic_summary.md; JSONL sintético; EDA, gráficos, métricas, predicciones, linaje, splits y manifiesto bajo experiments/synthetic_baseline, excluidos de Git.
 
 Los nueve documentos preexistentes se conservaron sin cambios. No se ha enviado, publicado ni compartido información externa.
 
@@ -51,7 +51,7 @@ Git check-ignore confirma exclusión de raw, processed, JSONL sintético, predic
 | Random Forest | 9.658 | 9.394 |
 | Gradient Boosting | 9.171 | 9.090 |
 
-**Son resultados de ingeniería, no evidencia científica sobre compatibilidad.** El generador impone una relación entre amabilidad, diferencia del valor familia y satisfacción; el rendimiento depende de esa construcción. No se selecciona un modelo ganador. RAW + PAIR no mejora todos los modelos en esta simulación. Las métricas completas y ablaciones están en experiments/synthetic_summary.md.
+**Son resultados de ingeniería, no evidencia científica sobre compatibilidad.** El generador impone una relación entre amabilidad, diferencia del valor familia y satisfacción; el rendimiento depende de esa construcción. No se selecciona un modelo ganador. RAW + PAIR no mejora todos los modelos en esta simulación. Las métricas completas y ablaciones están en docs/08_archivo_historico/cortes_anteriores/synthetic_summary.md.
 
 ## RIESGOS DETECTADOS
 

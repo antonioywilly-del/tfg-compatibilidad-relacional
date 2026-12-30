@@ -75,7 +75,7 @@ Se consolidan en el [registro de trabajo de Notion](https://app.notion.com/p/403
 
 ## Entrega completa de F1.01 — 24-10-2026
 
-[F1.01](https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736) pasa Siguiente → En progreso → Completado, con [matriz de 33 filas](../../03_diseno_metodologico_y_datos/CONSTRUCT_TIME_MATRIX.md), [informe Notion](https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665) y [anexo/CSV de las 225 variables](https://app.notion.com/p/403512f7b512818d992cd3856fa9bc53). Los tres criterios se comprueban: constructos/variables/quién/tiempos/uso/fuente; T0 reconstruido distinto de prospectivo y T1 fuera de inputs; objetivos y preguntas/propuestas trazados por bloque. No se cierran instrumentos, fórmula, ventanas o protocolo.
+[F1.01](https://app.notion.com/p/400512f7b51281368fa4dbbe887fc736) pasa Siguiente → En progreso → Completado, con [matriz de 33 filas](../dataset_legado/CONSTRUCT_TIME_MATRIX.md), [informe Notion](https://app.notion.com/p/403512f7b51281e4937bcb2dd3a15665) y [anexo/CSV de las 225 variables](https://app.notion.com/p/403512f7b512818d992cd3856fa9bc53). Los tres criterios se comprueban: constructos/variables/quién/tiempos/uso/fuente; T0 reconstruido distinto de prospectivo y T1 fuera de inputs; objetivos y preguntas/propuestas trazados por bloque. No se cierran instrumentos, fórmula, ventanas o protocolo.
 
 F1.06 y F1.09 pasan Bloqueado → Siguiente porque su única dependencia es F1.01. Sus criterios siguen sin completar; el resto de tareas conserva su estado. Distribución de las 23 vinculadas a F1: 8 Completado, 3 Siguiente, 5 Bloqueado, 4 Backlog, 3 Pendiente tutor; 15 abiertas. Metodología y Diseño del dataset pasan a Borrador por aportes parciales, sin revisión del tutor. [Ejecución](../../archive/snapshots/F1_EXECUTION_LOG.json) y [evidencia de cobertura](../../archive/snapshots/F1_01_EVIDENCE_2026-10-24.json).
 
@@ -87,7 +87,7 @@ F1.06 y F1.09 pasan Bloqueado → Siguiente porque su única dependencia es F1.0
 
 ## Ejecución de F1.06 — 02-11-2026
 
-F1.06 pasa Siguiente → En progreso → Completado como propuesta documental: [informe F1.06](../ventana_30d_sustituida/TEMPORAL_PROTOCOL_PROPOSAL.md), [Notion](https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e), y [ficha breve](../reuniones_anteriores/F1_06_TUTOR_BRIEF_2026-11-02.md), también en [Notion](https://app.notion.com/p/40c512f7b512817fadace39fcfbf9e4a). Sus tres criterios están verificados; Q09/Q15, PROV-005 e instrumentos continúan abiertos. Solo cambia F1.06. Las 23 tareas F1 quedan en 10 Completado y 13 abiertas: 1 Siguiente, 5 Bloqueado, 4 Backlog, 3 Pendiente tutor. F1.09 conserva Siguiente y F1.11 sigue Bloqueado porque esa dependencia no está completada. No se cierra F1/F2 ni se inventan fechas u horas reales.
+F1.06 pasa Siguiente → En progreso → Completado como propuesta documental: [informe F1.06](https://github.com/antonioywilly-del/tfg-compatibilidad-relacional/blob/7c6e76c9f61b6af123f40eeb72a7a85b9ed180d1/docs/08_archivo_historico/ventana_30d_sustituida/TEMPORAL_PROTOCOL_PROPOSAL.md), [Notion](https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e), y [ficha breve](../reuniones_anteriores/F1_06_TUTOR_BRIEF_2026-11-02.md), también en [Notion](https://app.notion.com/p/40c512f7b512817fadace39fcfbf9e4a). Sus tres criterios están verificados; Q09/Q15, PROV-005 e instrumentos continúan abiertos. Solo cambia F1.06. Las 23 tareas F1 quedan en 10 Completado y 13 abiertas: 1 Siguiente, 5 Bloqueado, 4 Backlog, 3 Pendiente tutor. F1.09 conserva Siguiente y F1.11 sigue Bloqueado porque esa dependencia no está completada. No se cierra F1/F2 ni se inventan fechas u horas reales.
 
 ## Avance documental autónomo — 23-11-2026
 
@@ -97,7 +97,7 @@ El investigador autoriza avanzar en lo realizable sin nuevas decisiones. Se prep
 | --- | --- | --- |
 | F1.07 | [Inclusión y captación](../../03_diseno_metodologico_y_datos/INCLUSION_AND_RECRUITMENT_PROPOSAL.md) | Acuerdos frente a propuestas, reglas verificables, incompletos/episodios y denominadores |
 | F1.08 | [Identidad y particiones](../../03_diseno_metodologico_y_datos/IDENTITY_AND_SPLIT_PROTOCOL.md), [auditor agregado](../../archive/tools/audit_person_components.py) | Códigos/custodia y contingencias; componentes y viabilidad sin fijar K real |
-| F1.09 | [Auditoría T0/PAIR](../../03_diseno_metodologico_y_datos/VARIABLE_PAIR_FEATURE_AUDIT.md), [CSV de 225 variables](../../03_diseno_metodologico_y_datos/VARIABLE_PAIR_FEATURE_AUDIT.csv), [evidencia](../../archive/snapshots/VARIABLE_PAIR_FEATURE_AUDIT_EVIDENCE_2026-11-23.json) | Inventario exhaustivo y 72 derivados; separación de 26 exclusiones, faltantes, simetría/ablaciones y 17 hallazgos |
+| F1.09 | [Auditoría T0/PAIR](../dataset_legado/VARIABLE_PAIR_FEATURE_AUDIT.md), [CSV de 225 variables](../../03_diseno_metodologico_y_datos/VARIABLE_PAIR_FEATURE_AUDIT.csv), [evidencia](../../archive/snapshots/VARIABLE_PAIR_FEATURE_AUDIT_EVIDENCE_2026-11-23.json) | Inventario exhaustivo y 72 derivados; separación de 26 exclusiones, faltantes, simetría/ablaciones y 17 hallazgos |
 | F1.11 | [Preguntas, hipótesis y experimentos](../../07_arquitectura_y_experimentos/RESEARCH_EXPERIMENT_MATRIX.md) | EXP-001–009, OBJ-01–06, datos/comparadores y carácter propuesto/condicional de las hipótesis |
 | F1.12 | [Evaluación y congelación](../../07_arquitectura_y_experimentos/EVALUATION_AND_FREEZE_PLAN.md), [checklist no ejecutable](../../07_arquitectura_y_experimentos/ANALYSIS_FREEZE_CHECKLIST.json) | Personas disjuntas, MAE/secundarias previstas, presupuesto, incertidumbre y versionado |
 | F1.13 | [Sesgos/generalización](../../07_arquitectura_y_experimentos/BIAS_AND_GENERALIZATION_PLAN.md), [evidencia](../../archive/snapshots/F1_13_EVIDENCE_2026-11-23.json) | Mecanismos/mitigaciones, tamaños e incertidumbre y límites de conveniencia/nocausalidad/traslado |
@@ -130,7 +130,7 @@ Se mantienen las tres tareas de cierre sin duplicar. Institución pasa aEn progr
 
 ## Preparación institucional — 24-11-2026
 
-La tarea existenteConfirmarrequisitoséticosyprotocoloUMA conservaEn progreso y sus tres criterios de cierre institucional sin marcar. Se añade evidencia de preparación(cuatro modelos,68campos,guía/anexos/consulta) y lista para revisión/firma/trámite. No se duplican tareas ni se confunde expediente preparado con autorización. DEC044/045resuelvenedad/territorio; F1mantiene26tareas,19completadas/7abiertas. [Preparación del expediente](../../05_etica_y_privacidad/expediente_uma/UMA_APPLICATION_PREPARATION_2026-11-24.md).
+La tarea existenteConfirmarrequisitoséticosyprotocoloUMA conservaEn progreso y sus tres criterios de cierre institucional sin marcar. Se añade evidencia de preparación(cuatro modelos,68campos,guía/anexos/consulta) y lista para revisión/firma/trámite. No se duplican tareas ni se confunde expediente preparado con autorización. DEC044/045resuelvenedad/territorio; F1mantiene26tareas,19completadas/7abiertas. [Preparación del expediente](../expediente_uma_2026_11/UMA_APPLICATION_PREPARATION_2026-11-24.md).
 
 ## F1.19 completada documentalmente — 25-11-2026
 
@@ -140,7 +140,7 @@ PASS documental:14 comprobaciones de integración y245 casos aritméticos fictic
 
 ## F1.18 completada documentalmente — 01-12-2026
 
-[Informe F1.18](../../06_modelos_y_variable_objetivo/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md) · [Notion](https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f?pvs=204) · [ficha breve](https://app.notion.com/p/429512f7b51281f6aeecde6d9adb84e0?pvs=204). F1.18 completa tres criterios documentales con comprobación estructural ficticia (siete rangos/once checks PASS). No hay SEM ordinal con personas, target ratificado o validación psicológica. Criterios: diagrama/estimandoA/B/Q sinT0; indicadores/identificación/escala/estimador/faltantes/dependencia; calibración/validación/contingencia.
+[Informe F1.18](../exploracion_sem_pls/F1_18_SEM_MEASUREMENT_AND_FEASIBILITY.md) · [Notion](https://app.notion.com/p/429512f7b51281c686dcd44abe96c22f?pvs=204) · [ficha breve](https://app.notion.com/p/429512f7b51281f6aeecde6d9adb84e0?pvs=204). F1.18 completa tres criterios documentales con comprobación estructural ficticia (siete rangos/once checks PASS). No hay SEM ordinal con personas, target ratificado o validación psicológica. Criterios: diagrama/estimandoA/B/Q sinT0; indicadores/identificación/escala/estimador/faltantes/dependencia; calibración/validación/contingencia.
 
 Consulta activa:36 tareas,25 vinculadas aF1,21 Completado y4 abiertas (2 Pendiente tutor,1 En progreso,1 Bloqueado). La antigua tarea de cierre de instrumentos ya figuraba eliminada en la consulta inicial; no se recrea ni se interpreta su eliminación como acuerdo científico. Sus pendientes siguen en el informe y cierre target/T1. F1/F2 En progreso,35/30 horas previstas dentro de296, sin horas reales nuevas. Solo se cierra F1.18 en esta entrega. [Índice y reconciliación](../../archive/snapshots/f1_18/F1_18_NOTION_INDEX_2026-12-01.json).
 

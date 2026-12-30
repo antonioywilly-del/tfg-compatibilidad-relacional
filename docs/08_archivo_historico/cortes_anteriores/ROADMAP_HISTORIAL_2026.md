@@ -1,6 +1,6 @@
 # Historial cronológico del Roadmap (octubre–diciembre 2026)
 
-Este documento conserva íntegros los cortes y notas operativas anteriores que aparecían apilados en `docs/01_gestion_y_alcance/ROADMAP.md` antes de su consolidación documental del 30-12-2026. Para el estado vigente y las prioridades actuales, consultar [ROADMAP.md](../../01_gestion_y_alcance/ROADMAP.md).
+Este documento resume los cortes y notas operativas anteriores. El [roadmap íntegro anterior](https://github.com/antonioywilly-del/tfg-compatibilidad-relacional/blob/2f492d07fb1a284a710e7041d49382ed17cd10ce/docs/01_gestion_y_alcance/ROADMAP.md) permanece disponible en la revisión de Git previa a la consolidación documental del 30-12-2026. Para el estado vigente y las prioridades actuales, consultar [ROADMAP.md](../../01_gestion_y_alcance/ROADMAP.md).
 
 ---
 

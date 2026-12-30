@@ -1,6 +1,6 @@
 # F1.18 — Identificación del modelo diádico de satisfacción
 
-**1 de diciembre de 2026. Revisión matemática y de fuentes; candidato sujeto a ratificación.** Marco: [alcance](../../01_gestion_y_alcance/PROJECT_SCOPE.md), [F1.19](../../03_diseno_metodologico_y_datos/F1_19_ITEM_SELECTION_PROTOCOL.md) y [revisión psicométrica](../../02_bibliografia_y_estado_del_arte/investigaciones_post_tutor/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md). Se estudian siete indicadores RAS por miembro, sin adoptar copia, anclajes o ventana aún no resueltos. No se estimó un SEM con participantes ni se cambió código científico.
+**1 de diciembre de 2026. Revisión matemática y de fuentes; candidato sujeto a ratificación.** Marco: [alcance](../../../01_gestion_y_alcance/PROJECT_SCOPE.md), [F1.19](../../../03_diseno_metodologico_y_datos/F1_19_ITEM_SELECTION_PROTOCOL.md) y [revisión psicométrica](../../../02_bibliografia_y_estado_del_arte/investigaciones_post_tutor/PSYCHOMETRICS_POST_TUTOR_2026-11-23.md). Se estudian siete indicadores RAS por miembro, sin adoptar copia, anclajes o ventana aún no resueltos. No se estimó un SEM con participantes ni se cambió código científico.
 
 ## 1. Hallazgo y modelo mínimo
 
@@ -102,6 +102,6 @@ Si la copia RAS no queda cerrada, faltan categorías, no hay suficientes compone
 
 ## 8. Qué está comprobado ahora
 
-El [verificador aislado](../../../tools/verify_f1_18_identification.py) y su [evidencia](IDENTIFICATION_ENGINEERING_CHECK_2026-12-01.json) comprueban **7rangos locales y11checks**: contraejemplo libre, reparametrización M0/M1, falta de identificación con covarianza específica libre, intercambio A/B, admisibilidad y score gaussiano fijo fuera del ajuste. Son covarianzas/vectores ficticios y derivación propia, sin entrenamiento, participantes o imports del código legacy.
+El [verificador aislado](../herramientas/verify_f1_18_identification.py) y su [evidencia](IDENTIFICATION_ENGINEERING_CHECK_2026-12-01.json) comprueban **7rangos locales y11checks**: contraejemplo libre, reparametrización M0/M1, falta de identificación con covarianza específica libre, intercambio A/B, admisibilidad y score gaussiano fijo fuera del ajuste. Son covarianzas/vectores ficticios y derivación propia, sin entrenamiento, participantes o imports del código legacy.
 
 El rango genérico local no es prueba de identificación global ni validación empírica. F2/F3 y la especificación final aún deben aportar copia, ítems/ventana, datos autorizados, viabilidad y calibración/validación ordinal. El [JSON de revisión](DYADIC_SEM_IDENTIFICATION_REVIEW_2026-12-01.json) distingue estas evidencias y dependencias; ninguna tarea de recogida o decisión del tutor se cierra con la comprobación matemática.

@@ -16,7 +16,7 @@
   - [src/tfg/data/synthetic_hm.py](src/tfg/data/synthetic_hm.py), [src/tfg/compatibility/f4_hm.py](src/tfg/compatibility/f4_hm.py) y [src/tfg/compatibility/cli_f4.py](src/tfg/compatibility/cli_f4.py): comparativa OOF sobre bloques 1–4 (excluyendo estrictamente la reserva bloque 0) con `dummy`, `ridge`, `random_forest`, `gradient_boosting`, **`xgboost`** y `pls` exploratorio (`DEC-055`/`DEC-073`), en paralelo sobre `M05_025` y `M01`, con bootstrap pareado por componentes conexas, ablaciones por 10 bloques T0 e importancia por permutación solo en validación.
   - Consumible tanto con el generador sintético `v0.2-hm` como directamente sobre cualquier paquete exportado por `flujo_test.py` (`--paquete`).
 - **Prototipos previos conservados aislados:**
-  - CLI tabular sintética legada `v0.1` (`python -m tfg.cli`, aislada dentro de `--output`, 300 relaciones artificiales en `experiments/synthetic_summary.md`).
+  - CLI tabular sintética legada `v0.1` (`python -m tfg.cli`, aislada dentro de `--output`, 300 relaciones artificiales en `docs/08_archivo_historico/cortes_anteriores/synthetic_summary.md`).
   - Backend SEM ordinal experimental (`src/tfg/sem/ordinal.py`, [SEM_MODEL.md](docs/06_modelos_y_variable_objetivo/SEM_MODEL.md)).
 - **Pendientes críticos:** ratificación formal del tutor (`PEND-01`–`07`), dictamen CEUMA/UMA/DPD y alineación del expediente ético con `DEC-072`/v1.2, corrección técnica `RSK-01`–`07` para producción, recogida real (`F3`), análisis de sesgos (`F5`), módulos `F6`–`F9` (o recorte pactado con tutor) y memoria (`F10`).
 

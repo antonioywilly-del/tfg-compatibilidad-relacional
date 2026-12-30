@@ -1,6 +1,6 @@
 # Estructura de la versión piloto de Google Forms
 
-**29-12-2026 · DEC-074–077:** [diseño consolidado v1.2](PEND_CONSOLIDACION_20261229.md): 80 preguntas, 27 pantallas; Salida 25, Consulta 26, Gracias por participar 27. Edición comunicada, pendiente de verificar API e interfaz. Las entregas fechadas inferiores son históricas.
+**29-12-2026 · DEC-074–077:** [diseño consolidado v1.2](../../04_formulario_y_custodia/PEND_CONSOLIDACION_20261229.md): 80 preguntas, 27 pantallas; Salida 25, Consulta 26, Gracias por participar 27. Edición comunicada, pendiente de verificar API e interfaz. Las entregas fechadas inferiores son históricas.
 
 **18-12-2026 · DEC-068.** S17 y S19 incorporadas sin S18. Se comprobaron en vista previa las tres opciones de S17 y el acceso desde S16 o por omisión en S15. 80 preguntas y 27 pantallas. Recepción pausada, cero respuestas.
 
@@ -8,19 +8,19 @@
 
 **Histórico del 17-12-2026. DEC-065, sustituida por DEC-067.** [Entrega 6](PILOT_S15_S16_20261217.md). En la pantalla 22 se identifica el periodo de 30 días. Las dudas van a consulta y se omite la valoración cuando falta recuerdo o se prefiere no responder.
 
-**17-12-2026. DEC-064.** [Entrega 5](../08_archivo_historico/entregas_piloto_anteriores/PILOT_S12_S14_20261217.md). Intereses en pantallas 18–19, hábitos en 20 y preferencias en 21. El máximo de distancia se registra por tramos y admite el código 5 sin límite. La rutina de pareja se concreta como horario natural. Cierre temporal en 22, consulta en 23 y salida en 24.
+**17-12-2026. DEC-064.** [Entrega 5](../entregas_piloto_anteriores/PILOT_S12_S14_20261217.md). Intereses en pantallas 18–19, hábitos en 20 y preferencias en 21. El máximo de distancia se registra por tramos y admite el código 5 sin límite. La rutina de pareja se concreta como horario natural. Cierre temporal en 22, consulta en 23 y salida en 24.
 
-**17-12-2026. DEC-063.** [S09–S11 en revisión](../08_archivo_historico/entregas_piloto_anteriores/PILOT_S09_S11_20261216.md). Proyecto, cercanía y valores en pantallas 15–17. Cierre temporal en 18, consulta y salida en 19 y 20. Recepción pausada hasta nueva indicación. Esperar revisión antes de S12.
+**17-12-2026. DEC-063.** [S09–S11 en revisión](../entregas_piloto_anteriores/PILOT_S09_S11_20261216.md). Proyecto, cercanía y valores en pantallas 15–17. Cierre temporal en 18, consulta y salida en 19 y 20. Recepción pausada hasta nueva indicación. Esperar revisión antes de S12.
 
-**16-12-2026. DEC-062.** [Entrega 3 en revisión](../08_archivo_historico/entregas_piloto_anteriores/PILOT_SCALES_20261216.md). Las dos rutas de S06 llevan a S07 y después a S08, pantallas 13 y 14. Cierre temporal en 15, consulta y salida en 16 y 17. Recepción pausada. Esperar revisión antes de S09.
+**16-12-2026. DEC-062.** [Entrega 3 en revisión](../entregas_piloto_anteriores/PILOT_SCALES_20261216.md). Las dos rutas de S06 llevan a S07 y después a S08, pantallas 13 y 14. Cierre temporal en 15, consulta y salida en 16 y 17. Recepción pausada. Esperar revisión antes de S09.
 
-**15-12-2026. DEC-061.** [Entrega 2 en revisión](../08_archivo_historico/entregas_piloto_anteriores/PILOT_CONTEXT_20261214.md). El tramo válido de S04 continúa a las instrucciones de S05 y al contexto de S06. Las pantallas 10–13 contienen instrucciones, contexto, sector condicional y cierre provisional. Consulta y salida quedan en 14–15. Recepción pausada. Esperar revisión antes de S07.
+**15-12-2026. DEC-061.** [Entrega 2 en revisión](../entregas_piloto_anteriores/PILOT_CONTEXT_20261214.md). El tramo válido de S04 continúa a las instrucciones de S05 y al contexto de S06. Las pantallas 10–13 contienen instrucciones, contexto, sector condicional y cierre provisional. Consulta y salida quedan en 14–15. Recepción pausada. Esperar revisión antes de S07.
 
-**14-12-2026. DEC-059.** [Opción B](../08_archivo_historico/entregas_piloto_anteriores/PILOT_ENTRY_20261214.md#participaciones-sucesivas-sin-correo). La persona guarda un código permanente para futuras participaciones. S03 mantiene únicamente la invitación individual de la relación. No se pide correo para reconocer a quien vuelve.
+**14-12-2026. DEC-059.** [Opción B](../entregas_piloto_anteriores/PILOT_ENTRY_20261214.md#participaciones-sucesivas-sin-correo). La persona guarda un código permanente para futuras participaciones. S03 mantiene únicamente la invitación individual de la relación. No se pide correo para reconocer a quien vuelve.
 
-**14-12-2026. [Entrega 1 en revisión manual](../08_archivo_historico/entregas_piloto_anteriores/PILOT_ENTRY_20261214.md).** DEC-058 actualiza el mapa histórico inferior. S00–S04 están en el original con recepción pausada. S03 pide un único código por persona y relación. En S04 cada miembro declara sus fechas y el equipo contrastará las dos respuestas después. El inventario vigente contiene 134 entradas. No avanzar a S05 hasta la revisión.
+**14-12-2026. [Entrega 1 en revisión manual](../entregas_piloto_anteriores/PILOT_ENTRY_20261214.md).** DEC-058 actualiza el mapa histórico inferior. S00–S04 están en el original con recepción pausada. S03 pide un único código por persona y relación. En S04 cada miembro declara sus fechas y el equipo contrastará las dos respuestas después. El inventario vigente contiene 134 entradas. No avanzar a S05 hasta la revisión.
 
-**Actualización de S00–S01 · 13-12-2026.** DEC-057 reúne la bienvenida y el [consentimiento por capas](../05_etica_y_privacidad/LAYERED_NOTICE_AND_FORMS_CONSENT.md) en el bloque de entrada del formulario existente «Piloto TFG · Compatibilidad relacional». La decisión afirmativa lleva a la casilla individual vinculada con `control_respuesta.consentimiento`. La negativa lleva a Salida. El borrador sigue privado y el siguiente bloque es S02.
+**Actualización de S00–S01 · 13-12-2026.** DEC-057 reúne la bienvenida y el [consentimiento por capas](../../05_etica_y_privacidad/LAYERED_NOTICE_AND_FORMS_CONSENT.md) en el bloque de entrada del formulario existente «Piloto TFG · Compatibilidad relacional». La decisión afirmativa lleva a la casilla individual vinculada con `control_respuesta.consentimiento`. La negativa lleva a Salida. El borrador sigue privado y el siguiente bloque es S02.
 
 **12 de diciembre de 2026 · Propuesta estructural · DEC-054.** Fuente principal: `MANUAL/Dataset/Variables_dtype.xlsx`, leído de nuevo en esta fecha. Se prepara el esquema completo para construir después por bloques. No se crea un Google Form, se redacta íntegramente el cuestionario o se abre recogida.
 
@@ -114,7 +114,7 @@ El Excel referencia una declaración individual de distancia que no figura actua
 | TIPI10 | `tipi_01`–`tipi_10` | Mantener copia TIPI-SPA v2 y orden; puntuar e invertir después, conservando originales |
 | ECR12 | `ecr12_01`–`ecr12_12` | Mantener selección/orden documentados; distinguir referente previo de apego hacia esta pareja ya formada |
 
-No se redactan aquí nuevas traducciones ni se agrupan los ítems por el factor que calcularán: el orden procede de la copia. Para móvil se propone una pregunta por ítem; una cuadrícula breve solo se elegiría si la prueba de uso demuestra legibilidad. Las omisiones no se codifican como un octavo valor dentro del rango 1–7. Etiquetas, formato de omisión y adaptación temporal se cerrarán con la [guía de escalas](../03_diseno_metodologico_y_datos/SCALES_AND_SCORING_GUIDE.md).
+No se redactan aquí nuevas traducciones ni se agrupan los ítems por el factor que calcularán: el orden procede de la copia. Para móvil se propone una pregunta por ítem; una cuadrícula breve solo se elegiría si la prueba de uso demuestra legibilidad. Las omisiones no se codifican como un octavo valor dentro del rango 1–7. Etiquetas, formato de omisión y adaptación temporal se cerrarán con la [guía de escalas](../../03_diseno_metodologico_y_datos/SCALES_AND_SCORING_GUIDE.md).
 
 ### S09 — Proyecto y deseos
 
@@ -178,7 +178,7 @@ Cada persona valora la relación en su conjunto desde el inicio hasta su respues
 | Metadatos de envío | `response_id`, `fecha_respuesta` | Generar o conservar desde el sistema |
 | Referencias reconciliadas | `inicio_precision`, `fin_precision`, distancia del par | Conservar informes originales y resolver con precisión/estado de revisión |
 
-Los cinco nuevos factores opcionales del [informe de nivel C](../06_modelos_y_variable_objetivo/LEVEL_C_HYPOTHESES_PLSSEM.md) no se incorporan a esta estructura como preguntas nuevas: no forman parte del inventario elegido ni están adoptados como escalas. Las fotografías tampoco pertenecen a este piloto tabular.
+Los cinco nuevos factores opcionales del [informe de nivel C](../exploracion_sem_pls/LEVEL_C_HYPOTHESES_PLSSEM.md) no se incorporan a esta estructura como preguntas nuevas: no forman parte del inventario elegido ni están adoptados como escalas. Las fotografías tampoco pertenecen a este piloto tabular.
 
 ## 7. Metadatos pendientes que el Excel no cubre por completo
 
@@ -238,8 +238,8 @@ Revisar el aviso y la retirada, la copia RAS de S16, el manejo de las salidas y 
 
 Se conserva el Excel intacto. Además de los controles ausentes, se identifican para revisión: `zona` categórica con unidad km; `deseo_hijos` categoría con dominio de conjunto; `inicio_precision`/`fin_precision` tipados como fecha-hora pese a su nombre y función reconciliada; descripción de hábitos desactualizada; `interes_mascotas` con procedencia copiada de videojuegos; Jaccard todavía definido para doce intereses aunque existen trece; derivados con fuentes mal nombradas o comparaciones entre dos preferencias en vez de preferencia/perfil. No se reparan ni se adoptan esos derivados por esta entrega.
 
-La extracción y correspondencia originales se guardaron en `docs/form_pilot_20261212/` *(conservadas en el historial Git `4753e25`)*; la versión operativa de cabeceras del piloto vigente reside en [PILOT_CSV_20261219.json](esquemas_piloto/PILOT_CSV_20261219.json). Se comprueba cobertura de todas las entradas actuales, distinguiendo preguntas, controles, claves y cálculos; las referencias de 153 filas/232 columnas son antecedentes, no la descripción literal del archivo actual.
+La extracción y correspondencia originales se guardaron en `docs/form_pilot_20261212/` *(conservadas en el historial Git `4753e25`)*; la versión operativa de cabeceras del piloto vigente reside en [PILOT_CSV_20261219.json](../../04_formulario_y_custodia/esquemas_piloto/PILOT_CSV_20261219.json). Se comprueba cobertura de todas las entradas actuales, distinguiendo preguntas, controles, claves y cálculos; las referencias de 153 filas/232 columnas son antecedentes, no la descripción literal del archivo actual.
 
-Recursos: [PROJECT_SCOPE](../01_gestion_y_alcance/PROJECT_SCOPE.md), [FORM_DESIGN](FORM_DESIGN.md), [F2](../01_gestion_y_alcance/F2_TASKS.md), [identidad H/M](../08_archivo_historico/dataset_legado/DATASET_HM_DESIGN.md), [guía de escalas](../03_diseno_metodologico_y_datos/SCALES_AND_SCORING_GUIDE.md), [F1.19](../03_diseno_metodologico_y_datos/F1_19_ITEM_SELECTION_PROTOCOL.md) y [F1.20](../03_diseno_metodologico_y_datos/F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md). La antigua meta de 100 relaciones para enero queda como antecedente histórico no vigente; no es el tamaño del piloto ni evidencia de que esta versión ya pueda difundirse.
+Recursos: [PROJECT_SCOPE](../../01_gestion_y_alcance/PROJECT_SCOPE.md), [FORM_DESIGN](FORM_DESIGN.md), [F2](../../01_gestion_y_alcance/F2_TASKS.md), [identidad H/M](../dataset_legado/DATASET_HM_DESIGN.md), [guía de escalas](../../03_diseno_metodologico_y_datos/SCALES_AND_SCORING_GUIDE.md), [F1.19](../../03_diseno_metodologico_y_datos/F1_19_ITEM_SELECTION_PROTOCOL.md) y [F1.20](../../03_diseno_metodologico_y_datos/F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md). La antigua meta de 100 relaciones para enero queda como antecedente histórico no vigente; no es el tamaño del piloto ni evidencia de que esta versión ya pueda difundirse.
 
 DEC-054 registra la petición de preparar **solo la estructura piloto** desde el inventario actual. El recorrido individual, sus formatos y rutas son propuestas para la construcción por etapas. Se conserva el anteproyecto, siete objetivos, cuatro entregables, diez fases y 296 horas; no se crea/publica Forms, envía invitaciones o recoge datos.

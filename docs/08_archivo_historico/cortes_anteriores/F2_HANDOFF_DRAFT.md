@@ -11,7 +11,7 @@
 | Bibliografía y constructos | F1.01–06/F1.10; estado del arte y comparaciones | Concretar instrumentos/copia, instrucciones y significado del resultado a partir de las notas del tutor |
 | Población/inclusión | [F1.07](../../03_diseno_metodologico_y_datos/INCLUSION_AND_RECRUITMENT_PROPOSAL.md) | Población/canales, regla adulta/duración/episodio y revisión de incompletos aprobadas |
 | Identidad y enlace | [F1.08](../../03_diseno_metodologico_y_datos/IDENTITY_AND_SPLIT_PROTOCOL.md), auditor de componentes | Circuito real de emisión/custodia/recuperación y privacidad verificada |
-| Preguntas y características del par | [F1.09](../../03_diseno_metodologico_y_datos/VARIABLE_PAIR_FEATURE_AUDIT.md) y CSV | Selección final y reconciliación de copias/semántica; el inventario no adopta todas las preguntas |
+| Preguntas y características del par | [F1.09](../dataset_legado/VARIABLE_PAIR_FEATURE_AUDIT.md) y CSV | Selección final y reconciliación de copias/semántica; el inventario no adopta todas las preguntas |
 | Objetivos/experimentos y evaluación | [F1.11](../../07_arquitectura_y_experimentos/RESEARCH_EXPERIMENT_MATRIX.md), [F1.12](../../07_arquitectura_y_experimentos/EVALUATION_AND_FREEZE_PLAN.md) | Completar parámetros de congelación antes de evaluación real |
 | Sesgos y cobertura | [F1.13](../../07_arquitectura_y_experimentos/BIAS_AND_GENERALIZATION_PLAN.md) | Operacionalizar captación, metadatos mínimos y análisis que los datos permitan |
 | Complementarios | [F1.14](../../07_arquitectura_y_experimentos/VISUAL_RANKING_HOPFIELD_QUESTIONS.md) | Protocolos/datos/arquitectura de sus fases; no bloquea elegir ahora cada capa de una CNN |

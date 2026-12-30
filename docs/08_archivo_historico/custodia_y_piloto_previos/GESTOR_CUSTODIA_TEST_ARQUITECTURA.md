@@ -1,6 +1,6 @@
 # Arquitectura técnica · Gestor operativo de custodia (Bloque P1 · TEST)
 
-> **Aviso de vigencia (30-12-2026 · R1):** este documento se conserva como **registro histórico del Bloque P1**. Para la arquitectura vigente y consolidada (`E1–E3` + `P1–P4`, Google Forms API, `PREPRODUCCION`, copias cifradas `.tfgbkp`, retiradas en 6 destinos y diagramas Mermaid), consulta [ARQUITECTURA_CUSTODIA_Y_FLUJO.md](ARQUITECTURA_CUSTODIA_Y_FLUJO.md).
+> **Aviso de vigencia (30-12-2026 · R1):** este documento se conserva como **registro histórico del Bloque P1**. Para la arquitectura vigente y consolidada (`E1–E3` + `P1–P4`, Google Forms API, `PREPRODUCCION`, copias cifradas `.tfgbkp`, retiradas en 6 destinos y diagramas Mermaid), consulta [ARQUITECTURA_CUSTODIA_Y_FLUJO.md](../../04_formulario_y_custodia/ARQUITECTURA_CUSTODIA_Y_FLUJO.md).
 
 **Corte vigente:** 28-12-2026 (`DEC-071`, `DEC-072`, `DEC-073`, Entregas E1–E3 y Bloque P1 / P1.1 / P1.2).  
 **Entorno:** exclusivamente `TEST` con datos ficticios (`0` participantes reales, sin conexión a Google Forms API).

@@ -26,7 +26,7 @@ La salida pide cerrar la pestaña sin pulsar Enviar. Un botón de envío de Form
 
 ## Participaciones sucesivas sin correo
 
-[Esquema de custodia y generación de códigos](../../04_formulario_y_custodia/CUSTODIA_CODIGOS.md). DEC-060 concreta una propuesta para probar la opción B con datos ficticios. Solo la invitación de tres grupos corresponde a S03.
+[Esquema de custodia y generación de códigos](../custodia_y_piloto_previos/CUSTODIA_CODIGOS.md). DEC-060 concreta una propuesta para probar la opción B con datos ficticios. Solo la invitación de tres grupos corresponde a S03.
 
 DEC-059 recoge la opción B elegida el 14 de diciembre. El registro de participación no pide un correo electrónico. La persona conserva su código personal durante el estudio y lo presenta únicamente al servicio de custodia por el canal privado que se acuerde. No lo facilita a su pareja ni lo introduce en Google Forms.
 

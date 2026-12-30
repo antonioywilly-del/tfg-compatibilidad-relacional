@@ -89,4 +89,4 @@ Comprobación final del 22-10-2026: 34 referencias de la cola inicial con repaso
 
 ## Precisión documental del CSI — 26-10-2026
 
-La nota 2 de p. 573 del original no permite afirmar un único miembro por díada: no se comprobó directamente esa posible participación bilateral. Se rectifica la formulación anterior; la conclusión sobre falta de validación del Q del TFG se mantiene. [Fuente y registro de la corrección](CORRIGENDUM_CSI_2026-10-26.md). La entrega original conserva su fecha; los registros de evidencia anteriores son históricos y no se reescriben.
+La nota 2 de p. 573 del original no permite afirmar un único miembro por díada: no se comprobó directamente esa posible participación bilateral. Se rectifica la formulación anterior; la conclusión sobre falta de validación del Q del TFG se mantiene. [Fuente y registro de la corrección](../../02_bibliografia_y_estado_del_arte/CORRIGENDUM_CSI_2026-10-26.md). La entrega original conserva su fecha; los registros de evidencia anteriores son históricos y no se reescriben.

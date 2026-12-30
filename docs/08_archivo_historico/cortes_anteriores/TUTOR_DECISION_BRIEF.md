@@ -1,6 +1,6 @@
 # Decisiones metodológicas para el tutor
 
-**18-12-2026 · DEC-067.** [S15 y S16](../../04_formulario_y_custodia/PILOT_S15_S16_20261217.md). Cada persona valora la relación en su conjunto desde el inicio hasta su respuesta si sigue vigente o hasta la ruptura si terminó. Se retiran la ventana fija y la tarjeta común. Se conserva T0 anterior al inicio. Las propuestas temporales anteriores quedan como historial. [Reglas de elegibilidad](../../03_diseno_metodologico_y_datos/F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md).
+**18-12-2026 · DEC-067.** [S15 y S16](../custodia_y_piloto_previos/PILOT_S15_S16_20261217.md). Cada persona valora la relación en su conjunto desde el inicio hasta su respuesta si sigue vigente o hasta la ruptura si terminó. Se retiran la ventana fija y la tarjeta común. Se conserva T0 anterior al inicio. Las propuestas temporales anteriores quedan como historial. [Reglas de elegibilidad](../../03_diseno_metodologico_y_datos/F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md).
 
 ## Preparación actualizada — 26-10-2026
 
@@ -178,4 +178,4 @@ Tras la reunión, registrar fecha, fuente y alcance de cada respuesta; actualiza
 
 ## Ampliación temporal posterior — F1.06, 02-11-2026
 
-Para DT02 y R05/R06 usar la [ficha breve](../reuniones_anteriores/F1_06_TUTOR_BRIEF_2026-11-02.md), también en [Notion](https://app.notion.com/p/40c512f7b512817fadace39fcfbf9e4a). La tarea F1.06 completa su propuesta: [informe F1.06](../ventana_30d_sustituida/TEMPORAL_PROTOCOL_PROPOSAL.md), [Notion](https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e). No aprueba ventanas ni instrumentos. Discutir T0 anterior al inicio/recordado, referencia T1 por estado o etapa común, alcance de agrupación, anclajes A/B, precisión y casos dudosos del piloto. Treinta días pre-final solo candidato. Q09/Q15 y PROV-005 abiertas. El documento y PDF del 21-10 y las láminas del 26-10 conservan su fecha/condición histórica.
+Para DT02 y R05/R06 usar la [ficha breve](../reuniones_anteriores/F1_06_TUTOR_BRIEF_2026-11-02.md), también en [Notion](https://app.notion.com/p/40c512f7b512817fadace39fcfbf9e4a). La tarea F1.06 completa su propuesta: [informe F1.06](https://github.com/antonioywilly-del/tfg-compatibilidad-relacional/blob/7c6e76c9f61b6af123f40eeb72a7a85b9ed180d1/docs/08_archivo_historico/ventana_30d_sustituida/TEMPORAL_PROTOCOL_PROPOSAL.md), [Notion](https://app.notion.com/p/40c512f7b512814085f2fde17bf2219e). No aprueba ventanas ni instrumentos. Discutir T0 anterior al inicio/recordado, referencia T1 por estado o etapa común, alcance de agrupación, anclajes A/B, precisión y casos dudosos del piloto. Treinta días pre-final solo candidato. Q09/Q15 y PROV-005 abiertas. El documento y PDF del 21-10 y las láminas del 26-10 conservan su fecha/condición histórica.

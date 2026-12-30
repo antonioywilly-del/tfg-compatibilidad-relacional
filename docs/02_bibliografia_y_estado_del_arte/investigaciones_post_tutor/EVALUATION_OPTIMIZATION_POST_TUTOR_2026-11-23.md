@@ -41,7 +41,7 @@ Una estratificación de captación no obliga a que todos los folds reproduzcan e
 
 La duración mínima y el máximo desde ruptura delimitan una población más concreta: relaciones que alcanzaron tres meses y, si terminaron, cuyo final se sitúa dentro del límite indicado. Se excluyen relaciones breves y finales más antiguos; **no se puede generalizar sus resultados a esos grupos por equilibrar edades o estados**. La elegibilidad de relaciones vigentes y finalizadas tendrá distinto vínculo con el tiempo: una vigente puede haber comenzado hace muchos años aunque no exista ruptura que supere doce meses.
 
-No confundir duración del episodio, antigüedad desde el inicio, tiempo desde la ruptura y distancia entre la ventana T1 y la respuesta. Se necesitarán reglas verificables de referencia, precisión y discrepancias A/B; el máximo de doce meses no fija una ventana T1 ni autoriza convertir meses automáticamente en un número de días no comunicado. El [protocolo F1.06](../../08_archivo_historico/ventana_30d_sustituida/TEMPORAL_PROTOCOL_PROPOSAL.md) ya separa estos conceptos.
+No confundir duración del episodio, antigüedad desde el inicio, tiempo desde la ruptura y distancia entre la ventana T1 y la respuesta. Se necesitarán reglas verificables de referencia, precisión y discrepancias A/B; el máximo de doce meses no fija una ventana T1 ni autoriza convertir meses automáticamente en un número de días no comunicado. El [protocolo F1.06](https://github.com/antonioywilly-del/tfg-compatibilidad-relacional/blob/7c6e76c9f61b6af123f40eeb72a7a85b9ed180d1/docs/08_archivo_historico/ventana_30d_sustituida/TEMPORAL_PROTOCOL_PROPOSAL.md) ya separa estos conceptos.
 
 Los antecedentes no respaldan un corte óptimo universal:
 
