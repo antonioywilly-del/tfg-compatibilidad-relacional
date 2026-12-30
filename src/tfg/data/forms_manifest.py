@@ -1126,10 +1126,15 @@ def main(argv: list[str] | None = None) -> int:
                 evidencia_revision=args.evidencia,
                 registry_path=args.registry,
             )
-            modo = "w" if args.sobrescribir else "x"
-            args.output.parent.mkdir(parents=True, exist_ok=True)
-            with args.output.open(modo, encoding="utf-8") as fh:
-                fh.write(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n")
+            from tfg.custodia.config import escribir_archivo_privado
+            from tfg.custodia.store import ErrorCustodia
+            try:
+                escribir_archivo_privado(args.output.absolute(),
+                                         json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n",
+                                         sobrescribir=args.sobrescribir)
+            except (ErrorCustodia, OSError):
+                print("No se pudo guardar el manifiesto. Revisar destino externo y ACL.", file=sys.stderr)
+                return 2
             resumen = {
                 "estado": "CONGELADO",
                 "output": str(args.output),

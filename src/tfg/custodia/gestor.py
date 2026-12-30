@@ -8,6 +8,8 @@ Prohíbe explícitamente entorno REAL/PRODUCCION, claves incrustadas y conexión
 """
 from __future__ import annotations
 
+from . import ntfs
+
 import argparse
 from datetime import datetime
 import getpass
@@ -2698,6 +2700,8 @@ def _construir_parser() -> argparse.ArgumentParser:
 
 def _ejecutar_cli(args: argparse.Namespace) -> int:
     cmd = args.comando
+    if cmd != "plantilla":
+        ntfs.operador()
     if cmd in (None, "menu"):
         conf = None
         ruta_cfg = getattr(args, "config", None)

@@ -5,6 +5,8 @@ No se reflejan errores internos, rutas, nombres de artefactos ni valores del ope
 """
 from __future__ import annotations
 
+from . import ntfs
+
 from contextlib import nullcontext
 import csv
 import json
@@ -338,6 +340,12 @@ def diagnosticar(c, *, otras=(), politica=None, proteccion=None, testigo=None, r
     """Lectura local por defecto. El estado de ensayo nunca habilita producción."""
     if c.entorno not in cfg.ENTORNOS_OPERATIVOS:
         return bloqueado()
+    try:
+        ntfs.comprobar_perfil(c)
+    except ntfs.BloqueoNTFS:
+        r = bloqueado()
+        r["evidencia"]["permisos_ntfs"] = _fila(B, "RSK-01. Revisar cuenta, propietario y ACL de derivados.")
+        return r
     r = _base(c.entorno)
     if requisitos is not None:
         r["institucional"]["declaraciones"] = _evaluar(

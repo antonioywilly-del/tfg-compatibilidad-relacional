@@ -1,6 +1,8 @@
 """Configuración externa y validaciones estrictas de entornos (TEST, PREPRODUCCION y PRODUCCION bloqueada)."""
 from __future__ import annotations
 
+from . import ntfs
+
 from dataclasses import dataclass
 import hashlib
 import json
@@ -203,11 +205,15 @@ def crear_directorio_privado(carpeta: str | Path) -> Path:
             break
         actual = padre
     for d in reversed(pendientes):
-        d.mkdir(mode=0o700, exist_ok=True)
+        if os.name == "nt":
+            ntfs.crear_carpeta(d)
+        else:
+            d.mkdir(mode=0o700, exist_ok=True)
         if os.name == "posix":
             os.chmod(d, 0o700)
     if os.name == "posix":
         os.chmod(p, 0o700)
+    ntfs.exigir(p)
     return p
 
 
@@ -229,6 +235,7 @@ def escribir_archivo_privado(
         try:
             if os.name == "posix":
                 os.fchmod(fd, 0o600)
+            ntfs.exigir(destino)
             total = 0
             while total < len(datos):
                 total += os.write(fd, datos[total:])
@@ -236,11 +243,14 @@ def escribir_archivo_privado(
             os.close(fd)
         return destino
 
+    if destino.exists():
+        ntfs.exigir(destino)
     tmp = destino.with_name(f".{destino.name}.{secrets.token_hex(6)}.tmp")
     fd = os.open(tmp, os.O_CREAT | os.O_EXCL | os.O_WRONLY | bin_flag, 0o600)
     try:
         if os.name == "posix":
             os.fchmod(fd, 0o600)
+        ntfs.exigir(tmp)
         total = 0
         while total < len(datos):
             total += os.write(fd, datos[total:])
@@ -251,6 +261,7 @@ def escribir_archivo_privado(
     os.close(fd)
     try:
         os.replace(tmp, destino)
+        ntfs.exigir(destino)
         if os.name == "posix":
             os.chmod(destino, 0o600)
     except BaseException:
@@ -1194,6 +1205,7 @@ def generar_clave_archivo(ruta: str | Path) -> Path:
     try:
         if os.name == "posix":
             os.fchmod(fd, 0o600)
+        ntfs.exigir(destino)
         datos = secrets.token_bytes(32)
         escritos = os.write(fd, datos)
         _exigir(escritos == 32, "No se pudo escribir la clave completa de 32 bytes")
@@ -1225,12 +1237,14 @@ def validar_destino_configuracion(
         )
     if destino.parent.exists():
         _exigir(destino.parent.is_dir(), "El directorio padre de la configuración no es una carpeta válida")
+        ntfs.exigir(destino.parent)
     else:
         _primer_ancestro_existente(destino.parent)
     if destino.exists():
         if not sobrescribir:
             raise ErrorCustodia("El archivo de configuración ya existe; indique sobrescritura explícita")
         try:
+            ntfs.exigir(destino)
             previo = json.loads(destino.read_text(encoding="utf-8-sig"))
         except (OSError, UnicodeDecodeError, json.JSONDecodeError):
             raise ErrorCustodia(

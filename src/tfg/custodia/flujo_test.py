@@ -1,6 +1,8 @@
 """Entrada única de TEST. Páginas externas de Forms A → custodia → X, y y particiones."""
 from __future__ import annotations
 
+from . import ntfs
+
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -9,7 +11,10 @@ import hashlib
 import hmac
 import json
 from pathlib import Path
-import tempfile
+import os
+import secrets
+import shutil
+from contextlib import contextmanager
 import time
 
 from tfg.data.contract_hm import compute_hm_components
@@ -158,6 +163,7 @@ def _seleccionar(s, db, manifest, presentes):
 
 def _csv(ruta, columnas, filas):
     with ruta.open("x", encoding="utf-8", newline="") as f:
+        ntfs.exigir(ruta)
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(columnas)
         for fila in filas:
@@ -168,6 +174,7 @@ def _csv(ruta, columnas, filas):
 
 def _guardar_json(ruta, datos):
     with ruta.open("x", encoding="utf-8") as f:
+        ntfs.exigir(ruta)
         f.write(_json(datos) + "\n")
     ruta.chmod(0o600)
 
@@ -175,6 +182,7 @@ def _guardar_json(ruta, datos):
 def _firmar(s, raiz):
     # La firma depende también de la generación y de los eventos del diario de E1.
     estado = s._estado("main.instancia")
+    ntfs.exigir(raiz, arbol=True)
     archivos = {}
     for p in sorted(raiz.rglob("*")):
         _exigir(not p.is_symlink() and not p.is_junction())
@@ -224,11 +232,29 @@ def vigente_test(s: Custodia, directorio: Path, *, entorno_esperado: str | None 
         return False
 
 
+def _crear_subdirectorio(p):
+    if os.name == "nt":
+        ntfs.crear_carpeta(p)
+    else:
+        p.mkdir(mode=0o700)
+
+
+@contextmanager
+def _temporal_e3(padre):
+    p = padre / (".E3-" + secrets.token_hex(12))
+    _crear_subdirectorio(p)
+    try:
+        yield p
+    finally:
+        if p.exists():
+            shutil.rmtree(p)
+
+
 def _publicar(s, raiz, seleccion, resumen, *, entorno: str = "TEST"):
     casos, auditoria, historial, limite = seleccion
     matriz, control = raiz / "matriz", raiz / "control"
     for carpeta in (matriz, control):
-        carpeta.mkdir(mode=0o700)
+        _crear_subdirectorio(carpeta)
     x = [dato[0] for dato, _, _ in casos]
     pares = [par for _, par, _ in casos]
     grupos = [grupo for _, _, grupo in casos]
@@ -246,10 +272,10 @@ def _publicar(s, raiz, seleccion, resumen, *, entorno: str = "TEST"):
     _guardar_json(control / "linaje.json", mx.linaje())
 
     if pliegues:
-        (raiz / "desarrollo").mkdir(mode=0o700)
+        _crear_subdirectorio(raiz / "desarrollo")
     for k, (train, valid, ajuste) in (pliegues or {}).items():
         carpeta = raiz / "desarrollo" / f"pliegue_{k}"
-        carpeta.mkdir(mode=0o700)
+        _crear_subdirectorio(carpeta)
         for nombre, indices in (("ajuste", train), ("validacion", valid)):
             _csv(carpeta / f"X_{nombre}.csv", mx.X_COLUMNAS,
                  (mx.transformar(x[i], ajuste) for i in indices))
@@ -264,7 +290,10 @@ def _publicar(s, raiz, seleccion, resumen, *, entorno: str = "TEST"):
         "elegibilidad": dict(Counter(fila[1] for fila in auditoria)),
         "perfil": "GIT", "entorno": entorno, "objetivo": "M05_025", "referencia": "M01",
         "q_sem": None, "ratified": False, "entrenamiento_modelos": False})
-    (control / "sello").write_bytes(_firmar(s, raiz))
+    firma = _firmar(s, raiz)
+    with (control / "sello").open("xb") as salida:
+        ntfs.exigir(control / "sello")
+        salida.write(firma)
     (control / "sello").chmod(0o600)
     return resultado
 
@@ -295,8 +324,7 @@ def ejecutar_test(
             entorno_esperado=entorno_esperado,
         )
         # La recepción ya es durable. Ante fallo de exportación se puede repetir el lote.
-        with tempfile.TemporaryDirectory(dir=destino.parent, prefix=".E3-") as temp:
-            raiz = Path(temp)
+        with _temporal_e3(destino.parent) as raiz:
             with _almacen(s, informes) as db:
                 presentes = {_mac(s._key, "nativa", manifest["form_id"], rid) for rid in ids}
                 datos = _seleccionar(s, db, manifest, presentes)
@@ -305,7 +333,10 @@ def ejecutar_test(
                 _exigir(_comprobar_paquete(s, raiz, entorno_esperado=entorno_man))
                 _exigir(not destino.exists())
                 raiz.rename(destino)
+                ntfs.exigir(destino, arbol=True)
         return resultado
+    except ntfs.BloqueoNTFS:
+        raise
     except Exception:
         pass
     raise ErrorCustodia("Flujo TEST interrumpido. Revisar entrada, almacenes y destino nuevo")

@@ -1,6 +1,8 @@
 """Recepción TEST de Forms A, con deduplicación nativa y confirmación atómica."""
 from __future__ import annotations
 
+from . import ntfs
+
 from collections import Counter, defaultdict
 from contextlib import contextmanager, ExitStack
 from dataclasses import dataclass
@@ -336,6 +338,8 @@ def recibir_test(
         with _almacen(s, archivo) as db:
             _verificar_vinculo_entorno_db(s, db, str(manifiesto.get("entorno") or ""))
             return _procesar(s, db, manifiesto, registros)
+    except ntfs.BloqueoNTFS:
+        raise
     except Exception:
         # No exponer la excepción de la fuente, ni respuestas, rutas, tokens o identificadores.
         pass

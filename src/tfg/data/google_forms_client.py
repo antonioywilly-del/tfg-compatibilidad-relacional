@@ -144,6 +144,9 @@ def cargar_credenciales_cliente(ruta_credenciales: str | Path) -> CredencialesCl
     if not ruta.is_file():
         raise ErrorAutenticacionGoogle("No existe el archivo de credenciales OAuth de escritorio indicado.")
     try:
+        from tfg.custodia import ntfs
+        ntfs.exigir(ruta.parent, escritura=False)
+        ntfs.exigir(ruta, escritura=False)
         datos = json.loads(ruta.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         raise ErrorAutenticacionGoogle("El archivo de credenciales OAuth no contiene JSON válido.") from None
@@ -213,6 +216,9 @@ def _cargar_token_crudo(ruta_token: str | Path, *, entorno_esperado: str | None 
             requiere_reautorizacion=True,
         )
     try:
+        from tfg.custodia import ntfs
+        ntfs.exigir(ruta.parent, escritura=False)
+        ntfs.exigir(ruta, escritura=False)
         datos = json.loads(ruta.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         raise ErrorAutenticacionGoogle(

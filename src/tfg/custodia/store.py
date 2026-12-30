@@ -93,6 +93,15 @@ def _ruta(valor, *, existente):
         for f in (p.parent, p) if existente else (p.parent,):
             _exigir(f.stat().st_uid == os.geteuid() and f.stat().st_mode & 0o077 == 0,
                     "Se requiere un directorio privado y archivos de acceso exclusivo")
+    from . import ntfs
+    ntfs.exigir(p.parent)
+    if existente:
+        ntfs.exigir(p)
+        if os.name == "nt":
+            for sufijo in ("-journal", "-wal", "-shm"):
+                lateral = Path(str(p) + sufijo)
+                if os.path.lexists(lateral):
+                    ntfs.exigir(lateral)
     return p
 
 
@@ -100,6 +109,8 @@ def _reservar(p, limpieza):
     # No truncar si ya existe un destino, incluso ante dos altas concurrentes.
     os.close(os.open(p, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600))
     limpieza.callback(p.unlink, missing_ok=True)
+    from . import ntfs
+    ntfs.exigir(p)
 
 
 def _clave(fichero, rutas):
@@ -535,6 +546,11 @@ class Custodia:
             _exigir(db.in_transaction and not eventos)
             yield db
             return
+        if os.name == "nt":
+            from . import ntfs
+            for archivo in self._archivos:
+                ntfs.exigir(archivo.parent)
+                ntfs.exigir(archivo)
         db.execute("BEGIN IMMEDIATE" if escritura or eventos else "BEGIN")
         try:
             _exigir(self._identidad == tuple((p.stat().st_dev, p.stat().st_ino)
@@ -656,7 +672,11 @@ class Custodia:
                     "Destino de informes inválido o solapado",
                 )
                 _reservar(dst_inf, limpiar)
-                db.execute("ATTACH DATABASE ? AS recepcion", (_uri(inf_origen),))
+                try:
+                    db.execute("ATTACH DATABASE ? AS recepcion", (_uri(inf_origen),))
+                except sqlite3.OperationalError:
+                    raise ErrorCustodia("E2_ATTACH. Revisar acceso a informes y bloqueo SQLite. "
+                                        "Conservar clave y sobre antes de reintentar.") from None
                 recepcion_adjunta = True
 
             try:

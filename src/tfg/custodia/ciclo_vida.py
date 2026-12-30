@@ -16,6 +16,8 @@ Extiende directamente el sistema existente de custodia (`retiradas`, `propagacio
 """
 from __future__ import annotations
 
+from . import ntfs
+
 import csv
 from datetime import datetime, timezone
 import hashlib
@@ -1270,6 +1272,7 @@ def detectar_exportaciones_afectadas_por_episodios(
             continue
 
         vigente = flujo_test.vigente_test(sesion, hijo, entorno_esperado=config.entorno)
+        ntfs.exigir(hijo, arbol=True)
         sello_hex = sello_p.read_bytes().hex()
         episodios_en_matriz: list[str] = []
         episodios_en_auditoria: list[str] = []
@@ -1334,6 +1337,7 @@ def regenerar_exportacion_sin_retirados(
     ep_ids = ret["episodios_bloqueados"]
 
     # Detectar form_id desde el lote para auditar linaje exacto
+    ntfs.exigir(lote_path, escritura=False)
     lote_json = json.loads(Path(lote_path).read_text(encoding="utf-8-sig"))
     fid_lote = str(lote_json.get("manifiesto", {}).get("form_id") or config.google_form_id or "").strip()
 

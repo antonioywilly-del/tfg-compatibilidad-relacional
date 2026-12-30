@@ -402,15 +402,16 @@ def sonda_acl_sistema(ruta: Path, *, requiere_escritura: bool = True) -> dict[st
     advapi32.ConvertSidToStringSidW.restype = wintypes.BOOL
     kernel32.LocalFree.argtypes = [ctypes.c_void_p]
 
+    group_ptr = ctypes.c_void_p()
     owner_ptr = ctypes.c_void_p()
     dacl_ptr = ctypes.c_void_p()
     sd_ptr = ctypes.c_void_p()
     err = advapi32.GetNamedSecurityInfoW(
         str(ruta),
         _SE_FILE_OBJECT,
-        _OWNER_SECURITY_INFORMATION | _DACL_SECURITY_INFORMATION,
+        _OWNER_SECURITY_INFORMATION | 2 | _DACL_SECURITY_INFORMATION,  # AccessCheck exige grupo
         ctypes.byref(owner_ptr),
-        None,
+        ctypes.byref(group_ptr),
         ctypes.byref(dacl_ptr),
         None,
         ctypes.byref(sd_ptr),
@@ -486,43 +487,40 @@ def sonda_acl_sistema(ruta: Path, *, requiere_escritura: bool = True) -> dict[st
             }
 
         allow_masks: dict[str, int] = {}
-        deny_masks: dict[str, int] = {}
-        inherit_only_sids: set[str] = set()
+        fiable = herencia_bloqueada is not None and bool(group_ptr.value)
+        propaga = False
+        directa = 0
         es_directorio = ruta.is_dir()
 
         for idx in range(acl_info.AceCount):
             ace_ptr = ctypes.c_void_p()
             if not advapi32.GetAce(dacl_ptr, idx, ctypes.byref(ace_ptr)) or not ace_ptr.value:
-                continue
+                fiable = False
+                break
             ace = ctypes.cast(ace_ptr, ctypes.POINTER(_ACCESS_ACE)).contents
-            ace_type = ace.Header.AceType
-            ace_flags = ace.Header.AceFlags
-            if ace_type not in (_ACCESS_ALLOWED_ACE_TYPE, _ACCESS_DENIED_ACE_TYPE):
-                continue
-            sid_offset = ctypes.sizeof(_ACE_HEADER) + ctypes.sizeof(wintypes.DWORD)
-            sid_ptr = ctypes.c_void_p(ace_ptr.value + sid_offset)
+            flags = ace.Header.AceFlags
+            # Perfil cerrado. Ni ACE desconocida ni DENY se reducen a una resta de máscaras.
+            if ace.Header.AceType != _ACCESS_ALLOWED_ACE_TYPE or flags & ~0x1F:
+                fiable = False
+                break
+            sid_ptr = ctypes.c_void_p(ace_ptr.value + _ACCESS_ACE.SidStart.offset)
             sid_str = _sid_ptr_a_str(advapi32, kernel32, sid_ptr)
             if not sid_str:
-                continue
-            if ace_flags & _INHERIT_ONLY_ACE:
-                inherit_only_sids.add(sid_str)
-                # En directorios, una ACE inherit-only otorga permisos a archivos hijos futuros;
-                # en archivos sueltos no aplica directamente.
-                if not es_directorio:
-                    continue
-            if ace_type == _ACCESS_ALLOWED_ACE_TYPE:
-                allow_masks[sid_str] = allow_masks.get(sid_str, 0) | int(ace.Mask)
-            else:
-                deny_masks[sid_str] = deny_masks.get(sid_str, 0) | int(ace.Mask)
+                fiable = False
+                break
+            mask = int(ace.Mask)
+            allow_masks[sid_str] = allow_masks.get(sid_str, 0) | mask
+            if sid_str in (sid_actual, _SID_OWNER_RIGHTS):
+                if not flags & _INHERIT_ONLY_ACE:
+                    directa |= mask
+                if flags & 7 == 3 and mask & 0x1301BF == 0x1301BF:  # OI + CI, sin NO_PROPAGATE
+                    propaga = True
 
         principales_autorizados: list[str] = []
         principales_no_autorizados: list[str] = []
         otros_no_aut_count = 0
 
         for sid_str, mask in allow_masks.items():
-            efectiva = mask & ~deny_masks.get(sid_str, 0)
-            if efectiva == 0:
-                continue
             if sid_str == sid_actual:
                 principales_autorizados.append("USUARIO_ACTUAL")
             elif sid_str == _SID_OWNER_RIGHTS and owner_sid == sid_actual:
@@ -531,8 +529,6 @@ def sonda_acl_sistema(ruta: Path, *, requiere_escritura: bool = True) -> dict[st
                 principales_autorizados.append("SYSTEM")
             elif sid_str == _SID_ADMINISTRATORS:
                 principales_autorizados.append("ADMINISTRATORS")
-            elif sid_str == _SID_CREATOR_OWNER and sid_str in inherit_only_sids:
-                principales_autorizados.append("CREATOR_OWNER_HEREDADO")
             elif sid_str in _SIDS_NO_AUTORIZADOS_CONOCIDOS:
                 principales_no_autorizados.append(_SIDS_NO_AUTORIZADOS_CONOCIDOS[sid_str])
             else:
@@ -542,12 +538,9 @@ def sonda_acl_sistema(ruta: Path, *, requiere_escritura: bool = True) -> dict[st
             principales_no_autorizados.append(f"OTROS_PRINCIPALES_LOCALES({otros_no_aut_count})")
 
         # Evaluar permisos efectivos del usuario actual (incluyendo OWNER_RIGHTS S-1-3-4 si es el propietario)
-        mask_user = allow_masks.get(sid_actual, 0) & ~deny_masks.get(sid_actual, 0)
-        if owner_sid == sid_actual and _SID_OWNER_RIGHTS in allow_masks:
-            mask_owner = allow_masks.get(_SID_OWNER_RIGHTS, 0) & ~deny_masks.get(_SID_OWNER_RIGHTS, 0)
-            mask_user |= mask_owner & ~deny_masks.get(sid_actual, 0)
-        tiene_lectura = bool(mask_user & _MASK_LECTURA)
-        tiene_escritura = bool(mask_user & _MASK_ESCRITURA)
+        from . import ntfs
+        tiene_lectura = bool(directa & _MASK_LECTURA) and ntfs.acceso_efectivo(sd_ptr, False, es_directorio)
+        tiene_escritura = bool(directa & _MASK_ESCRITURA) and ntfs.acceso_efectivo(sd_ptr, True, es_directorio)
         if tiene_lectura and tiene_escritura:
             perm_user = "LECTURA_ESCRITURA"
         elif tiene_lectura:
@@ -558,6 +551,9 @@ def sonda_acl_sistema(ruta: Path, *, requiere_escritura: bool = True) -> dict[st
         motivos: list[str] = []
         bloqueado = False
 
+        if not fiable or (es_directorio and requiere_escritura and not propaga):
+            bloqueado = True
+            motivos.append("DACL no admitida o sin permisos privados heredables para archivos y carpetas.")
         if propietario_estado not in ("PROPIETARIO_ACTUAL",):
             bloqueado = True
             motivos.append(
@@ -1381,6 +1377,20 @@ def diagnosticar_seguridad_windows(
             }
         )
         veredictos_archivos.append(res_f["veredicto"])
+
+    # Recorrer también derivados, sin publicar nombres, rutas ni texto de excepción.
+    if os.name == "nt" and sonda_acl is None:
+        from . import ntfs
+        try:
+            ntfs.comprobar_perfil(config)
+        except ErrorCustodia:
+            veredictos_archivos.append(ESTADO_BLOQUEADO)
+            archivos_evaluados.append({
+                "nombre": "derivados", "veredicto": ESTADO_BLOQUEADO,
+                "propietario_estado": "REVISAR", "permisos_usuario_actual": "REVISAR",
+                "ruta_sanitizada": None, "acceso_no_autorizado": None,
+                "principales_no_autorizados": [], "motivos": ["RSK-01. Revisar cuenta y árbol privado."],
+            })
 
     # 3. Comprobar volúmenes locales, NTFS y cifrado BitLocker (solo lectura)
     volumenes_evaluados: list[dict[str, Any]] = []

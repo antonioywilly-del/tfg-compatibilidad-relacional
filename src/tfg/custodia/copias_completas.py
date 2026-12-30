@@ -22,6 +22,8 @@ Garantías operativas:
 """
 from __future__ import annotations
 
+from . import ntfs
+
 import base64
 from contextlib import closing
 import ctypes
@@ -641,6 +643,7 @@ def _leer_registro_copias(config: ConfigCustodia) -> dict[str, Any]:
     if not ruta.is_file() or ruta.is_symlink() or ruta.is_junction():
         return vacio
     try:
+        ntfs.exigir(ruta, escritura=False)
         datos = json.loads(ruta.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         return vacio
@@ -735,6 +738,10 @@ def _crear_dir_staging_temporal(config: ConfigCustodia | None, *, raiz_respaldo:
         crear_directorio_privado(base_tmp)
     else:
         raise ErrorCustodia("No hay un directorio temporal privado autorizado para la operación de copia")
+    if os.name == "nt":
+        ruta_tmp = base_tmp / (".p3b_tmp_" + secrets.token_hex(12))
+        ntfs.crear_carpeta(ruta_tmp)
+        return ruta_tmp
     ruta_tmp = Path(tempfile.mkdtemp(prefix=".p3b_tmp_", dir=str(base_tmp)))
     if os.name == "posix":
         os.chmod(ruta_tmp, 0o700)
@@ -1102,6 +1109,7 @@ def crear_copia_completa(
             escribir_archivo_privado(tmp_out, paquete_final, sobrescribir=False)
             _exigir(not ruta_paquete.exists(), "El destino de copia completa ya existe")
             os.replace(tmp_out, ruta_paquete)
+            ntfs.exigir(ruta_paquete)
             if os.name == "posix":
                 os.chmod(ruta_paquete, 0o600)
         except BaseException:
@@ -1236,6 +1244,7 @@ def _copiar_sqlite_en_linea(origen: Path, destino: Path) -> None:
     try:
         with closing(sqlite3.connect(src_p.as_uri() + "?mode=ro", uri=True)) as src_db:
             with closing(sqlite3.connect(str(tmp_dst))) as dst_db:
+                ntfs.exigir(tmp_dst)
                 src_db.backup(dst_db)
                 _exigir(
                     dst_db.execute("PRAGMA integrity_check").fetchall() == [("ok",)],
@@ -1246,6 +1255,7 @@ def _copiar_sqlite_en_linea(origen: Path, destino: Path) -> None:
                     "Copia en línea SQLite falló foreign_key_check",
                 )
         os.replace(tmp_dst, dst_p)
+        ntfs.exigir(dst_p)
         if os.name == "posix":
             os.chmod(dst_p, 0o600)
     except BaseException:
@@ -1266,6 +1276,7 @@ def _cargar_y_validar_testigo_proteccion(
     """Lee y valida criptográficamente un testigo independiente de estado de protección."""
     ruta = _ruta(ruta_testigo, existente=True)
     try:
+        ntfs.exigir(ruta, escritura=False)
         datos = json.loads(ruta.read_text(encoding="utf-8-sig"))
     except (OSError, UnicodeDecodeError, json.JSONDecodeError):
         raise ErrorCustodia("Testigo independiente de protección corrupto o ilegible") from None
@@ -1370,6 +1381,7 @@ def exportar_estado_proteccion_cifrado(
             ultimo_hecho_hex = ult_row[0].hex() if ult_row is not None else ""
             # Reservar la instantánea interna con acceso privado incluso con umask 022.
             tmp_diario.touch(mode=0o600, exist_ok=False)
+            ntfs.exigir(tmp_diario)
             with closing(sqlite3.connect(str(tmp_diario))) as dst_d:
                 db_tx.backup(dst_d, name="diario")
                 _exigir(dst_d.execute("PRAGMA integrity_check").fetchall() == [("ok",)], "Instantánea de diario corrupta")
@@ -1452,6 +1464,7 @@ def exportar_estado_proteccion_cifrado(
             escribir_archivo_privado(tmp_out, prefijo + ct + tag, sobrescribir=False)
             _exigir(not paq_out.exists(), "El archivo .tfgprot ya existe")
             os.replace(tmp_out, paq_out)
+            ntfs.exigir(paq_out)
             if os.name == "posix":
                 os.chmod(paq_out, 0o600)
         except BaseException:
@@ -2734,6 +2747,12 @@ def restaurar_copia_completa(
 
         if hook_pre_activacion is not None:
             hook_pre_activacion(raiz)
+
+        # Último control antes de avanzar la generación del diario.
+        ntfs.comprobar_perfil(nueva_cfg)
+        ntfs.exigir(raiz, arbol=True)
+        if ruta_cfg_validada.parent.exists():
+            ntfs.exigir(ruta_cfg_validada.parent)
 
         # Activación atómica según el modo:
         # - En TRANSFERENCIA_CONTROLADA_ALOJAMIENTO_NUEVO, activamos primero sobre el `config.diario`

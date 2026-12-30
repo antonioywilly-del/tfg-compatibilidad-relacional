@@ -5,6 +5,8 @@ Toda operación aplica entorno TEST estricto, confirmación en acciones sensible
 """
 from __future__ import annotations
 
+from . import ntfs
+
 from contextlib import closing
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -304,6 +306,7 @@ def validar_correspondencia_sesion_config(sesion: Custodia, config: ConfigCustod
     pertenecientes a otra instancia u otro entorno.
     """
     validar_entorno_operativo(config.entorno)
+    ntfs.comprobar_perfil(config)
     _exigir(isinstance(sesion, Custodia), "Sesión de custodia no válida")
     _exigir(
         isinstance(getattr(sesion, "_key", None), bytes) and len(sesion._key) == 32,
@@ -394,7 +397,10 @@ def inicializar_custodia(
     _exigir(not config.diario.exists(), "El diario de protección ya existe; no se sobrescribirá")
     _exigir(not config.informes.exists(), "La base de informes ya existe; inicialice una instancia limpia y vacía")
 
+    if ruta_config_json is not None:
+        validar_destino_configuracion(config, ruta_config_json, sobrescribir=sobrescribir_config)
     config.preparar_directorios()
+    ntfs.comprobar_perfil(config)
 
     clave_generada = False
     if generar_clave:
@@ -439,6 +445,7 @@ def abrir_custodia(config: ConfigCustodia) -> Custodia:
     validar_entorno_operativo(config.entorno)
     _exigir(config.base.is_file(), "No existe la base principal indicada")
     _exigir(config.diario.is_file(), "No existe el diario de protección indicado")
+    ntfs.comprobar_perfil(config)
     sesion = Custodia.abrir(config.base, config.diario, archivo_clave=config.archivo_clave)
     try:
         _verificar_vinculo_entorno_al_abrir(sesion, config)
@@ -969,10 +976,8 @@ def congelar_manifiesto_formulario_test(
             evidencia_revision=evidencia_revision,
             registry_path=registry_path,
         )
-        modo = "w" if sobrescribir else "x"
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        with destino.open(modo, encoding="utf-8") as fh:
-            fh.write(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n")
+        escribir_archivo_privado(destino, json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n",
+                                 sobrescribir=sobrescribir)
     except FileExistsError:
         raise ErrorCustodia("El manifiesto de destino ya existe; use --sobrescribir si procede") from None
     except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as err:
@@ -1105,10 +1110,8 @@ def congelar_manifiesto_desde_google_test(
             evidencia_revision=evidencia_revision,
             registry_path=registry_path,
         )
-        modo = "w" if sobrescribir else "x"
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        with destino.open(modo, encoding="utf-8") as fh:
-            fh.write(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n")
+        escribir_archivo_privado(destino, json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n",
+                                 sobrescribir=sobrescribir)
     except FileExistsError:
         raise ErrorCustodia("El manifiesto de destino ya existe; use --sobrescribir si procede") from None
     except (ErrorCustodia, gfc.ErrorGoogleForms, ValueError, OSError) as err:
@@ -2282,7 +2285,11 @@ def procesar_y_exportar_test(
     )
     vigente = flujo_test.vigente_test(sesion, dir_destino, entorno_esperado=entorno_act)
 
-    resumen_archivo = json.loads((dir_destino / "control" / "resumen.json").read_text(encoding="utf-8"))
+    ntfs.exigir(dir_destino, arbol=True)
+    try:
+        resumen_archivo = json.loads((dir_destino / "control" / "resumen.json").read_text(encoding="utf-8"))
+    except OSError:
+        raise ErrorCustodia("E3_LECTURA. Comprobar ACL y vigencia del paquete antes de repetir.") from None
     advertencias: list[str] = []
     if resultado.estado == "COMPONENTES_INSUFICIENTES":
         advertencias.append(
@@ -2331,6 +2338,7 @@ def consultar_vigencia_exportacion(
     vigente = flujo_test.vigente_test(sesion, ruta, entorno_esperado=entorno_esperado)
 
     resumen = None
+    ntfs.exigir(ruta, arbol=True)
     resumen_path = ruta / "control" / "resumen.json"
     if resumen_path.is_file():
         try:
