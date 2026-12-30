@@ -7,7 +7,7 @@ name = "tfg-compatibility"
 version = "0.1.0"
 description = "Experimentos reproducibles de calidad relacional; primera iteración sintética"
 requires-python = ">=3.12,<3.15"
-dependencies = ["numpy>=2.2,<3", "pandas>=2.2,<4", "scipy>=1.15,<2", "scikit-learn>=1.6,<2", "matplotlib>=3.10,<4"]
+dependencies = ["numpy>=2.2,<3", "pandas>=2.2,<4", "scipy>=1.15,<2", "scikit-learn>=1.6,<2", "xgboost>=2.1,<4", "matplotlib>=3.10,<4"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
