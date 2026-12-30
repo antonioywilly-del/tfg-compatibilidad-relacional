@@ -1,5 +1,7 @@
 # Entrega 1 · Custodia persistente de ensayo
 
+> **Aviso de vigencia (30-12-2026 · R1):** guía **histórica de instalación de la Entrega 1** (el código ya está integrado en el repositorio Git). Para la arquitectura consolidada actual (`E1–P4`), consulta [ARQUITECTURA_CUSTODIA_Y_FLUJO.md](ARQUITECTURA_CUSTODIA_Y_FLUJO.md).
+
 **Objetivo**. Sustituir en pruebas las funciones de identificación y control manual de los cinco libros. Esta entrega no migra libros, descarga lotes ni habilita el estudio con participantes. La única entrada prevista para la integración posterior es Forms A del perfil GIT, `PILOT_CSV_20261219.json`. El paquete se usa desde el repositorio editable con Python 3.12 y SQLite 3.37 o superior.
 
 ## Aplicación en Windows

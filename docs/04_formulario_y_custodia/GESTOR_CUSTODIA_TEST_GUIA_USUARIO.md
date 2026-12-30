@@ -1,5 +1,7 @@
 # Guía de usuario · Gestor operativo de custodia TFG (Entorno TEST)
 
+> **Aviso de vigencia (30-12-2026 · R1):** esta guía corresponde al **Bloque P1** (46 columnas, sin Google Forms API ni comandos P3). Para la operativa diaria vigente (`TEST` y `PREPRODUCCION`, menú ampliado, `panel` y `preflight`), consulta [P3_D_MANUAL_Y_PREPARACION.md](P3_D_MANUAL_Y_PREPARACION.md) y [README.md](README.md).
+
 > **Alcance estricto:** esta herramienta opera **exclusivamente en entorno `TEST` con datos ficticios**. Rechaza de forma automática cualquier intento de configuración `REAL` o `PRODUCCION`, no se conecta a Google Forms ni usa credenciales OAuth, no envía correos ni notificaciones y no habilita recogida con personas reales.
 
 Esta guía explica paso a paso cómo arrancar el gestor en Windows, gestionar participantes, parejas, episodios e invitaciones, recibir lotes ficticios, revisar el seguimiento, tramitar incidencias y retiradas, exportar datasets `X`/`y`, comprobar su vigencia y realizar copias firmadas y restauraciones sin editar manualmente SQLite, hojas Excel ni scripts internos.

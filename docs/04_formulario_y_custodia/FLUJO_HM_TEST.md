@@ -1,5 +1,7 @@
 # Entrega 3 · Del lote ficticio de Forms A a X e y
 
+> **Aviso de vigencia (30-12-2026 · R1):** documento **histórico de la Entrega 3** (el código ya está integrado en Git sin necesidad de aplicar `.patch`, y la matriz `X` vigente tiene **49 columnas**, no 46). Para el diccionario vigente de las 49 variables, `M05_025`, `M01`, `Q14` y particiones, consulta [DICCIONARIO_DATOS_Y_49_VARIABLES.md](DICCIONARIO_DATOS_Y_49_VARIABLES.md).
+
 El flujo requiere las entregas 1 y 2 instaladas en el repositorio editable, Python 3.12 y las dependencias del proyecto. La recepción sigue siendo exclusivamente TEST. No requiere acceso a Google ni descargas de respuestas. Las decisiones de la prueba son técnicas y no ratifican Q.
 
 ## 1. Aplicar el parche una sola vez
