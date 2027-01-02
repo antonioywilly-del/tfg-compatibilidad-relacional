@@ -128,6 +128,7 @@ class DatasetHM:
     participantes_reales: int
     fuente: str
     pares: tuple[tuple[str, str], ...] | None = None
+    sello_verificado: bool = False
 
     def validar(self) -> None:
         n = len(self.filas_x)
@@ -196,8 +197,105 @@ def _parse_celda_x(col_idx: int, raw: str) -> float | int | None:
     return ival
 
 
-def cargar_paquete_hm(directorio: Path, *, permitir_produccion: bool = False) -> DatasetHM:
-    """Carga y audita fail-closed un paquete exportado por flujo_test.py (`matriz/` + `control/`)."""
+def _es_paquete_custodia(raiz: Path, entorno: str, estado: str) -> bool:
+    """Determina si el paquete exige acreditación criptográfica `control/sello` (`vigente_test`)."""
+    sello = raiz / "control" / "sello"
+    if sello.is_symlink() or sello.exists():
+        return True
+    if entorno in ("TEST", "PREPRODUCCION"):
+        return True
+    if estado in ("PREPARADA_TEST", "PREPARADA_PREPRODUCCION"):
+        return True
+    return not (entorno == "SINTETICO_F4" and estado == "PREPARADA_SINTETICA_F4")
+
+
+def _verificar_sello_custodia(
+    raiz: Path,
+    *,
+    entorno: str,
+    sesion_custodia: Any | None = None,
+    config_custodia: Path | str | Any | None = None,
+) -> None:
+    """Verifica fail-closed `control/sello` contra el diario HMAC mediante `vigente_test`."""
+    if sesion_custodia is not None and config_custodia is not None:
+        raise ValueError("Indique sesion_custodia o config_custodia, no ambos.")
+    if sesion_custodia is None and config_custodia is None:
+        raise ValueError(
+            "Los paquetes de custodia requieren verificar control/sello mediante "
+            "sesion_custodia o config_custodia (vigente_test)."
+        )
+    sello_path = raiz / "control" / "sello"
+    if sello_path.is_symlink() or not sello_path.is_file():
+        raise ValueError(
+            "Falta control/sello obligatorio para verificar la vigencia del paquete de custodia."
+        )
+    if entorno not in ("TEST", "PREPRODUCCION"):
+        raise ValueError(
+            f"Entorno de paquete no admisible para verificación vigente_test: {entorno!r}"
+        )
+
+    from tfg.custodia import config as cfg_custodia
+    from tfg.custodia import flujo_test, servicios
+    from tfg.custodia.store import Custodia, ErrorCustodia
+
+    if sesion_custodia is not None:
+        if not isinstance(sesion_custodia, Custodia):
+            raise ValueError(
+                "sesion_custodia debe ser una instancia abierta de tfg.custodia.Custodia."
+            )
+        vigente = flujo_test.vigente_test(sesion_custodia, raiz, entorno_esperado=entorno)
+        if not vigente:
+            raise ValueError(
+                "Paquete de custodia no vigente, alterado, caducado o con entorno/ACL no conforme (vigente_test=False)."
+            )
+        return
+
+    try:
+        if isinstance(config_custodia, cfg_custodia.ConfigCustodia):
+            conf = config_custodia
+        elif isinstance(config_custodia, (str, Path)):
+            conf = cfg_custodia.cargar_configuracion(Path(config_custodia))
+        else:
+            raise ValueError(
+                "config_custodia debe ser una ruta JSON o una instancia de ConfigCustodia."
+            )
+    except ErrorCustodia as exc:
+        raise ValueError(
+            f"Configuración de custodia no válida para verificar control/sello: {exc}"
+        ) from None
+
+    if conf.entorno != entorno:
+        raise ValueError(
+            f"Entorno incompatible entre el paquete ({entorno!r}) y la configuración de custodia ({conf.entorno!r})."
+        )
+    try:
+        with servicios.abrir_custodia(conf) as sesion:
+            vigente = flujo_test.vigente_test(sesion, raiz, entorno_esperado=conf.entorno)
+    except ErrorCustodia as exc:
+        raise ValueError(
+            f"No se pudo abrir la custodia para verificar control/sello: {exc}"
+        ) from None
+
+    if not vigente:
+        raise ValueError(
+            "Paquete de custodia no vigente, alterado, caducado o con entorno/ACL no conforme (vigente_test=False)."
+        )
+
+
+def cargar_paquete_hm(
+    directorio: Path,
+    *,
+    permitir_produccion: bool = False,
+    sesion_custodia: Any | None = None,
+    config_custodia: Path | str | Any | None = None,
+) -> DatasetHM:
+    """Carga y audita fail-closed un paquete exportado (`matriz/` + `control/`).
+
+    Los paquetes de custodia (`TEST`/`PREPRODUCCION` o con `control/sello`) exigen acreditar
+    su firma criptográfica y vigencia contra el diario HMAC mediante `vigente_test`, pasando
+    `sesion_custodia` o `config_custodia`. Solo los paquetes sintéticos puros (`SINTETICO_F4` /
+    `PREPARADA_SINTETICA_F4` sin `control/sello`) pueden cargarse sin sesión de custodia.
+    """
     raiz = Path(directorio).resolve()
     resumen_path = raiz / "control" / "resumen.json"
     linaje_path = raiz / "control" / "linaje.json"
@@ -211,12 +309,31 @@ def cargar_paquete_hm(directorio: Path, *, permitir_produccion: bool = False) ->
             raise ValueError(f"Falta archivo obligatorio del paquete HM: {p}")
 
     resumen = json.loads(resumen_path.read_text(encoding="utf-8"))
+    if not isinstance(resumen, dict):
+        raise ValueError("control/resumen.json debe ser un objeto JSON.")
     entorno = str(resumen.get("entorno") or "")
     if entorno == "PRODUCCION" and not permitir_produccion:
         raise ValueError("PRODUCCION bloqueada: no se permite ingesta de producción sin habilitación explícita.")
     estado = str(resumen.get("estado") or "")
     if estado not in ESTADOS_PAQUETE_PERMITIDOS:
         raise ValueError(f"Estado de paquete no apto para modelado F4: {estado!r}")
+
+    if sesion_custodia is not None and config_custodia is not None:
+        raise ValueError("Indique sesion_custodia o config_custodia, no ambos.")
+
+    requiere_sello = (
+        _es_paquete_custodia(raiz, entorno, estado)
+        or sesion_custodia is not None
+        or config_custodia is not None
+    )
+    if requiere_sello:
+        _verificar_sello_custodia(
+            raiz,
+            entorno=entorno,
+            sesion_custodia=sesion_custodia,
+            config_custodia=config_custodia,
+        )
+    sello_verificado = requiere_sello
 
     linaje_leido = json.loads(linaje_path.read_text(encoding="utf-8"))
     linaje_esperado = {k: list(v) for k, v in mx.linaje().items()}
@@ -266,6 +383,7 @@ def cargar_paquete_hm(directorio: Path, *, permitir_produccion: bool = False) ->
         ratified=bool(resumen.get("ratified", False)),
         participantes_reales=0 if entorno != "PRODUCCION" else int(resumen.get("n", 0)),
         fuente=str(raiz),
+        sello_verificado=sello_verificado,
     )
     ds.validar()
     return ds
@@ -841,6 +959,7 @@ def ejecutar_experimento_f4(
             "ratified": dataset.ratified,
             "participantes_reales": dataset.participantes_reales,
             "fuente": dataset.fuente,
+            "sello_custodia_verificado": dataset.sello_verificado,
             "semilla": seed,
             "modelos": list(modelos_t),
             "objetivos": list(objetivos_t),

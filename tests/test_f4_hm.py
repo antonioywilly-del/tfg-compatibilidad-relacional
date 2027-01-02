@@ -4,11 +4,16 @@ from __future__ import annotations
 import csv
 import json
 from pathlib import Path
+import shutil
 
 import numpy as np
 import pytest
 
 from tfg.compatibility import cli_f4
+from tfg.custodia import config as custodia_config
+from tfg.custodia import servicios as custodia_sv
+from tests.test_p3d_preflight import instancia as crear_instancia_custodia
+from tests.test_p3d_preflight import poblar as poblar_custodia
 from tfg.compatibility.f4_hm import (
     BLOQUES_ABLACION_HM,
     MODELOS_TODOS,
@@ -215,6 +220,7 @@ def test_integracion_paquete_exportado_paridad_y_rechazos_fail_closed(tmp_path):
     assert ds.entorno == "SINTETICO_F4"
     assert ds.es_sintetico is True
     assert ds.participantes_reales == 0
+    assert ds.sello_verificado is False
     assert len(ds.filas_x) == 60
 
     # Verificar paridad exacta con los pliegues precalculados en disco (desarrollo/pliegue_1).
@@ -272,6 +278,209 @@ def test_integracion_paquete_exportado_paridad_y_rechazos_fail_closed(tmp_path):
     with pytest.raises(ValueError, match="PRODUCCION bloqueada"):
         cargar_paquete_hm(paquete)
 
+    # Rechazo fail-closed si un paquete sintético se etiqueta como TEST o contiene control/sello sin custodia.
+    resumen_p.write_text(json.dumps({**orig, "entorno": "TEST", "estado": "PREPARADA_TEST"}), encoding="utf-8")
+    with pytest.raises(ValueError, match="vigente_test"):
+        cargar_paquete_hm(paquete)
+    resumen_p.write_text(json.dumps(orig), encoding="utf-8")
+    sello_falso = paquete / "control" / "sello"
+    sello_falso.write_bytes(b"\x00" * 32)
+    with pytest.raises(ValueError, match="vigente_test"):
+        cargar_paquete_hm(paquete)
+    sello_falso.unlink()
+
+
+def _preparar_paquete_custodia(tmp_path: Path, entorno: str = "TEST"):
+    """Crea una instancia ficticia aislada (TEST o PREPRODUCCION) y exporta un paquete E3 sellado."""
+    raiz_priv = custodia_config.crear_directorio_privado(tmp_path / f"priv_{entorno.lower()}")
+    cfg, cfg_json, api, ids = crear_instancia_custodia(raiz_priv, entorno)
+    lote = cfg.dir_lotes / "simulado_f4.json"
+    with custodia_sv.abrir_custodia(cfg) as sesion:
+        casos = poblar_custodia(sesion, cfg, api, ids)
+        custodia_sv.sincronizar_google_forms_test(sesion, cfg, guardar_lote=lote, http_fn=api)
+        exp = custodia_sv.procesar_y_exportar_test(sesion, cfg, lote, nombre_salida="paquete_vigente")
+        assert exp["vigente"] is True
+        paquete = Path(exp["directorio_salida"])
+    return raiz_priv, cfg, cfg_json, lote, casos, paquete
+
+
+@pytest.mark.parametrize("entorno", ["TEST", "PREPRODUCCION"])
+def test_paquete_custodia_vigente_sesion_config_y_cli(tmp_path, entorno):
+    _, cfg, cfg_json, _, _, paquete = _preparar_paquete_custodia(tmp_path, entorno=entorno)
+
+    # 1) Sin sesion_custodia ni config_custodia debe rechazarse fail-closed.
+    with pytest.raises(ValueError, match="control/sello"):
+        cargar_paquete_hm(paquete)
+    with pytest.raises(ValueError, match="control/sello"):
+        cli_f4.main(["--paquete", str(paquete), "--output", str(tmp_path / "out_sin_cfg")])
+
+    # 2) Con sesion_custodia abierta y vigente debe cargar y acreditar sello_verificado=True.
+    with custodia_sv.abrir_custodia(cfg) as sesion:
+        ds_ses = cargar_paquete_hm(paquete, sesion_custodia=sesion)
+        assert ds_ses.entorno == entorno
+        assert ds_ses.es_sintetico is True
+        assert ds_ses.participantes_reales == 0
+        assert ds_ses.sello_verificado is True
+        assert len(ds_ses.filas_x) == 6
+        assert "M05_025" in ds_ses.objetivos and "M01" in ds_ses.objetivos
+
+        # Pasar ambos parámetros a la vez debe rechazarse.
+        with pytest.raises(ValueError, match="no ambos"):
+            cargar_paquete_hm(paquete, sesion_custodia=sesion, config_custodia=cfg_json)
+
+    # 3) Con config_custodia (ruta JSON y ConfigCustodia) debe cargar y acreditar sello_verificado=True.
+    ds_json = cargar_paquete_hm(paquete, config_custodia=cfg_json)
+    ds_obj = cargar_paquete_hm(paquete, config_custodia=cfg)
+    assert ds_json.sello_verificado is True and ds_obj.sello_verificado is True
+    assert ds_json.filas_x == ds_obj.filas_x
+
+    # 4) CLI F4 con --paquete y --config-custodia ejecuta y registra sello_custodia_verificado=True.
+    salida_cli = tmp_path / f"cli_{entorno.lower()}"
+    rc = cli_f4.main(
+        [
+            "--paquete",
+            str(paquete),
+            "--config-custodia",
+            str(cfg_json),
+            "--output",
+            str(salida_cli),
+            "--modelos",
+            "dummy",
+            "ridge",
+            "--objetivos",
+            "M05_025",
+            "--replicas-bootstrap",
+            "100",
+        ]
+    )
+    assert rc == 0
+    man = json.loads((salida_cli / "manifest.json").read_text(encoding="utf-8"))
+    assert man["entorno"] == entorno
+    assert man["sello_custodia_verificado"] is True
+    assert man["es_sintetico"] is True
+    assert man["participantes_reales"] == 0
+
+
+def test_paquete_custodia_alterado_suplantado_o_entorno_incompatible_fail_closed(tmp_path):
+    raiz_priv, cfg_test, cfg_test_json, _, _, paquete = _preparar_paquete_custodia(tmp_path, entorno="TEST")
+    _, cfg_pre, cfg_pre_json, _, _, _ = _preparar_paquete_custodia(tmp_path, entorno="PREPRODUCCION")
+    copias = raiz_priv / "ensayos_alteracion"
+    copias.mkdir()
+
+    # 1) Alteración de matriz/X.csv invalida el sello criptográfico.
+    p_x = copias / "x_alterado"
+    shutil.copytree(paquete, p_x)
+    x_csv = p_x / "matriz" / "X.csv"
+    x_csv.write_text(x_csv.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="vigente_test=False"):
+        cargar_paquete_hm(p_x, config_custodia=cfg_test_json)
+
+    # 2) Alteración de bytes de control/sello invalida la verificación.
+    p_sello = copias / "sello_alterado"
+    shutil.copytree(paquete, p_sello)
+    sello = p_sello / "control" / "sello"
+    bruto = bytearray(sello.read_bytes())
+    bruto[0] ^= 0xFF
+    sello.write_bytes(bytes(bruto))
+    with pytest.raises(ValueError, match="vigente_test=False"):
+        cargar_paquete_hm(p_sello, config_custodia=cfg_test_json)
+
+    # 3) Ausencia de control/sello en paquete TEST se rechaza fail-closed.
+    p_sin = copias / "sin_sello"
+    shutil.copytree(paquete, p_sin)
+    (p_sin / "control" / "sello").unlink()
+    with pytest.raises(ValueError, match="Falta control/sello"):
+        cargar_paquete_hm(p_sin, config_custodia=cfg_test_json)
+
+    # 4) Intento de degradar resumen.json a SINTETICO_F4 conservando control/sello se rechaza.
+    p_spoof = copias / "spoof_sintetico"
+    shutil.copytree(paquete, p_spoof)
+    res_p = p_spoof / "control" / "resumen.json"
+    res_data = json.loads(res_p.read_text(encoding="utf-8"))
+    res_p.write_text(
+        json.dumps({**res_data, "entorno": "SINTETICO_F4", "estado": "PREPARADA_SINTETICA_F4"}),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="control/sello"):
+        cargar_paquete_hm(p_spoof)
+    with pytest.raises(ValueError, match="no admisible"):
+        cargar_paquete_hm(p_spoof, config_custodia=cfg_test_json)
+
+    # 5) Configuración de otro entorno (PREPRODUCCION frente a paquete TEST) se rechaza.
+    with pytest.raises(ValueError, match="Entorno incompatible"):
+        cargar_paquete_hm(paquete, config_custodia=cfg_pre_json)
+    with pytest.raises(ValueError, match="Entorno incompatible"):
+        cargar_paquete_hm(paquete, config_custodia=cfg_pre)
+
+    # 6) Sesión o configuración inválida se rechaza fail-closed.
+    with pytest.raises(ValueError, match="Custodia"):
+        cargar_paquete_hm(paquete, sesion_custodia=object())
+    with pytest.raises(ValueError, match="Configuración de custodia"):
+        cargar_paquete_hm(paquete, config_custodia=tmp_path / "inexistente.json")
+
+    # 7) Pasar config_custodia con paquete sintético puro (sin sello) también se rechaza fail-closed.
+    paquete_sint = exportar_paquete_sintetico_hm(
+        generar_dataset_sintetico_hm(n=20, seed=7), tmp_path / "sintetico_puro"
+    )
+    with pytest.raises(ValueError, match="Falta control/sello"):
+        cargar_paquete_hm(paquete_sint, config_custodia=cfg_test_json)
+
+    # 8) CLI rechaza combinar --sintetico con --config-custodia.
+    with pytest.raises(SystemExit) as exc_info:
+        cli_f4.main(
+            [
+                "--sintetico",
+                "--config-custodia",
+                str(cfg_test_json),
+                "--output",
+                str(tmp_path / "cli_invalido"),
+            ]
+        )
+    assert exc_info.value.code == 2
+
+
+def test_paquete_custodia_invalidado_tras_retirada_y_reemplazado_por_nueva_exportacion(tmp_path):
+    _, cfg, cfg_json, lote, casos, paquete_v1 = _preparar_paquete_custodia(tmp_path, entorno="TEST")
+    persona_id, episodio_id = casos[0]
+
+    # Antes de la retirada el paquete v1 carga correctamente.
+    ds_antes = cargar_paquete_hm(paquete_v1, config_custodia=cfg_json)
+    assert ds_antes.sello_verificado is True and len(ds_antes.filas_x) == 6
+
+    # Registrar retirada en el diario de custodia invalida inmediatamente paquete_v1.
+    with custodia_sv.abrir_custodia(cfg) as sesion:
+        wid = custodia_sv.registrar_solicitud_retirada_p3c(
+            sesion, persona_id, episodio=episodio_id, confirmada=True, config=cfg
+        )["withdrawal_id"]
+        with pytest.raises(ValueError, match="vigente_test=False"):
+            cargar_paquete_hm(paquete_v1, sesion_custodia=sesion)
+
+        # Regenerar la exportación tras la retirada produce un paquete v2 vigente (5 elegibles).
+        nueva = custodia_sv.regenerar_exportacion_sin_retirados(
+            sesion, cfg, wid, lote, nombre_salida="paquete_post_retirada", confirmada=True
+        )
+        assert nueva["vigente"] is True and nueva["elegibles"] == 5
+        paquete_v2 = cfg.dir_exportaciones / "paquete_post_retirada"
+
+    # Fuera de la sesión: v1 sigue rechazado (tanto API como CLI) y v2 carga con sello verificado.
+    with pytest.raises(ValueError, match="vigente_test=False"):
+        cargar_paquete_hm(paquete_v1, config_custodia=cfg_json)
+    with pytest.raises(ValueError, match="vigente_test=False"):
+        cli_f4.main(
+            [
+                "--paquete",
+                str(paquete_v1),
+                "--config-custodia",
+                str(cfg_json),
+                "--output",
+                str(tmp_path / "out_v1_invalido"),
+            ]
+        )
+
+    ds_v2 = cargar_paquete_hm(paquete_v2, config_custodia=cfg_json)
+    assert ds_v2.sello_verificado is True
+    assert len(ds_v2.filas_x) == 5
+
 
 def test_cli_f4_escribe_todos_los_artefactos_en_output(tmp_path):
     salida = tmp_path / "f4_out"
@@ -317,3 +526,4 @@ def test_cli_f4_escribe_todos_los_artefactos_en_output(tmp_path):
     assert man["entorno_software"]["xgboost"]
     assert man["bloque_reserva_usado"] is False
     assert man["participantes_reales"] == 0
+    assert man["sello_custodia_verificado"] is False

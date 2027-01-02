@@ -140,7 +140,7 @@ El código y las pruebas están actualizados al cierre de **P4** (**49 variables
 | `src/tfg/compatibility/f4_hm.py` | F4, motor experimental vigente | Comparación de Dummy, Ridge, RF, GB, XGBoost y PLS exploratorio, ablaciones, bootstrap y validación por componentes. |
 | `src/tfg/compatibility/cli_f4.py` | F4, CLI experimental vigente | Ejecuta y guarda artefactos de F4 sobre sintéticos y paquetes de prueba. |
 
-**Reserva de integración detectada en auditoría:** `cargar_paquete_hm` valida estructura y linaje pero no acredita todavía firma/vigencia E3 de paquetes custodia. Usar sintéticos para desarrollo y no reutilizar paquetes operativos invalidados. La corrección RSK-01 y la habilitación de producción siguen pendientes e independientes.
+**Integración con custodia (`02-01-2027`, cerrada en `TEST`/`PREPRODUCCION`):** `cargar_paquete_hm` (`f4_hm.py`) y `cli_f4.py` (`--config-custodia`) exigen verificación *fail-closed* de `control/sello` mediante `flujo_test.vigente_test` frente al diario HMAC para cualquier paquete de custodia (`TEST`/`PREPRODUCCION` o con `control/sello`), rechazando paquetes sin sesión/configuración, alterados, suplantados o invalidados tras una retirada, y permitiendo sin custodia únicamente paquetes sintéticos puros (`SINTETICO_F4` / `PREPARADA_SINTETICA_F4`). Cubierto por 13 pruebas en `tests/test_f4_hm.py`. La habilitación de `PRODUCCION` sigue bloqueada y depende de autorizaciones institucionales y ratificación metodológica.
 
 ---
 

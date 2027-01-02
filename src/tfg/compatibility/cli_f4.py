@@ -103,6 +103,7 @@ def _construir_informe_md(resultado: dict[str, Any]) -> str:
         "",
         f"- **Contrato:** `{man['contrato']}` ({man['n_columnas_x']} columnas T0 auditadas)",
         f"- **Fuente:** `{man['fuente']}`",
+        f"- **Sello de custodia verificado (`vigente_test`):** `{man.get('sello_custodia_verificado', False)}`",
         f"- **Relaciones totales:** `{man['n_total']}` (desarrollo bloques 1–4: `{man['n_desarrollo']}`, "
         f"reserva bloque 0 excluida: `{man['n_reserva_excluida']}`)",
         f"- **Componentes conexas totales:** `{man['n_componentes_total']}`",
@@ -232,6 +233,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     fuente = parser.add_mutually_exclusive_group(required=True)
     fuente.add_argument("--sintetico", action="store_true", help="Generar dataset sintético v0.2-hm.")
     fuente.add_argument("--paquete", type=Path, help="Ruta a un paquete exportado por flujo_test.py.")
+    parser.add_argument(
+        "--config-custodia",
+        type=Path,
+        default=None,
+        help=(
+            "Archivo JSON de configuración de custodia (TEST/PREPRODUCCION) para verificar "
+            "control/sello mediante vigente_test al cargar un --paquete de custodia."
+        ),
+    )
     parser.add_argument("--n", type=int, default=300, help="Número de relaciones sintéticas (default: 300).")
     parser.add_argument("--seed", type=int, default=20261230, help="Semilla determinista.")
     parser.add_argument("--output", type=Path, required=True, help="Carpeta de salida (todos los artefactos aquí).")
@@ -260,10 +270,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--replicas-bootstrap", type=int, default=1000, help="Réplicas bootstrap por componentes.")
     args = parser.parse_args(argv)
 
+    if args.sintetico and args.config_custodia is not None:
+        parser.error("--config-custodia solo puede utilizarse junto con --paquete.")
+
     if args.sintetico:
         ds = desde_sintetico(generar_dataset_sintetico_hm(n=args.n, seed=args.seed))
     else:
-        ds = cargar_paquete_hm(args.paquete)
+        ds = cargar_paquete_hm(args.paquete, config_custodia=args.config_custodia)
 
     modelos = list(MODELOS_PRINCIPALES) if args.solo_principales else list(args.modelos)
     objetivos = [o for o in args.objetivos if o in ds.objetivos]
