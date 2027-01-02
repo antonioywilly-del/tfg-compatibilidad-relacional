@@ -13,6 +13,16 @@
       "timezone_esperada": "Europe/Madrid",
       "fecha_autorizacion": "2026-12-28",
       "evidencia": "docs/04_formulario_y_custodia/P2_02_FORMULARIOS_SEPARADOS_CHECKLIST.md"
+    },
+    "1V0gaDtvSwMFzp23LzoVkpJHVRp7f5vRIv-FP_HK0IO0": {
+      "alias": "Formulario A · TEST v1.2 (ensayo P4-C)",
+      "estado": "TEST_AUTORIZADO",
+      "contract_version": "0.2.0-hm-draft",
+      "spec_version": "FORM-A-P2.01-v1.2",
+      "notice_version_esperada": "TEST-FORM-A-V1",
+      "timezone_esperada": "Europe/Madrid",
+      "fecha_autorizacion": "2026-12-30",
+      "evidencia": "docs/04_formulario_y_custodia/P4_ACTA_ACEPTACION_TECNICA.md"
     }
   },
   "instancias_bloqueadas_en_test": {
