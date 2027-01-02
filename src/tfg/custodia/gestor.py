@@ -182,6 +182,7 @@ class MenuCustodia:
         self._linea("12. Ayuda / diagnóstico")
         self._linea("13. Google Forms · TEST / PREPRODUCCION")
         self._linea("14. Entornos, preproducción y seguridad (P3-A)")
+        self._linea(" E0. Captación TEST aislada y demo offline")
         self._linea(" 0. Salir")
         self._linea("-" * 72)
 
@@ -197,6 +198,13 @@ class MenuCustodia:
                 if opcion == "0":
                     self._linea("Cerrando sesión y saliendo del gestor de custodia TEST.")
                     break
+                if opcion.upper() == "E0":
+                    from tfg.captacion.__main__ import main as captacion
+                    if self.sesion is None and (self.config is None or self.config.entorno == "TEST"):
+                        captacion([])
+                    else:
+                        self._linea("Cierre la sesión antes de abrir la instancia independiente E0.")
+                    continue
                 acciones = {
                     "1": self._menu_sesion,
                     "2": self._menu_participantes,
@@ -215,7 +223,7 @@ class MenuCustodia:
                 }
                 handler = acciones.get(opcion)
                 if handler is None:
-                    self._linea("Opción no reconocida. Introduzca un número del 0 al 14.")
+                    self._linea("Opción no reconocida. Introduzca un número del 0 al 14 o E0.")
                     continue
                 try:
                     handler()

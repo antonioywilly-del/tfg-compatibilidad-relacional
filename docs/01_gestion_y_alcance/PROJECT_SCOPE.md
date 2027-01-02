@@ -1,5 +1,7 @@
 # Alcance del anteproyecto presentado
 
+**Adenda 02-01-2027 · DEC-078.** Se incorpora por petición del investigador el [manual E0](../04_formulario_y_custodia/E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) de ensayo administrativo offline. La ampliación propuesta de DEC-059 queda pendiente de ratificación. Se mantienen los objetivos, fases, horas y tecnologías del anteproyecto.
+
 **Referencia vigente incorporada el 15-10-2026** por indicación explícita del usuario: todo el trabajo se mantiene bajo el anteproyecto presentado V2.1. Este documento recoge sus compromisos originales sin alterar el alcance por iniciativa propia y resume las decisiones operativas posteriores registradas en [DECISIONS.md](DECISIONS.md) (hasta `DEC-077`, corte 30-12-2026).
 
 Seguimiento en Notion: [alcance presentado](https://app.notion.com/p/3fa512f7b51281ed91faee1dec0d8aa6) y [roadmap](https://app.notion.com/p/fdabdab51d2e40909540f776e6acb922).

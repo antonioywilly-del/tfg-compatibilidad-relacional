@@ -1,5 +1,13 @@
 # R1.5 · Registro de riesgos, pendientes y condiciones para la apertura
 
+## Adenda del 02-01-2027 · [E0](E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) sigue bloqueado fuera de TEST
+
+- [ ] Tutor, CEUMA y DPD UMA deben revisar la ampliación de DEC-059, el aviso, el primer contacto con terceros y los riesgos de coacción o revelación a exparejas.
+- [ ] Aprobar responsable, ubicación, separación efectiva de permisos, canales, gestión de rebotes y duplicados, identidad incierta y recuperación tras pérdida de códigos.
+- [ ] Verificar minimización y trazas en cada proveedor. Acordar plazos, supresión y evidencia para Formulario 0, registro, buzones, versiones, papelera, temporales y copias.
+- [ ] Ensayar por separado restauración coordinada y conciliación con el sistema autorizado. El simulador local no acredita entrega ni borrado.
+- [ ] Verificar la actualidad del registro administrativo con evidencia independiente. El testigo local detecta una restauración parcial. Una reversión conjunta del registro y del testigo puede conservar un sello válido antiguo.
+
 **Corte consolidado:** 30-12-2026 (`cccc75e`, contraste de [P4_ACTA_ACEPTACION_TECNICA.md](P4_ACTA_ACEPTACION_TECNICA.md), [P3_D_MANUAL_Y_PREPARACION.md](P3_D_MANUAL_Y_PREPARACION.md), [PEND_CONSOLIDACION_20261229.md](PEND_CONSOLIDACION_20261229.md), `DEC-074`–`DEC-077` y [05_etica_y_privacidad/](../05_etica_y_privacidad/)).  
 **Estado:** **PRODUCCIÓN BLOQUEADA** (`0` participantes reales).
 

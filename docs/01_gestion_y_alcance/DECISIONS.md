@@ -1,5 +1,11 @@
 # Registro de decisiones
 
+## DEC-078 — Ensayo de solicitud conjunta E0, 02-01-2027
+
+Revisión de seguridad del 02-01-2027. Se exige una instancia TEST nueva con testigo local de integridad, referencias de intento y comprobantes autenticados de alta, pérdida y reemisión. El cambio afecta al almacenamiento del ensayo. El contrato de entrada y la metodología se mantienen. No se importan registros previos sin testigo.
+
+Por petición del investigador se ensaya una ampliación de DEC-059 exclusivamente con contactos ficticios. El [manual E0](../04_formulario_y_custodia/E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) separa el registro administrativo de la custodia DEC-060. Sigue vigente el reconocimiento por código personal. El correo solo permite confirmar un contacto privado y distribuir mensajes en el simulador. Se añaden riesgos de revelación, conservación y retirada. No se altera el anteproyecto, el Formulario A ni la evaluación científica. Sin ratificación del tutor, CEUMA o DPD UMA. No se autoriza el canal real.
+
 ## Confirmación PEND-06 y PEND-07 · 29-12-2026
 
 El investigador confirma mantener DEC-073 (M05_025 provisional principal, M01 referencia, PLS-SEM exploratorio) y conservar A48 sin más cambios, descriptiva fuera de X. No se altera Q, A48, puntuaciones ni el código de análisis. La ratificación del tutor y la futura prueba de comprensión/duración del piloto autorizado siguen pendientes.

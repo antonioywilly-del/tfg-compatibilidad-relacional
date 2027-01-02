@@ -46,6 +46,10 @@ def _leer(ruta):
     else:
         _exigir(not ruta.is_symlink() and ruta.resolve() == fixture)
     datos = json.loads(ruta.read_text(encoding="utf-8-sig"), object_pairs_hook=_unico)
+    return _paginas(datos)
+
+
+def _paginas(datos):
     _exigir(set(datos) == {"formulario", "manifiesto", "paginas"})
     paginas = datos["paginas"]
     _exigir(isinstance(paginas, list) and paginas)
@@ -301,7 +305,7 @@ def _publicar(s, raiz, seleccion, resumen, *, entorno: str = "TEST"):
 def ejecutar_test(
     s: Custodia,
     informes: Path,
-    lote: Path,
+    lote: Path | dict,
     destino: Path,
     *,
     entorno_esperado: str | None = None,
@@ -311,7 +315,12 @@ def ejecutar_test(
         destino = _ruta(destino, existente=False)
         _exigir(destino.parent not in (s._dir_clave, Path(informes).resolve().parent,
                                        *(p.parent for p in s._archivos)))
-        formulario, manifest, listar, ids = _leer(Path(lote))
+        if isinstance(lote, dict):
+            # Simulador local E0. Evitar materializar códigos en ficheros de entrada.
+            _exigir(entorno_esperado == "TEST")
+            formulario, manifest, listar, ids = _paginas(lote)
+        else:
+            formulario, manifest, listar, ids = _leer(Path(lote))
         entorno_man = str(manifest.get("entorno") or "")
         if entorno_esperado is not None:
             _exigir(entorno_man == entorno_esperado)

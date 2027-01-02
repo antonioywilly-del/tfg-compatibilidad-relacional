@@ -753,6 +753,7 @@ def revocar_invitacion(
     invitation_id: str | None = None,
     codigo: str | None = None,
     confirmada: bool = False,
+    solo_sin_uso: bool = False,
 ) -> dict[str, Any]:
     """Revoca una invitación abierta por ID interno o por código en claro, sin reconstruir códigos."""
     _exigir(confirmada, "La revocación requiere confirmación explícita")
@@ -762,12 +763,13 @@ def revocar_invitacion(
     )
     if invitation_id:
         inv_id = invitation_id.strip()
-        sesion.revocar_por_id(inv_id)
+        sesion.revocar_por_id(inv_id, solo_sin_uso=solo_sin_uso)
         return {
             "revocada": True,
             "invitation_id": inv_id,
             "aviso": "Invitación revocada en base y diario. No puede reactivarse ni recuperarse el código anterior.",
         }
+    _exigir(not solo_sin_uso, "La revocación condicionada requiere ID")
     sesion.revocar(codigo.strip())
     return {
         "revocada": True,

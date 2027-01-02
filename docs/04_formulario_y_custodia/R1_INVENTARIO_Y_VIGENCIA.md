@@ -1,5 +1,9 @@
 # R1.1 · Inventario técnico, clasificación de vigencia y auditoría documental
 
+**Revisión de E0.** El testigo de integridad `control_e0/testigo.sqlite` se mantiene fuera de Git y de las copias de E1–E3. El registro y el testigo son privados y se verifican juntos. Los comprobantes de E1 se limitan a referencias opacas y sellos de integridad.
+
+**Adenda 02-01-2027 · [E0](E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) (solo TEST).** `src/tfg/captacion/`, `configs/captacion_test.json`, `custodia/operacion_test.py` y `tests/test_captacion.py` implementan el ensayo. Integraciones en gestor, flujo en memoria y propagación P3-C. Fuera de Git y de las copias E1–E3 quedan el perfil privado, registro, historial y tareas de E0. Sin lotes persistentes en esta demo, sin cambios al manifiesto v1.2.
+
 **Fecha de auditoría original:** 30-12-2026 · **Revisión base R1:** `cccc75e` (ensayo P4 sobre `7f702ce`).
 
 **Actualización:** depuración selectiva aprobada por el investigador sobre `7c6e76c` (F4 sintético + reorganización documental). La trazabilidad del ensayo P4 se mantiene; el código de producción sigue bloqueado.

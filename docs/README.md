@@ -1,5 +1,7 @@
 # Documentación del TFG
 
+**02-01-2027 · Adenda TEST.** [Captación conjunta y distribución individual](04_formulario_y_custodia/E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) · DEC-078. Sin apertura de la recogida.
+
 **Predicción de Compatibilidad Relacional y Recomendación de Emparejamientos mediante Aprendizaje Automático Multimodal** · Corte vigente: **30-12-2026** (`DEC-001`–`DEC-077`, ensayo `P4`, consolidación documental `R1`, infraestructura `F4` sobre `v0.2-hm` y saneamiento documental).
 
 La carpeta `docs/` está organizada en **8 bloques numerados** que siguen el orden natural del proyecto, desde el alcance y el marco teórico hasta la recogida, el modelado, los experimentos y el archivo histórico.

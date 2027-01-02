@@ -4,6 +4,14 @@
   "operaciones_destructivas_produccion_bloqueadas": true,
   "nota_borrado_fisico": "La eliminación física de un archivo local elimina la entrada del sistema de archivos, pero no acredita por sí sola borrado irreversible en unidades SSD con wear-leveling, instantáneas del sistema operativo ni copias cifradas históricas.",
   "categorias": {
+    "captacion_e0": {
+      "plazo_dias": null,
+      "estado_aprobacion": "PENDIENTE_APROBACION_PROTOCOLO",
+      "tipo_tratamiento": "BLOQUEO_LOGICO",
+      "borrado_automatico_permitido": false,
+      "destinos": ["FORMULARIO_0", "REGISTRO", "CORREO", "VERSIONES", "PAPELERA", "TEMPORALES", "COPIAS"],
+      "nota": "Tareas independientes de E0. Sin certificación automática de supresión."
+    },
     "lotes_temporales_google": {
       "plazo_horas": 0,
       "plazo_dias": null,

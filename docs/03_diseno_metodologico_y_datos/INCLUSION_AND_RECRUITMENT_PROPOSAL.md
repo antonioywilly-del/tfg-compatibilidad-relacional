@@ -1,5 +1,7 @@
 # F1.07 — Población, unidad de registro e inclusión
 
+**Adenda de ingeniería (02-01-2027).** El [manual E0](../04_formulario_y_custodia/E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) describe la prueba ficticia de solicitud conjunta. La confirmación del contacto es individual. Se mantienen los criterios, la unidad por par y la continuidad por código. Quedan pendientes la revisión del canal y las autorizaciones institucionales.
+
 **Corte vigente (30-12-2026 · `DEC-039`, `044`, `045`, `067`, `072`, `075`):** el Estudio A se dirige a **parejas heterosexuales con roles binarios `H` (hombre) y `M` (mujer)**, mayores de edad (**18+ años** al inicio y al responder), residentes/respondentes en **España**, con duración mínima de **3 meses de calendario** y, en relaciones finalizadas, **máximo 12 meses** desde la ruptura hasta cada respuesta. La valoración T1 cubre la **relación completa** (sin ventana fija de 30 días ni tarjeta común `R0`; ver [F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md](F1_20_TEMPORAL_WINDOW_AND_ELIGIBILITY.md)). Por `DEC-075` (`PEND-03`, opción A), el criterio `H`/`M` se informa en invitación y `S00`–`S02` manteniendo las 80 preguntas sin filtro `A05b`, pendiente de verificación de texto y ratificación del tutor y DPD (art. 9 RGPD). Los cortes previos del 23-11 y la ventana de 30 días del 01-12 se conservan como historial en [08_archivo_historico/](../08_archivo_historico/README.md).
 
 ## 1. Qué está acordado y qué debe resolverse

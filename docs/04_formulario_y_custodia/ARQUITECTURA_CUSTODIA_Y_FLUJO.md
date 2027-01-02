@@ -1,5 +1,7 @@
 # R1.2 · Arquitectura definitiva del sistema de custodia y flujo de datos
 
+**Adenda 02-01-2027.** Las garantías sobre ausencia de correo y las tres bases se refieren a E1–E3. El ensayo [E0](E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) mantiene aparte dos direcciones ficticias por solicitud, en un registro administrativo al que F4 no se conecta. E1 acredita la operación mediante referencias opacas. El circuito P4 original se conserva.
+
 **Corte técnico consolidado:** 30-12-2026 (`cccc75e`, cierre P4) · **Sustituye como referencia vigente a:** `GESTOR_CUSTODIA_TEST_ARQUITECTURA.md` (P1), `CUSTODIA_PERSISTENTE.md` (E1) y `RECEPCION_FORMS_TEST.md` (E2).  
 **Estado:** verificado en entorno `TEST` con datos ficticios · **PRODUCCIÓN BLOQUEADA**.
 

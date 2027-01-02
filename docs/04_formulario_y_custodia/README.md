@@ -1,5 +1,7 @@
 # Formulario A, custodia de datos y preparación del dataset
 
+**Ensayo independiente de captación (02-01-2027).** [E0](E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) incluye el menú, el contrato de solicitud y la demo offline hasta F4. Requiere una instancia nueva.
+
 **Corte documental consolidado (R1):** 30-12-2026 · **Estado:** circuito técnico validado en entorno **`TEST` con datos 100 % ficticios** · **PRODUCCIÓN BLOQUEADA** (`0` participantes reales).
 
 ---

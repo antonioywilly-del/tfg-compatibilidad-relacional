@@ -660,6 +660,10 @@ def consultar_estado_retirada_p3c(
     reemplazos: list[dict[str, Any]] = []
     google_comprobada = False
     with sesion._transaccion() as db:
+        con_captacion = _tiene_tabla(db, "operaciones_test_v1") and any(
+            db.execute("SELECT 1 FROM operaciones_test_v1 WHERE episodio=?", (rid,)).fetchone()
+            for rid in ret["episodios_bloqueados"]
+        )
         if _tiene_tabla(db, "gestor_propagacion_p3c"):
             filas = db.execute(
                 """SELECT evento_id, destino, estado, responsable, evidencia_sanitizada,
@@ -760,10 +764,18 @@ def consultar_estado_retirada_p3c(
                 "historial": [],
             }
 
-    destinos_verificados = [d for d in DESTINOS_P3C if destinos_resumen[d]["estado"] == "VERIFICADO"]
-    destinos_pendientes = [d for d in DESTINOS_P3C if destinos_resumen[d]["estado"] != "VERIFICADO"]
+    if con_captacion:
+        # La custodia desconoce el registro privado. No puede certificar su borrado.
+        for nombre in cargar_politica_conservacion()["categorias"]["captacion_e0"]["destinos"]:
+            clave = "E0_" + nombre
+            destinos_resumen[clave] = dict(
+                destino=clave, estado="PENDIENTE", responsable=None, fecha_utc=None,
+                evidencia_sanitizada="Verificar en captación", tipo_tratamiento="BLOQUEO_LOGICO",
+                historial_count=0, historial=[])
+    destinos_verificados = [d for d in destinos_resumen if destinos_resumen[d]["estado"] == "VERIFICADO"]
+    destinos_pendientes = [d for d in destinos_resumen if destinos_resumen[d]["estado"] != "VERIFICADO"]
     destinos_por_estado = {
-        est: [d for d in DESTINOS_P3C if destinos_resumen[d]["estado"] == est]
+        est: [d for d in destinos_resumen if destinos_resumen[d]["estado"] == est]
         for est in ESTADOS_PROPAGACION_P3C
     }
     completa = len(destinos_pendientes) == 0

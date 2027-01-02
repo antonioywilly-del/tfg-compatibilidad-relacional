@@ -1,5 +1,9 @@
 # Plan de trabajo bajo el anteproyecto presentado
 
+**Revisión de E0 · 02-01-2027.** Se incorporan ensayos de concurrencia, caída de proceso y recuperación del registro TEST. Para una eventual apertura falta acreditar la actualidad de las restauraciones mediante evidencia independiente del equipo local.
+
+**Adenda F2–F3 · 02-01-2027 (DEC-078).** Ensayo técnico de captación y distribución individual en TEST, reproducible según el [manual E0](../04_formulario_y_custodia/E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md). Pendientes la revisión del primer contacto, protocolo de retirada y conservación, permisos y decisión institucional. Sin incremento de participantes, cambio de horas ni cierre de F3.
+
 **Corte vigente:** 30-12-2026 (`DEC-001`–`DEC-077`, ensayo `P4`, consolidación documental `R1` e infraestructura `F4` sobre `v0.2-hm`).  
 **Marco rector:** [PROJECT_SCOPE.md](PROJECT_SCOPE.md) (10 fases y **296 horas previstas**, sin incluir presentación y defensa).  
 **Calendario oficial UMA 2026–27 (`DEC-046`):** entrega/solicitud **8–19 de febrero de 2027**; informe del tutor hasta el 23 de febrero; defensa **8–18 de marzo** (alternativa 3.er llamamiento: entrega 2–15 de junio / defensa 5–16 de julio).  

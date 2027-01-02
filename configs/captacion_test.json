@@ -1,0 +1,8 @@
+{
+  "version": "E0-1",
+  "entorno": "TEST",
+  "transporte": "SIMULADO",
+  "institucional": false,
+  "formulario": "F0-TEST",
+  "aviso": "TEST-E0-1"
+}

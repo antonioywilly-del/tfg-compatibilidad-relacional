@@ -1,5 +1,7 @@
 # P3-D · Manual diario y revisión previa a la apertura
 
+Para ensayar la solicitud conjunta utiliza [E0](E0_CAPTACION_Y_DISTRIBUCION_INVITACIONES.md) desde el gestor sin sesión abierta. Su registro adicional es independiente del diagnóstico P3-D. El resultado técnico de P3-D no habilita captación.
+
 **Solo TEST y PREPRODUCCION con personas ficticias. PRODUCCION permanece bloqueada.**
 El menú 6 y los comandos `panel` y `preflight` del gestor comparten el diagnóstico. No se necesita una base adicional. La simulación integral se ejecuta con pytest. Nunca la apuntes a una instalación existente.
 

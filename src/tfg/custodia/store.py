@@ -850,7 +850,7 @@ class Custodia:
             self._evento("REVOCAR", self._invitacion(codigo))
 
     @_publica
-    def revocar_por_id(self, invitation_id: str):
+    def revocar_por_id(self, invitation_id: str, *, solo_sin_uso=False):
         """Revoca una invitación abierta por su ID interno sin requerir el código en claro."""
         inv_id = _texto(invitation_id)
         with self._transaccion(eventos=True) as db:
@@ -859,6 +859,11 @@ class Custodia:
                 (inv_id,),
             ).fetchone()
             _exigir(fila, "Invitación no disponible para revocación")
+            if solo_sin_uso:
+                _exigir(not db.execute(
+                    "SELECT 1 FROM consentimientos WHERE invitation_id=? UNION ALL "
+                    "SELECT 1 FROM envios WHERE invitation_id=?", (inv_id, inv_id)
+                ).fetchone(), "Invitación con actividad. Revisar la retirada")
             self._evento("REVOCAR", fila[0])
 
     @_publica
